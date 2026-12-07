@@ -1,0 +1,162 @@
+{
+	"atlas": {
+		"cindrel": {
+			"bonded": true,
+			"first_seen": 1760000100,
+			"seen": 3
+		}
+	},
+	"bag": {
+		"pockets": {
+			"care": {
+				"salve": 2
+			},
+			"charm": {
+				"bond_charm": 4
+			}
+		}
+	},
+	"meta": {
+		"checksum": "7607c29e37b43e3a1bd7c51f88924d2ebe90a24a892ef721da31deef3cb5a621",
+		"created_at": 1760000000,
+		"game_version": "0.0.9",
+		"playtime_seconds": 3600,
+		"save_version": 1,
+		"slot": 2,
+		"updated_at": 1760003600
+	},
+	"options_snapshot": {
+
+	},
+	"party": {
+		"boxes": [],
+		"members": [
+			{
+				"friendship": 70,
+				"gleaming": false,
+				"held_item": "",
+				"hp": 32,
+				"level": 12,
+				"met_level": 12,
+				"met_location": "",
+				"moves": [
+					{
+						"id": "spark_flick",
+						"uses": 30
+					},
+					{
+						"id": "rally",
+						"uses": 20
+					},
+					{
+						"id": "stoke",
+						"uses": 15
+					},
+					{
+						"id": "cinder_claw",
+						"uses": 25
+					}
+				],
+				"nickname": "Old Ember",
+				"original_keeper_id": "player",
+				"species_id": "cindrel",
+				"status": "",
+				"status_turns": 0,
+				"temperament": "brash",
+				"tp": {
+					"atk": 0,
+					"def": 0,
+					"foc": 0,
+					"hp": 0,
+					"res": 0,
+					"spd": 0
+				},
+				"trait": "heatproof",
+				"xp": 1728
+			},
+			{
+				"friendship": 70,
+				"gleaming": false,
+				"held_item": "",
+				"hp": 23,
+				"level": 7,
+				"met_level": 7,
+				"met_location": "",
+				"moves": [
+					{
+						"id": "bump",
+						"uses": 35
+					},
+					{
+						"id": "spark_flick",
+						"uses": 30
+					},
+					{
+						"id": "rally",
+						"uses": 20
+					},
+					{
+						"id": "stoke",
+						"uses": 15
+					}
+				],
+				"nickname": "",
+				"original_keeper_id": "",
+				"species_id": "emberpup",
+				"status": "",
+				"status_turns": 0,
+				"temperament": "calm",
+				"tp": {
+					"atk": 0,
+					"def": 0,
+					"foc": 0,
+					"hp": 0,
+					"res": 0,
+					"spd": 0
+				},
+				"trait": "quick_feet",
+				"xp": 343
+			}
+		]
+	},
+	"player": {
+		"champion": false,
+		"facing": "left",
+		"last_shrine": "brookhollow",
+		"look": {
+			"hair": 2
+		},
+		"map_id": "fernway",
+		"money": 1234,
+		"name": "Rowan",
+		"pronouns": "she",
+		"tile_x": 10,
+		"tile_y": 7
+	},
+	"story": {
+		"beaten_keepers": [
+			"youngster_pip"
+		],
+		"flags": {
+			"met_elder": true,
+			"tutorial_step": 3
+		},
+		"opened_chests": [],
+		"quest_stages": {
+			"main": 2
+		},
+		"removed_obstacles": [],
+		"sigils": [
+			"ember"
+		],
+		"trail_skills": []
+	},
+	"world": {
+		"daily_visitor_date": "",
+		"game_minutes": 900,
+		"respawn_timers": {
+
+		},
+		"weather_seed": 42
+	}
+}
