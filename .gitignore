@@ -5,3 +5,5 @@ build/
 .forge/
 export_credentials.cfg
 *.keystore
+art/out/_tmp/
+art/out/_sheet*.png
