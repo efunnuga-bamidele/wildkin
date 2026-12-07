@@ -76,3 +76,10 @@ func test_level_cap_blocks_xp() -> void:
 	var ev := Progression.add_xp(k, 5000, 10)
 	eq(k.xp, before, "no xp at cap")
 	eq(ev[0]["capped"], true, "capped event")
+
+
+func test_xp_stops_at_soft_cap() -> void:
+	var k := Kin.create("cindrel", 10, Rng.new(1))
+	Progression.add_xp(k, 1000000, 12)
+	eq(k.level, 12, "ends at the cap level")
+	eq(k.xp, Progression.xp_for_level(12, k.species()["growth"]), "xp at the cap threshold")

@@ -53,8 +53,9 @@ static func add_xp(kin: Kin, amount: int, level_cap: int = MAX_LEVEL) -> Array:
 	if kin.level >= mini(level_cap, MAX_LEVEL):
 		return [{"type": "xp", "kin": kin.display_name(), "amount": 0, "capped": true}]
 	var growth: String = kin.species()["growth"]
-	kin.xp = mini(kin.xp + amount, xp_for_level(MAX_LEVEL, growth))
-	var events: Array = [{"type": "xp", "kin": kin.display_name(), "amount": amount, "capped": false}]
+	var before := kin.xp
+	kin.xp = mini(kin.xp + amount, xp_for_level(mini(level_cap, MAX_LEVEL), growth))
+	var events: Array = [{"type": "xp", "kin": kin.display_name(), "amount": kin.xp - before, "capped": false}]
 	var start_level := kin.level
 	while kin.level < MAX_LEVEL and kin.xp >= xp_for_level(kin.level + 1, growth):
 		level_up(kin)

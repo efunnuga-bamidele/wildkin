@@ -21,6 +21,7 @@ var active := [0, 0]
 var battlers := [null, null]
 var weather := ""
 var weather_turns := 0
+var ambient_weather := ""   ## the battle's starting weather, restored when move-set weather ends
 var turn := 1
 var flee_attempts := 0
 var result := ""            ## "", won, lost, fled, bonded
@@ -29,6 +30,7 @@ var bonded_kin: Kin = null
 var _fighters := {}         ## enemy party index -> Array of player Kin that faced it
 var _events: Array = []
 var _reported_faint: Array = []  ## kin whose faint was already announced
+var _daze_applied_turn := [-1, -1]  ## turn each side was last dazed (no tick that turn)
 
 
 ## options: kind ("wild"|"keeper"), ai_tier, weather, is_night, in_cave,
@@ -38,6 +40,7 @@ func start(player_party: Array, enemy_party: Array, p_rng: Rng, p_options: Dicti
 	options = p_options
 	parties = [player_party, enemy_party]
 	weather = options.get("weather", "")
+	ambient_weather = weather
 	weather_turns = -1  # ambient weather lasts the whole battle
 	_events = []
 	for side in [PLAYER, ENEMY]:
@@ -65,12 +68,15 @@ func submit_action(action: Dictionary) -> Array:
 	_emit({"type": "turn", "turn": turn})
 	var enemy_action := AI.choose_action(int(options.get("ai_tier", AI.Tier.WILD)), battlers[ENEMY],
 		battlers[PLAYER], parties[ENEMY], active[ENEMY], weather, rng)
+	var queued := [battlers[PLAYER].kin, battlers[ENEMY].kin]  # kin each action was chosen for
 	var order := _order([[PLAYER, action], [ENEMY, enemy_action]])
 	for entry in order:
 		if result != "":
 			break
 		var side: int = entry[0]
 		var act: Dictionary = entry[1]
+		if battlers[side].kin != queued[side]:
+			continue  # the kin this action was chosen for left the field
 		if battlers[side].kin.is_fainted() and act["type"] == "move":
 			continue
 		_perform(side, act)
@@ -190,7 +196,7 @@ func _switch(side: int, index: int) -> void:
 func _run() -> void:
 	flee_attempts += 1
 	var p := BattleMath.flee_chance(battlers[PLAYER].eff_stat("spd"), battlers[ENEMY].eff_stat("spd"),
-		flee_attempts - 1)
+		flee_attempts)
 	var ok := rng.chance(p)
 	_emit({"type": "flee", "success": ok})
 	if ok:
@@ -230,6 +236,7 @@ func _use_item(side: int, action: Dictionary) -> void:
 			if data.has("revive"):
 				healed = int(floor(kin.max_hp() * float(data["revive"])))
 				kin.hp = healed
+				_reported_faint.erase(kin)
 			if data.has("cure") and (data["cure"] == "all" or data["cure"] == kin.status):
 				kin.status = ""
 				kin.status_turns = 0
@@ -345,6 +352,7 @@ func _apply_effect(side: int, effect: Dictionary, dealt: int) -> void:
 				_stage(target_side, s, int(effect["stats"][s]))
 		"daze":
 			battlers[foe_side].daze_turns = Battler.DAZE_TURNS
+			_daze_applied_turn[foe_side] = turn
 			_emit({"type": "status", "side": foe_side, "kin": _name(foe_side), "status": "daze", "change": "inflicted"})
 		"drain":
 			_heal(side, maxi(1, int(floor(dealt * float(effect["fraction"])))))
@@ -402,7 +410,7 @@ func _end_of_turn() -> void:
 			_emit({"type": "status_damage", "side": side, "kin": _name(side), "status": kin.status, "damage": lost})
 		if b.root_heal > 0.0 and not kin.is_fainted():
 			_heal(side, maxi(1, int(floor(kin.max_hp() * b.root_heal))))
-		if b.daze_turns > 0:
+		if b.daze_turns > 0 and _daze_applied_turn[side] != turn:
 			b.daze_turns -= 1
 			if b.daze_turns == 0:
 				_emit({"type": "status", "side": side, "kin": _name(side), "status": "daze", "change": "ended"})
@@ -410,7 +418,8 @@ func _end_of_turn() -> void:
 		weather_turns -= 1
 		if weather_turns == 0:
 			_emit({"type": "weather", "weather": weather, "change": "ended"})
-			weather = ""
+			weather = ambient_weather
+			weather_turns = -1 if ambient_weather != "" else 0
 
 
 func _check_faints() -> void:

@@ -211,3 +211,88 @@ func test_flee_and_battle_end_status_clear() -> void:
 	var events := eng.submit_action({"type": "run"})
 	eq(events[-1], {"type": "end", "result": "fled"}, "faster kin flees")
 	eq(player.status, "", "drowse clears at battle end")
+
+
+func test_enemy_replacement_does_not_inherit_queued_move() -> void:
+	for seed_value in range(1, 11):
+		var player := _kin("cindrel", 50, seed_value)
+		player.moves = [{"id": "wild_roar", "uses": 30}]
+		var first := _kin("sproutle", 5, seed_value)
+		first.moves = [{"id": "bump", "uses": 10}, {"id": "wild_roar", "uses": 10}]
+		first.hp = 1
+		var second := _kin("sproutle", 50, seed_value + 100)
+		second.moves = [{"id": "bump", "uses": 10}]
+		var eng := _engine([player], [first, second], seed_value, {"kind": "keeper", "ai_tier": 1})
+		check(eng.battlers[0].order_speed() > eng.battlers[1].order_speed(), "player is faster")
+		var events := eng.submit_action({"type": "move", "index": 0})
+		var types := _types(events)
+		var sw := types.find("switch")
+		check(sw >= 0, "enemy replacement switched in (seed %d): %s" % [seed_value, types])
+		for i in range(maxi(sw, 0), events.size()):
+			check(not (events[i]["type"] == "move" and events[i]["side"] == 1),
+				"no enemy move after replacement (seed %d)" % seed_value)
+		eq(eng.result, "", "battle continues")
+		events = eng.submit_action({"type": "move", "index": 0})
+		check(not _types(events).has("invalid"), "next turn accepted (seed %d)" % seed_value)
+		check(events.any(func(e): return e["type"] == "move" and e["side"] == 1), "replacement acts next turn")
+
+
+func test_revived_kin_faint_is_reported_again() -> void:
+	var a := _kin("cindrel", 30)
+	var b := _kin("sproutle", 30)
+	var eng := _engine([a, b], [_kin("sproutle", 5)])
+	a.hp = 0
+	eng._check_faints()
+	check(eng._flush().any(func(e): return e["type"] == "faint"), "first faint announced")
+	eng.submit_action({"type": "switch", "index": 1})
+	eng._use_item(0, {"type": "item", "item": "revive_leaf", "target": 0})
+	check(a.hp > 0, "revived")
+	eng._switch(0, 0)
+	eng._flush()
+	a.hp = 0
+	eng._check_faints()
+	check(eng._flush().any(func(e): return e["type"] == "faint" and e["side"] == 0), "second faint announced")
+
+
+func test_ambient_weather_returns_after_move_weather() -> void:
+	var eng := _engine([_kin("cindrel", 30)], [_kin("sproutle", 30)], 1, {"weather": "sun"})
+	eng._apply_effect(0, {"kind": "weather", "weather": "rain"}, 0)
+	eq(eng.weather, "rain", "move weather replaces ambient")
+	for i in BattleEngine.WEATHER_TURNS:
+		eng._end_of_turn()
+	eq(eng.weather, "sun", "ambient restored")
+	eq(eng.weather_turns, -1, "ambient does not expire")
+	for i in 10:
+		eng._end_of_turn()
+	eq(eng.weather, "sun", "ambient persists")
+	var calm := _engine([_kin("cindrel", 30)], [_kin("sproutle", 30)])
+	calm._apply_effect(0, {"kind": "weather", "weather": "rain"}, 0)
+	for i in BattleEngine.WEATHER_TURNS:
+		calm._end_of_turn()
+	eq(calm.weather, "", "no ambient -> clear")
+
+
+func test_daze_covers_three_turns_after_the_one_it_was_applied() -> void:
+	var eng := _engine([_kin("cindrel", 30)], [_kin("sproutle", 30)])
+	var b: Battler = eng.battlers[1]
+	eng._apply_effect(0, {"kind": "daze"}, 0)
+	eng._end_of_turn()
+	eq(b.daze_turns, 3, "no tick on the turn it was applied")
+	for expected in [2, 1, 0]:
+		eng.turn += 1
+		eng._end_of_turn()
+		eq(b.daze_turns, expected, "tick on later turns")
+
+
+func test_first_flee_attempt_counts() -> void:
+	var player := _kin("sproutle", 5)
+	var wild := _kin("cindrel", 50)
+	var eng := _engine([player], [wild], 1, {})
+	var spd: int = eng.battlers[0].eff_stat("spd")
+	var wild_spd: int = eng.battlers[1].eff_stat("spd")
+	var p0 := BattleMath.flee_chance(spd, wild_spd, 0)
+	var p1 := BattleMath.flee_chance(spd, wild_spd, 1)
+	check(p0 < p1 and p1 < 1.0, "attempts raise the chance")
+	eng.rng.force([(p0 + p1) / 2.0])
+	eng._run()
+	check(eng._flush().any(func(e): return e["type"] == "flee" and e["success"]), "first attempt gets +30")
