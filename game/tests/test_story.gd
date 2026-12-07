@@ -23,6 +23,8 @@ func test_conditions_check_flags_and_values() -> void:
 	check(not StoryRunner.passes(flags, {"requires": ["missing"]}), "missing flag")
 	check(not StoryRunner.passes(flags, {"unless": ["met"]}), "unless blocks")
 	check(StoryRunner.passes(flags, {"unless": ["missing", "starter=sproutle"]}), "unless passes")
+	check(StoryRunner.passes(flags, {"requires": ["starter"]}), "string flag counts as set")
+	check(not StoryRunner.passes(flags, {"unless": ["starter"]}), "string flag blocks unless")
 
 
 func test_choice_sets_flag_runs_branch_and_reads_flags() -> void:

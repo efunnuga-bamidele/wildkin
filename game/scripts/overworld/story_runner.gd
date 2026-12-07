@@ -57,7 +57,9 @@ static func passes(flags: Dictionary, entry: Dictionary) -> bool:
 static func _holds(flags: Dictionary, cond: String) -> bool:
 	var eq := cond.find("=")
 	if eq < 0:
-		return bool(flags.get(cond, false))
+		# Flags may hold strings (e.g. starter = "cindrel"); any truthy value holds.
+		var v = flags.get(cond, false)
+		return true if v else false
 	return str(flags.get(cond.left(eq), "")) == cond.substr(eq + 1)
 
 

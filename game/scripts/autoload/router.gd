@@ -97,13 +97,17 @@ func start_battle(config: Dictionary, on_done: Callable) -> void:
 	var result: Dictionary = {"result": "won"}
 	if ResourceLoader.exists(BATTLE):
 		await fade(1.0, 0.2)
+		# Own canvas layer: the overworld camera must not move the battle screen.
+		var layer := CanvasLayer.new()
+		layer.layer = 20
+		get_tree().root.add_child(layer)
 		var battle: Node = load(BATTLE).instantiate()
-		get_tree().root.add_child(battle)
+		layer.add_child(battle)
 		battle.setup(config)
 		await fade(0.0, 0.2)
 		result = await battle.finished
 		await fade(1.0, 0.2)
-		battle.queue_free()
+		layer.queue_free()
 		await fade(0.0, 0.2)
 	else:
 		await say(["Battle! A wild %s appeared." % config["enemy_party"][0].display_name()])
