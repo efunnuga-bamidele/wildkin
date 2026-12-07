@@ -281,14 +281,50 @@ func _roll_encounter() -> void:
 		"first_seen": int(Time.get_unix_time_from_system())})
 	seen["seen"] = int(seen["seen"]) + 1
 	game.state.atlas[pick[0]] = seen
-	var config := {"kind": "wild", "ai_tier": 0, "player_party": game.state.party.members,
-		"enemy_party": [wild], "background": "bg_grass_night" if night else "bg_grass_day",
+	var mine := Party.new()
+	mine.members = game.state.party.members
+	var foes := Party.new()
+	foes.add(wild)
+	var config := {"kind": "wild", "ai_tier": 0, "player_party": mine,
+		"enemy_party": foes, "background": "bg_grass_night" if night else "bg_grass_day",
 		"bag": game.state.bag, "level_cap": game.level_cap(), "is_night": night,
-		"seen_count": seen["seen"], "share_xp": game.settings.get_value("shared_xp"),
+		"seen_counts": {pick[0]: seen["seen"]}, "share_xp": game.settings.get_value("shared_xp"),
 		"map_id": map_id}
 	_busy = true
-	await _router().start_battle(config, func(_result): pass)
+	var out := {}
+	await _router().start_battle(config, func(r: Dictionary): out.merge(r))
+	await _after_wild_battle(out)
 	_busy = false
+
+
+## Applies a wild battle's outcome to the save: bonded kin join the party
+## (or the box when it is full), a loss sends the player home healed.
+func _after_wild_battle(out: Dictionary) -> void:
+	var game := _game()
+	var state = game.state
+	match str(out.get("result", "")):
+		"won":
+			state.stats["battles_won"] = int(state.stats.get("battles_won", 0)) + 1
+		"bonded":
+			var kin: Kin = out.get("bonded", null)
+			if kin != null:
+				kin.original_keeper_id = str(state.player.get("name", ""))
+				kin.met_location = map_id
+				var where: String = state.party.add(kin)
+				var entry: Dictionary = state.atlas.get(kin.species_id, {"seen": 1, "first_seen":
+					int(Time.get_unix_time_from_system())})
+				entry["bonded"] = true
+				state.atlas[kin.species_id] = entry
+				state.stats["kin_bonded"] = int(state.stats.get("kin_bonded", 0)) + 1
+				if where == "box":
+					await _router().say(["%s was sent to the Kin Box." % kin.display_name()])
+		"lost":
+			var lost_coins := int(int(state.player.get("coins", 0)) / 10)
+			state.player["coins"] = int(state.player.get("coins", 0)) - lost_coins
+			state.party.heal_all()
+			await _router().say(["You hurried home to rest...",
+				"You dropped %d coins on the way." % lost_coins])
+			_router().go_to_map("brookhollow_home", "start")
 
 
 func _open_menu() -> void:

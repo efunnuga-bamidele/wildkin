@@ -98,6 +98,11 @@ func _main() -> void:
 		_button("Debug: start with Cindrel lv 5", func():
 			_game().new_game("Debug", "player_a")
 			_game().state.party.add(Kin.create("cindrel", 5, _game().rng))
+			# Skip the prologue: story flags as if Maren's intro is done.
+			for f in ["parent_intro", "got_salves", "maren_intro", "got_atlas"]:
+				_game().state.story["flags"][f] = true
+			_game().state.story["flags"]["starter"] = "cindrel"
+			_game().state.story["flags"]["juno_starter"] = "drizzlet"
 			_go())
 
 
