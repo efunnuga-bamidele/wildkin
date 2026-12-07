@@ -150,14 +150,16 @@ func _write(path: String, d: Dictionary) -> Error:
 	if not stored:
 		DirAccess.remove_absolute(tmp)
 		return ERR_FILE_CANT_WRITE
-	if FileAccess.file_exists(path):
+	# Only a save that verifies becomes the backup, so a corrupt main file can
+	# never overwrite a good .bak.
+	if FileAccess.file_exists(path) and _read(path)["error"] == OK:
 		err = DirAccess.copy_absolute(path, path + ".bak")
 		if err != OK:
 			return err
 	err = DirAccess.rename_absolute(tmp, path)
-	if err != OK and FileAccess.file_exists(path + ".bak"):
+	if err != OK and FileAccess.file_exists(path):
 		# Some platforms (Windows, some Android storage) refuse to rename onto an
-		# existing file. The .bak holds the old save, so removing it is safe.
+		# existing file. The old file is either backed up above or corrupt.
 		DirAccess.remove_absolute(path)
 		err = DirAccess.rename_absolute(tmp, path)
 	return err

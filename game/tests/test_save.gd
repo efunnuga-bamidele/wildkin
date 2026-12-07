@@ -115,6 +115,23 @@ func test_tampered_save_recovers_from_backup() -> void:
 	_cleanup()
 
 
+func test_corrupt_main_never_overwrites_good_backup() -> void:
+	var sys := _system()
+	var s := _populated()
+	s.player["coins"] = 100
+	sys.save(1, s)
+	s.player["coins"] = 200
+	sys.save(1, s)  # .bak now holds 100
+	_write_text(sys.path_for(1), "{not json")
+	s.player["coins"] = 300
+	sys.save(1, s)  # main was corrupt: .bak must stay 100
+	_write_text(sys.path_for(1), "{not json")
+	var r := sys.load(1)
+	check(r["ok"], "loaded from backup")
+	eq(r["state"].player["coins"], 100, "good backup kept")
+	_cleanup()
+
+
 func test_both_files_corrupt_is_an_error() -> void:
 	var sys := _system()
 	var s := _populated()
