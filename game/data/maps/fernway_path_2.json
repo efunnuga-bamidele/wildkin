@@ -31,15 +31,17 @@
 	],
 	"exits": [
 		{"id": "north_path", "rect": [730,40, 130,30], "to_map": "willowmere_trail_2", "to_entry": "south"},
-		{"id": "south_path", "rect": [780,1004, 110,20], "to_map": "fernway_path_1", "to_entry": "south"}
+		{"id": "south_path", "rect": [780,1004, 110,20], "to_map": "fernway_path_1", "to_entry": "south"},
+		{"id": "west_path", "rect": [0,800, 20,90], "to_map": "saltreach", "to_entry": "from_fernway"}
 	],
 	"entries": {
 		"north": [800,140],
-		"south": [835,960]
+		"south": [835,960],
+		"west": [70,845]
 	},
 	"npcs": [],
 	"signs": [
-		{"rect": [870,170, 80,110], "text": "North: Willowmere Trail. South: Fernway Path and Brookhollow."}
+		{"rect": [870,170, 80,110], "text": "North: Willowmere Trail. West: Saltreach. South: Fernway Path and Brookhollow."}
 	],
 	"shrine": {"rect": [690,600, 150,50]},
 	"encounters": {

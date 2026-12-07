@@ -1,0 +1,1016 @@
+{
+	"name": "Saltreach",
+	"image": "res://assets/areas/willowmere_trail_1.png",
+	"scale": 1.5,
+	"music": "",
+	"blocked": [
+		[
+			340,
+			0,
+			780,
+			0,
+			780,
+			90,
+			650,
+			140,
+			560,
+			170,
+			500,
+			200,
+			420,
+			190,
+			360,
+			140
+		],
+		[
+			450,
+			180,
+			470,
+			170,
+			560,
+			170,
+			585,
+			190,
+			580,
+			240,
+			575,
+			300,
+			550,
+			340,
+			552,
+			400,
+			560,
+			450,
+			580,
+			500,
+			565,
+			530,
+			575,
+			570,
+			600,
+			590,
+			640,
+			596,
+			658,
+			608,
+			645,
+			624,
+			600,
+			634,
+			540,
+			634,
+			500,
+			628,
+			470,
+			615,
+			458,
+			580,
+			452,
+			540,
+			440,
+			490,
+			428,
+			440,
+			422,
+			380,
+			425,
+			320,
+			438,
+			250
+		],
+		[
+			556,
+			705,
+			640,
+			702,
+			735,
+			692,
+			770,
+			722,
+			805,
+			752,
+			880,
+			782,
+			960,
+			797,
+			1005,
+			812,
+			1030,
+			860,
+			1015,
+			920,
+			1000,
+			960,
+			990,
+			1024,
+			540,
+			1024,
+			520,
+			960,
+			556,
+			880,
+			556,
+			740
+		],
+		[
+			570,
+			200,
+			700,
+			110,
+			860,
+			110,
+			970,
+			190,
+			980,
+			390,
+			850,
+			420,
+			840,
+			430,
+			700,
+			430,
+			690,
+			420,
+			560,
+			390
+		],
+		[
+			990,
+			200,
+			1060,
+			90,
+			1130,
+			30,
+			1290,
+			30,
+			1370,
+			120,
+			1370,
+			230,
+			1300,
+			260,
+			1110,
+			250,
+			1050,
+			260
+		],
+		[
+			930,
+			450,
+			1040,
+			370,
+			1120,
+			330,
+			1240,
+			340,
+			1360,
+			450,
+			1370,
+			540,
+			1300,
+			570,
+			950,
+			560,
+			920,
+			510
+		],
+		[
+			1250,
+			350,
+			1300,
+			290,
+			1350,
+			255,
+			1480,
+			265,
+			1510,
+			330,
+			1510,
+			440,
+			1250,
+			440
+		],
+		[
+			1030,
+			700,
+			1100,
+			660,
+			1220,
+			600,
+			1440,
+			600,
+			1480,
+			700,
+			1480,
+			790,
+			1300,
+			810,
+			1040,
+			800
+		],
+		[
+			140,
+			190,
+			200,
+			140,
+			330,
+			130,
+			390,
+			200,
+			390,
+			310,
+			140,
+			310
+		],
+		[
+			60,
+			440,
+			130,
+			370,
+			300,
+			370,
+			330,
+			430,
+			330,
+			470,
+			290,
+			560,
+			60,
+			560
+		],
+		[
+			440,
+			450,
+			520,
+			450,
+			520,
+			540,
+			440,
+			540
+		],
+		[
+			60,
+			680,
+			150,
+			620,
+			300,
+			620,
+			360,
+			700,
+			450,
+			800,
+			460,
+			880,
+			350,
+			900,
+			300,
+			900,
+			40,
+			880
+		],
+		[
+			0,
+			0,
+			250,
+			0,
+			250,
+			170,
+			120,
+			180,
+			0,
+			280
+		],
+		[
+			0,
+			280,
+			110,
+			280,
+			110,
+			460,
+			0,
+			460
+		],
+		[
+			0,
+			560,
+			100,
+			560,
+			110,
+			700,
+			0,
+			720
+		],
+		[
+			0,
+			860,
+			180,
+			880,
+			200,
+			1024,
+			0,
+			1024
+		],
+		[
+			1300,
+			0,
+			1536,
+			0,
+			1536,
+			280,
+			1430,
+			280,
+			1320,
+			200
+		],
+		[
+			1430,
+			430,
+			1536,
+			430,
+			1536,
+			600,
+			1430,
+			600
+		],
+		[
+			850,
+			620,
+			1010,
+			620,
+			1010,
+			720,
+			850,
+			720
+		],
+		[
+			830,
+			0,
+			1060,
+			0,
+			1060,
+			90,
+			830,
+			90
+		],
+		[
+			1480,
+			600,
+			1536,
+			600,
+			1536,
+			820,
+			1480,
+			820
+		],
+		[
+			495,
+			640,
+			515,
+			630,
+			541,
+			632,
+			574,
+			619,
+			612,
+			611,
+			645,
+			615,
+			669,
+			614,
+			679,
+			627,
+			674,
+			644,
+			644,
+			642,
+			615,
+			636,
+			583,
+			640,
+			551,
+			651,
+			523,
+			667,
+			502,
+			664
+		],
+		[
+			551,
+			699,
+			570,
+			690,
+			587,
+			681,
+			617,
+			675,
+			655,
+			669,
+			686,
+			671,
+			713,
+			681,
+			742,
+			684,
+			747,
+			705,
+			718,
+			709,
+			691,
+			699,
+			656,
+			693,
+			621,
+			697,
+			588,
+			706,
+			569,
+			719,
+			552,
+			717
+		],
+		[
+			328,
+			482,
+			345,
+			459,
+			379,
+			453,
+			411,
+			459,
+			439,
+			470,
+			440,
+			500,
+			418,
+			525,
+			379,
+			531,
+			345,
+			522
+		],
+		[
+			1058,
+			790,
+			1102,
+			805,
+			1145,
+			811,
+			1175,
+			799,
+			1190,
+			812,
+			1146,
+			826,
+			1090,
+			820,
+			1051,
+			808
+		],
+		[
+			950,
+			691,
+			963,
+			697,
+			977,
+			725,
+			974,
+			754,
+			952,
+			758,
+			938,
+			739,
+			940,
+			711
+		]
+	],
+	"foreground": [
+		{
+			"baseline": 718,
+			"shape": [
+				550,
+				696,
+				559,
+				683,
+				559,
+				666,
+				568,
+				652,
+				581,
+				662,
+				584,
+				683,
+				600,
+				675,
+				622,
+				668,
+				653,
+				663,
+				680,
+				664,
+				712,
+				674,
+				723,
+				663,
+				723,
+				652,
+				732,
+				637,
+				745,
+				643,
+				749,
+				663,
+				746,
+				699,
+				728,
+				707,
+				713,
+				702,
+				687,
+				689,
+				657,
+				685,
+				630,
+				688,
+				594,
+				699,
+				567,
+				719,
+				550,
+				718
+			]
+		},
+		{
+			"baseline": 558,
+			"shape": [
+				918,
+				504,
+				930,
+				446,
+				990,
+				421,
+				990,
+				400,
+				1081,
+				359,
+				1172,
+				346,
+				1243,
+				369,
+				1290,
+				420,
+				1340,
+				453,
+				1368,
+				536,
+				1320,
+				559,
+				950,
+				560
+			]
+		},
+		{
+			"baseline": 430,
+			"shape": [
+				563,
+				391,
+				571,
+				320,
+				597,
+				287,
+				604,
+				220,
+				631,
+				211,
+				654,
+				163,
+				697,
+				114,
+				817,
+				99,
+				875,
+				125,
+				932,
+				179,
+				968,
+				203,
+				978,
+				389,
+				945,
+				405,
+				844,
+				426,
+				700,
+				429
+			]
+		}
+	],
+	"grass": [],
+	"exits": [
+		{
+			"id": "south_path",
+			"rect": [
+				250,
+				1000,
+				200,
+				24
+			],
+			"to_map": "fernway_path_2",
+			"to_entry": "west"
+		}
+	],
+	"entries": {
+		"start": [
+			770,
+			500
+		],
+		"from_fernway": [
+			350,
+			960
+		],
+		"from_hall": [
+			270,
+			605
+		]
+	},
+	"npcs": [
+		{
+			"id": "rowan_ashby",
+			"portrait": "shopkeeper",
+			"pos": [
+				1080,
+				300
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"unless": [
+								"mystery_vanishing_glimmerfin_started"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Rowan: Detective Rowan Ashby. Yes, Juno's cousin, before you ask.",
+										"Rowan: Glimmerfin have been vanishing from this harbour, night after night.",
+										"Rowan: I could use a sharp-eyed Keeper. Ask around the docks and bring me what you find."
+									]
+								},
+								{
+									"do": "start_mystery",
+									"mystery": "vanishing_glimmerfin"
+								}
+							]
+						},
+						{
+							"requires": [
+								"clue_glimmerfin_torn_net",
+								"clue_glimmerfin_night_boats",
+								"clue_glimmerfin_gold_coin"
+							],
+							"unless": [
+								"mystery_vanishing_glimmerfin_solved"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Rowan: You've got everything I'd want. Let's put it together."
+									]
+								},
+								{
+									"do": "deduce",
+									"mystery": "vanishing_glimmerfin"
+								}
+							]
+						},
+						{
+							"requires": [
+								"mystery_vanishing_glimmerfin_solved"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Rowan: The Glimmerfin are back in the harbour. Good work, partner."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Rowan: Still gathering? Try the fisher by the nets, the pier by the bridge, and the steps down to the water."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "market_keeper",
+			"portrait": "shopkeeper",
+			"pos": [
+				1080,
+				600
+			],
+			"facing": "down",
+			"dialogue": [
+				"Welcome to the Tidal Market!",
+				"Great Charms come in once you hold Marisol's Sigil. Come back when the shelves are open."
+			]
+		},
+		{
+			"id": "net_mender",
+			"portrait": "shopkeeper",
+			"pos": [
+				395,
+				555
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"mystery_vanishing_glimmerfin_started"
+							],
+							"unless": [
+								"clue_glimmerfin_torn_net"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Fisher: Rowan sent you? Then look at this. I pulled it off the pilings this morning.",
+										"Fisher: Gold-dyed netting. No fisher in Saltreach can afford dye like that."
+									]
+								},
+								{
+									"do": "add_clue",
+									"mystery": "vanishing_glimmerfin",
+									"clue": "glimmerfin_torn_net"
+								}
+							]
+						},
+						{
+							"unless": [
+								"mystery_vanishing_glimmerfin_started"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Fisher: Nets don't mend themselves. Mind your step, Keeper."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Fisher: Gold nets on my pilings. Somebody's fishing who doesn't belong here."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "pier_watch",
+			"portrait": "shopkeeper",
+			"pos": [
+				795,
+				622
+			],
+			"facing": "left",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"mystery_vanishing_glimmerfin_started"
+							],
+							"unless": [
+								"clue_glimmerfin_night_boats"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Watch: You're helping Rowan? Then hear this.",
+										"Watch: Twice now I've seen boats tied under the pier after dark. Not a lamp lit on any of them."
+									]
+								},
+								{
+									"do": "add_clue",
+									"mystery": "vanishing_glimmerfin",
+									"clue": "glimmerfin_night_boats"
+								}
+							]
+						},
+						{
+							"unless": [
+								"mystery_vanishing_glimmerfin_started"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Watch: Quiet night on the pier. Too quiet."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Watch: No lamps, no names on the hulls. I'd keep away from the pier at night."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"signs": [
+		{
+			"rect": [
+				440,
+				610,
+				50,
+				40
+			],
+			"text": "Saltreach Harbour. South: Fernway Path."
+		},
+		{
+			"id": "pier_steps",
+			"rect": [
+				920,
+				525,
+				50,
+				40
+			],
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"mystery_vanishing_glimmerfin_started"
+							],
+							"unless": [
+								"clue_glimmerfin_gold_coin"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Something glints on the bottom step: a coin stamped with a gilded hand."
+									]
+								},
+								{
+									"do": "add_clue",
+									"mystery": "vanishing_glimmerfin",
+									"clue": "glimmerfin_gold_coin"
+								}
+							]
+						},
+						{
+							"unless": [
+								"mystery_vanishing_glimmerfin_started"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Stone steps lead down to the water. They're slick with spray."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Stone steps lead down to the water. Rowan has the coin now."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "tide_hall",
+			"rect": [
+				245,
+				555,
+				40,
+				25
+			],
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"unless": [
+								"tide_sigil"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The Tide Hall. Warden Marisol Vey waits beside a pool that rises and falls with the sea."
+									]
+								},
+								{
+									"do": "choice",
+									"portrait": "warden_marisol",
+									"text": "Challenge Warden Marisol?",
+									"options": [
+										{
+											"label": "Challenge her!",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "warden_marisol",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "tide_sigil"
+														},
+														{
+															"do": "say",
+															"text": [
+																"You received the Tide Sigil!"
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "say",
+															"portrait": "warden_marisol",
+															"text": [
+																"The tide turns for everyone. Rest, and come back."
+															]
+														},
+														{
+															"do": "heal_party"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Not yet"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "warden_marisol",
+									"text": [
+										"Keep that Sigil dry, Keeper. The sea always wants things back."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"triggers": [],
+	"shrine": {
+		"rect": [
+			700,
+			420,
+			150,
+			60
+		]
+	},
+	"encounters": {}
+}
