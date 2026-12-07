@@ -1,6 +1,6 @@
 tools/
 .godot/
-build/
+/build/
 *.import.tmp
 .forge/
 export_credentials.cfg
