@@ -2,7 +2,8 @@
 extends Node2D
 
 const HEIGHT := 104.0
-const STRIDE := 56.0
+const WALK_STRIDE := 108.0
+const RUN_STRIDE := 138.0
 const ROOT := "res://assets/animation/"
 const VIEW_INDEX := {"front": 0, "left": 1, "back": 2}
 const RIGHT_IDLE_PROFILES := ["player_b"]
@@ -92,7 +93,7 @@ static func _alpha_bounds(image: Image) -> Rect2i:
 		hi = Vector2i(maxi(hi.x, x), maxi(hi.y, y))
 	return Rect2i(lo, hi - lo + Vector2i.ONE) if hi.x >= 0 else Rect2i(Vector2i.ZERO, image.get_size())
 
-func set_motion(direction: Vector2, distance: float) -> void:
+func set_motion(direction: Vector2, distance: float, fast: bool = false) -> void:
 	var old_view := _view
 	var old_mirrored := _mirrored
 	var old_frame := _frame
@@ -106,15 +107,14 @@ func set_motion(direction: Vector2, distance: float) -> void:
 		else:
 			_view = "back" if direction.y < 0.0 else "front"
 			_mirrored = false
-	_moving = distance > 0.05
+	_moving = distance > 0.12
 	if _moving:
 		_settle = 0.0
-		_travel = fposmod(_travel + distance, STRIDE)
-		_frame = int(4.0 * _travel / STRIDE)
+		var stride := RUN_STRIDE if fast else WALK_STRIDE
+		_travel = fposmod(_travel + distance / stride, 1.0)
+		_frame = int(4.0 * _travel)
 	elif was_moving:
-		_settle = 0.07 if old_view == _view and old_mirrored == _mirrored else 0.0
-		# Finish on a contact pose before settling into the neutral stance.
-		_frame -= _frame % 2
+		_settle = 0.055 if old_view == _view and old_mirrored == _mirrored else 0.0
 		_travel = 0.0
 	elif old_view != _view or old_mirrored != _mirrored:
 		_settle = 0.0

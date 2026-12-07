@@ -210,11 +210,11 @@ func test_overworld_walk_preserves_original_character_art() -> void:
 	check(GameNode.LOOKS.has("player_avatar"), "the avatar is selectable")
 	eq(ow.npcs[0]["sprite"].get_node("DirectionalWalk")._sheets["front"][0]["texture"].resource_path,
 		"res://assets/animation/parent_walk.png", "parent uses her dedicated directional art")
-	character.set_motion(Vector2.LEFT, 15.0)
+	character.set_motion(Vector2.LEFT, 29.0)
 	eq([art._view, art._mirrored, art._frame], ["left", false, 1], "left profile advances to the passing pose")
-	character.set_motion(Vector2.RIGHT, 14.0)
+	character.set_motion(Vector2.RIGHT, 26.0)
 	eq([art._view, art._mirrored, art._frame], ["left", true, 2], "right mirrors the profile")
-	character.set_motion(Vector2.UP, 14.0)
+	character.set_motion(Vector2.UP, 27.0)
 	eq([art._view, art._mirrored, art._frame], ["back", false, 3], "up shows the back pose")
 	character.set_motion(Vector2.ZERO, 0.0)
 	eq([art._view, art._moving], ["back", false], "idle keeps the back view")
@@ -234,12 +234,59 @@ func test_auburn_player_loads_its_own_directional_art() -> void:
 
 
 
-func test_all_prologue_characters_have_directional_art() -> void:
+func test_cast_and_new_character_assets_have_directional_art() -> void:
 	var WalkArt := preload("res://scripts/overworld/directional_walk_art.gd")
-	for look in GameNode.LOOKS + ["parent", "elder_maren", "shopkeeper", "juno", "order_grunt"]:
+	for look in GameNode.LOOKS + ["parent", "elder_maren", "shopkeeper", "juno", "order_grunt", "rhea", "tavi"]:
+		check(ResourceLoader.exists("res://assets/portraits/%s.png" % look), "%s has a dialogue portrait" % look)
 		check(WalkArt.supports(look), "%s has a turnaround and walking sheets" % look)
 		var art := WalkArt.new(look)
 		eq(art._sheets["idle"].size(), 3, "%s has three idle views" % look)
 		for view in ["front", "left", "back"]:
 			eq(art._sheets[view].size(), 4, "%s has four %s walk frames" % [look, view])
 		art.free()
+
+
+
+func _bridge_step(ow: Node2D, target: Vector2) -> KinematicCollision2D:
+	return ow.player.move_and_collide(target * ow.scale_f - ow.player.position)
+
+
+func test_brookhollow_bridge_has_open_deck_and_solid_rails() -> void:
+	var world := _town()
+	world.player.position = Vector2(472, 677) * world.scale_f
+	for point in [Vector2(508, 686), Vector2(535, 687), Vector2(562, 676),
+			Vector2(597, 659), Vector2(636, 655), Vector2(677, 656), Vector2(706, 658), Vector2(748, 663)]:
+		check(_bridge_step(world, point) == null, "walkable bridge deck at %s" % point)
+	world.player.position = Vector2(640, 654) * world.scale_f
+	check(_bridge_step(world, Vector2(640, 615)) != null, "far rail prevents walking into the water")
+	world.player.position = Vector2(640, 654) * world.scale_f
+	check(_bridge_step(world, Vector2(640, 717)) != null, "near rail prevents walking through the parapet")
+	world.player.position = Vector2(640, 654) * world.scale_f
+	world.push_player(Vector2(0, 70))
+	check(world.player.position.y / world.scale_f < 677, "scripted pushes also respect the near rail")
+	world.free()
+
+
+func test_fernway_bridge_deck_and_rail_collision() -> void:
+	var world: Node2D = Overworld.new()
+	world.build("fernway_path_2", "south")
+	(Engine.get_main_loop() as SceneTree).root.add_child(world)
+	world.player.position = Vector2(472, 941) * world.scale_f
+	for point in [Vector2(510, 945), Vector2(549, 944), Vector2(589, 939),
+			Vector2(630, 930), Vector2(674, 919), Vector2(714, 919), Vector2(751, 920), Vector2(791, 926)]:
+		check(_bridge_step(world, point) == null, "walkable Fernway crossing at %s" % point)
+	world.player.position = Vector2(630, 930) * world.scale_f
+	check(_bridge_step(world, Vector2(630, 884)) != null, "far parapet is solid")
+	world.player.position = Vector2(630, 930) * world.scale_f
+	check(_bridge_step(world, Vector2(630, 988)) != null, "near parapet is solid")
+	world.free()
+
+
+func test_avatar_does_not_animate_from_subpixel_wall_recovery() -> void:
+	var WalkArt := preload("res://scripts/overworld/directional_walk_art.gd")
+	var art := WalkArt.new("player_avatar")
+	art.set_motion(Vector2.UP, 0.08)
+	eq([art._moving, art._travel], [false, 0.0], "collision recovery is not walking")
+	art.set_motion(Vector2.UP, 27.0)
+	eq([art._moving, art._frame], [true, 1], "walk phase only advances on real travel")
+	art.free()

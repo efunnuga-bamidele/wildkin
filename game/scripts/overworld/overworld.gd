@@ -5,7 +5,9 @@ extends Node2D
 const WalkSprite := preload("res://scripts/overworld/walk_sprite.gd")
 const DIRECTIONS := {"down": Vector2.DOWN, "up": Vector2.UP, "left": Vector2.LEFT, "right": Vector2.RIGHT}
 const StoryRunner := preload("res://scripts/overworld/story_runner.gd")
-const WALK_SPEED := 160.0
+const WALK_SPEED := 148.0
+const ACCELERATION := 1250.0
+const BRAKING := 1800.0
 const RUN_FACTOR := 1.8
 const FEET_RADIUS := 16.0
 const TALK_REACH := 56.0
@@ -82,6 +84,8 @@ func build(id: String, entry_id: String, portrait: String = "player_a") -> void:
 		_grass.append(_pts(poly))
 	entities.y_sort_enabled = true
 	add_child(entities)
+	for foreground in map.get("foreground", []):
+		_add_foreground(bg.texture, foreground)
 	for n in map.get("npcs", []):
 		var body := StaticBody2D.new()
 		body.position = _v(n["pos"])
@@ -120,7 +124,23 @@ func build(id: String, entry_id: String, portrait: String = "player_a") -> void:
 	player.add_child(cam)
 
 
-func _physics_process(_delta: float) -> void:
+## Repaint the near side of a tall object in the same feet-sorted layer as people.
+func _add_foreground(texture: Texture2D, data: Dictionary) -> void:
+	var baseline := float(data["baseline"]) * scale_f
+	var positions := _pts(data["shape"])
+	var uvs := PackedVector2Array()
+	for i in positions.size():
+		uvs.append(positions[i] / scale_f)
+		positions[i].y -= baseline
+	var piece := Polygon2D.new()
+	piece.position.y = baseline
+	piece.polygon = positions
+	piece.uv = uvs
+	piece.texture = texture
+	entities.add_child(piece)
+
+
+func _physics_process(delta: float) -> void:
 	if player == null:
 		return
 	var game := _game()
@@ -129,7 +149,9 @@ func _physics_process(_delta: float) -> void:
 	if dir != Vector2.ZERO:
 		facing = dir.normalized()
 	var running := Input.is_action_pressed("run")
-	player.velocity = dir * WALK_SPEED * (RUN_FACTOR if running else 1.0)
+	var desired := dir * WALK_SPEED * (RUN_FACTOR if running else 1.0)
+	var acceleration := BRAKING if dir == Vector2.ZERO else ACCELERATION
+	player.velocity = Vector2.ZERO if locked else player.velocity.move_toward(desired, acceleration * delta)
 	var before := player.position
 	player.move_and_slide()
 	var travel := player.position - before
@@ -257,7 +279,7 @@ func hide_npc(id: String) -> void:
 
 
 func push_player(by_src: Vector2) -> void:
-	player.position += by_src * scale_f
+	player.move_and_collide(by_src * scale_f)
 
 
 func _check_exits() -> void:
@@ -269,7 +291,7 @@ func _check_exits() -> void:
 			_busy = true
 			var ok: bool = await _router().go_to_map(e["to_map"], e["to_entry"])
 			if not ok:
-				player.position -= facing * 24.0
+				player.move_and_collide(-facing * 24.0)
 			_busy = false
 			return
 

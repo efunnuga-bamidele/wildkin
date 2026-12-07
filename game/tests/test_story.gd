@@ -158,14 +158,14 @@ func test_npc_scripts_and_flags_show_move_and_hide_npcs() -> void:
 	ow.refresh_npcs()
 	check(shop["node"].visible, "shown once the flag is set")
 	shop["data"]["script"] = [{"do": "say", "text": "hi"}, {"do": "move_npc", "npc": "shopkeeper", "to": [900, 500]},
-		{"do": "push_player", "by": [0, -10]}, {"do": "hide_npc", "npc": "shopkeeper"}]
+		{"do": "push_player", "by": [10, 0]}, {"do": "hide_npc", "npc": "shopkeeper"}]
 	ow.player.position = shop["node"].position + Vector2(0, 40)
 	ow.facing = Vector2.UP
 	var before: Vector2 = ow.player.position
 	ow.interact()
 	eq(_lines(ow.test_runner), ["hi"], "npc script ran")
 	eq(shop["node"].position, Vector2(900, 500) * ow.scale_f, "moved")
-	eq(ow.player.position, before + Vector2(0, -10) * ow.scale_f, "pushed")
+	eq(ow.player.position, before + Vector2(10, 0) * ow.scale_f, "pushed along a clear path")
 	# After a script, flags decide who is shown; hide_npc only lasts within it.
 	check(shop["node"].visible, "flags decide visibility after the script")
 	ow.hide_npc("shopkeeper")
