@@ -1,0 +1,91 @@
+## Autoload `Router`: fade-to-black scene changes, map travel and the battle hook.
+extends CanvasLayer
+
+const OVERWORLD := "res://scenes/overworld/overworld.tscn"
+const TITLE := "res://scenes/title/title.tscn"
+const BATTLE := "res://scenes/battle/battle.tscn"
+const DialogBox := preload("res://scripts/ui/dialog_box.gd")
+
+## Entry id the next overworld scene places the player at.
+var pending_entry := ""
+var _fade := ColorRect.new()
+var _busy := false
+
+
+static func map_path(map_id: String) -> String:
+	return "res://data/maps/%s.json" % map_id
+
+
+static func map_exists(map_id: String) -> bool:
+	return FileAccess.file_exists(map_path(map_id))
+
+
+func _ready() -> void:
+	layer = 100
+	_fade.color = Color.BLACK
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fade.modulate.a = 0.0
+	add_child(_fade)
+
+
+func fade(to_alpha: float, seconds: float = 0.25) -> void:
+	_fade.mouse_filter = Control.MOUSE_FILTER_STOP if to_alpha > 0.0 else Control.MOUSE_FILTER_IGNORE
+	var tw := create_tween()
+	tw.tween_property(_fade, "modulate:a", to_alpha, seconds)
+	await tw.finished
+
+
+func change_scene(path: String) -> void:
+	if _busy:
+		return
+	_busy = true
+	await fade(1.0)
+	get_tree().change_scene_to_file(path)
+	await get_tree().process_frame
+	await fade(0.0)
+	_busy = false
+
+
+## Moves to a map's entry. Missing maps show a message instead.
+func go_to_map(map_id: String, entry_id: String) -> bool:
+	if not map_exists(map_id):
+		await say(["The path ahead is not open yet."])
+		return false
+	var game := get_node_or_null("/root/Game")
+	if game and game.state:
+		game.state.player["map_id"] = map_id
+	pending_entry = entry_id
+	await change_scene(OVERWORLD)
+	return true
+
+
+## Shows dialogue lines in a box and waits for the player to read them.
+func say(lines: Array, portrait: String = "") -> void:
+	var box: CanvasLayer = DialogBox.new()
+	get_tree().root.add_child(box)
+	await box.show_lines(lines, portrait)
+	box.queue_free()
+
+
+## Runs a battle overlay and hands its result to on_done.
+func start_battle(config: Dictionary, on_done: Callable) -> void:
+	var game := get_node_or_null("/root/Game")
+	if game and game.state:
+		game.state.lock_reason = "battle"
+	var result: Dictionary = {"result": "won"}
+	if ResourceLoader.exists(BATTLE):
+		await fade(1.0, 0.2)
+		var battle: Node = load(BATTLE).instantiate()
+		get_tree().root.add_child(battle)
+		battle.setup(config)
+		await fade(0.0, 0.2)
+		result = await battle.finished
+		await fade(1.0, 0.2)
+		battle.queue_free()
+		await fade(0.0, 0.2)
+	else:
+		await say(["Battle! A wild %s appeared." % config["enemy_party"][0].display_name()])
+	if game and game.state:
+		game.state.lock_reason = ""
+	on_done.call(result)

@@ -1,0 +1,112 @@
+extends "res://tests/test_case.gd"
+
+const MAP_DIR := "res://data/maps/"
+## Maps that exits may name before they are authored; the Router shows
+## "The path ahead is not open yet" for them.
+const KNOWN_MISSING := ["brookhollow_home", "fernway_path_1", "fernway_path_2", "willowmere_trail_2"]
+const Overworld := preload("res://scripts/overworld/overworld.gd")
+const GameNode := preload("res://scripts/autoload/game.gd")
+
+
+func _map_ids() -> Array:
+	return Array(DirAccess.get_files_at(MAP_DIR)).filter(func(f): return f.ends_with(".json")).map(
+		func(f): return f.get_basename())
+
+
+func _poly(flat: Array) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	for i in range(0, flat.size() - 1, 2):
+		out.append(Vector2(flat[i], flat[i + 1]))
+	return out
+
+
+func test_maps_load_and_exits_lead_somewhere() -> void:
+	var ids := _map_ids()
+	check(ids.has("brookhollow_town"), "town map exists")
+	for id in ids:
+		var m := Overworld.load_map(id)
+		check(not m.is_empty(), id + " parses")
+		check(ResourceLoader.exists(m.get("image", "")), id + " image exists")
+		for e in m.get("exits", []):
+			check(ids.has(e["to_map"]) or KNOWN_MISSING.has(e["to_map"]),
+				"%s exit %s -> %s" % [id, e["id"], e["to_map"]])
+			if ids.has(e["to_map"]):
+				check(Overworld.load_map(e["to_map"])["entries"].has(e["to_entry"]),
+					"%s exit %s entry %s" % [id, e["id"], e["to_entry"]])
+
+
+func test_entries_and_npcs_are_outside_blocked() -> void:
+	for id in _map_ids():
+		var m := Overworld.load_map(id)
+		var spots: Dictionary = m["entries"].duplicate()
+		for n in m.get("npcs", []):
+			spots["npc " + n["id"]] = n["pos"]
+		for key in spots:
+			var p := Vector2(spots[key][0], spots[key][1])
+			for poly in m["blocked"]:
+				check(not Geometry2D.is_point_in_polygon(p, _poly(poly)), "%s %s is blocked" % [id, key])
+
+
+func test_blocked_polygons_are_valid() -> void:
+	for id in _map_ids():
+		for poly in Overworld.load_map(id)["blocked"]:
+			check(poly.size() >= 6 and poly.size() % 2 == 0, "%s polygon shape" % id)
+			check(not Geometry2D.triangulate_polygon(_poly(poly)).is_empty(), "%s polygon %s" % [id, str(poly.slice(0, 2))])
+
+
+func test_town_houses_are_blocked() -> void:
+	var m := Overworld.load_map("brookhollow_town")
+	# Points inside the player's house, the market stall, the shrine and the observatory.
+	for p in [Vector2(200, 450), Vector2(1150, 450), Vector2(770, 250), Vector2(1200, 150)]:
+		var hit := false
+		for poly in m["blocked"]:
+			hit = hit or Geometry2D.is_point_in_polygon(p, _poly(poly))
+		check(hit, "town point %s is blocked" % p)
+
+
+func test_each_map_builds() -> void:
+	for id in _map_ids():
+		var ow: Node2D = load("res://scenes/overworld/overworld.tscn").instantiate()
+		var m := Overworld.load_map(id)
+		var entry: String = m["entries"].keys()[0]
+		ow.build(id, entry)
+		eq(ow.player.position, Vector2(m["entries"][entry][0], m["entries"][entry][1]) * float(m["scale"]), id + " player at entry")
+		eq(ow.get_node("Blocked").get_child_count(), m["blocked"].size() + 4, id + " collision polygons + edges")
+		eq(ow.npcs.size(), m.get("npcs", []).size(), id + " npcs")
+		ow.free()
+
+
+func test_game_new_save_load_round_trip() -> void:
+	var dir := "user://test_saves/game_%d" % Time.get_ticks_usec()
+	var g: Node = GameNode.new()
+	g.saves = SaveSystem.new(dir)
+	g.new_game("Ivy", "player_b")
+	g.state.party.add(Kin.create("cindrel", 5, Rng.new(1)))
+	g.state.world["game_minutes"] = 1234
+	eq(g.save_slot(2), OK, "save")
+	var before: Dictionary = g.state.to_dict()
+	g.new_game("Other", "player_a")
+	check(g.load_slot(2), "load")
+	eq(g.state.player["name"], "Ivy", "name")
+	eq(g.portrait(), "player_b", "look")
+	eq(g.state.party.members[0].species_id, "cindrel", "party")
+	eq(g.state.to_dict(), before, "whole state")
+	g.state.lock_reason = "battle"
+	eq(g.autosave(), ERR_BUSY, "no autosave while locked")
+	g.saves.delete(2)
+	DirAccess.remove_absolute(dir)
+	g.free()
+
+
+func test_encounters_respect_day_and_night() -> void:
+	var table := {"day": [["pipwind", 2, 6, 10]], "night": [["gloomrat", 3, 3, 1]]}
+	var rng := Rng.new(42)
+	for i in 50:
+		var d := Encounters.pick(table, false, rng)
+		eq(d[0], "pipwind", "day species")
+		check(d[1] >= 2 and d[1] <= 6, "day level")
+		eq(Encounters.pick(table, true, rng), ["gloomrat", 3], "night")
+	eq(Encounters.pick({"day": [["pipwind", 2, 6, 1]]}, true, rng), [], "no night table")
+	check(Encounters.is_night(20 * 60) and Encounters.is_night(5 * 60 + 59), "night hours")
+	check(not Encounters.is_night(6 * 60) and not Encounters.is_night(19 * 60 + 59), "day hours")
+	check(Encounters.is_night(24 * 60 + 2 * 60), "wraps days")

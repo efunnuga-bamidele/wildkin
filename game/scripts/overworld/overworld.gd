@@ -1,0 +1,263 @@
+## One walkable map built from res://data/maps/<id>.json. Map coordinates are
+## source-image pixels; everything is multiplied by the map's `scale`.
+extends Node2D
+
+const Badge := preload("res://scripts/overworld/badge.gd")
+const WALK_SPEED := 160.0
+const RUN_FACTOR := 1.8
+const FEET_RADIUS := 16.0
+const TALK_REACH := 56.0
+
+var map_id := ""
+var map := {}
+var scale_f := 1.5
+var map_size := Vector2.ZERO
+var player: CharacterBody2D
+var player_badge: Node2D
+var facing := Vector2.DOWN
+var entities := Node2D.new()
+var npcs: Array = []  ## [{node, data}]
+var _grass: Array = []  ## PackedVector2Array in world coords
+var _grass_travel := 0.0
+var _busy := false
+var _ready_for_exits := false
+
+
+static func load_map(id: String) -> Dictionary:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/maps/%s.json" % id))
+	return parsed if parsed is Dictionary else {}
+
+
+func _ready() -> void:
+	var game := _game()
+	if map_id == "" and game and game.state:
+		var router := get_node_or_null("/root/Router")
+		build(game.state.player["map_id"], router.pending_entry if router else "", game.portrait())
+		game.clock_running = true
+		if game.state.can_save():
+			game.autosave()
+	_ready_for_exits = false
+	await get_tree().create_timer(0.3).timeout
+	_ready_for_exits = true
+
+
+func _exit_tree() -> void:
+	var game := _game()
+	if game:
+		game.clock_running = false
+
+
+## Builds the map; split from _ready so tests can build without autoloads.
+func build(id: String, entry_id: String, portrait: String = "player_a") -> void:
+	map_id = id
+	map = load_map(id)
+	scale_f = float(map.get("scale", 1.5))
+	var bg := Sprite2D.new()
+	bg.texture = load(map["image"])
+	bg.centered = false
+	bg.scale = Vector2(scale_f, scale_f)
+	add_child(bg)
+	map_size = bg.texture.get_size() * scale_f
+	var walls := StaticBody2D.new()
+	walls.name = "Blocked"
+	add_child(walls)
+	for poly in map.get("blocked", []):
+		var cp := CollisionPolygon2D.new()
+		cp.polygon = _pts(poly)
+		walls.add_child(cp)
+	for edge in [[Vector2.ZERO, Vector2(map_size.x, 0)], [Vector2(map_size.x, 0), map_size],
+			[map_size, Vector2(0, map_size.y)], [Vector2(0, map_size.y), Vector2.ZERO]]:
+		var seg := SegmentShape2D.new()
+		seg.a = edge[0]
+		seg.b = edge[1]
+		var cs := CollisionShape2D.new()
+		cs.shape = seg
+		walls.add_child(cs)
+	for poly in map.get("grass", []):
+		_grass.append(_pts(poly))
+	entities.y_sort_enabled = true
+	add_child(entities)
+	for n in map.get("npcs", []):
+		var body := StaticBody2D.new()
+		body.position = _v(n["pos"])
+		var cs := CollisionShape2D.new()
+		cs.shape = CircleShape2D.new()
+		cs.shape.radius = FEET_RADIUS + 6.0
+		body.add_child(cs)
+		var b: Node2D = Badge.new()
+		body.add_child(b)
+		b.setup(n["portrait"], Color(0.98, 0.84, 0.55))
+		entities.add_child(body)
+		npcs.append({"node": body, "data": n})
+	player = CharacterBody2D.new()
+	player.name = "Player"
+	player.motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	var shape := CollisionShape2D.new()
+	shape.shape = CircleShape2D.new()
+	shape.shape.radius = FEET_RADIUS
+	player.add_child(shape)
+	player_badge = Badge.new()
+	player.add_child(player_badge)
+	player_badge.setup(portrait, Color(0.55, 0.85, 1.0))
+	var entries: Dictionary = map.get("entries", {})
+	var pos: Array = entries.get(entry_id, entries.values()[0] if not entries.is_empty() else [100, 100])
+	player.position = _v(pos)
+	entities.add_child(player)
+	var cam := Camera2D.new()
+	cam.limit_left = 0
+	cam.limit_top = 0
+	cam.limit_right = int(map_size.x)
+	cam.limit_bottom = int(map_size.y)
+	cam.position_smoothing_enabled = true
+	cam.position_smoothing_speed = 7.0
+	player.add_child(cam)
+
+
+func _physics_process(delta: float) -> void:
+	if player == null:
+		return
+	var game := _game()
+	var locked: bool = _busy or (game != null and game.state != null and game.state.lock_reason != "")
+	var dir := Vector2.ZERO if locked else Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if dir != Vector2.ZERO:
+		facing = dir.normalized()
+		player_badge.face(dir.x)
+	var running := Input.is_action_pressed("run")
+	player.velocity = dir * WALK_SPEED * (RUN_FACTOR if running else 1.0)
+	var before := player.position
+	player.move_and_slide()
+	player_badge.walk(dir != Vector2.ZERO, running)
+	var moved := player.position.distance_to(before)
+	if locked:
+		return
+	if game and game.state and moved > 0.0:
+		game.state.player["tile_x"] = int(player.position.x / scale_f)
+		game.state.player["tile_y"] = int(player.position.y / scale_f)
+	_check_exits()
+	if moved > 0.0 and in_grass(player.position):
+		_grass_travel += moved / scale_f
+		while _grass_travel >= Encounters.STEP_PX and not _busy:
+			_grass_travel -= Encounters.STEP_PX
+			_roll_encounter()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _busy or player == null:
+		return
+	if event.is_action_pressed("confirm"):
+		get_viewport().set_input_as_handled()
+		interact()
+	elif event.is_action_pressed("menu"):
+		get_viewport().set_input_as_handled()
+		_open_menu()
+
+
+func in_grass(world_pos: Vector2) -> bool:
+	for poly in _grass:
+		if Geometry2D.is_point_in_polygon(world_pos, poly):
+			return true
+	return false
+
+
+## Talks to, reads or uses whatever is just in front of the player.
+func interact() -> void:
+	var probe := player.position + facing * TALK_REACH
+	for n in npcs:
+		if n["node"].position.distance_to(probe) < TALK_REACH:
+			_run_locked("cutscene", func(): await _router().say(n["data"]["dialogue"], n["data"]["portrait"]))
+			return
+	var src := probe / scale_f
+	for s in map.get("signs", []):
+		if _rect(s["rect"]).has_point(src):
+			_run_locked("cutscene", func(): await _router().say([s["text"]]))
+			return
+	if map.has("shrine") and _rect(map["shrine"]["rect"]).grow(12).has_point(src):
+		var game := _game()
+		if game and game.state:
+			game.state.party.heal_all()
+			game.state.player["last_shrine"] = map_id
+		_run_locked("cutscene", func(): await _router().say(
+			["The Hearth Shrine's warm light washes over you.", "Your kin are fully restored."]))
+
+
+func _check_exits() -> void:
+	if not _ready_for_exits:
+		return
+	var src := player.position / scale_f
+	for e in map.get("exits", []):
+		if _rect(e["rect"]).has_point(src):
+			_busy = true
+			var ok: bool = await _router().go_to_map(e["to_map"], e["to_entry"])
+			if not ok:
+				player.position -= facing * 24.0
+			_busy = false
+			return
+
+
+func _roll_encounter() -> void:
+	var game := _game()
+	if game == null or game.state == null or game.state.party.members.is_empty():
+		return
+	if not game.rng.chance(Encounters.CHANCE):
+		return
+	var night := Encounters.is_night(game.state.world["game_minutes"])
+	var pick := Encounters.pick(map.get("encounters", {}), night, game.rng)
+	if pick.is_empty():
+		return
+	var wild := Kin.create(pick[0], pick[1], game.rng)
+	wild.met_location = map_id
+	var seen: Dictionary = game.state.atlas.get(pick[0], {"seen": 0, "bonded": false,
+		"first_seen": int(Time.get_unix_time_from_system())})
+	seen["seen"] = int(seen["seen"]) + 1
+	game.state.atlas[pick[0]] = seen
+	var config := {"kind": "wild", "ai_tier": 0, "player_party": game.state.party.members,
+		"enemy_party": [wild], "background": "bg_grass_night" if night else "bg_grass_day",
+		"bag": game.state.bag, "level_cap": game.level_cap(), "is_night": night,
+		"seen_count": seen["seen"], "share_xp": game.settings.get_value("shared_xp"),
+		"map_id": map_id}
+	_busy = true
+	await _router().start_battle(config, func(_result): pass)
+	_busy = false
+
+
+func _open_menu() -> void:
+	var menu := preload("res://scripts/ui/pause_menu.gd").new()
+	_run_locked("menu", func():
+		add_child(menu)
+		await menu.closed
+		menu.queue_free())
+
+
+## Runs an async step with movement stopped and lock_reason set.
+func _run_locked(reason: String, step: Callable) -> void:
+	_busy = true
+	var game := _game()
+	if game and game.state:
+		game.state.lock_reason = reason
+	await step.call()
+	if game and game.state and game.state.lock_reason == reason:
+		game.state.lock_reason = ""
+	_busy = false
+
+
+func _pts(flat: Array) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	for i in range(0, flat.size() - 1, 2):
+		out.append(Vector2(flat[i], flat[i + 1]) * scale_f)
+	return out
+
+
+func _v(a: Array) -> Vector2:
+	return Vector2(a[0], a[1]) * scale_f
+
+
+static func _rect(a: Array) -> Rect2:
+	return Rect2(a[0], a[1], a[2], a[3])
+
+
+func _game() -> Node:
+	return get_node_or_null("/root/Game")
+
+
+func _router() -> Node:
+	return get_node_or_null("/root/Router")

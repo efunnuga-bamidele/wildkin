@@ -11,11 +11,14 @@ config_version=5
 [application]
 
 config/name="Wildkin"
+run/main_scene="res://scenes/title/title.tscn"
 config/features=PackedStringArray("4.6", "Mobile")
 
 [autoload]
 
 Data="*res://scripts/core/data.gd"
+Game="*res://scripts/autoload/game.gd"
+Router="*res://scripts/autoload/router.gd"
 
 [display]
 
