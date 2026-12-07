@@ -1,11 +1,121 @@
 {
-  "elements": ["Ember", "Tide", "Grove", "Gale", "Stone", "Shade"],
-  "chart": {
-    "Ember": {"Ember": 0.5, "Tide": 0.5, "Grove": 2.0, "Gale": 2.0, "Stone": 0.5},
-    "Tide":  {"Ember": 2.0, "Tide": 0.5, "Grove": 0.5, "Stone": 2.0},
-    "Grove": {"Ember": 0.5, "Tide": 2.0, "Grove": 0.5, "Gale": 0.5, "Stone": 2.0},
-    "Gale":  {"Grove": 2.0, "Stone": 0.5, "Shade": 2.0},
-    "Stone": {"Ember": 2.0, "Grove": 0.5, "Gale": 2.0, "Shade": 0.5},
-    "Shade": {"Gale": 0.5, "Stone": 2.0, "Shade": 2.0}
+ "elements": [
+  "Ember",
+  "Tide",
+  "Grove",
+  "Gale",
+  "Stone",
+  "Shade",
+  "Frost",
+  "Volt",
+  "Metal",
+  "Spirit"
+ ],
+ "chart": {
+  "Ember": {
+   "Ember": 0.5,
+   "Tide": 0.5,
+   "Grove": 2,
+   "Stone": 0.5,
+   "Frost": 2,
+   "Metal": 2
+  },
+  "Tide": {
+   "Ember": 2,
+   "Tide": 0.5,
+   "Grove": 0.5,
+   "Stone": 2,
+   "Frost": 0.5
+  },
+  "Grove": {
+   "Ember": 0.5,
+   "Tide": 2,
+   "Grove": 0.5,
+   "Gale": 0.5,
+   "Stone": 2,
+   "Volt": 2,
+   "Metal": 0.5
+  },
+  "Gale": {
+   "Grove": 2,
+   "Stone": 0.5,
+   "Shade": 2,
+   "Volt": 0.5,
+   "Metal": 0.5
+  },
+  "Stone": {
+   "Ember": 2,
+   "Grove": 0.5,
+   "Gale": 2,
+   "Shade": 0.5,
+   "Volt": 2,
+   "Metal": 0.5
+  },
+  "Shade": {
+   "Gale": 0.5,
+   "Stone": 2,
+   "Shade": 2,
+   "Metal": 0.5,
+   "Spirit": 2
+  },
+  "Frost": {
+   "Ember": 0.5,
+   "Grove": 2,
+   "Gale": 2,
+   "Frost": 0.5,
+   "Metal": 0.5
+  },
+  "Volt": {
+   "Tide": 2,
+   "Grove": 0.5,
+   "Gale": 2,
+   "Stone": 0.5,
+   "Volt": 0.5,
+   "Metal": 2
+  },
+  "Metal": {
+   "Ember": 0.5,
+   "Tide": 0.5,
+   "Stone": 2,
+   "Frost": 2,
+   "Metal": 0.5,
+   "Spirit": 2
+  },
+  "Spirit": {
+   "Gale": 2,
+   "Shade": 2,
+   "Metal": 0.5,
+   "Spirit": 0.5
   }
+ },
+ "kinship": 1.25,
+ "weather_boost": 1.2,
+ "weather_weaken": 0.8,
+ "weather": {
+  "sun": [
+   "Ember",
+   "Grove"
+  ],
+  "rain": [
+   "Tide"
+  ],
+  "snow": [
+   "Frost"
+  ],
+  "wind": [
+   "Gale"
+  ],
+  "storm": [
+   "Volt"
+  ],
+  "fog": [
+   "Shade",
+   "Spirit"
+  ]
+ },
+ "weather_weakens": {
+  "rain": [
+   "Ember"
+  ]
+ }
 }

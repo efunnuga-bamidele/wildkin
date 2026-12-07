@@ -1,29 +1,2316 @@
 {
-  "bump":          {"name": "Bump",          "element": "Neutral", "power": 35, "accuracy": 1.0,  "effect": ""},
-  "rally":         {"name": "Rally",         "element": "Neutral", "power": 0,  "accuracy": 1.0,  "effect": "heal_self_25"},
-  "glare":         {"name": "Glare",         "element": "Neutral", "power": 0,  "accuracy": 0.9,  "effect": "daze"},
-  "spark_flick":   {"name": "Spark Flick",   "element": "Ember", "power": 40, "accuracy": 1.0,  "effect": ""},
-  "flare_lash":    {"name": "Flare Lash",    "element": "Ember", "power": 60, "accuracy": 0.95, "effect": ""},
-  "inferno_crash": {"name": "Inferno Crash", "element": "Ember", "power": 85, "accuracy": 0.85, "effect": ""},
-  "smolder":       {"name": "Smolder",       "element": "Ember", "power": 0,  "accuracy": 0.8,  "effect": "scorch"},
-  "splash_jab":    {"name": "Splash Jab",    "element": "Tide",  "power": 40, "accuracy": 1.0,  "effect": ""},
-  "ripple_bolt":   {"name": "Ripple Bolt",   "element": "Tide",  "power": 60, "accuracy": 0.95, "effect": ""},
-  "tidal_ram":     {"name": "Tidal Ram",     "element": "Tide",  "power": 85, "accuracy": 0.85, "effect": ""},
-  "lull_wave":     {"name": "Lull Wave",     "element": "Tide",  "power": 0,  "accuracy": 0.7,  "effect": "drowse"},
-  "leaf_nick":     {"name": "Leaf Nick",     "element": "Grove", "power": 40, "accuracy": 1.0,  "effect": ""},
-  "vine_snap":     {"name": "Vine Snap",     "element": "Grove", "power": 60, "accuracy": 0.95, "effect": ""},
-  "thorn_barrage": {"name": "Thorn Barrage", "element": "Grove", "power": 85, "accuracy": 0.85, "effect": ""},
-  "spore_puff":    {"name": "Spore Puff",    "element": "Grove", "power": 0,  "accuracy": 0.8,  "effect": "blight"},
-  "gust_peck":     {"name": "Gust Peck",     "element": "Gale",  "power": 40, "accuracy": 1.0,  "effect": ""},
-  "air_slice":     {"name": "Air Slice",     "element": "Gale",  "power": 60, "accuracy": 0.95, "effect": ""},
-  "cyclone_dive":  {"name": "Cyclone Dive",  "element": "Gale",  "power": 85, "accuracy": 0.85, "effect": ""},
-  "whirl":         {"name": "Whirl",         "element": "Gale",  "power": 0,  "accuracy": 0.85, "effect": "daze"},
-  "pebble_toss":   {"name": "Pebble Toss",   "element": "Stone", "power": 40, "accuracy": 1.0,  "effect": ""},
-  "rock_knock":    {"name": "Rock Knock",    "element": "Stone", "power": 60, "accuracy": 0.95, "effect": ""},
-  "quake_slam":    {"name": "Quake Slam",    "element": "Stone", "power": 90, "accuracy": 0.8,  "effect": ""},
-  "grit_cloud":    {"name": "Grit Cloud",    "element": "Stone", "power": 0,  "accuracy": 0.8,  "effect": "daze"},
-  "shadow_nip":    {"name": "Shadow Nip",    "element": "Shade", "power": 40, "accuracy": 1.0,  "effect": ""},
-  "dusk_claw":     {"name": "Dusk Claw",     "element": "Shade", "power": 60, "accuracy": 0.95, "effect": ""},
-  "night_rend":    {"name": "Night Rend",    "element": "Shade", "power": 85, "accuracy": 0.85, "effect": ""},
-  "hex_whisper":   {"name": "Hex Whisper",   "element": "Shade", "power": 0,  "accuracy": 0.65, "effect": "drowse"}
+ "spark_flick": {
+  "name": "Spark Flick",
+  "element": "Ember",
+  "category": "strike",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "ember_puff": {
+  "name": "Ember Puff",
+  "element": "Ember",
+  "category": "focus",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "cinder_claw": {
+  "name": "Cinder Claw",
+  "element": "Ember",
+  "category": "strike",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "scorch",
+   "chance": 0.1
+  },
+  "tier": 2
+ },
+ "heat_shimmer": {
+  "name": "Heat Shimmer",
+  "element": "Ember",
+  "category": "focus",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "scorch",
+   "chance": 0.1
+  },
+  "tier": 2
+ },
+ "flare_lash": {
+  "name": "Flare Lash",
+  "element": "Ember",
+  "category": "strike",
+  "power": 65,
+  "accuracy": 1.0,
+  "uses": 20,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "scorch",
+   "chance": 0.1
+  },
+  "tier": 3
+ },
+ "kindle_beam": {
+  "name": "Kindle Beam",
+  "element": "Ember",
+  "category": "focus",
+  "power": 70,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "scorch",
+   "chance": 0.1
+  },
+  "tier": 3
+ },
+ "blaze_rush": {
+  "name": "Blaze Rush",
+  "element": "Ember",
+  "category": "strike",
+  "power": 80,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "scorch",
+   "chance": 0.1
+  },
+  "tier": 4
+ },
+ "forge_breath": {
+  "name": "Forge Breath",
+  "element": "Ember",
+  "category": "focus",
+  "power": 85,
+  "accuracy": 1.0,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "scorch",
+   "chance": 0.1
+  },
+  "tier": 4
+ },
+ "inferno_crash": {
+  "name": "Inferno Crash",
+  "element": "Ember",
+  "category": "strike",
+  "power": 100,
+  "accuracy": 0.9,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "scorch",
+   "chance": 0.1
+  },
+  "tier": 5
+ },
+ "sunburst": {
+  "name": "Sunburst",
+  "element": "Ember",
+  "category": "focus",
+  "power": 110,
+  "accuracy": 0.85,
+  "uses": 5,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "scorch",
+   "chance": 0.1
+  },
+  "tier": 5
+ },
+ "smolder": {
+  "name": "Smolder",
+  "element": "Ember",
+  "category": "status",
+  "power": 0,
+  "accuracy": 0.85,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "scorch",
+   "chance": 1.0
+  },
+  "tier": 0
+ },
+ "stoke": {
+  "name": "Stoke",
+  "element": "Ember",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "self",
+   "stat": "atk",
+   "stages": 2
+  },
+  "tier": 0
+ },
+ "glare": {
+  "name": "Glare",
+  "element": "Ember",
+  "category": "status",
+  "power": 0,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "def",
+   "stages": -1
+  },
+  "tier": 0
+ },
+ "kindle_sky": {
+  "name": "Kindle Sky",
+  "element": "Ember",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "weather",
+   "weather": "sun"
+  },
+  "tier": 0
+ },
+ "splash_jab": {
+  "name": "Splash Jab",
+  "element": "Tide",
+  "category": "strike",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "droplet_shot": {
+  "name": "Droplet Shot",
+  "element": "Tide",
+  "category": "focus",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "fin_slap": {
+  "name": "Fin Slap",
+  "element": "Tide",
+  "category": "strike",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "spd",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 2
+ },
+ "ripple_bolt": {
+  "name": "Ripple Bolt",
+  "element": "Tide",
+  "category": "focus",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "spd",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 2
+ },
+ "current_crash": {
+  "name": "Current Crash",
+  "element": "Tide",
+  "category": "strike",
+  "power": 65,
+  "accuracy": 1.0,
+  "uses": 20,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "spd",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 3
+ },
+ "brine_spray": {
+  "name": "Brine Spray",
+  "element": "Tide",
+  "category": "focus",
+  "power": 70,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "spd",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 3
+ },
+ "tidal_ram": {
+  "name": "Tidal Ram",
+  "element": "Tide",
+  "category": "strike",
+  "power": 80,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "spd",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 4
+ },
+ "undertow": {
+  "name": "Undertow",
+  "element": "Tide",
+  "category": "focus",
+  "power": 85,
+  "accuracy": 1.0,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "spd",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 4
+ },
+ "breaker_slam": {
+  "name": "Breaker Slam",
+  "element": "Tide",
+  "category": "strike",
+  "power": 100,
+  "accuracy": 0.9,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "spd",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 5
+ },
+ "maelstrom_call": {
+  "name": "Maelstrom Call",
+  "element": "Tide",
+  "category": "focus",
+  "power": 110,
+  "accuracy": 0.85,
+  "uses": 5,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "spd",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 5
+ },
+ "lull_wave": {
+  "name": "Lull Wave",
+  "element": "Tide",
+  "category": "status",
+  "power": 0,
+  "accuracy": 0.7,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "drowse",
+   "chance": 1.0
+  },
+  "tier": 0
+ },
+ "shell_up": {
+  "name": "Shell Up",
+  "element": "Tide",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "self",
+   "stat": "def",
+   "stages": 2
+  },
+  "tier": 0
+ },
+ "soak": {
+  "name": "Soak",
+  "element": "Tide",
+  "category": "status",
+  "power": 0,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "atk",
+   "stages": -1
+  },
+  "tier": 0
+ },
+ "rain_song": {
+  "name": "Rain Song",
+  "element": "Tide",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "weather",
+   "weather": "rain"
+  },
+  "tier": 0
+ },
+ "leaf_nick": {
+  "name": "Leaf Nick",
+  "element": "Grove",
+  "category": "strike",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "seed_pop": {
+  "name": "Seed Pop",
+  "element": "Grove",
+  "category": "focus",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "vine_snap": {
+  "name": "Vine Snap",
+  "element": "Grove",
+  "category": "strike",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "blight",
+   "chance": 0.1
+  },
+  "tier": 2
+ },
+ "petal_swirl": {
+  "name": "Petal Swirl",
+  "element": "Grove",
+  "category": "focus",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "blight",
+   "chance": 0.1
+  },
+  "tier": 2
+ },
+ "bark_bash": {
+  "name": "Bark Bash",
+  "element": "Grove",
+  "category": "strike",
+  "power": 65,
+  "accuracy": 1.0,
+  "uses": 20,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "blight",
+   "chance": 0.1
+  },
+  "tier": 3
+ },
+ "sap_beam": {
+  "name": "Sap Beam",
+  "element": "Grove",
+  "category": "focus",
+  "power": 70,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "blight",
+   "chance": 0.1
+  },
+  "tier": 3
+ },
+ "thorn_barrage": {
+  "name": "Thorn Barrage",
+  "element": "Grove",
+  "category": "strike",
+  "power": 80,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "blight",
+   "chance": 0.1
+  },
+  "tier": 4
+ },
+ "bloom_burst": {
+  "name": "Bloom Burst",
+  "element": "Grove",
+  "category": "focus",
+  "power": 85,
+  "accuracy": 1.0,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "blight",
+   "chance": 0.1
+  },
+  "tier": 4
+ },
+ "timber_fall": {
+  "name": "Timber Fall",
+  "element": "Grove",
+  "category": "strike",
+  "power": 100,
+  "accuracy": 0.9,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "blight",
+   "chance": 0.1
+  },
+  "tier": 5
+ },
+ "verdant_storm": {
+  "name": "Verdant Storm",
+  "element": "Grove",
+  "category": "focus",
+  "power": 110,
+  "accuracy": 0.85,
+  "uses": 5,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "blight",
+   "chance": 0.1
+  },
+  "tier": 5
+ },
+ "spore_puff": {
+  "name": "Spore Puff",
+  "element": "Grove",
+  "category": "status",
+  "power": 0,
+  "accuracy": 0.85,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "blight",
+   "chance": 1.0
+  },
+  "tier": 0
+ },
+ "root_down": {
+  "name": "Root Down",
+  "element": "Grove",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "root_heal",
+   "fraction": 0.0625
+  },
+  "tier": 0
+ },
+ "pollen_haze": {
+  "name": "Pollen Haze",
+  "element": "Grove",
+  "category": "status",
+  "power": 0,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "acc",
+   "stages": -1
+  },
+  "tier": 0
+ },
+ "photosynth": {
+  "name": "Photosynth",
+  "element": "Grove",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "heal",
+   "fraction": 0.5
+  },
+  "tier": 0
+ },
+ "gust_peck": {
+  "name": "Gust Peck",
+  "element": "Gale",
+  "category": "strike",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "breeze_puff": {
+  "name": "Breeze Puff",
+  "element": "Gale",
+  "category": "focus",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "wing_clip": {
+  "name": "Wing Clip",
+  "element": "Gale",
+  "category": "strike",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "high_crit"
+  },
+  "tier": 2
+ },
+ "air_slice": {
+  "name": "Air Slice",
+  "element": "Gale",
+  "category": "focus",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "high_crit"
+  },
+  "tier": 2
+ },
+ "dive_swoop": {
+  "name": "Dive Swoop",
+  "element": "Gale",
+  "category": "strike",
+  "power": 65,
+  "accuracy": 1.0,
+  "uses": 20,
+  "priority": 0,
+  "effect": {
+   "kind": "high_crit"
+  },
+  "tier": 3
+ },
+ "zephyr_ring": {
+  "name": "Zephyr Ring",
+  "element": "Gale",
+  "category": "focus",
+  "power": 70,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "high_crit"
+  },
+  "tier": 3
+ },
+ "cyclone_dive": {
+  "name": "Cyclone Dive",
+  "element": "Gale",
+  "category": "strike",
+  "power": 80,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "high_crit"
+  },
+  "tier": 4
+ },
+ "tempest_howl": {
+  "name": "Tempest Howl",
+  "element": "Gale",
+  "category": "focus",
+  "power": 85,
+  "accuracy": 1.0,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "high_crit"
+  },
+  "tier": 4
+ },
+ "sky_lance": {
+  "name": "Sky Lance",
+  "element": "Gale",
+  "category": "strike",
+  "power": 100,
+  "accuracy": 0.9,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "high_crit"
+  },
+  "tier": 5
+ },
+ "gale_force": {
+  "name": "Gale Force",
+  "element": "Gale",
+  "category": "focus",
+  "power": 110,
+  "accuracy": 0.85,
+  "uses": 5,
+  "priority": 0,
+  "effect": {
+   "kind": "high_crit"
+  },
+  "tier": 5
+ },
+ "whirl": {
+  "name": "Whirl",
+  "element": "Gale",
+  "category": "status",
+  "power": 0,
+  "accuracy": 0.9,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "daze",
+   "chance": 1.0
+  },
+  "tier": 0
+ },
+ "feather_fluff": {
+  "name": "Feather Fluff",
+  "element": "Gale",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "self",
+   "stat": "eva",
+   "stages": 1
+  },
+  "tier": 0
+ },
+ "downdraft": {
+  "name": "Downdraft",
+  "element": "Gale",
+  "category": "status",
+  "power": 0,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "spd",
+   "stages": -2
+  },
+  "tier": 0
+ },
+ "wind_call": {
+  "name": "Wind Call",
+  "element": "Gale",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "weather",
+   "weather": "wind"
+  },
+  "tier": 0
+ },
+ "pebble_toss": {
+  "name": "Pebble Toss",
+  "element": "Stone",
+  "category": "strike",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "grit_spray": {
+  "name": "Grit Spray",
+  "element": "Stone",
+  "category": "focus",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "rock_knock": {
+  "name": "Rock Knock",
+  "element": "Stone",
+  "category": "strike",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "daze",
+   "chance": 0.1
+  },
+  "tier": 2
+ },
+ "crystal_ray": {
+  "name": "Crystal Ray",
+  "element": "Stone",
+  "category": "focus",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "daze",
+   "chance": 0.1
+  },
+  "tier": 2
+ },
+ "boulder_roll": {
+  "name": "Boulder Roll",
+  "element": "Stone",
+  "category": "strike",
+  "power": 65,
+  "accuracy": 1.0,
+  "uses": 20,
+  "priority": 0,
+  "effect": {
+   "kind": "daze",
+   "chance": 0.1
+  },
+  "tier": 3
+ },
+ "geode_beam": {
+  "name": "Geode Beam",
+  "element": "Stone",
+  "category": "focus",
+  "power": 70,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "daze",
+   "chance": 0.1
+  },
+  "tier": 3
+ },
+ "quake_slam": {
+  "name": "Quake Slam",
+  "element": "Stone",
+  "category": "strike",
+  "power": 80,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "daze",
+   "chance": 0.1
+  },
+  "tier": 4
+ },
+ "rune_pulse": {
+  "name": "Rune Pulse",
+  "element": "Stone",
+  "category": "focus",
+  "power": 85,
+  "accuracy": 1.0,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "daze",
+   "chance": 0.1
+  },
+  "tier": 4
+ },
+ "landslide_crush": {
+  "name": "Landslide Crush",
+  "element": "Stone",
+  "category": "strike",
+  "power": 100,
+  "accuracy": 0.9,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "daze",
+   "chance": 0.1
+  },
+  "tier": 5
+ },
+ "mountain_roar": {
+  "name": "Mountain Roar",
+  "element": "Stone",
+  "category": "focus",
+  "power": 110,
+  "accuracy": 0.85,
+  "uses": 5,
+  "priority": 0,
+  "effect": {
+   "kind": "daze",
+   "chance": 0.1
+  },
+  "tier": 5
+ },
+ "grit_cloud": {
+  "name": "Grit Cloud",
+  "element": "Stone",
+  "category": "status",
+  "power": 0,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "acc",
+   "stages": -1
+  },
+  "tier": 0
+ },
+ "stone_skin": {
+  "name": "Stone Skin",
+  "element": "Stone",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "self",
+   "stat": "def",
+   "stages": 2
+  },
+  "tier": 0
+ },
+ "pin_down": {
+  "name": "Pin Down",
+  "element": "Stone",
+  "category": "status",
+  "power": 0,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "root",
+   "target": "foe"
+  },
+  "tier": 0
+ },
+ "fortify": {
+  "name": "Fortify",
+  "element": "Stone",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stats",
+   "target": "self",
+   "stats": {
+    "def": 1,
+    "res": 1
+   }
+  },
+  "tier": 0
+ },
+ "shadow_nip": {
+  "name": "Shadow Nip",
+  "element": "Shade",
+  "category": "strike",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "gloom_puff": {
+  "name": "Gloom Puff",
+  "element": "Shade",
+  "category": "focus",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "dusk_claw": {
+  "name": "Dusk Claw",
+  "element": "Shade",
+  "category": "strike",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "res",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 2
+ },
+ "night_whisper": {
+  "name": "Night Whisper",
+  "element": "Shade",
+  "category": "focus",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "res",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 2
+ },
+ "umbral_strike": {
+  "name": "Umbral Strike",
+  "element": "Shade",
+  "category": "strike",
+  "power": 65,
+  "accuracy": 1.0,
+  "uses": 20,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "res",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 3
+ },
+ "hex_bolt": {
+  "name": "Hex Bolt",
+  "element": "Shade",
+  "category": "focus",
+  "power": 70,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "res",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 3
+ },
+ "night_rend": {
+  "name": "Night Rend",
+  "element": "Shade",
+  "category": "strike",
+  "power": 80,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "res",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 4
+ },
+ "moonless_wave": {
+  "name": "Moonless Wave",
+  "element": "Shade",
+  "category": "focus",
+  "power": 85,
+  "accuracy": 1.0,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "res",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 4
+ },
+ "eclipse_fang": {
+  "name": "Eclipse Fang",
+  "element": "Shade",
+  "category": "strike",
+  "power": 100,
+  "accuracy": 0.9,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "res",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 5
+ },
+ "void_hymn": {
+  "name": "Void Hymn",
+  "element": "Shade",
+  "category": "focus",
+  "power": 110,
+  "accuracy": 0.85,
+  "uses": 5,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "res",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 5
+ },
+ "hex_whisper": {
+  "name": "Hex Whisper",
+  "element": "Shade",
+  "category": "status",
+  "power": 0,
+  "accuracy": 0.7,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "drowse",
+   "chance": 1.0
+  },
+  "tier": 0
+ },
+ "sneak_shroud": {
+  "name": "Sneak Shroud",
+  "element": "Shade",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "self",
+   "stat": "eva",
+   "stages": 1
+  },
+  "tier": 0
+ },
+ "dread_stare": {
+  "name": "Dread Stare",
+  "element": "Shade",
+  "category": "status",
+  "power": 0,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "atk",
+   "stages": -1
+  },
+  "tier": 0
+ },
+ "mist_call": {
+  "name": "Mist Call",
+  "element": "Shade",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "weather",
+   "weather": "fog"
+  },
+  "tier": 0
+ },
+ "frost_bite": {
+  "name": "Frost Bite",
+  "element": "Frost",
+  "category": "strike",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "snow_puff": {
+  "name": "Snow Puff",
+  "element": "Frost",
+  "category": "focus",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "rime_shard": {
+  "name": "Rime Shard",
+  "element": "Frost",
+  "category": "strike",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "chill",
+   "chance": 0.1
+  },
+  "tier": 2
+ },
+ "chill_ray": {
+  "name": "Chill Ray",
+  "element": "Frost",
+  "category": "focus",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "chill",
+   "chance": 0.1
+  },
+  "tier": 2
+ },
+ "hail_hammer": {
+  "name": "Hail Hammer",
+  "element": "Frost",
+  "category": "strike",
+  "power": 65,
+  "accuracy": 1.0,
+  "uses": 20,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "chill",
+   "chance": 0.1
+  },
+  "tier": 3
+ },
+ "aurora_ray": {
+  "name": "Aurora Ray",
+  "element": "Frost",
+  "category": "focus",
+  "power": 70,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "chill",
+   "chance": 0.1
+  },
+  "tier": 3
+ },
+ "glacier_fall": {
+  "name": "Glacier Fall",
+  "element": "Frost",
+  "category": "strike",
+  "power": 80,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "chill",
+   "chance": 0.1
+  },
+  "tier": 4
+ },
+ "whiteout_gale": {
+  "name": "Whiteout Gale",
+  "element": "Frost",
+  "category": "focus",
+  "power": 85,
+  "accuracy": 1.0,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "chill",
+   "chance": 0.1
+  },
+  "tier": 4
+ },
+ "permafrost_crush": {
+  "name": "Permafrost Crush",
+  "element": "Frost",
+  "category": "strike",
+  "power": 100,
+  "accuracy": 0.9,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "chill",
+   "chance": 0.1
+  },
+  "tier": 5
+ },
+ "polar_nova": {
+  "name": "Polar Nova",
+  "element": "Frost",
+  "category": "focus",
+  "power": 110,
+  "accuracy": 0.85,
+  "uses": 5,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "chill",
+   "chance": 0.1
+  },
+  "tier": 5
+ },
+ "chill_mist": {
+  "name": "Chill Mist",
+  "element": "Frost",
+  "category": "status",
+  "power": 0,
+  "accuracy": 0.8,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "chill",
+   "chance": 1.0
+  },
+  "tier": 0
+ },
+ "frost_coat": {
+  "name": "Frost Coat",
+  "element": "Frost",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stats",
+   "target": "self",
+   "stats": {
+    "def": 1,
+    "res": 1
+   }
+  },
+  "tier": 0
+ },
+ "numbing_cold": {
+  "name": "Numbing Cold",
+  "element": "Frost",
+  "category": "status",
+  "power": 0,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "spd",
+   "stages": -1
+  },
+  "tier": 0
+ },
+ "snow_call": {
+  "name": "Snow Call",
+  "element": "Frost",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "weather",
+   "weather": "snow"
+  },
+  "tier": 0
+ },
+ "zap_tap": {
+  "name": "Zap Tap",
+  "element": "Volt",
+  "category": "strike",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "static_pop": {
+  "name": "Static Pop",
+  "element": "Volt",
+  "category": "focus",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "volt_snap": {
+  "name": "Volt Snap",
+  "element": "Volt",
+  "category": "strike",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "jolt",
+   "chance": 0.1
+  },
+  "tier": 2
+ },
+ "charge_ray": {
+  "name": "Charge Ray",
+  "element": "Volt",
+  "category": "focus",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "jolt",
+   "chance": 0.1
+  },
+  "tier": 2
+ },
+ "arc_tackle": {
+  "name": "Arc Tackle",
+  "element": "Volt",
+  "category": "strike",
+  "power": 65,
+  "accuracy": 1.0,
+  "uses": 20,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "jolt",
+   "chance": 0.1
+  },
+  "tier": 3
+ },
+ "coil_pulse": {
+  "name": "Coil Pulse",
+  "element": "Volt",
+  "category": "focus",
+  "power": 70,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "jolt",
+   "chance": 0.1
+  },
+  "tier": 3
+ },
+ "storm_lance": {
+  "name": "Storm Lance",
+  "element": "Volt",
+  "category": "strike",
+  "power": 80,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "jolt",
+   "chance": 0.1
+  },
+  "tier": 4
+ },
+ "dynamo_burst": {
+  "name": "Dynamo Burst",
+  "element": "Volt",
+  "category": "focus",
+  "power": 85,
+  "accuracy": 1.0,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "jolt",
+   "chance": 0.1
+  },
+  "tier": 4
+ },
+ "thunder_ram": {
+  "name": "Thunder Ram",
+  "element": "Volt",
+  "category": "strike",
+  "power": 100,
+  "accuracy": 0.9,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "jolt",
+   "chance": 0.1
+  },
+  "tier": 5
+ },
+ "skybolt_fury": {
+  "name": "Skybolt Fury",
+  "element": "Volt",
+  "category": "focus",
+  "power": 110,
+  "accuracy": 0.85,
+  "uses": 5,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "jolt",
+   "chance": 0.1
+  },
+  "tier": 5
+ },
+ "static_field": {
+  "name": "Static Field",
+  "element": "Volt",
+  "category": "status",
+  "power": 0,
+  "accuracy": 0.9,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "jolt",
+   "chance": 1.0
+  },
+  "tier": 0
+ },
+ "charge_up": {
+  "name": "Charge Up",
+  "element": "Volt",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "self",
+   "stat": "foc",
+   "stages": 2
+  },
+  "tier": 0
+ },
+ "short_circuit": {
+  "name": "Short Circuit",
+  "element": "Volt",
+  "category": "status",
+  "power": 0,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "spd",
+   "stages": -1
+  },
+  "tier": 0
+ },
+ "storm_call": {
+  "name": "Storm Call",
+  "element": "Volt",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "weather",
+   "weather": "storm"
+  },
+  "tier": 0
+ },
+ "iron_tap": {
+  "name": "Iron Tap",
+  "element": "Metal",
+  "category": "strike",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "rivet_shot": {
+  "name": "Rivet Shot",
+  "element": "Metal",
+  "category": "focus",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "gear_grind": {
+  "name": "Gear Grind",
+  "element": "Metal",
+  "category": "strike",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "def",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 2
+ },
+ "chime_ray": {
+  "name": "Chime Ray",
+  "element": "Metal",
+  "category": "focus",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "def",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 2
+ },
+ "bolt_bash": {
+  "name": "Bolt Bash",
+  "element": "Metal",
+  "category": "strike",
+  "power": 65,
+  "accuracy": 1.0,
+  "uses": 20,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "def",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 3
+ },
+ "magnet_pulse": {
+  "name": "Magnet Pulse",
+  "element": "Metal",
+  "category": "focus",
+  "power": 70,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "def",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 3
+ },
+ "anvil_drop": {
+  "name": "Anvil Drop",
+  "element": "Metal",
+  "category": "strike",
+  "power": 80,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "def",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 4
+ },
+ "resonance_ring": {
+  "name": "Resonance Ring",
+  "element": "Metal",
+  "category": "focus",
+  "power": 85,
+  "accuracy": 1.0,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "def",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 4
+ },
+ "piston_press": {
+  "name": "Piston Press",
+  "element": "Metal",
+  "category": "strike",
+  "power": 100,
+  "accuracy": 0.9,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "def",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 5
+ },
+ "forge_hammer": {
+  "name": "Forge Hammer",
+  "element": "Metal",
+  "category": "focus",
+  "power": 110,
+  "accuracy": 0.85,
+  "uses": 5,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "def",
+   "stages": -1,
+   "chance": 0.1
+  },
+  "tier": 5
+ },
+ "polish": {
+  "name": "Polish",
+  "element": "Metal",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "self",
+   "stat": "def",
+   "stages": 2
+  },
+  "tier": 0
+ },
+ "tune_up": {
+  "name": "Tune Up",
+  "element": "Metal",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stats",
+   "target": "self",
+   "stats": {
+    "atk": 1,
+    "spd": 1
+   }
+  },
+  "tier": 0
+ },
+ "rust_cloud": {
+  "name": "Rust Cloud",
+  "element": "Metal",
+  "category": "status",
+  "power": 0,
+  "accuracy": 0.9,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "def",
+   "stages": -2
+  },
+  "tier": 0
+ },
+ "ring_out": {
+  "name": "Ring Out",
+  "element": "Metal",
+  "category": "status",
+  "power": 0,
+  "accuracy": 0.8,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "daze",
+   "chance": 1.0
+  },
+  "tier": 0
+ },
+ "glow_touch": {
+  "name": "Glow Touch",
+  "element": "Spirit",
+  "category": "strike",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "mote_spark": {
+  "name": "Mote Spark",
+  "element": "Spirit",
+  "category": "focus",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 1
+ },
+ "halo_strike": {
+  "name": "Halo Strike",
+  "element": "Spirit",
+  "category": "strike",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "drain",
+   "fraction": 0.25
+  },
+  "tier": 2
+ },
+ "halo_beam": {
+  "name": "Halo Beam",
+  "element": "Spirit",
+  "category": "focus",
+  "power": 55,
+  "accuracy": 1.0,
+  "uses": 25,
+  "priority": 0,
+  "effect": {
+   "kind": "drain",
+   "fraction": 0.25
+  },
+  "tier": 2
+ },
+ "vow_strike": {
+  "name": "Vow Strike",
+  "element": "Spirit",
+  "category": "strike",
+  "power": 65,
+  "accuracy": 1.0,
+  "uses": 20,
+  "priority": 0,
+  "effect": {
+   "kind": "drain",
+   "fraction": 0.25
+  },
+  "tier": 3
+ },
+ "lumen_ray": {
+  "name": "Lumen Ray",
+  "element": "Spirit",
+  "category": "focus",
+  "power": 70,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "drain",
+   "fraction": 0.25
+  },
+  "tier": 3
+ },
+ "radiant_surge": {
+  "name": "Radiant Surge",
+  "element": "Spirit",
+  "category": "strike",
+  "power": 80,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "drain",
+   "fraction": 0.25
+  },
+  "tier": 4
+ },
+ "memory_echo": {
+  "name": "Memory Echo",
+  "element": "Spirit",
+  "category": "focus",
+  "power": 85,
+  "accuracy": 1.0,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "drain",
+   "fraction": 0.25
+  },
+  "tier": 4
+ },
+ "dawn_lance": {
+  "name": "Dawn Lance",
+  "element": "Spirit",
+  "category": "strike",
+  "power": 100,
+  "accuracy": 0.9,
+  "uses": 10,
+  "priority": 0,
+  "effect": {
+   "kind": "drain",
+   "fraction": 0.25
+  },
+  "tier": 5
+ },
+ "heartlight": {
+  "name": "Heartlight",
+  "element": "Spirit",
+  "category": "focus",
+  "power": 110,
+  "accuracy": 0.85,
+  "uses": 5,
+  "priority": 0,
+  "effect": {
+   "kind": "drain",
+   "fraction": 0.25
+  },
+  "tier": 5
+ },
+ "soothe": {
+  "name": "Soothe",
+  "element": "Spirit",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "heal",
+   "fraction": 0.4
+  },
+  "tier": 0
+ },
+ "blessing": {
+  "name": "Blessing",
+  "element": "Spirit",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "self",
+   "stat": "res",
+   "stages": 2
+  },
+  "tier": 0
+ },
+ "lull_light": {
+  "name": "Lull Light",
+  "element": "Spirit",
+  "category": "status",
+  "power": 0,
+  "accuracy": 0.7,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "drowse",
+   "chance": 1.0
+  },
+  "tier": 0
+ },
+ "ward_light": {
+  "name": "Ward Light",
+  "element": "Spirit",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "guard"
+  },
+  "tier": 0
+ },
+ "bump": {
+  "name": "Bump",
+  "element": "Neutral",
+  "category": "strike",
+  "power": 35,
+  "accuracy": 1.0,
+  "uses": 35,
+  "priority": 0,
+  "effect": {},
+  "tier": 0
+ },
+ "scratch_swipe": {
+  "name": "Scratch Swipe",
+  "element": "Neutral",
+  "category": "strike",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 35,
+  "priority": 0,
+  "effect": {},
+  "tier": 0
+ },
+ "quick_dart": {
+  "name": "Quick Dart",
+  "element": "Neutral",
+  "category": "strike",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 1,
+  "effect": {},
+  "tier": 0
+ },
+ "echo_cry": {
+  "name": "Echo Cry",
+  "element": "Neutral",
+  "category": "focus",
+  "power": 40,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {},
+  "tier": 0
+ },
+ "pounce": {
+  "name": "Pounce",
+  "element": "Neutral",
+  "category": "strike",
+  "power": 55,
+  "accuracy": 0.95,
+  "uses": 25,
+  "priority": 0,
+  "effect": {},
+  "tier": 0
+ },
+ "tumble_charge": {
+  "name": "Tumble Charge",
+  "element": "Neutral",
+  "category": "strike",
+  "power": 70,
+  "accuracy": 1.0,
+  "uses": 20,
+  "priority": 0,
+  "effect": {
+   "kind": "recoil",
+   "fraction": 0.25
+  },
+  "tier": 0
+ },
+ "star_shower": {
+  "name": "Star Shower",
+  "element": "Neutral",
+  "category": "focus",
+  "power": 60,
+  "accuracy": 1.0,
+  "uses": 20,
+  "priority": 0,
+  "effect": {},
+  "tier": 0
+ },
+ "body_bash": {
+  "name": "Body Bash",
+  "element": "Neutral",
+  "category": "strike",
+  "power": 85,
+  "accuracy": 1.0,
+  "uses": 15,
+  "priority": 0,
+  "effect": {},
+  "tier": 0
+ },
+ "fury_paws": {
+  "name": "Fury Paws",
+  "element": "Neutral",
+  "category": "strike",
+  "power": 75,
+  "accuracy": 0.9,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "high_crit"
+  },
+  "tier": 0
+ },
+ "wild_roar": {
+  "name": "Wild Roar",
+  "element": "Neutral",
+  "category": "focus",
+  "power": 85,
+  "accuracy": 1.0,
+  "uses": 10,
+  "priority": 0,
+  "effect": {},
+  "tier": 0
+ },
+ "last_stand": {
+  "name": "Last Stand",
+  "element": "Neutral",
+  "category": "strike",
+  "power": 120,
+  "accuracy": 1.0,
+  "uses": 5,
+  "priority": 0,
+  "effect": {
+   "kind": "recoil",
+   "fraction": 0.33
+  },
+  "tier": 0
+ },
+ "rally": {
+  "name": "Rally",
+  "element": "Neutral",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 20,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "self",
+   "stat": "atk",
+   "stages": 1
+  },
+  "tier": 0
+ },
+ "guard_up": {
+  "name": "Guard Up",
+  "element": "Neutral",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 10,
+  "priority": 2,
+  "effect": {
+   "kind": "guard"
+  },
+  "tier": 0
+ },
+ "focus_breath": {
+  "name": "Focus Breath",
+  "element": "Neutral",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 20,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "self",
+   "stat": "foc",
+   "stages": 1
+  },
+  "tier": 0
+ },
+ "hum": {
+  "name": "Hum",
+  "element": "Neutral",
+  "category": "status",
+  "power": 0,
+  "accuracy": 0.6,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "status",
+   "status": "drowse",
+   "chance": 1.0
+  },
+  "tier": 0
+ },
+ "stare_down": {
+  "name": "Stare Down",
+  "element": "Neutral",
+  "category": "status",
+  "power": 0,
+  "accuracy": 1.0,
+  "uses": 30,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "foe",
+   "stat": "def",
+   "stages": -1
+  },
+  "tier": 0
+ },
+ "rest_nap": {
+  "name": "Rest Nap",
+  "element": "Neutral",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 5,
+  "priority": 0,
+  "effect": {
+   "kind": "rest"
+  },
+  "tier": 0
+ },
+ "feint_step": {
+  "name": "Feint Step",
+  "element": "Neutral",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stat",
+   "target": "self",
+   "stat": "eva",
+   "stages": 1
+  },
+  "tier": 0
+ },
+ "second_wind": {
+  "name": "Second Wind",
+  "element": "Neutral",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 5,
+  "priority": 0,
+  "effect": {
+   "kind": "heal",
+   "fraction": 0.5
+  },
+  "tier": 0
+ },
+ "brave_song": {
+  "name": "Brave Song",
+  "element": "Neutral",
+  "category": "status",
+  "power": 0,
+  "accuracy": null,
+  "uses": 15,
+  "priority": 0,
+  "effect": {
+   "kind": "stats",
+   "target": "self",
+   "stats": {
+    "atk": 1,
+    "res": 1
+   }
+  },
+  "tier": 0
+ }
 }

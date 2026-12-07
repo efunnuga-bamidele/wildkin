@@ -1,0 +1,202 @@
+{
+ "warm_heart": {
+  "name": "Warm Heart",
+  "element": "Ember",
+  "desc": "Heals 1/16 max HP each turn in sun."
+ },
+ "kindling": {
+  "name": "Kindling",
+  "element": "Ember",
+  "desc": "Ember moves deal 1.3x when below 1/3 HP."
+ },
+ "heatproof": {
+  "name": "Heatproof",
+  "element": "Ember",
+  "desc": "Cannot be Scorched."
+ },
+ "riptide": {
+  "name": "Riptide",
+  "element": "Tide",
+  "desc": "+1 SPD at the start of each turn in rain."
+ },
+ "torrent_soul": {
+  "name": "Torrent Soul",
+  "element": "Tide",
+  "desc": "Tide moves deal 1.3x when below 1/3 HP."
+ },
+ "slick_skin": {
+  "name": "Slick Skin",
+  "element": "Tide",
+  "desc": "Cannot be Rooted."
+ },
+ "deep_roots": {
+  "name": "Deep Roots",
+  "element": "Grove",
+  "desc": "Heals 1/16 max HP each turn."
+ },
+ "overgrow": {
+  "name": "Overgrow",
+  "element": "Grove",
+  "desc": "Grove moves deal 1.3x when below 1/3 HP."
+ },
+ "sap_guard": {
+  "name": "Sap Guard",
+  "element": "Grove",
+  "desc": "Cannot be Blighted."
+ },
+ "updraft_start": {
+  "name": "Updraft Start",
+  "element": "Gale",
+  "desc": "Moves first on its first turn in battle."
+ },
+ "keen_eye": {
+  "name": "Keen Eye",
+  "element": "Gale",
+  "desc": "Its accuracy cannot be lowered."
+ },
+ "gale_heart": {
+  "name": "Gale Heart",
+  "element": "Gale",
+  "desc": "Gale moves deal 1.3x when below 1/3 HP."
+ },
+ "bedrock": {
+  "name": "Bedrock",
+  "element": "Stone",
+  "desc": "Survives a knockout hit from full HP with 1 HP, once per battle."
+ },
+ "rough_hide": {
+  "name": "Rough Hide",
+  "element": "Stone",
+  "desc": "Strike attackers lose 1/16 of their max HP."
+ },
+ "steady": {
+  "name": "Steady",
+  "element": "Stone",
+  "desc": "Cannot be Dazed."
+ },
+ "night_owl": {
+  "name": "Night Owl",
+  "element": "Shade",
+  "desc": "+20% accuracy at night."
+ },
+ "unseen": {
+  "name": "Unseen",
+  "element": "Shade",
+  "desc": "+1 evasion in fog."
+ },
+ "dream_eater_guard": {
+  "name": "Lucid",
+  "element": "Shade",
+  "desc": "Cannot be made Drowsy."
+ },
+ "thick_fur": {
+  "name": "Thick Fur",
+  "element": "Frost",
+  "desc": "Takes half damage from Ember and Frost moves."
+ },
+ "snow_cloak": {
+  "name": "Snow Cloak",
+  "element": "Frost",
+  "desc": "+1 evasion in snow."
+ },
+ "cold_blood": {
+  "name": "Cold Blood",
+  "element": "Frost",
+  "desc": "Cannot be Chilled."
+ },
+ "conductor": {
+  "name": "Conductor",
+  "element": "Volt",
+  "desc": "Volt moves aimed at it raise its FOC by 1 instead of dealing damage."
+ },
+ "static_coat": {
+  "name": "Static Coat",
+  "element": "Volt",
+  "desc": "30% chance to Jolt a Strike attacker."
+ },
+ "grounded": {
+  "name": "Grounded",
+  "element": "Volt",
+  "desc": "Cannot be Jolted."
+ },
+ "plated": {
+  "name": "Plated",
+  "element": "Metal",
+  "desc": "Critical hits deal normal damage."
+ },
+ "clear_body": {
+  "name": "Clear Body",
+  "element": "Metal",
+  "desc": "Its stats cannot be lowered by foes."
+ },
+ "magnetic": {
+  "name": "Magnetic",
+  "element": "Metal",
+  "desc": "Metal kin cannot switch out against it."
+ },
+ "kindred": {
+  "name": "Kindred",
+  "element": "Spirit",
+  "desc": "Heals 10% max HP when it switches out."
+ },
+ "radiance": {
+  "name": "Radiance",
+  "element": "Spirit",
+  "desc": "Shade moves deal 0.75x to it."
+ },
+ "pure_heart": {
+  "name": "Pure Heart",
+  "element": "Spirit",
+  "desc": "Cures its major status when it switches out."
+ },
+ "quick_feet": {
+  "name": "Quick Feet",
+  "element": null,
+  "desc": "SPD x1.5 while it has a major status."
+ },
+ "brave": {
+  "name": "Brave",
+  "element": null,
+  "desc": "ATK +1 when hit by a super-effective move."
+ },
+ "sturdy_will": {
+  "name": "Sturdy Will",
+  "element": null,
+  "desc": "Cannot be knocked out by a single hit from full HP."
+ },
+ "forager": {
+  "name": "Forager",
+  "element": null,
+  "desc": "Sometimes picks up an item after battle."
+ },
+ "lucky": {
+  "name": "Lucky",
+  "element": null,
+  "desc": "Higher chance of critical hits."
+ },
+ "gentle": {
+  "name": "Gentle",
+  "element": null,
+  "desc": "Friendship rises twice as fast."
+ },
+ "runner": {
+  "name": "Runner",
+  "element": null,
+  "desc": "Always escapes from wild battles."
+ },
+ "adaptable": {
+  "name": "Adaptable",
+  "element": null,
+  "desc": "Kinship bonus is 1.5x instead of 1.25x."
+ },
+ "calm": {
+  "name": "Calm",
+  "element": null,
+  "desc": "Cannot be Dazed or have its accuracy lowered."
+ },
+ "stalwart": {
+  "name": "Stalwart",
+  "element": null,
+  "desc": "DEF +1 when its HP drops below half."
+ }
+}

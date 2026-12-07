@@ -1,32 +1,8342 @@
 {
-  "cindrel":     {"name": "Cindrel",     "element": "Ember", "base": [44, 52, 40, 60], "bond_rate": 0.45, "xp_yield": 62,  "evolves_to": "pyrovane",    "evolve_level": 16,
-                  "learnset": [[1, "bump"], [1, "spark_flick"], [6, "glare"], [9, "smolder"], [12, "flare_lash"], [20, "inferno_crash"], [26, "rally"]]},
-  "pyrovane":    {"name": "Pyrovane",    "element": "Ember", "base": [70, 84, 62, 88], "bond_rate": 0.1,  "xp_yield": 165, "evolves_to": "", "evolve_level": 0,
-                  "learnset": [[1, "bump"], [1, "spark_flick"], [9, "smolder"], [12, "flare_lash"], [16, "air_slice"], [20, "inferno_crash"], [26, "rally"]]},
-  "drizzlet":    {"name": "Drizzlet",    "element": "Tide",  "base": [50, 46, 52, 48], "bond_rate": 0.45, "xp_yield": 62,  "evolves_to": "torrentusk",  "evolve_level": 16,
-                  "learnset": [[1, "bump"], [1, "splash_jab"], [6, "glare"], [9, "lull_wave"], [12, "ripple_bolt"], [20, "tidal_ram"], [26, "rally"]]},
-  "torrentusk":  {"name": "Torrentusk",  "element": "Tide",  "base": [82, 76, 84, 62], "bond_rate": 0.1,  "xp_yield": 165, "evolves_to": "", "evolve_level": 0,
-                  "learnset": [[1, "bump"], [1, "splash_jab"], [9, "lull_wave"], [12, "ripple_bolt"], [16, "rock_knock"], [20, "tidal_ram"], [26, "rally"]]},
-  "sproutle":    {"name": "Sproutle",    "element": "Grove", "base": [52, 48, 50, 46], "bond_rate": 0.45, "xp_yield": 62,  "evolves_to": "bramblehorn", "evolve_level": 16,
-                  "learnset": [[1, "bump"], [1, "leaf_nick"], [6, "glare"], [9, "spore_puff"], [12, "vine_snap"], [20, "thorn_barrage"], [26, "rally"]]},
-  "bramblehorn": {"name": "Bramblehorn", "element": "Grove", "base": [84, 80, 78, 60], "bond_rate": 0.1,  "xp_yield": 165, "evolves_to": "", "evolve_level": 0,
-                  "learnset": [[1, "bump"], [1, "leaf_nick"], [9, "spore_puff"], [12, "vine_snap"], [16, "dusk_claw"], [20, "thorn_barrage"], [26, "rally"]]},
-  "pebbun":      {"name": "Pebbun",      "element": "Stone", "base": [46, 50, 64, 30], "bond_rate": 0.5,  "xp_yield": 56,  "evolves_to": "bouldrake",   "evolve_level": 14,
-                  "learnset": [[1, "bump"], [1, "pebble_toss"], [5, "grit_cloud"], [10, "rock_knock"], [18, "quake_slam"], [24, "rally"]]},
-  "bouldrake":   {"name": "Bouldrake",   "element": "Stone", "base": [76, 88, 96, 40], "bond_rate": 0.15, "xp_yield": 158, "evolves_to": "", "evolve_level": 0,
-                  "learnset": [[1, "bump"], [1, "pebble_toss"], [5, "grit_cloud"], [10, "rock_knock"], [14, "flare_lash"], [18, "quake_slam"], [24, "rally"]]},
-  "murkling":    {"name": "Murkling",    "element": "Shade", "base": [40, 48, 38, 64], "bond_rate": 0.5,  "xp_yield": 56,  "evolves_to": "umbraleth",   "evolve_level": 15,
-                  "learnset": [[1, "bump"], [1, "shadow_nip"], [5, "hex_whisper"], [10, "dusk_claw"], [19, "night_rend"], [24, "rally"]]},
-  "umbraleth":   {"name": "Umbraleth",   "element": "Shade", "base": [66, 86, 58, 96], "bond_rate": 0.15, "xp_yield": 160, "evolves_to": "", "evolve_level": 0,
-                  "learnset": [[1, "bump"], [1, "shadow_nip"], [5, "hex_whisper"], [10, "dusk_claw"], [15, "air_slice"], [19, "night_rend"], [24, "rally"]]},
-  "mossback":    {"name": "Mossback",    "element": "Grove", "base": [70, 40, 72, 24], "bond_rate": 0.55, "xp_yield": 64,  "evolves_to": "", "evolve_level": 0,
-                  "learnset": [[1, "bump"], [1, "leaf_nick"], [5, "spore_puff"], [9, "rally"], [13, "vine_snap"], [21, "pebble_toss"]]},
-  "glimmerfin":  {"name": "Glimmerfin",  "element": "Tide",  "base": [42, 44, 40, 70], "bond_rate": 0.6,  "xp_yield": 50,  "evolves_to": "", "evolve_level": 0,
-                  "learnset": [[1, "bump"], [1, "splash_jab"], [6, "glare"], [11, "ripple_bolt"], [17, "lull_wave"]]},
-  "cinderwasp":  {"name": "Cinderwasp",  "element": "Ember", "base": [38, 58, 34, 78], "bond_rate": 0.4,  "xp_yield": 60,  "evolves_to": "", "evolve_level": 0,
-                  "learnset": [[1, "spark_flick"], [1, "gust_peck"], [8, "smolder"], [12, "flare_lash"], [18, "air_slice"]]},
-  "ventail":     {"name": "Ventail",     "element": "Gale",  "base": [44, 50, 40, 82], "bond_rate": 0.5,  "xp_yield": 54,  "evolves_to": "", "evolve_level": 0,
-                  "learnset": [[1, "bump"], [1, "gust_peck"], [6, "whirl"], [11, "air_slice"], [19, "cyclone_dive"]]},
-  "skyfang":     {"name": "Skyfang",     "element": "Gale",  "base": [60, 78, 52, 90], "bond_rate": 0.2,  "xp_yield": 120, "evolves_to": "", "evolve_level": 0,
-                  "learnset": [[1, "gust_peck"], [1, "shadow_nip"], [8, "whirl"], [12, "air_slice"], [16, "dusk_claw"], [20, "cyclone_dive"]]}
+ "cindrel": {
+  "no": 1,
+  "name": "Cindrel",
+  "element": "Ember",
+  "rarity": "starter",
+  "base": {
+   "hp": 43,
+   "atk": 55,
+   "def": 40,
+   "foc": 51,
+   "res": 41,
+   "spd": 80
+  },
+  "bond_rate": 0.15,
+  "xp_yield": 62,
+  "growth": "medium",
+  "evolves_from": null,
+  "evolves_to": "pyrovane",
+  "evolve_level": 16,
+  "traits": [
+   "heatproof",
+   "sturdy_will"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "spark_flick"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "stoke"
+   ],
+   [
+    10,
+    "cinder_claw"
+   ],
+   [
+    14,
+    "heat_shimmer"
+   ],
+   [
+    18,
+    "flare_lash"
+   ],
+   [
+    22,
+    "glare"
+   ],
+   [
+    25,
+    "rock_knock"
+   ],
+   [
+    28,
+    "blaze_rush"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "forge_breath"
+   ],
+   [
+    44,
+    "inferno_crash"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Brookhollow (starter)",
+  "description": "A fox kit whose tail tip burns warmer when it is happy."
+ },
+ "pyrovane": {
+  "no": 2,
+  "name": "Pyrovane",
+  "element": "Ember",
+  "rarity": "starter",
+  "base": {
+   "hp": 57,
+   "atk": 73,
+   "def": 54,
+   "foc": 63,
+   "res": 54,
+   "spd": 111
+  },
+  "bond_rate": 0.09,
+  "xp_yield": 103,
+  "growth": "medium",
+  "evolves_from": "cindrel",
+  "evolves_to": "solarvane",
+  "evolve_level": 36,
+  "traits": [
+   "heatproof",
+   "sturdy_will"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "spark_flick"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "stoke"
+   ],
+   [
+    10,
+    "cinder_claw"
+   ],
+   [
+    14,
+    "heat_shimmer"
+   ],
+   [
+    18,
+    "flare_lash"
+   ],
+   [
+    22,
+    "glare"
+   ],
+   [
+    25,
+    "rock_knock"
+   ],
+   [
+    28,
+    "blaze_rush"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "forge_breath"
+   ],
+   [
+    44,
+    "inferno_crash"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Runs so fast its tail leaves a ribbon of sparks."
+ },
+ "solarvane": {
+  "no": 3,
+  "name": "Solarvane",
+  "element": "Ember",
+  "rarity": "starter",
+  "base": {
+   "hp": 74,
+   "atk": 91,
+   "def": 64,
+   "foc": 85,
+   "res": 69,
+   "spd": 130
+  },
+  "bond_rate": 0.052,
+  "xp_yield": 154,
+  "growth": "medium",
+  "evolves_from": "pyrovane",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "heatproof",
+   "sturdy_will"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "spark_flick"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "stoke"
+   ],
+   [
+    10,
+    "cinder_claw"
+   ],
+   [
+    14,
+    "heat_shimmer"
+   ],
+   [
+    18,
+    "flare_lash"
+   ],
+   [
+    22,
+    "glare"
+   ],
+   [
+    25,
+    "rock_knock"
+   ],
+   [
+    28,
+    "blaze_rush"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "forge_breath"
+   ],
+   [
+    44,
+    "inferno_crash"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Said to carry a piece of the morning sun in its mane."
+ },
+ "emberpup": {
+  "no": 4,
+  "name": "Emberpup",
+  "element": "Ember",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 48,
+   "atk": 67,
+   "def": 45,
+   "foc": 36,
+   "res": 42,
+   "spd": 64
+  },
+  "bond_rate": 0.4,
+  "xp_yield": 60,
+  "growth": "medium",
+  "evolves_from": null,
+  "evolves_to": "kilnhound",
+  "evolve_level": 22,
+  "traits": [
+   "kindling",
+   "quick_feet"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "spark_flick"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "stoke"
+   ],
+   [
+    10,
+    "cinder_claw"
+   ],
+   [
+    14,
+    "heat_shimmer"
+   ],
+   [
+    18,
+    "flare_lash"
+   ],
+   [
+    22,
+    "glare"
+   ],
+   [
+    25,
+    "rock_knock"
+   ],
+   [
+    28,
+    "blaze_rush"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "forge_breath"
+   ],
+   [
+    44,
+    "inferno_crash"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Fernway Path; Ashfall Pass",
+  "description": "A loyal pup that warms its Keeper's hands on cold nights."
+ },
+ "kilnhound": {
+  "no": 5,
+  "name": "Kilnhound",
+  "element": "Ember",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 82,
+   "atk": 109,
+   "def": 79,
+   "foc": 65,
+   "res": 68,
+   "spd": 103
+  },
+  "bond_rate": 0.24,
+  "xp_yield": 126,
+  "growth": "medium",
+  "evolves_from": "emberpup",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "kindling",
+   "quick_feet"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "spark_flick"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "stoke"
+   ],
+   [
+    10,
+    "cinder_claw"
+   ],
+   [
+    14,
+    "heat_shimmer"
+   ],
+   [
+    18,
+    "flare_lash"
+   ],
+   [
+    22,
+    "glare"
+   ],
+   [
+    25,
+    "rock_knock"
+   ],
+   [
+    28,
+    "blaze_rush"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "forge_breath"
+   ],
+   [
+    44,
+    "inferno_crash"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Guards forges; its breath can fire clay in seconds."
+ },
+ "cinderwasp": {
+  "no": 6,
+  "name": "Cinderwasp",
+  "element": "Ember",
+  "rarity": "common",
+  "base": {
+   "hp": 44,
+   "atk": 62,
+   "def": 40,
+   "foc": 53,
+   "res": 44,
+   "spd": 81
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 65,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "warm_heart",
+   "brave"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "spark_flick"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "stoke"
+   ],
+   [
+    10,
+    "cinder_claw"
+   ],
+   [
+    14,
+    "heat_shimmer"
+   ],
+   [
+    18,
+    "flare_lash"
+   ],
+   [
+    22,
+    "glare"
+   ],
+   [
+    25,
+    "rock_knock"
+   ],
+   [
+    28,
+    "blaze_rush"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "forge_breath"
+   ],
+   [
+    44,
+    "inferno_crash"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Ashfall Pass",
+  "description": "Nests in warm vents and hums like a kettle."
+ },
+ "flickit": {
+  "no": 7,
+  "name": "Flickit",
+  "element": "Ember",
+  "rarity": "common",
+  "base": {
+   "hp": 50,
+   "atk": 36,
+   "def": 46,
+   "foc": 70,
+   "res": 59,
+   "spd": 53
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 63,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "lanternix",
+  "evolve_level": 18,
+  "traits": [
+   "warm_heart",
+   "forager"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "ember_puff"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "glare"
+   ],
+   [
+    10,
+    "heat_shimmer"
+   ],
+   [
+    14,
+    "cinder_claw"
+   ],
+   [
+    18,
+    "kindle_beam"
+   ],
+   [
+    22,
+    "kindle_sky"
+   ],
+   [
+    25,
+    "crystal_ray"
+   ],
+   [
+    28,
+    "forge_breath"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "blaze_rush"
+   ],
+   [
+    44,
+    "sunburst"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Willowmere Trail (night); Ashfall Pass",
+  "description": "A candle-flame sprite that follows travellers home."
+ },
+ "lanternix": {
+  "no": 8,
+  "name": "Lanternix",
+  "element": "Ember",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 61,
+   "atk": 50,
+   "def": 59,
+   "foc": 100,
+   "res": 74,
+   "spd": 76
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 105,
+  "growth": "fast",
+  "evolves_from": "flickit",
+  "evolves_to": "pyrelume",
+  "evolve_level": 38,
+  "traits": [
+   "warm_heart",
+   "forager"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "ember_puff"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "glare"
+   ],
+   [
+    10,
+    "heat_shimmer"
+   ],
+   [
+    14,
+    "cinder_claw"
+   ],
+   [
+    18,
+    "kindle_beam"
+   ],
+   [
+    22,
+    "kindle_sky"
+   ],
+   [
+    25,
+    "crystal_ray"
+   ],
+   [
+    28,
+    "forge_breath"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "blaze_rush"
+   ],
+   [
+    44,
+    "sunburst"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Lights lost paths; it dims when it senses a lie."
+ },
+ "pyrelume": {
+  "no": 9,
+  "name": "Pyrelume",
+  "element": "Ember",
+  "rarity": "rare",
+  "base": {
+   "hp": 78,
+   "atk": 57,
+   "def": 72,
+   "foc": 121,
+   "res": 94,
+   "spd": 87
+  },
+  "bond_rate": 0.21,
+  "xp_yield": 153,
+  "growth": "fast",
+  "evolves_from": "lanternix",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "warm_heart",
+   "forager"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "ember_puff"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "glare"
+   ],
+   [
+    10,
+    "heat_shimmer"
+   ],
+   [
+    14,
+    "cinder_claw"
+   ],
+   [
+    18,
+    "kindle_beam"
+   ],
+   [
+    22,
+    "kindle_sky"
+   ],
+   [
+    25,
+    "crystal_ray"
+   ],
+   [
+    28,
+    "forge_breath"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "blaze_rush"
+   ],
+   [
+    44,
+    "sunburst"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "A drifting bonfire spirit that sings in crackles."
+ },
+ "magmoth": {
+  "no": 10,
+  "name": "Magmoth",
+  "element": "Ember",
+  "rarity": "rare",
+  "base": {
+   "hp": 68,
+   "atk": 55,
+   "def": 66,
+   "foc": 107,
+   "res": 89,
+   "spd": 78
+  },
+  "bond_rate": 0.2,
+  "xp_yield": 93,
+  "growth": "slow",
+  "evolves_from": null,
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "warm_heart",
+   "gentle"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "ember_puff"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "stoke"
+   ],
+   [
+    10,
+    "heat_shimmer"
+   ],
+   [
+    14,
+    "cinder_claw"
+   ],
+   [
+    18,
+    "kindle_beam"
+   ],
+   [
+    22,
+    "glare"
+   ],
+   [
+    25,
+    "crystal_ray"
+   ],
+   [
+    28,
+    "forge_breath"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "blaze_rush"
+   ],
+   [
+    44,
+    "sunburst"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Cinder Mines",
+  "description": "A heavy moth with lava-rock wings that glow when it flies."
+ },
+ "drizzlet": {
+  "no": 11,
+  "name": "Drizzlet",
+  "element": "Tide",
+  "rarity": "starter",
+  "base": {
+   "hp": 50,
+   "atk": 49,
+   "def": 52,
+   "foc": 51,
+   "res": 49,
+   "spd": 53
+  },
+  "bond_rate": 0.15,
+  "xp_yield": 61,
+  "growth": "medium",
+  "evolves_from": null,
+  "evolves_to": "torrentusk",
+  "evolve_level": 16,
+  "traits": [
+   "riptide",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "droplet_shot"
+   ],
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "lull_wave"
+   ],
+   [
+    10,
+    "ripple_bolt"
+   ],
+   [
+    14,
+    "fin_slap"
+   ],
+   [
+    18,
+    "brine_spray"
+   ],
+   [
+    22,
+    "shell_up"
+   ],
+   [
+    25,
+    "chill_ray"
+   ],
+   [
+    28,
+    "undertow"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "tidal_ram"
+   ],
+   [
+    44,
+    "maelstrom_call"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Brookhollow (starter)",
+  "description": "An otter pup with a raindrop crest that never dries."
+ },
+ "torrentusk": {
+  "no": 12,
+  "name": "Torrentusk",
+  "element": "Tide",
+  "rarity": "starter",
+  "base": {
+   "hp": 68,
+   "atk": 68,
+   "def": 66,
+   "foc": 70,
+   "res": 67,
+   "spd": 71
+  },
+  "bond_rate": 0.09,
+  "xp_yield": 102,
+  "growth": "medium",
+  "evolves_from": "drizzlet",
+  "evolves_to": "maelstrusk",
+  "evolve_level": 36,
+  "traits": [
+   "riptide",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "droplet_shot"
+   ],
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "lull_wave"
+   ],
+   [
+    10,
+    "ripple_bolt"
+   ],
+   [
+    14,
+    "fin_slap"
+   ],
+   [
+    18,
+    "brine_spray"
+   ],
+   [
+    22,
+    "shell_up"
+   ],
+   [
+    25,
+    "chill_ray"
+   ],
+   [
+    28,
+    "undertow"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "tidal_ram"
+   ],
+   [
+    44,
+    "maelstrom_call"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Its tusks channel currents strong enough to turn mill wheels."
+ },
+ "maelstrusk": {
+  "no": 13,
+  "name": "Maelstrusk",
+  "element": "Tide",
+  "rarity": "starter",
+  "base": {
+   "hp": 88,
+   "atk": 88,
+   "def": 85,
+   "foc": 90,
+   "res": 83,
+   "spd": 86
+  },
+  "bond_rate": 0.052,
+  "xp_yield": 156,
+  "growth": "medium",
+  "evolves_from": "torrentusk",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "riptide",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "droplet_shot"
+   ],
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "lull_wave"
+   ],
+   [
+    10,
+    "ripple_bolt"
+   ],
+   [
+    14,
+    "fin_slap"
+   ],
+   [
+    18,
+    "brine_spray"
+   ],
+   [
+    22,
+    "shell_up"
+   ],
+   [
+    25,
+    "chill_ray"
+   ],
+   [
+    28,
+    "undertow"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "tidal_ram"
+   ],
+   [
+    44,
+    "maelstrom_call"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Calms storms at sea by circling the eye of the wave."
+ },
+ "glimmerfin": {
+  "no": 14,
+  "name": "Glimmerfin",
+  "element": "Tide",
+  "rarity": "common",
+  "base": {
+   "hp": 41,
+   "atk": 52,
+   "def": 37,
+   "foc": 48,
+   "res": 42,
+   "spd": 80
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 60,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "coralance",
+  "evolve_level": 24,
+  "traits": [
+   "torrent_soul",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "splash_jab"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "rain_song"
+   ],
+   [
+    10,
+    "fin_slap"
+   ],
+   [
+    14,
+    "ripple_bolt"
+   ],
+   [
+    18,
+    "current_crash"
+   ],
+   [
+    22,
+    "lull_wave"
+   ],
+   [
+    25,
+    "rime_shard"
+   ],
+   [
+    28,
+    "tidal_ram"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "undertow"
+   ],
+   [
+    44,
+    "breaker_slam"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Fernway Path; Brinecoast Road",
+  "description": "A little fish whose fins sparkle in sunlight."
+ },
+ "coralance": {
+  "no": 15,
+  "name": "Coralance",
+  "element": "Tide",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 73,
+   "atk": 97,
+   "def": 67,
+   "foc": 83,
+   "res": 66,
+   "spd": 127
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 128,
+  "growth": "fast",
+  "evolves_from": "glimmerfin",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "torrent_soul",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "splash_jab"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "rain_song"
+   ],
+   [
+    10,
+    "fin_slap"
+   ],
+   [
+    14,
+    "ripple_bolt"
+   ],
+   [
+    18,
+    "current_crash"
+   ],
+   [
+    22,
+    "lull_wave"
+   ],
+   [
+    25,
+    "rime_shard"
+   ],
+   [
+    28,
+    "tidal_ram"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "undertow"
+   ],
+   [
+    44,
+    "breaker_slam"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Grows a coral lance and defends its reef fiercely."
+ },
+ "shellby": {
+  "no": 16,
+  "name": "Shellby",
+  "element": "Tide",
+  "rarity": "common",
+  "base": {
+   "hp": 61,
+   "atk": 49,
+   "def": 68,
+   "foc": 36,
+   "res": 57,
+   "spd": 30
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 60,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "bastioncrab",
+  "evolve_level": 20,
+  "traits": [
+   "riptide",
+   "adaptable"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "splash_jab"
+   ],
+   [
+    4,
+    "focus_breath"
+   ],
+   [
+    7,
+    "lull_wave"
+   ],
+   [
+    10,
+    "fin_slap"
+   ],
+   [
+    14,
+    "ripple_bolt"
+   ],
+   [
+    18,
+    "current_crash"
+   ],
+   [
+    22,
+    "shell_up"
+   ],
+   [
+    25,
+    "rime_shard"
+   ],
+   [
+    28,
+    "tidal_ram"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "undertow"
+   ],
+   [
+    44,
+    "breaker_slam"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Brinecoast Road",
+  "description": "A beach crab that collects shiny pebbles."
+ },
+ "bastioncrab": {
+  "no": 17,
+  "name": "Bastioncrab",
+  "element": "Tide",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 105,
+   "atk": 81,
+   "def": 122,
+   "foc": 63,
+   "res": 92,
+   "spd": 54
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 129,
+  "growth": "fast",
+  "evolves_from": "shellby",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "riptide",
+   "adaptable"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "splash_jab"
+   ],
+   [
+    4,
+    "focus_breath"
+   ],
+   [
+    7,
+    "lull_wave"
+   ],
+   [
+    10,
+    "fin_slap"
+   ],
+   [
+    14,
+    "ripple_bolt"
+   ],
+   [
+    18,
+    "current_crash"
+   ],
+   [
+    22,
+    "shell_up"
+   ],
+   [
+    25,
+    "rime_shard"
+   ],
+   [
+    28,
+    "tidal_ram"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "undertow"
+   ],
+   [
+    44,
+    "breaker_slam"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Its shell is a walking sea wall."
+ },
+ "puddlop": {
+  "no": 18,
+  "name": "Puddlop",
+  "element": "Tide",
+  "rarity": "common",
+  "base": {
+   "hp": 52,
+   "atk": 36,
+   "def": 51,
+   "foc": 53,
+   "res": 73,
+   "spd": 40
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 61,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "mirefrog",
+  "evolve_level": 14,
+  "traits": [
+   "riptide",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "droplet_shot"
+   ],
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "lull_wave"
+   ],
+   [
+    10,
+    "ripple_bolt"
+   ],
+   [
+    14,
+    "fin_slap"
+   ],
+   [
+    18,
+    "brine_spray"
+   ],
+   [
+    22,
+    "shell_up"
+   ],
+   [
+    25,
+    "chill_ray"
+   ],
+   [
+    28,
+    "undertow"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "tidal_ram"
+   ],
+   [
+    44,
+    "maelstrom_call"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Brinecoast Road; Copperline Causeway",
+  "description": "A frog that hops from puddle to puddle after rain."
+ },
+ "mirefrog": {
+  "no": 19,
+  "name": "Mirefrog",
+  "element": "Tide",
+  "rarity": "common",
+  "base": {
+   "hp": 75,
+   "atk": 48,
+   "def": 72,
+   "foc": 78,
+   "res": 97,
+   "spd": 54
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 106,
+  "growth": "fast",
+  "evolves_from": "puddlop",
+  "evolves_to": "rainvoke",
+  "evolve_level": 30,
+  "traits": [
+   "riptide",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "droplet_shot"
+   ],
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "lull_wave"
+   ],
+   [
+    10,
+    "ripple_bolt"
+   ],
+   [
+    14,
+    "fin_slap"
+   ],
+   [
+    18,
+    "brine_spray"
+   ],
+   [
+    22,
+    "shell_up"
+   ],
+   [
+    25,
+    "chill_ray"
+   ],
+   [
+    28,
+    "undertow"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "tidal_ram"
+   ],
+   [
+    44,
+    "maelstrom_call"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Sings to call the rain; marsh folk welcome it."
+ },
+ "rainvoke": {
+  "no": 20,
+  "name": "Rainvoke",
+  "element": "Tide",
+  "rarity": "rare",
+  "base": {
+   "hp": 92,
+   "atk": 65,
+   "def": 85,
+   "foc": 90,
+   "res": 119,
+   "spd": 70
+  },
+  "bond_rate": 0.21,
+  "xp_yield": 156,
+  "growth": "fast",
+  "evolves_from": "mirefrog",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "riptide",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "droplet_shot"
+   ],
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "lull_wave"
+   ],
+   [
+    10,
+    "ripple_bolt"
+   ],
+   [
+    14,
+    "fin_slap"
+   ],
+   [
+    18,
+    "brine_spray"
+   ],
+   [
+    22,
+    "shell_up"
+   ],
+   [
+    25,
+    "chill_ray"
+   ],
+   [
+    28,
+    "undertow"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "tidal_ram"
+   ],
+   [
+    44,
+    "maelstrom_call"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Its croak can summon a passing shower."
+ },
+ "sproutle": {
+  "no": 21,
+  "name": "Sproutle",
+  "element": "Grove",
+  "rarity": "starter",
+  "base": {
+   "hp": 72,
+   "atk": 58,
+   "def": 56,
+   "foc": 40,
+   "res": 51,
+   "spd": 32
+  },
+  "bond_rate": 0.15,
+  "xp_yield": 62,
+  "growth": "medium",
+  "evolves_from": null,
+  "evolves_to": "bramblehorn",
+  "evolve_level": 16,
+  "traits": [
+   "sap_guard",
+   "stalwart"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "leaf_nick"
+   ],
+   [
+    4,
+    "stare_down"
+   ],
+   [
+    7,
+    "root_down"
+   ],
+   [
+    10,
+    "vine_snap"
+   ],
+   [
+    14,
+    "petal_swirl"
+   ],
+   [
+    18,
+    "bark_bash"
+   ],
+   [
+    22,
+    "pollen_haze"
+   ],
+   [
+    25,
+    "halo_strike"
+   ],
+   [
+    28,
+    "thorn_barrage"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "bloom_burst"
+   ],
+   [
+    44,
+    "timber_fall"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Brookhollow (starter)",
+  "description": "A round seedling kin with two leaves that turn to the sun."
+ },
+ "bramblehorn": {
+  "no": 22,
+  "name": "Bramblehorn",
+  "element": "Grove",
+  "rarity": "starter",
+  "base": {
+   "hp": 99,
+   "atk": 80,
+   "def": 78,
+   "foc": 57,
+   "res": 70,
+   "spd": 42
+  },
+  "bond_rate": 0.09,
+  "xp_yield": 106,
+  "growth": "medium",
+  "evolves_from": "sproutle",
+  "evolves_to": "elderbramble",
+  "evolve_level": 36,
+  "traits": [
+   "sap_guard",
+   "stalwart"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "leaf_nick"
+   ],
+   [
+    4,
+    "stare_down"
+   ],
+   [
+    7,
+    "root_down"
+   ],
+   [
+    10,
+    "vine_snap"
+   ],
+   [
+    14,
+    "petal_swirl"
+   ],
+   [
+    18,
+    "bark_bash"
+   ],
+   [
+    22,
+    "pollen_haze"
+   ],
+   [
+    25,
+    "halo_strike"
+   ],
+   [
+    28,
+    "thorn_barrage"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "bloom_burst"
+   ],
+   [
+    44,
+    "timber_fall"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Grows a crown of thorny vines and charges through hedges."
+ },
+ "elderbramble": {
+  "no": 23,
+  "name": "Elderbramble",
+  "element": "Grove",
+  "rarity": "starter",
+  "base": {
+   "hp": 125,
+   "atk": 91,
+   "def": 87,
+   "foc": 68,
+   "res": 89,
+   "spd": 50
+  },
+  "bond_rate": 0.052,
+  "xp_yield": 153,
+  "growth": "medium",
+  "evolves_from": "bramblehorn",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "sap_guard",
+   "stalwart"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "leaf_nick"
+   ],
+   [
+    4,
+    "stare_down"
+   ],
+   [
+    7,
+    "root_down"
+   ],
+   [
+    10,
+    "vine_snap"
+   ],
+   [
+    14,
+    "petal_swirl"
+   ],
+   [
+    18,
+    "bark_bash"
+   ],
+   [
+    22,
+    "pollen_haze"
+   ],
+   [
+    25,
+    "halo_strike"
+   ],
+   [
+    28,
+    "thorn_barrage"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "bloom_burst"
+   ],
+   [
+    44,
+    "timber_fall"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Old forests grow from the places it sleeps."
+ },
+ "mossback": {
+  "no": 24,
+  "name": "Mossback",
+  "element": "Grove",
+  "rarity": "common",
+  "base": {
+   "hp": 67,
+   "atk": 48,
+   "def": 74,
+   "foc": 38,
+   "res": 60,
+   "spd": 32
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 64,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "mossmantle",
+  "evolve_level": 28,
+  "traits": [
+   "overgrow",
+   "lucky"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "leaf_nick"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "root_down"
+   ],
+   [
+    10,
+    "vine_snap"
+   ],
+   [
+    14,
+    "petal_swirl"
+   ],
+   [
+    18,
+    "bark_bash"
+   ],
+   [
+    22,
+    "pollen_haze"
+   ],
+   [
+    25,
+    "halo_strike"
+   ],
+   [
+    28,
+    "thorn_barrage"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "bloom_burst"
+   ],
+   [
+    44,
+    "timber_fall"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Willowmere Trail",
+  "description": "A slow tortoise with a garden growing on its shell."
+ },
+ "mossmantle": {
+  "no": 25,
+  "name": "Mossmantle",
+  "element": "Grove",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 96,
+   "atk": 81,
+   "def": 130,
+   "foc": 61,
+   "res": 94,
+   "spd": 49
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 128,
+  "growth": "fast",
+  "evolves_from": "mossback",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "overgrow",
+   "lucky"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "leaf_nick"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "root_down"
+   ],
+   [
+    10,
+    "vine_snap"
+   ],
+   [
+    14,
+    "petal_swirl"
+   ],
+   [
+    18,
+    "bark_bash"
+   ],
+   [
+    22,
+    "pollen_haze"
+   ],
+   [
+    25,
+    "halo_strike"
+   ],
+   [
+    28,
+    "thorn_barrage"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "bloom_burst"
+   ],
+   [
+    44,
+    "timber_fall"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Carries a small meadow; kin nest in its flowers."
+ },
+ "petalpip": {
+  "no": 26,
+  "name": "Petalpip",
+  "element": "Grove",
+  "rarity": "common",
+  "base": {
+   "hp": 47,
+   "atk": 36,
+   "def": 42,
+   "foc": 69,
+   "res": 58,
+   "spd": 51
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 61,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "bloomeye",
+  "evolve_level": 18,
+  "traits": [
+   "deep_roots",
+   "stalwart"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "seed_pop"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "root_down"
+   ],
+   [
+    10,
+    "petal_swirl"
+   ],
+   [
+    14,
+    "vine_snap"
+   ],
+   [
+    18,
+    "sap_beam"
+   ],
+   [
+    22,
+    "pollen_haze"
+   ],
+   [
+    25,
+    "halo_beam"
+   ],
+   [
+    28,
+    "bloom_burst"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "thorn_barrage"
+   ],
+   [
+    44,
+    "verdant_storm"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Willowmere Trail; Thornwood Maze",
+  "description": "A bud that spins its petals like a pinwheel."
+ },
+ "bloomeye": {
+  "no": 27,
+  "name": "Bloomeye",
+  "element": "Grove",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 76,
+   "atk": 59,
+   "def": 77,
+   "foc": 122,
+   "res": 91,
+   "spd": 86
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 128,
+  "growth": "fast",
+  "evolves_from": "petalpip",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "deep_roots",
+   "stalwart"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "seed_pop"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "root_down"
+   ],
+   [
+    10,
+    "petal_swirl"
+   ],
+   [
+    14,
+    "vine_snap"
+   ],
+   [
+    18,
+    "sap_beam"
+   ],
+   [
+    22,
+    "pollen_haze"
+   ],
+   [
+    25,
+    "halo_beam"
+   ],
+   [
+    28,
+    "bloom_burst"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "thorn_barrage"
+   ],
+   [
+    44,
+    "verdant_storm"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Its central flower watches the forest and warns of danger."
+ },
+ "acornling": {
+  "no": 28,
+  "name": "Acornling",
+  "element": "Grove",
+  "rarity": "common",
+  "base": {
+   "hp": 62,
+   "atk": 53,
+   "def": 74,
+   "foc": 37,
+   "res": 59,
+   "spd": 30
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 63,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "oakhusk",
+  "evolve_level": 16,
+  "traits": [
+   "sap_guard",
+   "gentle"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "leaf_nick"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "root_down"
+   ],
+   [
+    10,
+    "vine_snap"
+   ],
+   [
+    14,
+    "petal_swirl"
+   ],
+   [
+    18,
+    "bark_bash"
+   ],
+   [
+    22,
+    "pollen_haze"
+   ],
+   [
+    25,
+    "halo_strike"
+   ],
+   [
+    28,
+    "thorn_barrage"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "bloom_burst"
+   ],
+   [
+    44,
+    "timber_fall"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Fernway Path; Willowmere Trail",
+  "description": "A tiny acorn kin that buries itself to nap."
+ },
+ "oakhusk": {
+  "no": 29,
+  "name": "Oakhusk",
+  "element": "Grove",
+  "rarity": "common",
+  "base": {
+   "hp": 86,
+   "atk": 71,
+   "def": 102,
+   "foc": 51,
+   "res": 80,
+   "spd": 40
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 108,
+  "growth": "fast",
+  "evolves_from": "acornling",
+  "evolves_to": "timbertitan",
+  "evolve_level": 34,
+  "traits": [
+   "sap_guard",
+   "gentle"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "leaf_nick"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "root_down"
+   ],
+   [
+    10,
+    "vine_snap"
+   ],
+   [
+    14,
+    "petal_swirl"
+   ],
+   [
+    18,
+    "bark_bash"
+   ],
+   [
+    22,
+    "pollen_haze"
+   ],
+   [
+    25,
+    "halo_strike"
+   ],
+   [
+    28,
+    "thorn_barrage"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "bloom_burst"
+   ],
+   [
+    44,
+    "timber_fall"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Hard-shelled and stubborn; it never backs down."
+ },
+ "timbertitan": {
+  "no": 30,
+  "name": "Timbertitan",
+  "element": "Grove",
+  "rarity": "rare",
+  "base": {
+   "hp": 102,
+   "atk": 84,
+   "def": 119,
+   "foc": 61,
+   "res": 92,
+   "spd": 49
+  },
+  "bond_rate": 0.21,
+  "xp_yield": 152,
+  "growth": "fast",
+  "evolves_from": "oakhusk",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "sap_guard",
+   "gentle"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "leaf_nick"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "root_down"
+   ],
+   [
+    10,
+    "vine_snap"
+   ],
+   [
+    14,
+    "petal_swirl"
+   ],
+   [
+    18,
+    "bark_bash"
+   ],
+   [
+    22,
+    "pollen_haze"
+   ],
+   [
+    25,
+    "halo_strike"
+   ],
+   [
+    28,
+    "thorn_barrage"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "bloom_burst"
+   ],
+   [
+    44,
+    "timber_fall"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "A towering tree-walker that shelters travellers in storms."
+ },
+ "ventail": {
+  "no": 31,
+  "name": "Ventail",
+  "element": "Gale",
+  "rarity": "common",
+  "base": {
+   "hp": 42,
+   "atk": 55,
+   "def": 39,
+   "foc": 47,
+   "res": 39,
+   "spd": 80
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 60,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "zephyrion",
+  "evolve_level": 26,
+  "traits": [
+   "gale_heart",
+   "forager"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "gust_peck"
+   ],
+   [
+    4,
+    "focus_breath"
+   ],
+   [
+    7,
+    "whirl"
+   ],
+   [
+    10,
+    "wing_clip"
+   ],
+   [
+    14,
+    "air_slice"
+   ],
+   [
+    18,
+    "dive_swoop"
+   ],
+   [
+    22,
+    "feather_fluff"
+   ],
+   [
+    25,
+    "volt_snap"
+   ],
+   [
+    28,
+    "cyclone_dive"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "tempest_howl"
+   ],
+   [
+    44,
+    "sky_lance"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Fernway Path; Skyrail Steps",
+  "description": "A swift little bird that rides gusts for fun."
+ },
+ "zephyrion": {
+  "no": 32,
+  "name": "Zephyrion",
+  "element": "Gale",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 75,
+   "atk": 97,
+   "def": 63,
+   "foc": 81,
+   "res": 67,
+   "spd": 124
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 127,
+  "growth": "fast",
+  "evolves_from": "ventail",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "gale_heart",
+   "forager"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "gust_peck"
+   ],
+   [
+    4,
+    "focus_breath"
+   ],
+   [
+    7,
+    "whirl"
+   ],
+   [
+    10,
+    "wing_clip"
+   ],
+   [
+    14,
+    "air_slice"
+   ],
+   [
+    18,
+    "dive_swoop"
+   ],
+   [
+    22,
+    "feather_fluff"
+   ],
+   [
+    25,
+    "volt_snap"
+   ],
+   [
+    28,
+    "cyclone_dive"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "tempest_howl"
+   ],
+   [
+    44,
+    "sky_lance"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Its wingbeats can turn a windmill from a mile away."
+ },
+ "fluffeather": {
+  "no": 33,
+  "name": "Fluffeather",
+  "element": "Gale",
+  "rarity": "common",
+  "base": {
+   "hp": 51,
+   "atk": 69,
+   "def": 49,
+   "foc": 39,
+   "res": 45,
+   "spd": 60
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 63,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "skyfang",
+  "evolve_level": 22,
+  "traits": [
+   "gale_heart",
+   "runner"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "gust_peck"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "downdraft"
+   ],
+   [
+    10,
+    "wing_clip"
+   ],
+   [
+    14,
+    "air_slice"
+   ],
+   [
+    18,
+    "dive_swoop"
+   ],
+   [
+    22,
+    "wind_call"
+   ],
+   [
+    25,
+    "volt_snap"
+   ],
+   [
+    28,
+    "cyclone_dive"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "tempest_howl"
+   ],
+   [
+    44,
+    "sky_lance"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Skyrail Steps",
+  "description": "A puffball chick that floats on breezes."
+ },
+ "skyfang": {
+  "no": 34,
+  "name": "Skyfang",
+  "element": "Gale",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 85,
+   "atk": 115,
+   "def": 74,
+   "foc": 66,
+   "res": 76,
+   "spd": 104
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 130,
+  "growth": "fast",
+  "evolves_from": "fluffeather",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "gale_heart",
+   "runner"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "gust_peck"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "downdraft"
+   ],
+   [
+    10,
+    "wing_clip"
+   ],
+   [
+    14,
+    "air_slice"
+   ],
+   [
+    18,
+    "dive_swoop"
+   ],
+   [
+    22,
+    "wind_call"
+   ],
+   [
+    25,
+    "volt_snap"
+   ],
+   [
+    28,
+    "cyclone_dive"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "tempest_howl"
+   ],
+   [
+    44,
+    "sky_lance"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "A sharp-eyed hunter of the high cliffs."
+ },
+ "breezel": {
+  "no": 35,
+  "name": "Breezel",
+  "element": "Gale",
+  "rarity": "common",
+  "base": {
+   "hp": 44,
+   "atk": 54,
+   "def": 37,
+   "foc": 49,
+   "res": 39,
+   "spd": 77
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 60,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "gustrider",
+  "evolve_level": 20,
+  "traits": [
+   "updraft_start",
+   "runner"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "gust_peck"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "downdraft"
+   ],
+   [
+    10,
+    "wing_clip"
+   ],
+   [
+    14,
+    "air_slice"
+   ],
+   [
+    18,
+    "dive_swoop"
+   ],
+   [
+    22,
+    "wind_call"
+   ],
+   [
+    25,
+    "volt_snap"
+   ],
+   [
+    28,
+    "cyclone_dive"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "tempest_howl"
+   ],
+   [
+    44,
+    "sky_lance"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Willowmere Trail; Skyrail Steps",
+  "description": "A weasel that glides on a cape of skin."
+ },
+ "gustrider": {
+  "no": 36,
+  "name": "Gustrider",
+  "element": "Gale",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 70,
+   "atk": 99,
+   "def": 66,
+   "foc": 80,
+   "res": 65,
+   "spd": 133
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 128,
+  "growth": "fast",
+  "evolves_from": "breezel",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "updraft_start",
+   "runner"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "gust_peck"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "downdraft"
+   ],
+   [
+    10,
+    "wing_clip"
+   ],
+   [
+    14,
+    "air_slice"
+   ],
+   [
+    18,
+    "dive_swoop"
+   ],
+   [
+    22,
+    "wind_call"
+   ],
+   [
+    25,
+    "volt_snap"
+   ],
+   [
+    28,
+    "cyclone_dive"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "tempest_howl"
+   ],
+   [
+    44,
+    "sky_lance"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Surfs on the wind ahead of storms."
+ },
+ "pipwind": {
+  "no": 37,
+  "name": "Pipwind",
+  "element": "Gale",
+  "rarity": "common",
+  "base": {
+   "hp": 41,
+   "atk": 58,
+   "def": 36,
+   "foc": 48,
+   "res": 41,
+   "spd": 82
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 61,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "squallow",
+  "evolve_level": 14,
+  "traits": [
+   "gale_heart",
+   "runner"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "gust_peck"
+   ],
+   [
+    4,
+    "stare_down"
+   ],
+   [
+    7,
+    "downdraft"
+   ],
+   [
+    10,
+    "wing_clip"
+   ],
+   [
+    14,
+    "air_slice"
+   ],
+   [
+    18,
+    "dive_swoop"
+   ],
+   [
+    22,
+    "wind_call"
+   ],
+   [
+    25,
+    "volt_snap"
+   ],
+   [
+    28,
+    "cyclone_dive"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "tempest_howl"
+   ],
+   [
+    44,
+    "sky_lance"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Fernway Path; Brinecoast Road",
+  "description": "A sparrow kin that whistles a different song every morning."
+ },
+ "squallow": {
+  "no": 38,
+  "name": "Squallow",
+  "element": "Gale",
+  "rarity": "common",
+  "base": {
+   "hp": 58,
+   "atk": 82,
+   "def": 53,
+   "foc": 71,
+   "res": 57,
+   "spd": 107
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 107,
+  "growth": "fast",
+  "evolves_from": "pipwind",
+  "evolves_to": "tempestral",
+  "evolve_level": 34,
+  "traits": [
+   "gale_heart",
+   "runner"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "gust_peck"
+   ],
+   [
+    4,
+    "stare_down"
+   ],
+   [
+    7,
+    "downdraft"
+   ],
+   [
+    10,
+    "wing_clip"
+   ],
+   [
+    14,
+    "air_slice"
+   ],
+   [
+    18,
+    "dive_swoop"
+   ],
+   [
+    22,
+    "wind_call"
+   ],
+   [
+    25,
+    "volt_snap"
+   ],
+   [
+    28,
+    "cyclone_dive"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "tempest_howl"
+   ],
+   [
+    44,
+    "sky_lance"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Flies in flocks that sound like rain."
+ },
+ "tempestral": {
+  "no": 39,
+  "name": "Tempestral",
+  "element": "Gale",
+  "rarity": "rare",
+  "base": {
+   "hp": 73,
+   "atk": 95,
+   "def": 64,
+   "foc": 82,
+   "res": 67,
+   "spd": 134
+  },
+  "bond_rate": 0.21,
+  "xp_yield": 154,
+  "growth": "fast",
+  "evolves_from": "squallow",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "gale_heart",
+   "runner"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "gust_peck"
+   ],
+   [
+    4,
+    "stare_down"
+   ],
+   [
+    7,
+    "downdraft"
+   ],
+   [
+    10,
+    "wing_clip"
+   ],
+   [
+    14,
+    "air_slice"
+   ],
+   [
+    18,
+    "dive_swoop"
+   ],
+   [
+    22,
+    "wind_call"
+   ],
+   [
+    25,
+    "volt_snap"
+   ],
+   [
+    28,
+    "cyclone_dive"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "tempest_howl"
+   ],
+   [
+    44,
+    "sky_lance"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "A storm-feathered raptor; thunderclouds follow it."
+ },
+ "stormkite": {
+  "no": 40,
+  "name": "Stormkite",
+  "element": "Gale",
+  "rarity": "rare",
+  "base": {
+   "hp": 71,
+   "atk": 54,
+   "def": 70,
+   "foc": 109,
+   "res": 89,
+   "spd": 83
+  },
+  "bond_rate": 0.2,
+  "xp_yield": 95,
+  "growth": "slow",
+  "evolves_from": null,
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "updraft_start",
+   "forager"
+  ],
+  "learnset": [
+   [
+    1,
+    "breeze_puff"
+   ],
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "wind_call"
+   ],
+   [
+    10,
+    "air_slice"
+   ],
+   [
+    14,
+    "wing_clip"
+   ],
+   [
+    18,
+    "zephyr_ring"
+   ],
+   [
+    22,
+    "whirl"
+   ],
+   [
+    25,
+    "charge_ray"
+   ],
+   [
+    28,
+    "tempest_howl"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "cyclone_dive"
+   ],
+   [
+    44,
+    "gale_force"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Skyrail Steps (wind)",
+  "description": "A kite-shaped ray that glides on storm fronts."
+ },
+ "pebbun": {
+  "no": 41,
+  "name": "Pebbun",
+  "element": "Stone",
+  "rarity": "common",
+  "base": {
+   "hp": 61,
+   "atk": 49,
+   "def": 76,
+   "foc": 34,
+   "res": 58,
+   "spd": 30
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 62,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "bouldrake",
+  "evolve_level": 14,
+  "traits": [
+   "bedrock",
+   "stalwart"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "pebble_toss"
+   ],
+   [
+    4,
+    "focus_breath"
+   ],
+   [
+    7,
+    "grit_cloud"
+   ],
+   [
+    10,
+    "rock_knock"
+   ],
+   [
+    14,
+    "crystal_ray"
+   ],
+   [
+    18,
+    "boulder_roll"
+   ],
+   [
+    22,
+    "stone_skin"
+   ],
+   [
+    25,
+    "gear_grind"
+   ],
+   [
+    28,
+    "quake_slam"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "rune_pulse"
+   ],
+   [
+    44,
+    "landslide_crush"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Fernway Path; Cinder Mines",
+  "description": "A rabbit of smooth stones with a crystal on its brow."
+ },
+ "bouldrake": {
+  "no": 42,
+  "name": "Bouldrake",
+  "element": "Stone",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 104,
+   "atk": 76,
+   "def": 120,
+   "foc": 62,
+   "res": 97,
+   "spd": 49
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 127,
+  "growth": "fast",
+  "evolves_from": "pebbun",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "bedrock",
+   "stalwart"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "pebble_toss"
+   ],
+   [
+    4,
+    "focus_breath"
+   ],
+   [
+    7,
+    "grit_cloud"
+   ],
+   [
+    10,
+    "rock_knock"
+   ],
+   [
+    14,
+    "crystal_ray"
+   ],
+   [
+    18,
+    "boulder_roll"
+   ],
+   [
+    22,
+    "stone_skin"
+   ],
+   [
+    25,
+    "gear_grind"
+   ],
+   [
+    28,
+    "quake_slam"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "rune_pulse"
+   ],
+   [
+    44,
+    "landslide_crush"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "A rock-hided drake that rolls down hills on purpose."
+ },
+ "gravelgrub": {
+  "no": 43,
+  "name": "Gravelgrub",
+  "element": "Stone",
+  "rarity": "common",
+  "base": {
+   "hp": 53,
+   "atk": 35,
+   "def": 51,
+   "foc": 55,
+   "res": 71,
+   "spd": 41
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 61,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "quarrion",
+  "evolve_level": 17,
+  "traits": [
+   "rough_hide",
+   "stalwart"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "grit_spray"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "grit_cloud"
+   ],
+   [
+    10,
+    "crystal_ray"
+   ],
+   [
+    14,
+    "rock_knock"
+   ],
+   [
+    18,
+    "geode_beam"
+   ],
+   [
+    22,
+    "stone_skin"
+   ],
+   [
+    25,
+    "chime_ray"
+   ],
+   [
+    28,
+    "rune_pulse"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "quake_slam"
+   ],
+   [
+    44,
+    "mountain_roar"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Thornwood Maze; Cinder Mines",
+  "description": "A grub that eats gravel and leaves polished stones behind."
+ },
+ "quarrion": {
+  "no": 44,
+  "name": "Quarrion",
+  "element": "Stone",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 73,
+   "atk": 47,
+   "def": 72,
+   "foc": 74,
+   "res": 95,
+   "spd": 57
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 104,
+  "growth": "fast",
+  "evolves_from": "gravelgrub",
+  "evolves_to": "monolux",
+  "evolve_level": 38,
+  "traits": [
+   "rough_hide",
+   "stalwart"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "grit_spray"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "grit_cloud"
+   ],
+   [
+    10,
+    "crystal_ray"
+   ],
+   [
+    14,
+    "rock_knock"
+   ],
+   [
+    18,
+    "geode_beam"
+   ],
+   [
+    22,
+    "stone_skin"
+   ],
+   [
+    25,
+    "chime_ray"
+   ],
+   [
+    28,
+    "rune_pulse"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "quake_slam"
+   ],
+   [
+    44,
+    "mountain_roar"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Digs tunnels for other kin to live in."
+ },
+ "monolux": {
+  "no": 45,
+  "name": "Monolux",
+  "element": "Stone",
+  "rarity": "rare",
+  "base": {
+   "hp": 87,
+   "atk": 62,
+   "def": 84,
+   "foc": 91,
+   "res": 115,
+   "spd": 68
+  },
+  "bond_rate": 0.21,
+  "xp_yield": 152,
+  "growth": "fast",
+  "evolves_from": "quarrion",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "rough_hide",
+   "stalwart"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "grit_spray"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "grit_cloud"
+   ],
+   [
+    10,
+    "crystal_ray"
+   ],
+   [
+    14,
+    "rock_knock"
+   ],
+   [
+    18,
+    "geode_beam"
+   ],
+   [
+    22,
+    "stone_skin"
+   ],
+   [
+    25,
+    "chime_ray"
+   ],
+   [
+    28,
+    "rune_pulse"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "quake_slam"
+   ],
+   [
+    44,
+    "mountain_roar"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "A living standing stone that glows with old runes."
+ },
+ "dustmole": {
+  "no": 46,
+  "name": "Dustmole",
+  "element": "Stone",
+  "rarity": "common",
+  "base": {
+   "hp": 53,
+   "atk": 75,
+   "def": 49,
+   "foc": 41,
+   "res": 45,
+   "spd": 66
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 66,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "bedrock",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "pebble_toss"
+   ],
+   [
+    4,
+    "focus_breath"
+   ],
+   [
+    7,
+    "stone_skin"
+   ],
+   [
+    10,
+    "rock_knock"
+   ],
+   [
+    14,
+    "crystal_ray"
+   ],
+   [
+    18,
+    "boulder_roll"
+   ],
+   [
+    22,
+    "pin_down"
+   ],
+   [
+    25,
+    "gear_grind"
+   ],
+   [
+    28,
+    "quake_slam"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "rune_pulse"
+   ],
+   [
+    44,
+    "landslide_crush"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Ashfall Pass",
+  "description": "A mole that surfs through sand and ash."
+ },
+ "geodon": {
+  "no": 47,
+  "name": "Geodon",
+  "element": "Stone",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 67,
+   "atk": 50,
+   "def": 76,
+   "foc": 37,
+   "res": 56,
+   "spd": 30
+  },
+  "bond_rate": 0.4,
+  "xp_yield": 63,
+  "growth": "medium",
+  "evolves_from": null,
+  "evolves_to": "prismadon",
+  "evolve_level": 30,
+  "traits": [
+   "steady",
+   "lucky"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "pebble_toss"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "grit_cloud"
+   ],
+   [
+    10,
+    "rock_knock"
+   ],
+   [
+    14,
+    "crystal_ray"
+   ],
+   [
+    18,
+    "boulder_roll"
+   ],
+   [
+    22,
+    "stone_skin"
+   ],
+   [
+    25,
+    "gear_grind"
+   ],
+   [
+    28,
+    "quake_slam"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "rune_pulse"
+   ],
+   [
+    44,
+    "landslide_crush"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Skyrail Steps; Cinder Mines",
+  "description": "A rocky shell hiding a heart of crystal."
+ },
+ "prismadon": {
+  "no": 48,
+  "name": "Prismadon",
+  "element": "Stone",
+  "rarity": "rare",
+  "base": {
+   "hp": 99,
+   "atk": 82,
+   "def": 125,
+   "foc": 57,
+   "res": 94,
+   "spd": 52
+  },
+  "bond_rate": 0.24,
+  "xp_yield": 127,
+  "growth": "medium",
+  "evolves_from": "geodon",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "steady",
+   "lucky"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "pebble_toss"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "grit_cloud"
+   ],
+   [
+    10,
+    "rock_knock"
+   ],
+   [
+    14,
+    "crystal_ray"
+   ],
+   [
+    18,
+    "boulder_roll"
+   ],
+   [
+    22,
+    "stone_skin"
+   ],
+   [
+    25,
+    "gear_grind"
+   ],
+   [
+    28,
+    "quake_slam"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "rune_pulse"
+   ],
+   [
+    44,
+    "landslide_crush"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Its crystal plates split sunlight into rainbows."
+ },
+ "cragling": {
+  "no": 49,
+  "name": "Cragling",
+  "element": "Stone",
+  "rarity": "common",
+  "base": {
+   "hp": 50,
+   "atk": 74,
+   "def": 47,
+   "foc": 41,
+   "res": 44,
+   "spd": 63
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 64,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "cragmaw",
+  "evolve_level": 25,
+  "traits": [
+   "rough_hide",
+   "sturdy_will"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "pebble_toss"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "pin_down"
+   ],
+   [
+    10,
+    "rock_knock"
+   ],
+   [
+    14,
+    "crystal_ray"
+   ],
+   [
+    18,
+    "boulder_roll"
+   ],
+   [
+    22,
+    "fortify"
+   ],
+   [
+    25,
+    "gear_grind"
+   ],
+   [
+    28,
+    "quake_slam"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "rune_pulse"
+   ],
+   [
+    44,
+    "landslide_crush"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Ashfall Pass",
+  "description": "A spiky pebble kin that clings to cliff faces."
+ },
+ "cragmaw": {
+  "no": 50,
+  "name": "Cragmaw",
+  "element": "Stone",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 83,
+   "atk": 117,
+   "def": 81,
+   "foc": 65,
+   "res": 71,
+   "spd": 101
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 130,
+  "growth": "fast",
+  "evolves_from": "cragling",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "rough_hide",
+   "sturdy_will"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "pebble_toss"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "pin_down"
+   ],
+   [
+    10,
+    "rock_knock"
+   ],
+   [
+    14,
+    "crystal_ray"
+   ],
+   [
+    18,
+    "boulder_roll"
+   ],
+   [
+    22,
+    "fortify"
+   ],
+   [
+    25,
+    "gear_grind"
+   ],
+   [
+    28,
+    "quake_slam"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "rune_pulse"
+   ],
+   [
+    44,
+    "landslide_crush"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Its jaws can crack granite."
+ },
+ "murkling": {
+  "no": 51,
+  "name": "Murkling",
+  "element": "Shade",
+  "rarity": "common",
+  "base": {
+   "hp": 44,
+   "atk": 57,
+   "def": 39,
+   "foc": 51,
+   "res": 40,
+   "spd": 77
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 62,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "umbraleth",
+  "evolve_level": 15,
+  "traits": [
+   "dream_eater_guard",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "shadow_nip"
+   ],
+   [
+    4,
+    "focus_breath"
+   ],
+   [
+    7,
+    "mist_call"
+   ],
+   [
+    10,
+    "dusk_claw"
+   ],
+   [
+    14,
+    "night_whisper"
+   ],
+   [
+    18,
+    "umbral_strike"
+   ],
+   [
+    22,
+    "hex_whisper"
+   ],
+   [
+    25,
+    "wing_clip"
+   ],
+   [
+    28,
+    "night_rend"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "moonless_wave"
+   ],
+   [
+    44,
+    "eclipse_fang"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Fernway Path (night); Mistveil Moor",
+  "description": "A shy imp that hides in shadows and giggles."
+ },
+ "umbraleth": {
+  "no": 52,
+  "name": "Umbraleth",
+  "element": "Shade",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 69,
+   "atk": 99,
+   "def": 62,
+   "foc": 85,
+   "res": 73,
+   "spd": 133
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 130,
+  "growth": "fast",
+  "evolves_from": "murkling",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "dream_eater_guard",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "shadow_nip"
+   ],
+   [
+    4,
+    "focus_breath"
+   ],
+   [
+    7,
+    "mist_call"
+   ],
+   [
+    10,
+    "dusk_claw"
+   ],
+   [
+    14,
+    "night_whisper"
+   ],
+   [
+    18,
+    "umbral_strike"
+   ],
+   [
+    22,
+    "hex_whisper"
+   ],
+   [
+    25,
+    "wing_clip"
+   ],
+   [
+    28,
+    "night_rend"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "moonless_wave"
+   ],
+   [
+    44,
+    "eclipse_fang"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Slips between shadows faster than the eye can follow."
+ },
+ "duskfang": {
+  "no": 53,
+  "name": "Duskfang",
+  "element": "Shade",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 62,
+   "atk": 90,
+   "def": 56,
+   "foc": 48,
+   "res": 55,
+   "spd": 78
+  },
+  "bond_rate": 0.4,
+  "xp_yield": 78,
+  "growth": "medium",
+  "evolves_from": null,
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "unseen",
+   "gentle"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "shadow_nip"
+   ],
+   [
+    4,
+    "focus_breath"
+   ],
+   [
+    7,
+    "mist_call"
+   ],
+   [
+    10,
+    "dusk_claw"
+   ],
+   [
+    14,
+    "night_whisper"
+   ],
+   [
+    18,
+    "umbral_strike"
+   ],
+   [
+    22,
+    "hex_whisper"
+   ],
+   [
+    25,
+    "wing_clip"
+   ],
+   [
+    28,
+    "night_rend"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "moonless_wave"
+   ],
+   [
+    44,
+    "eclipse_fang"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Mistveil Moor",
+  "description": "A night wolf with eyes like lanterns."
+ },
+ "gloomrat": {
+  "no": 54,
+  "name": "Gloomrat",
+  "element": "Shade",
+  "rarity": "common",
+  "base": {
+   "hp": 43,
+   "atk": 57,
+   "def": 40,
+   "foc": 50,
+   "res": 43,
+   "spd": 87
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 64,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "nightgnaw",
+  "evolve_level": 20,
+  "traits": [
+   "unseen",
+   "adaptable"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "shadow_nip"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "sneak_shroud"
+   ],
+   [
+    10,
+    "dusk_claw"
+   ],
+   [
+    14,
+    "night_whisper"
+   ],
+   [
+    18,
+    "umbral_strike"
+   ],
+   [
+    22,
+    "dread_stare"
+   ],
+   [
+    25,
+    "wing_clip"
+   ],
+   [
+    28,
+    "night_rend"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "moonless_wave"
+   ],
+   [
+    44,
+    "eclipse_fang"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Fernway Path (night); Copperline Causeway",
+  "description": "A scrappy rat that hoards lost buttons."
+ },
+ "nightgnaw": {
+  "no": 55,
+  "name": "Nightgnaw",
+  "element": "Shade",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 72,
+   "atk": 94,
+   "def": 66,
+   "foc": 76,
+   "res": 64,
+   "spd": 137
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 127,
+  "growth": "fast",
+  "evolves_from": "gloomrat",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "unseen",
+   "adaptable"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "shadow_nip"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "sneak_shroud"
+   ],
+   [
+    10,
+    "dusk_claw"
+   ],
+   [
+    14,
+    "night_whisper"
+   ],
+   [
+    18,
+    "umbral_strike"
+   ],
+   [
+    22,
+    "dread_stare"
+   ],
+   [
+    25,
+    "wing_clip"
+   ],
+   [
+    28,
+    "night_rend"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "moonless_wave"
+   ],
+   [
+    44,
+    "eclipse_fang"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Gnaws through locks to free trapped kin."
+ },
+ "wispurr": {
+  "no": 56,
+  "name": "Wispurr",
+  "element": "Shade",
+  "rarity": "common",
+  "base": {
+   "hp": 47,
+   "atk": 35,
+   "def": 42,
+   "foc": 70,
+   "res": 53,
+   "spd": 53
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 60,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "hexcat",
+  "evolve_level": 16,
+  "traits": [
+   "dream_eater_guard",
+   "adaptable"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "gloom_puff"
+   ],
+   [
+    4,
+    "focus_breath"
+   ],
+   [
+    7,
+    "dread_stare"
+   ],
+   [
+    10,
+    "night_whisper"
+   ],
+   [
+    14,
+    "dusk_claw"
+   ],
+   [
+    18,
+    "hex_bolt"
+   ],
+   [
+    22,
+    "mist_call"
+   ],
+   [
+    25,
+    "air_slice"
+   ],
+   [
+    28,
+    "moonless_wave"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "night_rend"
+   ],
+   [
+    44,
+    "void_hymn"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Thornwood Maze (night); Mistveil Moor",
+  "description": "A cat of smoke that purrs in the dark."
+ },
+ "hexcat": {
+  "no": 57,
+  "name": "Hexcat",
+  "element": "Shade",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 60,
+   "atk": 50,
+   "def": 63,
+   "foc": 103,
+   "res": 77,
+   "spd": 75
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 107,
+  "growth": "fast",
+  "evolves_from": "wispurr",
+  "evolves_to": "nocturrine",
+  "evolve_level": 36,
+  "traits": [
+   "dream_eater_guard",
+   "adaptable"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "gloom_puff"
+   ],
+   [
+    4,
+    "focus_breath"
+   ],
+   [
+    7,
+    "dread_stare"
+   ],
+   [
+    10,
+    "night_whisper"
+   ],
+   [
+    14,
+    "dusk_claw"
+   ],
+   [
+    18,
+    "hex_bolt"
+   ],
+   [
+    22,
+    "mist_call"
+   ],
+   [
+    25,
+    "air_slice"
+   ],
+   [
+    28,
+    "moonless_wave"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "night_rend"
+   ],
+   [
+    44,
+    "void_hymn"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Its tail draws glowing signs in the air."
+ },
+ "nocturrine": {
+  "no": 58,
+  "name": "Nocturrine",
+  "element": "Shade",
+  "rarity": "rare",
+  "base": {
+   "hp": 76,
+   "atk": 58,
+   "def": 72,
+   "foc": 118,
+   "res": 96,
+   "spd": 93
+  },
+  "bond_rate": 0.21,
+  "xp_yield": 154,
+  "growth": "fast",
+  "evolves_from": "hexcat",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "dream_eater_guard",
+   "adaptable"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "gloom_puff"
+   ],
+   [
+    4,
+    "focus_breath"
+   ],
+   [
+    7,
+    "dread_stare"
+   ],
+   [
+    10,
+    "night_whisper"
+   ],
+   [
+    14,
+    "dusk_claw"
+   ],
+   [
+    18,
+    "hex_bolt"
+   ],
+   [
+    22,
+    "mist_call"
+   ],
+   [
+    25,
+    "air_slice"
+   ],
+   [
+    28,
+    "moonless_wave"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "night_rend"
+   ],
+   [
+    44,
+    "void_hymn"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "A moon-maned cat said to walk through dreams."
+ },
+ "veilmoth": {
+  "no": 59,
+  "name": "Veilmoth",
+  "element": "Shade",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 60,
+   "atk": 43,
+   "def": 53,
+   "foc": 88,
+   "res": 73,
+   "spd": 66
+  },
+  "bond_rate": 0.4,
+  "xp_yield": 77,
+  "growth": "medium",
+  "evolves_from": null,
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "night_owl",
+   "runner"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "gloom_puff"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "dread_stare"
+   ],
+   [
+    10,
+    "night_whisper"
+   ],
+   [
+    14,
+    "dusk_claw"
+   ],
+   [
+    18,
+    "hex_bolt"
+   ],
+   [
+    22,
+    "mist_call"
+   ],
+   [
+    25,
+    "air_slice"
+   ],
+   [
+    28,
+    "moonless_wave"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "night_rend"
+   ],
+   [
+    44,
+    "void_hymn"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Mistveil Moor",
+  "description": "Its wing dust brings deep"
+ },
+ "nyxhal": {
+  "no": 60,
+  "name": "Nyxhal",
+  "element": "Shade",
+  "rarity": "legendary",
+  "base": {
+   "hp": 93,
+   "atk": 72,
+   "def": 85,
+   "foc": 145,
+   "res": 106,
+   "spd": 99
+  },
+  "bond_rate": 0.03,
+  "xp_yield": 180,
+  "growth": "slow",
+  "evolves_from": null,
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "night_owl",
+   "forager"
+  ],
+  "learnset": [
+   [
+    1,
+    "hex_bolt"
+   ],
+   [
+    1,
+    "sneak_shroud"
+   ],
+   [
+    22,
+    "dread_stare"
+   ],
+   [
+    25,
+    "air_slice"
+   ],
+   [
+    28,
+    "moonless_wave"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "night_rend"
+   ],
+   [
+    44,
+    "void_hymn"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Stillheart Citadel (post-game)",
+  "description": "The guardian of rest. Its silence is a lullaby for the whole land."
+ },
+ "snowlet": {
+  "no": 61,
+  "name": "Snowlet",
+  "element": "Frost",
+  "rarity": "common",
+  "base": {
+   "hp": 51,
+   "atk": 56,
+   "def": 52,
+   "foc": 51,
+   "res": 55,
+   "spd": 52
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 63,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "rimehorn",
+  "evolve_level": 18,
+  "traits": [
+   "snow_cloak",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "frost_bite"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "chill_mist"
+   ],
+   [
+    10,
+    "rime_shard"
+   ],
+   [
+    14,
+    "chill_ray"
+   ],
+   [
+    18,
+    "hail_hammer"
+   ],
+   [
+    22,
+    "frost_coat"
+   ],
+   [
+    25,
+    "fin_slap"
+   ],
+   [
+    28,
+    "glacier_fall"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "whiteout_gale"
+   ],
+   [
+    44,
+    "permafrost_crush"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Pale Ridge",
+  "description": "A snowball kit with a twig-like tail."
+ },
+ "rimehorn": {
+  "no": 62,
+  "name": "Rimehorn",
+  "element": "Frost",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 71,
+   "atk": 70,
+   "def": 70,
+   "foc": 70,
+   "res": 68,
+   "spd": 69
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 104,
+  "growth": "fast",
+  "evolves_from": "snowlet",
+  "evolves_to": "glaciarch",
+  "evolve_level": 38,
+  "traits": [
+   "snow_cloak",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "frost_bite"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "chill_mist"
+   ],
+   [
+    10,
+    "rime_shard"
+   ],
+   [
+    14,
+    "chill_ray"
+   ],
+   [
+    18,
+    "hail_hammer"
+   ],
+   [
+    22,
+    "frost_coat"
+   ],
+   [
+    25,
+    "fin_slap"
+   ],
+   [
+    28,
+    "glacier_fall"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "whiteout_gale"
+   ],
+   [
+    44,
+    "permafrost_crush"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Grows a horn of clear ice that rings like a bell."
+ },
+ "glaciarch": {
+  "no": 63,
+  "name": "Glaciarch",
+  "element": "Frost",
+  "rarity": "rare",
+  "base": {
+   "hp": 87,
+   "atk": 85,
+   "def": 87,
+   "foc": 85,
+   "res": 89,
+   "spd": 90
+  },
+  "bond_rate": 0.21,
+  "xp_yield": 157,
+  "growth": "fast",
+  "evolves_from": "rimehorn",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "snow_cloak",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "frost_bite"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "chill_mist"
+   ],
+   [
+    10,
+    "rime_shard"
+   ],
+   [
+    14,
+    "chill_ray"
+   ],
+   [
+    18,
+    "hail_hammer"
+   ],
+   [
+    22,
+    "frost_coat"
+   ],
+   [
+    25,
+    "fin_slap"
+   ],
+   [
+    28,
+    "glacier_fall"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "whiteout_gale"
+   ],
+   [
+    44,
+    "permafrost_crush"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "A great ice elk; glaciers move to let it pass."
+ },
+ "frostpaw": {
+  "no": 64,
+  "name": "Frostpaw",
+  "element": "Frost",
+  "rarity": "common",
+  "base": {
+   "hp": 78,
+   "atk": 55,
+   "def": 54,
+   "foc": 44,
+   "res": 51,
+   "spd": 31
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 63,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "hailbear",
+  "evolve_level": 28,
+  "traits": [
+   "cold_blood",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "frost_bite"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "frost_coat"
+   ],
+   [
+    10,
+    "rime_shard"
+   ],
+   [
+    14,
+    "chill_ray"
+   ],
+   [
+    18,
+    "hail_hammer"
+   ],
+   [
+    22,
+    "numbing_cold"
+   ],
+   [
+    25,
+    "fin_slap"
+   ],
+   [
+    28,
+    "glacier_fall"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "whiteout_gale"
+   ],
+   [
+    44,
+    "permafrost_crush"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Pale Ridge",
+  "description": "A bear cub that loves to slide on frozen lakes."
+ },
+ "hailbear": {
+  "no": 65,
+  "name": "Hailbear",
+  "element": "Frost",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 123,
+   "atk": 97,
+   "def": 89,
+   "foc": 71,
+   "res": 87,
+   "spd": 54
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 130,
+  "growth": "fast",
+  "evolves_from": "frostpaw",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "cold_blood",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "frost_bite"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "frost_coat"
+   ],
+   [
+    10,
+    "rime_shard"
+   ],
+   [
+    14,
+    "chill_ray"
+   ],
+   [
+    18,
+    "hail_hammer"
+   ],
+   [
+    22,
+    "numbing_cold"
+   ],
+   [
+    25,
+    "fin_slap"
+   ],
+   [
+    28,
+    "glacier_fall"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "whiteout_gale"
+   ],
+   [
+    44,
+    "permafrost_crush"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Hail falls when it roars."
+ },
+ "chillfin": {
+  "no": 66,
+  "name": "Chillfin",
+  "element": "Frost",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 47,
+   "atk": 69,
+   "def": 48,
+   "foc": 41,
+   "res": 47,
+   "spd": 61
+  },
+  "bond_rate": 0.4,
+  "xp_yield": 63,
+  "growth": "medium",
+  "evolves_from": null,
+  "evolves_to": "floebeak",
+  "evolve_level": 22,
+  "traits": [
+   "cold_blood",
+   "stalwart"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "frost_bite"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "snow_call"
+   ],
+   [
+    10,
+    "rime_shard"
+   ],
+   [
+    14,
+    "chill_ray"
+   ],
+   [
+    18,
+    "hail_hammer"
+   ],
+   [
+    22,
+    "chill_mist"
+   ],
+   [
+    25,
+    "fin_slap"
+   ],
+   [
+    28,
+    "glacier_fall"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "whiteout_gale"
+   ],
+   [
+    44,
+    "permafrost_crush"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Brinecoast Road (rare); Pale Ridge",
+  "description": "A penguin-like swimmer of icy waters."
+ },
+ "floebeak": {
+  "no": 67,
+  "name": "Floebeak",
+  "element": "Frost",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 81,
+   "atk": 111,
+   "def": 79,
+   "foc": 65,
+   "res": 70,
+   "spd": 102
+  },
+  "bond_rate": 0.24,
+  "xp_yield": 127,
+  "growth": "medium",
+  "evolves_from": "chillfin",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "cold_blood",
+   "stalwart"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "frost_bite"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "snow_call"
+   ],
+   [
+    10,
+    "rime_shard"
+   ],
+   [
+    14,
+    "chill_ray"
+   ],
+   [
+    18,
+    "hail_hammer"
+   ],
+   [
+    22,
+    "chill_mist"
+   ],
+   [
+    25,
+    "fin_slap"
+   ],
+   [
+    28,
+    "glacier_fall"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "whiteout_gale"
+   ],
+   [
+    44,
+    "permafrost_crush"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Breaks ice floes with its beak to open paths for boats."
+ },
+ "flurrina": {
+  "no": 68,
+  "name": "Flurrina",
+  "element": "Frost",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 64,
+   "atk": 49,
+   "def": 58,
+   "foc": 92,
+   "res": 70,
+   "spd": 71
+  },
+  "bond_rate": 0.4,
+  "xp_yield": 81,
+  "growth": "medium",
+  "evolves_from": null,
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "snow_cloak",
+   "brave"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "snow_puff"
+   ],
+   [
+    4,
+    "stare_down"
+   ],
+   [
+    7,
+    "chill_mist"
+   ],
+   [
+    10,
+    "chill_ray"
+   ],
+   [
+    14,
+    "rime_shard"
+   ],
+   [
+    18,
+    "aurora_ray"
+   ],
+   [
+    22,
+    "frost_coat"
+   ],
+   [
+    25,
+    "ripple_bolt"
+   ],
+   [
+    28,
+    "whiteout_gale"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "glacier_fall"
+   ],
+   [
+    44,
+    "polar_nova"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Pale Ridge (snow)",
+  "description": "A dancing snowflake fairy."
+ },
+ "crystoad": {
+  "no": 69,
+  "name": "Crystoad",
+  "element": "Frost",
+  "rarity": "common",
+  "base": {
+   "hp": 54,
+   "atk": 37,
+   "def": 56,
+   "foc": 56,
+   "res": 77,
+   "spd": 45
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 65,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "cold_blood",
+   "lucky"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "snow_puff"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "numbing_cold"
+   ],
+   [
+    10,
+    "chill_ray"
+   ],
+   [
+    14,
+    "rime_shard"
+   ],
+   [
+    18,
+    "aurora_ray"
+   ],
+   [
+    22,
+    "snow_call"
+   ],
+   [
+    25,
+    "ripple_bolt"
+   ],
+   [
+    28,
+    "whiteout_gale"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "glacier_fall"
+   ],
+   [
+    44,
+    "polar_nova"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Glacier Hollows",
+  "description": "A toad with frost crystals on its back."
+ },
+ "rimewisp": {
+  "no": 70,
+  "name": "Rimewisp",
+  "element": "Frost",
+  "rarity": "rare",
+  "base": {
+   "hp": 69,
+   "atk": 53,
+   "def": 66,
+   "foc": 105,
+   "res": 85,
+   "spd": 82
+  },
+  "bond_rate": 0.2,
+  "xp_yield": 92,
+  "growth": "slow",
+  "evolves_from": null,
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "cold_blood",
+   "brave"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "snow_puff"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "snow_call"
+   ],
+   [
+    10,
+    "chill_ray"
+   ],
+   [
+    14,
+    "rime_shard"
+   ],
+   [
+    18,
+    "aurora_ray"
+   ],
+   [
+    22,
+    "chill_mist"
+   ],
+   [
+    25,
+    "ripple_bolt"
+   ],
+   [
+    28,
+    "whiteout_gale"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "glacier_fall"
+   ],
+   [
+    44,
+    "polar_nova"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Pale Ridge (night)",
+  "description": "A ghostly light seen on the coldest nights."
+ },
+ "zaplet": {
+  "no": 71,
+  "name": "Zaplet",
+  "element": "Volt",
+  "rarity": "common",
+  "base": {
+   "hp": 44,
+   "atk": 58,
+   "def": 40,
+   "foc": 49,
+   "res": 45,
+   "spd": 84
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 64,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "voltail",
+  "evolve_level": 18,
+  "traits": [
+   "grounded",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "zap_tap"
+   ],
+   [
+    4,
+    "focus_breath"
+   ],
+   [
+    7,
+    "short_circuit"
+   ],
+   [
+    10,
+    "volt_snap"
+   ],
+   [
+    14,
+    "charge_ray"
+   ],
+   [
+    18,
+    "arc_tackle"
+   ],
+   [
+    22,
+    "storm_call"
+   ],
+   [
+    25,
+    "gear_grind"
+   ],
+   [
+    28,
+    "storm_lance"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "dynamo_burst"
+   ],
+   [
+    44,
+    "thunder_ram"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Copperline Causeway",
+  "description": "A static-charged squirrel that zips along wires."
+ },
+ "voltail": {
+  "no": 72,
+  "name": "Voltail",
+  "element": "Volt",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 59,
+   "atk": 76,
+   "def": 53,
+   "foc": 67,
+   "res": 54,
+   "spd": 107
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 104,
+  "growth": "fast",
+  "evolves_from": "zaplet",
+  "evolves_to": "thundrake",
+  "evolve_level": 36,
+  "traits": [
+   "grounded",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "zap_tap"
+   ],
+   [
+    4,
+    "focus_breath"
+   ],
+   [
+    7,
+    "short_circuit"
+   ],
+   [
+    10,
+    "volt_snap"
+   ],
+   [
+    14,
+    "charge_ray"
+   ],
+   [
+    18,
+    "arc_tackle"
+   ],
+   [
+    22,
+    "storm_call"
+   ],
+   [
+    25,
+    "gear_grind"
+   ],
+   [
+    28,
+    "storm_lance"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "dynamo_burst"
+   ],
+   [
+    44,
+    "thunder_ram"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Its tail stores enough charge to light a house."
+ },
+ "thundrake": {
+  "no": 73,
+  "name": "Thundrake",
+  "element": "Volt",
+  "rarity": "rare",
+  "base": {
+   "hp": 72,
+   "atk": 97,
+   "def": 68,
+   "foc": 80,
+   "res": 72,
+   "spd": 135
+  },
+  "bond_rate": 0.21,
+  "xp_yield": 157,
+  "growth": "fast",
+  "evolves_from": "voltail",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "grounded",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "zap_tap"
+   ],
+   [
+    4,
+    "focus_breath"
+   ],
+   [
+    7,
+    "short_circuit"
+   ],
+   [
+    10,
+    "volt_snap"
+   ],
+   [
+    14,
+    "charge_ray"
+   ],
+   [
+    18,
+    "arc_tackle"
+   ],
+   [
+    22,
+    "storm_call"
+   ],
+   [
+    25,
+    "gear_grind"
+   ],
+   [
+    28,
+    "storm_lance"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "dynamo_burst"
+   ],
+   [
+    44,
+    "thunder_ram"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "A sky-drake whose roar is thunder."
+ },
+ "buzzbit": {
+  "no": 74,
+  "name": "Buzzbit",
+  "element": "Volt",
+  "rarity": "common",
+  "base": {
+   "hp": 46,
+   "atk": 57,
+   "def": 39,
+   "foc": 51,
+   "res": 40,
+   "spd": 85
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 64,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "ampbee",
+  "evolve_level": 18,
+  "traits": [
+   "static_coat",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "zap_tap"
+   ],
+   [
+    4,
+    "focus_breath"
+   ],
+   [
+    7,
+    "static_field"
+   ],
+   [
+    10,
+    "volt_snap"
+   ],
+   [
+    14,
+    "charge_ray"
+   ],
+   [
+    18,
+    "arc_tackle"
+   ],
+   [
+    22,
+    "charge_up"
+   ],
+   [
+    25,
+    "gear_grind"
+   ],
+   [
+    28,
+    "storm_lance"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "dynamo_burst"
+   ],
+   [
+    44,
+    "thunder_ram"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Brinecoast Road; Copperline Causeway",
+  "description": "A buzzing beetle that sparks when it lands."
+ },
+ "ampbee": {
+  "no": 75,
+  "name": "Ampbee",
+  "element": "Volt",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 67,
+   "atk": 90,
+   "def": 63,
+   "foc": 83,
+   "res": 68,
+   "spd": 134
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 126,
+  "growth": "fast",
+  "evolves_from": "buzzbit",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "static_coat",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "zap_tap"
+   ],
+   [
+    4,
+    "focus_breath"
+   ],
+   [
+    7,
+    "static_field"
+   ],
+   [
+    10,
+    "volt_snap"
+   ],
+   [
+    14,
+    "charge_ray"
+   ],
+   [
+    18,
+    "arc_tackle"
+   ],
+   [
+    22,
+    "charge_up"
+   ],
+   [
+    25,
+    "gear_grind"
+   ],
+   [
+    28,
+    "storm_lance"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "dynamo_burst"
+   ],
+   [
+    44,
+    "thunder_ram"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Lives in hives of copper wire."
+ },
+ "staticat": {
+  "no": 76,
+  "name": "Staticat",
+  "element": "Volt",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 60,
+   "atk": 47,
+   "def": 57,
+   "foc": 87,
+   "res": 68,
+   "spd": 65
+  },
+  "bond_rate": 0.4,
+  "xp_yield": 77,
+  "growth": "medium",
+  "evolves_from": null,
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "conductor",
+   "forager"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "static_pop"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "short_circuit"
+   ],
+   [
+    10,
+    "charge_ray"
+   ],
+   [
+    14,
+    "volt_snap"
+   ],
+   [
+    18,
+    "coil_pulse"
+   ],
+   [
+    22,
+    "storm_call"
+   ],
+   [
+    25,
+    "chime_ray"
+   ],
+   [
+    28,
+    "dynamo_burst"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "storm_lance"
+   ],
+   [
+    44,
+    "skybolt_fury"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Ashfall Pass; Voltara City",
+  "description": "Its fur stands on end and crackles when stroked."
+ },
+ "coilworm": {
+  "no": 77,
+  "name": "Coilworm",
+  "element": "Volt",
+  "rarity": "common",
+  "base": {
+   "hp": 72,
+   "atk": 57,
+   "def": 52,
+   "foc": 43,
+   "res": 54,
+   "spd": 30
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 62,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "dynamoil",
+  "evolve_level": 26,
+  "traits": [
+   "grounded",
+   "gentle"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "zap_tap"
+   ],
+   [
+    4,
+    "stare_down"
+   ],
+   [
+    7,
+    "static_field"
+   ],
+   [
+    10,
+    "volt_snap"
+   ],
+   [
+    14,
+    "charge_ray"
+   ],
+   [
+    18,
+    "arc_tackle"
+   ],
+   [
+    22,
+    "charge_up"
+   ],
+   [
+    25,
+    "gear_grind"
+   ],
+   [
+    28,
+    "storm_lance"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "dynamo_burst"
+   ],
+   [
+    44,
+    "thunder_ram"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Copperline Causeway",
+  "description": "A coiled worm that hums like a transformer."
+ },
+ "dynamoil": {
+  "no": 78,
+  "name": "Dynamoil",
+  "element": "Volt",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 126,
+   "atk": 93,
+   "def": 85,
+   "foc": 65,
+   "res": 86,
+   "spd": 51
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 126,
+  "growth": "fast",
+  "evolves_from": "coilworm",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "grounded",
+   "gentle"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "zap_tap"
+   ],
+   [
+    4,
+    "stare_down"
+   ],
+   [
+    7,
+    "static_field"
+   ],
+   [
+    10,
+    "volt_snap"
+   ],
+   [
+    14,
+    "charge_ray"
+   ],
+   [
+    18,
+    "arc_tackle"
+   ],
+   [
+    22,
+    "charge_up"
+   ],
+   [
+    25,
+    "gear_grind"
+   ],
+   [
+    28,
+    "storm_lance"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "dynamo_burst"
+   ],
+   [
+    44,
+    "thunder_ram"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Spins its body to generate power for whole streets."
+ },
+ "lumibug": {
+  "no": 79,
+  "name": "Lumibug",
+  "element": "Volt",
+  "rarity": "common",
+  "base": {
+   "hp": 48,
+   "atk": 35,
+   "def": 45,
+   "foc": 72,
+   "res": 56,
+   "spd": 55
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 62,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "flarefly",
+  "evolve_level": 15,
+  "traits": [
+   "conductor",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "static_pop"
+   ],
+   [
+    4,
+    "stare_down"
+   ],
+   [
+    7,
+    "short_circuit"
+   ],
+   [
+    10,
+    "charge_ray"
+   ],
+   [
+    14,
+    "volt_snap"
+   ],
+   [
+    18,
+    "coil_pulse"
+   ],
+   [
+    22,
+    "storm_call"
+   ],
+   [
+    25,
+    "chime_ray"
+   ],
+   [
+    28,
+    "dynamo_burst"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "storm_lance"
+   ],
+   [
+    44,
+    "skybolt_fury"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Willowmere Trail (night); Copperline Causeway",
+  "description": "A firefly whose light pulses in morse-like patterns."
+ },
+ "flarefly": {
+  "no": 80,
+  "name": "Flarefly",
+  "element": "Volt",
+  "rarity": "common",
+  "base": {
+   "hp": 77,
+   "atk": 59,
+   "def": 73,
+   "foc": 124,
+   "res": 96,
+   "spd": 90
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 130,
+  "growth": "fast",
+  "evolves_from": "lumibug",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "conductor",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "static_pop"
+   ],
+   [
+    4,
+    "stare_down"
+   ],
+   [
+    7,
+    "short_circuit"
+   ],
+   [
+    10,
+    "charge_ray"
+   ],
+   [
+    14,
+    "volt_snap"
+   ],
+   [
+    18,
+    "coil_pulse"
+   ],
+   [
+    22,
+    "storm_call"
+   ],
+   [
+    25,
+    "chime_ray"
+   ],
+   [
+    28,
+    "dynamo_burst"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "storm_lance"
+   ],
+   [
+    44,
+    "skybolt_fury"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Swarms make the night sky flash like a festival."
+ },
+ "boltpup": {
+  "no": 81,
+  "name": "Boltpup",
+  "element": "Metal",
+  "rarity": "common",
+  "base": {
+   "hp": 50,
+   "atk": 69,
+   "def": 43,
+   "foc": 39,
+   "res": 41,
+   "spd": 63
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 61,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "rivethound",
+  "evolve_level": 24,
+  "traits": [
+   "plated",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "iron_tap"
+   ],
+   [
+    4,
+    "stare_down"
+   ],
+   [
+    7,
+    "ring_out"
+   ],
+   [
+    10,
+    "gear_grind"
+   ],
+   [
+    14,
+    "chime_ray"
+   ],
+   [
+    18,
+    "bolt_bash"
+   ],
+   [
+    22,
+    "polish"
+   ],
+   [
+    25,
+    "volt_snap"
+   ],
+   [
+    28,
+    "anvil_drop"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "resonance_ring"
+   ],
+   [
+    44,
+    "piston_press"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Cogwheel Canyon",
+  "description": "A puppy with rivet-like spots that loves fetching bolts."
+ },
+ "rivethound": {
+  "no": 82,
+  "name": "Rivethound",
+  "element": "Metal",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 82,
+   "atk": 121,
+   "def": 76,
+   "foc": 63,
+   "res": 73,
+   "spd": 100
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 129,
+  "growth": "fast",
+  "evolves_from": "boltpup",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "plated",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "iron_tap"
+   ],
+   [
+    4,
+    "stare_down"
+   ],
+   [
+    7,
+    "ring_out"
+   ],
+   [
+    10,
+    "gear_grind"
+   ],
+   [
+    14,
+    "chime_ray"
+   ],
+   [
+    18,
+    "bolt_bash"
+   ],
+   [
+    22,
+    "polish"
+   ],
+   [
+    25,
+    "volt_snap"
+   ],
+   [
+    28,
+    "anvil_drop"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "resonance_ring"
+   ],
+   [
+    44,
+    "piston_press"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Armoured guard dog of the forges."
+ },
+ "tinkit": {
+  "no": 83,
+  "name": "Tinkit",
+  "element": "Metal",
+  "rarity": "common",
+  "base": {
+   "hp": 60,
+   "atk": 47,
+   "def": 71,
+   "foc": 35,
+   "res": 59,
+   "spd": 29
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 60,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "gearsprout",
+  "evolve_level": 20,
+  "traits": [
+   "plated",
+   "quick_feet"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "iron_tap"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "ring_out"
+   ],
+   [
+    10,
+    "gear_grind"
+   ],
+   [
+    14,
+    "chime_ray"
+   ],
+   [
+    18,
+    "bolt_bash"
+   ],
+   [
+    22,
+    "polish"
+   ],
+   [
+    25,
+    "volt_snap"
+   ],
+   [
+    28,
+    "anvil_drop"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "resonance_ring"
+   ],
+   [
+    44,
+    "piston_press"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Cogwheel Canyon",
+  "description": "A curious tin-shelled kit that takes things apart."
+ },
+ "gearsprout": {
+  "no": 84,
+  "name": "Gearsprout",
+  "element": "Metal",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 82,
+   "atk": 63,
+   "def": 98,
+   "foc": 50,
+   "res": 79,
+   "spd": 42
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 104,
+  "growth": "fast",
+  "evolves_from": "tinkit",
+  "evolves_to": "mechanis",
+  "evolve_level": 40,
+  "traits": [
+   "plated",
+   "quick_feet"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "iron_tap"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "ring_out"
+   ],
+   [
+    10,
+    "gear_grind"
+   ],
+   [
+    14,
+    "chime_ray"
+   ],
+   [
+    18,
+    "bolt_bash"
+   ],
+   [
+    22,
+    "polish"
+   ],
+   [
+    25,
+    "volt_snap"
+   ],
+   [
+    28,
+    "anvil_drop"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "resonance_ring"
+   ],
+   [
+    44,
+    "piston_press"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Gears grow from its back like leaves."
+ },
+ "mechanis": {
+  "no": 85,
+  "name": "Mechanis",
+  "element": "Metal",
+  "rarity": "rare",
+  "base": {
+   "hp": 100,
+   "atk": 84,
+   "def": 125,
+   "foc": 64,
+   "res": 101,
+   "spd": 51
+  },
+  "bond_rate": 0.21,
+  "xp_yield": 158,
+  "growth": "fast",
+  "evolves_from": "gearsprout",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "plated",
+   "quick_feet"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "iron_tap"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "ring_out"
+   ],
+   [
+    10,
+    "gear_grind"
+   ],
+   [
+    14,
+    "chime_ray"
+   ],
+   [
+    18,
+    "bolt_bash"
+   ],
+   [
+    22,
+    "polish"
+   ],
+   [
+    25,
+    "volt_snap"
+   ],
+   [
+    28,
+    "anvil_drop"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "resonance_ring"
+   ],
+   [
+    44,
+    "piston_press"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "A clockwork giant that repairs what it touches."
+ },
+ "ironshell": {
+  "no": 86,
+  "name": "Ironshell",
+  "element": "Metal",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 78,
+   "atk": 61,
+   "def": 93,
+   "foc": 47,
+   "res": 70,
+   "spd": 39
+  },
+  "bond_rate": 0.4,
+  "xp_yield": 78,
+  "growth": "medium",
+  "evolves_from": null,
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "magnetic",
+   "gentle"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "iron_tap"
+   ],
+   [
+    4,
+    "stare_down"
+   ],
+   [
+    7,
+    "rust_cloud"
+   ],
+   [
+    10,
+    "gear_grind"
+   ],
+   [
+    14,
+    "chime_ray"
+   ],
+   [
+    18,
+    "bolt_bash"
+   ],
+   [
+    22,
+    "ring_out"
+   ],
+   [
+    25,
+    "volt_snap"
+   ],
+   [
+    28,
+    "anvil_drop"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "resonance_ring"
+   ],
+   [
+    44,
+    "piston_press"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Cogwheel Canyon",
+  "description": "A beetle with a shell harder than steel."
+ },
+ "bellwick": {
+  "no": 87,
+  "name": "Bellwick",
+  "element": "Metal",
+  "rarity": "common",
+  "base": {
+   "hp": 51,
+   "atk": 35,
+   "def": 51,
+   "foc": 55,
+   "res": 70,
+   "spd": 44
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 61,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "carillon",
+  "evolve_level": 28,
+  "traits": [
+   "plated",
+   "stalwart"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "rivet_shot"
+   ],
+   [
+    4,
+    "stare_down"
+   ],
+   [
+    7,
+    "polish"
+   ],
+   [
+    10,
+    "chime_ray"
+   ],
+   [
+    14,
+    "gear_grind"
+   ],
+   [
+    18,
+    "magnet_pulse"
+   ],
+   [
+    22,
+    "tune_up"
+   ],
+   [
+    25,
+    "charge_ray"
+   ],
+   [
+    28,
+    "resonance_ring"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "anvil_drop"
+   ],
+   [
+    44,
+    "forge_hammer"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Cogwheel Canyon",
+  "description": "A bell-shaped kin whose chime calms frightened kin."
+ },
+ "carillon": {
+  "no": 88,
+  "name": "Carillon",
+  "element": "Metal",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 86,
+   "atk": 59,
+   "def": 87,
+   "foc": 88,
+   "res": 115,
+   "spd": 70
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 126,
+  "growth": "fast",
+  "evolves_from": "bellwick",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "plated",
+   "stalwart"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "rivet_shot"
+   ],
+   [
+    4,
+    "stare_down"
+   ],
+   [
+    7,
+    "polish"
+   ],
+   [
+    10,
+    "chime_ray"
+   ],
+   [
+    14,
+    "gear_grind"
+   ],
+   [
+    18,
+    "magnet_pulse"
+   ],
+   [
+    22,
+    "tune_up"
+   ],
+   [
+    25,
+    "charge_ray"
+   ],
+   [
+    28,
+    "resonance_ring"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "anvil_drop"
+   ],
+   [
+    44,
+    "forge_hammer"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Rings a chord that can shatter stone."
+ },
+ "scrapling": {
+  "no": 89,
+  "name": "Scrapling",
+  "element": "Metal",
+  "rarity": "common",
+  "base": {
+   "hp": 51,
+   "atk": 69,
+   "def": 47,
+   "foc": 39,
+   "res": 47,
+   "spd": 63
+  },
+  "bond_rate": 0.6,
+  "xp_yield": 63,
+  "growth": "fast",
+  "evolves_from": null,
+  "evolves_to": "scrapjaw",
+  "evolve_level": 22,
+  "traits": [
+   "magnetic",
+   "gentle"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "iron_tap"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "rust_cloud"
+   ],
+   [
+    10,
+    "gear_grind"
+   ],
+   [
+    14,
+    "chime_ray"
+   ],
+   [
+    18,
+    "bolt_bash"
+   ],
+   [
+    22,
+    "ring_out"
+   ],
+   [
+    25,
+    "volt_snap"
+   ],
+   [
+    28,
+    "anvil_drop"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "resonance_ring"
+   ],
+   [
+    44,
+    "piston_press"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Copperline Causeway; Cogwheel Canyon",
+  "description": "A scavenger that builds nests from scrap."
+ },
+ "scrapjaw": {
+  "no": 90,
+  "name": "Scrapjaw",
+  "element": "Metal",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 82,
+   "atk": 118,
+   "def": 76,
+   "foc": 62,
+   "res": 69,
+   "spd": 105
+  },
+  "bond_rate": 0.36,
+  "xp_yield": 128,
+  "growth": "fast",
+  "evolves_from": "scrapling",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "magnetic",
+   "gentle"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "iron_tap"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "rust_cloud"
+   ],
+   [
+    10,
+    "gear_grind"
+   ],
+   [
+    14,
+    "chime_ray"
+   ],
+   [
+    18,
+    "bolt_bash"
+   ],
+   [
+    22,
+    "ring_out"
+   ],
+   [
+    25,
+    "volt_snap"
+   ],
+   [
+    28,
+    "anvil_drop"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "resonance_ring"
+   ],
+   [
+    44,
+    "piston_press"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Bites through iron bars with a grin."
+ },
+ "halolet": {
+  "no": 91,
+  "name": "Halolet",
+  "element": "Spirit",
+  "rarity": "rare",
+  "base": {
+   "hp": 55,
+   "atk": 35,
+   "def": 53,
+   "foc": 55,
+   "res": 74,
+   "spd": 41
+  },
+  "bond_rate": 0.2,
+  "xp_yield": 63,
+  "growth": "slow",
+  "evolves_from": null,
+  "evolves_to": "auralyn",
+  "evolve_level": 20,
+  "traits": [
+   "radiance",
+   "forager"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "mote_spark"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "lull_light"
+   ],
+   [
+    10,
+    "halo_beam"
+   ],
+   [
+    14,
+    "halo_strike"
+   ],
+   [
+    18,
+    "lumen_ray"
+   ],
+   [
+    22,
+    "ward_light"
+   ],
+   [
+    25,
+    "air_slice"
+   ],
+   [
+    28,
+    "memory_echo"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "radiant_surge"
+   ],
+   [
+    44,
+    "heartlight"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Skyrail Steps (dawn)",
+  "description": "A tiny winged light with a ring above its head."
+ },
+ "auralyn": {
+  "no": 92,
+  "name": "Auralyn",
+  "element": "Spirit",
+  "rarity": "rare",
+  "base": {
+   "hp": 77,
+   "atk": 48,
+   "def": 72,
+   "foc": 72,
+   "res": 101,
+   "spd": 54
+  },
+  "bond_rate": 0.12,
+  "xp_yield": 106,
+  "growth": "slow",
+  "evolves_from": "halolet",
+  "evolves_to": "seraphion",
+  "evolve_level": 42,
+  "traits": [
+   "radiance",
+   "forager"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "mote_spark"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "lull_light"
+   ],
+   [
+    10,
+    "halo_beam"
+   ],
+   [
+    14,
+    "halo_strike"
+   ],
+   [
+    18,
+    "lumen_ray"
+   ],
+   [
+    22,
+    "ward_light"
+   ],
+   [
+    25,
+    "air_slice"
+   ],
+   [
+    28,
+    "memory_echo"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "radiant_surge"
+   ],
+   [
+    44,
+    "heartlight"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Its glow heals wounded kin nearby."
+ },
+ "seraphion": {
+  "no": 93,
+  "name": "Seraphion",
+  "element": "Spirit",
+  "rarity": "rare",
+  "base": {
+   "hp": 89,
+   "atk": 60,
+   "def": 86,
+   "foc": 93,
+   "res": 121,
+   "spd": 69
+  },
+  "bond_rate": 0.07,
+  "xp_yield": 155,
+  "growth": "slow",
+  "evolves_from": "auralyn",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "radiance",
+   "forager"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "mote_spark"
+   ],
+   [
+    4,
+    "rally"
+   ],
+   [
+    7,
+    "lull_light"
+   ],
+   [
+    10,
+    "halo_beam"
+   ],
+   [
+    14,
+    "halo_strike"
+   ],
+   [
+    18,
+    "lumen_ray"
+   ],
+   [
+    22,
+    "ward_light"
+   ],
+   [
+    25,
+    "air_slice"
+   ],
+   [
+    28,
+    "memory_echo"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "radiant_surge"
+   ],
+   [
+    44,
+    "heartlight"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "A radiant guardian with six wings of light."
+ },
+ "wishwisp": {
+  "no": 94,
+  "name": "Wishwisp",
+  "element": "Spirit",
+  "rarity": "rare",
+  "base": {
+   "hp": 71,
+   "atk": 53,
+   "def": 66,
+   "foc": 111,
+   "res": 80,
+   "spd": 79
+  },
+  "bond_rate": 0.2,
+  "xp_yield": 92,
+  "growth": "slow",
+  "evolves_from": null,
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "pure_heart",
+   "calm"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "mote_spark"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "lull_light"
+   ],
+   [
+    10,
+    "halo_beam"
+   ],
+   [
+    14,
+    "halo_strike"
+   ],
+   [
+    18,
+    "lumen_ray"
+   ],
+   [
+    22,
+    "ward_light"
+   ],
+   [
+    25,
+    "air_slice"
+   ],
+   [
+    28,
+    "memory_echo"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "radiant_surge"
+   ],
+   [
+    44,
+    "heartlight"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Gull Isle (dawn)",
+  "description": "Grants no wishes but listens to all of them."
+ },
+ "dreamoth": {
+  "no": 95,
+  "name": "Dreamoth",
+  "element": "Spirit",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 44,
+   "atk": 38,
+   "def": 42,
+   "foc": 74,
+   "res": 60,
+   "spd": 56
+  },
+  "bond_rate": 0.4,
+  "xp_yield": 63,
+  "growth": "medium",
+  "evolves_from": null,
+  "evolves_to": "somnimoth",
+  "evolve_level": 24,
+  "traits": [
+   "pure_heart",
+   "adaptable"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "mote_spark"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "ward_light"
+   ],
+   [
+    10,
+    "halo_beam"
+   ],
+   [
+    14,
+    "halo_strike"
+   ],
+   [
+    18,
+    "lumen_ray"
+   ],
+   [
+    22,
+    "soothe"
+   ],
+   [
+    25,
+    "air_slice"
+   ],
+   [
+    28,
+    "memory_echo"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "radiant_surge"
+   ],
+   [
+    44,
+    "heartlight"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Mistveil Moor",
+  "description": "Feeds on happy dreams and leaves sweeter ones behind."
+ },
+ "somnimoth": {
+  "no": 96,
+  "name": "Somnimoth",
+  "element": "Spirit",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 78,
+   "atk": 61,
+   "def": 74,
+   "foc": 115,
+   "res": 94,
+   "spd": 86
+  },
+  "bond_rate": 0.24,
+  "xp_yield": 127,
+  "growth": "medium",
+  "evolves_from": "dreamoth",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "pure_heart",
+   "adaptable"
+  ],
+  "learnset": [
+   [
+    1,
+    "echo_cry"
+   ],
+   [
+    1,
+    "mote_spark"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "ward_light"
+   ],
+   [
+    10,
+    "halo_beam"
+   ],
+   [
+    14,
+    "halo_strike"
+   ],
+   [
+    18,
+    "lumen_ray"
+   ],
+   [
+    22,
+    "soothe"
+   ],
+   [
+    25,
+    "air_slice"
+   ],
+   [
+    28,
+    "memory_echo"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "radiant_surge"
+   ],
+   [
+    44,
+    "heartlight"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Its wings show scenes from the dreamer's memories."
+ },
+ "runecub": {
+  "no": 97,
+  "name": "Runecub",
+  "element": "Spirit",
+  "rarity": "uncommon",
+  "base": {
+   "hp": 72,
+   "atk": 61,
+   "def": 57,
+   "foc": 42,
+   "res": 55,
+   "spd": 33
+  },
+  "bond_rate": 0.4,
+  "xp_yield": 64,
+  "growth": "medium",
+  "evolves_from": null,
+  "evolves_to": "glyphion",
+  "evolve_level": 30,
+  "traits": [
+   "kindred",
+   "stalwart"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "glow_touch"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "soothe"
+   ],
+   [
+    10,
+    "halo_strike"
+   ],
+   [
+    14,
+    "halo_beam"
+   ],
+   [
+    18,
+    "vow_strike"
+   ],
+   [
+    22,
+    "blessing"
+   ],
+   [
+    25,
+    "wing_clip"
+   ],
+   [
+    28,
+    "radiant_surge"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "memory_echo"
+   ],
+   [
+    44,
+    "dawn_lance"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Accord vaults",
+  "description": "A bear cub covered in glowing runes from the old Accord."
+ },
+ "glyphion": {
+  "no": 98,
+  "name": "Glyphion",
+  "element": "Spirit",
+  "rarity": "rare",
+  "base": {
+   "hp": 125,
+   "atk": 97,
+   "def": 91,
+   "foc": 74,
+   "res": 85,
+   "spd": 53
+  },
+  "bond_rate": 0.24,
+  "xp_yield": 131,
+  "growth": "medium",
+  "evolves_from": "runecub",
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "kindred",
+   "stalwart"
+  ],
+  "learnset": [
+   [
+    1,
+    "bump"
+   ],
+   [
+    1,
+    "glow_touch"
+   ],
+   [
+    4,
+    "guard_up"
+   ],
+   [
+    7,
+    "soothe"
+   ],
+   [
+    10,
+    "halo_strike"
+   ],
+   [
+    14,
+    "halo_beam"
+   ],
+   [
+    18,
+    "vow_strike"
+   ],
+   [
+    22,
+    "blessing"
+   ],
+   [
+    25,
+    "wing_clip"
+   ],
+   [
+    28,
+    "radiant_surge"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "memory_echo"
+   ],
+   [
+    44,
+    "dawn_lance"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "evolution",
+  "description": "Remembers every promise ever made near it."
+ },
+ "lumora": {
+  "no": 99,
+  "name": "Lumora",
+  "element": "Spirit",
+  "rarity": "legendary",
+  "base": {
+   "hp": 105,
+   "atk": 67,
+   "def": 105,
+   "foc": 102,
+   "res": 137,
+   "spd": 84
+  },
+  "bond_rate": 0.03,
+  "xp_yield": 180,
+  "growth": "slow",
+  "evolves_from": null,
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "pure_heart",
+   "runner"
+  ],
+  "learnset": [
+   [
+    1,
+    "lull_light"
+   ],
+   [
+    1,
+    "lumen_ray"
+   ],
+   [
+    22,
+    "ward_light"
+   ],
+   [
+    25,
+    "air_slice"
+   ],
+   [
+    28,
+    "memory_echo"
+   ],
+   [
+    33,
+    "wild_roar"
+   ],
+   [
+    38,
+    "radiant_surge"
+   ],
+   [
+    44,
+    "heartlight"
+   ],
+   [
+    52,
+    "second_wind"
+   ]
+  ],
+  "habitat": "Heartspring (post-game)",
+  "description": "The guardian of warmth. Its light is the voice of every bond."
+ },
+ "aeonhart": {
+  "no": 100,
+  "name": "Aeonhart",
+  "element": "Spirit",
+  "rarity": "mythical",
+  "base": {
+   "hp": 98,
+   "atk": 102,
+   "def": 105,
+   "foc": 96,
+   "res": 96,
+   "spd": 103
+  },
+  "bond_rate": 0.03,
+  "xp_yield": 180,
+  "growth": "slow",
+  "evolves_from": null,
+  "evolves_to": null,
+  "evolve_level": null,
+  "traits": [
+   "kindred",
+   "lucky"
+  ],
+  "learnset": [
+   [
+    1,
+    "vow_strike"
+   ],
+   [
+    1,
+    "ward_light"
+   ],
+   [
+    22,
+    "soothe"
+   ],
+   [
+    25,
+    "wing_clip"
+   ],
+   [
+    28,
+    "radiant_surge"
+   ],
+   [
+    33,
+    "body_bash"
+   ],
+   [
+    38,
+    "memory_echo"
+   ],
+   [
+    44,
+    "dawn_lance"
+   ],
+   [
+    52,
+    "last_stand"
+   ]
+  ],
+  "habitat": "Accord Vault of Origins (post-game)",
+  "description": "The first kin to bond with a person. Appears only to those who complete the Kin Atlas."
+ }
 }

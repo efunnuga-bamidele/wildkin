@@ -1,7 +1,231 @@
 {
-  "bond_charm":  {"name": "Bond Charm",  "price": 200, "kind": "charm", "value": 1.0, "desc": "Try to bond with a wild kin."},
-  "great_charm": {"name": "Great Charm", "price": 600, "kind": "charm", "value": 1.6, "desc": "A stronger charm. 1.6x bond chance."},
-  "salve":       {"name": "Salve",       "price": 150, "kind": "heal",  "value": 30,  "desc": "Restores 30 HP."},
-  "rich_salve":  {"name": "Rich Salve",  "price": 500, "kind": "heal",  "value": 90,  "desc": "Restores 90 HP."},
-  "cleanse":     {"name": "Cleanse",     "price": 100, "kind": "cure",  "value": 0,   "desc": "Cures any status."}
+ "bond_charm": {
+  "name": "Bond Charm",
+  "price": 200,
+  "pocket": "charm",
+  "data": {
+   "charm": 1.0
+  },
+  "desc": "Offer it to a wild kin to try to bond."
+ },
+ "great_charm": {
+  "name": "Great Charm",
+  "price": 600,
+  "pocket": "charm",
+  "data": {
+   "charm": 1.5
+  },
+  "desc": "A better charm. 1.5x bond chance."
+ },
+ "master_charm": {
+  "name": "Master Charm",
+  "price": 1500,
+  "pocket": "charm",
+  "data": {
+   "charm": 2.5
+  },
+  "desc": "A master's charm. 2.5x bond chance."
+ },
+ "dusk_charm": {
+  "name": "Dusk Charm",
+  "price": 800,
+  "pocket": "charm",
+  "data": {
+   "charm": 2.0,
+   "when": "night_or_cave"
+  },
+  "desc": "2x at night or in caves."
+ },
+ "tide_charm": {
+  "name": "Tide Charm",
+  "price": 800,
+  "pocket": "charm",
+  "data": {
+   "charm": 2.0,
+   "elements": [
+    "Tide",
+    "Frost"
+   ]
+  },
+  "desc": "2x on Tide or Frost kin."
+ },
+ "swift_charm": {
+  "name": "Swift Charm",
+  "price": 1000,
+  "pocket": "charm",
+  "data": {
+   "charm": 3.0,
+   "turn": 1
+  },
+  "desc": "3x on the first turn only."
+ },
+ "heart_charm": {
+  "name": "Heart Charm",
+  "price": 0,
+  "pocket": "charm",
+  "data": {
+   "charm": 999.0
+  },
+  "desc": "Always succeeds."
+ },
+ "salve": {
+  "name": "Salve",
+  "price": 150,
+  "pocket": "care",
+  "data": {
+   "heal": 30
+  },
+  "desc": "Restores 30 HP."
+ },
+ "rich_salve": {
+  "name": "Rich Salve",
+  "price": 500,
+  "pocket": "care",
+  "data": {
+   "heal": 90
+  },
+  "desc": "Restores 90 HP."
+ },
+ "full_salve": {
+  "name": "Full Salve",
+  "price": 1200,
+  "pocket": "care",
+  "data": {
+   "heal": 9999
+  },
+  "desc": "Fully restores HP."
+ },
+ "cleanse": {
+  "name": "Cleanse",
+  "price": 100,
+  "pocket": "care",
+  "data": {
+   "cure": "all"
+  },
+  "desc": "Cures any major status."
+ },
+ "rouse_bell": {
+  "name": "Rouse Bell",
+  "price": 300,
+  "pocket": "care",
+  "data": {
+   "cure": "drowse"
+  },
+  "desc": "Wakes a drowsy kin."
+ },
+ "revive_leaf": {
+  "name": "Revive Leaf",
+  "price": 1500,
+  "pocket": "care",
+  "data": {
+   "revive": 0.5
+  },
+  "desc": "Revives a worn-out kin at half HP."
+ },
+ "ether_drop": {
+  "name": "Ether Drop",
+  "price": 600,
+  "pocket": "care",
+  "data": {
+   "restore_uses": 10
+  },
+  "desc": "Restores 10 uses to one move."
+ },
+ "focus_tonic": {
+  "name": "Focus Tonic",
+  "price": 700,
+  "pocket": "battle",
+  "data": {
+   "stat": "foc",
+   "stages": 2
+  },
+  "desc": "FOC +2 for one battle."
+ },
+ "power_tonic": {
+  "name": "Power Tonic",
+  "price": 700,
+  "pocket": "battle",
+  "data": {
+   "stat": "atk",
+   "stages": 2
+  },
+  "desc": "ATK +2 for one battle."
+ },
+ "learning_charm": {
+  "name": "Learning Charm",
+  "price": 3000,
+  "pocket": "held",
+  "data": {
+   "xp_mult": 1.2
+  },
+  "desc": "Held: +20% XP."
+ },
+ "repel_incense": {
+  "name": "Repel Incense",
+  "price": 400,
+  "pocket": "field",
+  "data": {
+   "repel_steps": 200
+  },
+  "desc": "Weaker wild kin keep away for 200 steps."
+ },
+ "escape_rope": {
+  "name": "Escape Rope",
+  "price": 500,
+  "pocket": "field",
+  "data": {
+   "escape": true
+  },
+  "desc": "Leave a stage instantly."
+ },
+ "glowseed": {
+  "name": "Glowseed",
+  "price": 0,
+  "pocket": "key",
+  "data": {},
+  "desc": "A seed that glows warmly. Hushed kin like it."
+ },
+ "old_accord_shard": {
+  "name": "Old Accord Shard",
+  "price": 0,
+  "pocket": "evolve",
+  "data": {},
+  "desc": "An ancient fragment. Some kin react to it."
+ },
+ "starshard": {
+  "name": "Starshard",
+  "price": 0,
+  "pocket": "treasure",
+  "data": {
+   "sell": 2500
+  },
+  "desc": "A glittering shard. Sells well."
+ },
+ "pearl": {
+  "name": "Pearl",
+  "price": 0,
+  "pocket": "treasure",
+  "data": {
+   "sell": 700
+  },
+  "desc": "A shiny pearl. Sells well."
+ },
+ "old_coin": {
+  "name": "Old Coin",
+  "price": 0,
+  "pocket": "treasure",
+  "data": {
+   "sell": 1500
+  },
+  "desc": "An old coin with a kin emblem."
+ },
+ "old_rod": {
+  "name": "Old Rod",
+  "price": 0,
+  "pocket": "key",
+  "data": {
+   "rod": 1
+  },
+  "desc": "Fish for kin in water."
+ }
 }

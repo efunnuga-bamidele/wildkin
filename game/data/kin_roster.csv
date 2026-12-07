@@ -1,0 +1,101 @@
+no,name,element,evolves_from,evolve_at,rarity,habitat,description
+1,Cindrel,Ember,,,starter,Brookhollow (starter),A fox kit whose tail tip burns warmer when it is happy.
+2,Pyrovane,Ember,Cindrel,16,starter,evolution,Runs so fast its tail leaves a ribbon of sparks.
+3,Solarvane,Ember,Pyrovane,36,starter,evolution,Said to carry a piece of the morning sun in its mane.
+4,Emberpup,Ember,,,uncommon,Fernway Path; Ashfall Pass,A loyal pup that warms its Keeper's hands on cold nights.
+5,Kilnhound,Ember,Emberpup,22,uncommon,evolution,Guards forges; its breath can fire clay in seconds.
+6,Cinderwasp,Ember,,,common,Ashfall Pass,Nests in warm vents and hums like a kettle.
+7,Flickit,Ember,,,common,Willowmere Trail (night); Ashfall Pass,A candle-flame sprite that follows travellers home.
+8,Lanternix,Ember,Flickit,18,uncommon,evolution,Lights lost paths; it dims when it senses a lie.
+9,Pyrelume,Ember,Lanternix,38,rare,evolution,A drifting bonfire spirit that sings in crackles.
+10,Magmoth,Ember,,,rare,Cinder Mines,A heavy moth with lava-rock wings that glow when it flies.
+11,Drizzlet,Tide,,,starter,Brookhollow (starter),An otter pup with a raindrop crest that never dries.
+12,Torrentusk,Tide,Drizzlet,16,starter,evolution,Its tusks channel currents strong enough to turn mill wheels.
+13,Maelstrusk,Tide,Torrentusk,36,starter,evolution,Calms storms at sea by circling the eye of the wave.
+14,Glimmerfin,Tide,,,common,Fernway Path; Brinecoast Road,A little fish whose fins sparkle in sunlight.
+15,Coralance,Tide,Glimmerfin,24,uncommon,evolution,Grows a coral lance and defends its reef fiercely.
+16,Shellby,Tide,,,common,Brinecoast Road,A beach crab that collects shiny pebbles.
+17,Bastioncrab,Tide,Shellby,20,uncommon,evolution,Its shell is a walking sea wall.
+18,Puddlop,Tide,,,common,Brinecoast Road; Copperline Causeway,A frog that hops from puddle to puddle after rain.
+19,Mirefrog,Tide,Puddlop,14,common,evolution,Sings to call the rain; marsh folk welcome it.
+20,Rainvoke,Tide,Mirefrog,30,rare,evolution,Its croak can summon a passing shower.
+21,Sproutle,Grove,,,starter,Brookhollow (starter),A round seedling kin with two leaves that turn to the sun.
+22,Bramblehorn,Grove,Sproutle,16,starter,evolution,Grows a crown of thorny vines and charges through hedges.
+23,Elderbramble,Grove,Bramblehorn,36,starter,evolution,Old forests grow from the places it sleeps.
+24,Mossback,Grove,,,common,Willowmere Trail,A slow tortoise with a garden growing on its shell.
+25,Mossmantle,Grove,Mossback,28,uncommon,evolution,Carries a small meadow; kin nest in its flowers.
+26,Petalpip,Grove,,,common,Willowmere Trail; Thornwood Maze,A bud that spins its petals like a pinwheel.
+27,Bloomeye,Grove,Petalpip,18,uncommon,evolution,Its central flower watches the forest and warns of danger.
+28,Acornling,Grove,,,common,Fernway Path; Willowmere Trail,A tiny acorn kin that buries itself to nap.
+29,Oakhusk,Grove,Acornling,16,common,evolution,Hard-shelled and stubborn; it never backs down.
+30,Timbertitan,Grove,Oakhusk,34,rare,evolution,A towering tree-walker that shelters travellers in storms.
+31,Ventail,Gale,,,common,Fernway Path; Skyrail Steps,A swift little bird that rides gusts for fun.
+32,Zephyrion,Gale,Ventail,26,uncommon,evolution,Its wingbeats can turn a windmill from a mile away.
+33,Fluffeather,Gale,,,common,Skyrail Steps,A puffball chick that floats on breezes.
+34,Skyfang,Gale,Fluffeather,22,uncommon,evolution,A sharp-eyed hunter of the high cliffs.
+35,Breezel,Gale,,,common,Willowmere Trail; Skyrail Steps,A weasel that glides on a cape of skin.
+36,Gustrider,Gale,Breezel,20,uncommon,evolution,Surfs on the wind ahead of storms.
+37,Pipwind,Gale,,,common,Fernway Path; Brinecoast Road,A sparrow kin that whistles a different song every morning.
+38,Squallow,Gale,Pipwind,14,common,evolution,Flies in flocks that sound like rain.
+39,Tempestral,Gale,Squallow,34,rare,evolution,A storm-feathered raptor; thunderclouds follow it.
+40,Stormkite,Gale,,,rare,Skyrail Steps (wind),A kite-shaped ray that glides on storm fronts.
+41,Pebbun,Stone,,,common,Fernway Path; Cinder Mines,A rabbit of smooth stones with a crystal on its brow.
+42,Bouldrake,Stone,Pebbun,14,uncommon,evolution,A rock-hided drake that rolls down hills on purpose.
+43,Gravelgrub,Stone,,,common,Thornwood Maze; Cinder Mines,A grub that eats gravel and leaves polished stones behind.
+44,Quarrion,Stone,Gravelgrub,17,uncommon,evolution,Digs tunnels for other kin to live in.
+45,Monolux,Stone,Quarrion,38,rare,evolution,A living standing stone that glows with old runes.
+46,Dustmole,Stone,,,common,Ashfall Pass,A mole that surfs through sand and ash.
+47,Geodon,Stone,,,uncommon,Skyrail Steps; Cinder Mines,A rocky shell hiding a heart of crystal.
+48,Prismadon,Stone,Geodon,30,rare,evolution,Its crystal plates split sunlight into rainbows.
+49,Cragling,Stone,,,common,Ashfall Pass,A spiky pebble kin that clings to cliff faces.
+50,Cragmaw,Stone,Cragling,25,uncommon,evolution,Its jaws can crack granite.
+51,Murkling,Shade,,,common,Fernway Path (night); Mistveil Moor,A shy imp that hides in shadows and giggles.
+52,Umbraleth,Shade,Murkling,15,uncommon,evolution,Slips between shadows faster than the eye can follow.
+53,Duskfang,Shade,,,uncommon,Mistveil Moor,A night wolf with eyes like lanterns.
+54,Gloomrat,Shade,,,common,Fernway Path (night); Copperline Causeway,A scrappy rat that hoards lost buttons.
+55,Nightgnaw,Shade,Gloomrat,20,uncommon,evolution,Gnaws through locks to free trapped kin.
+56,Wispurr,Shade,,,common,Thornwood Maze (night); Mistveil Moor,A cat of smoke that purrs in the dark.
+57,Hexcat,Shade,Wispurr,16,uncommon,evolution,Its tail draws glowing signs in the air.
+58,Nocturrine,Shade,Hexcat,36,rare,evolution,A moon-maned cat said to walk through dreams.
+59,Veilmoth,Shade,,,uncommon,Mistveil Moor,Its wing dust brings deep, peaceful sleep.
+60,Nyxhal,Shade,,,legendary,Stillheart Citadel (post-game),The guardian of rest. Its silence is a lullaby for the whole land.
+61,Snowlet,Frost,,,common,Pale Ridge,A snowball kit with a twig-like tail.
+62,Rimehorn,Frost,Snowlet,18,uncommon,evolution,Grows a horn of clear ice that rings like a bell.
+63,Glaciarch,Frost,Rimehorn,38,rare,evolution,A great ice elk; glaciers move to let it pass.
+64,Frostpaw,Frost,,,common,Pale Ridge,A bear cub that loves to slide on frozen lakes.
+65,Hailbear,Frost,Frostpaw,28,uncommon,evolution,Hail falls when it roars.
+66,Chillfin,Frost,,,uncommon,Brinecoast Road (rare); Pale Ridge,A penguin-like swimmer of icy waters.
+67,Floebeak,Frost,Chillfin,22,uncommon,evolution,Breaks ice floes with its beak to open paths for boats.
+68,Flurrina,Frost,,,uncommon,Pale Ridge (snow),A dancing snowflake fairy.
+69,Crystoad,Frost,,,common,Glacier Hollows,A toad with frost crystals on its back.
+70,Rimewisp,Frost,,,rare,Pale Ridge (night),A ghostly light seen on the coldest nights.
+71,Zaplet,Volt,,,common,Copperline Causeway,A static-charged squirrel that zips along wires.
+72,Voltail,Volt,Zaplet,18,uncommon,evolution,Its tail stores enough charge to light a house.
+73,Thundrake,Volt,Voltail,36,rare,evolution,A sky-drake whose roar is thunder.
+74,Buzzbit,Volt,,,common,Brinecoast Road; Copperline Causeway,A buzzing beetle that sparks when it lands.
+75,Ampbee,Volt,Buzzbit,18,uncommon,evolution,Lives in hives of copper wire.
+76,Staticat,Volt,,,uncommon,Ashfall Pass; Voltara City,Its fur stands on end and crackles when stroked.
+77,Coilworm,Volt,,,common,Copperline Causeway,A coiled worm that hums like a transformer.
+78,Dynamoil,Volt,Coilworm,26,uncommon,evolution,Spins its body to generate power for whole streets.
+79,Lumibug,Volt,,,common,Willowmere Trail (night); Copperline Causeway,A firefly whose light pulses in morse-like patterns.
+80,Flarefly,Volt,Lumibug,15,common,evolution,Swarms make the night sky flash like a festival.
+81,Boltpup,Metal,,,common,Cogwheel Canyon,A puppy with rivet-like spots that loves fetching bolts.
+82,Rivethound,Metal,Boltpup,24,uncommon,evolution,Armoured guard dog of the forges.
+83,Tinkit,Metal,,,common,Cogwheel Canyon,A curious tin-shelled kit that takes things apart.
+84,Gearsprout,Metal,Tinkit,20,uncommon,evolution,Gears grow from its back like leaves.
+85,Mechanis,Metal,Gearsprout,40,rare,evolution,A clockwork giant that repairs what it touches.
+86,Ironshell,Metal,,,uncommon,Cogwheel Canyon,A beetle with a shell harder than steel.
+87,Bellwick,Metal,,,common,Cogwheel Canyon,A bell-shaped kin whose chime calms frightened kin.
+88,Carillon,Metal,Bellwick,28,uncommon,evolution,Rings a chord that can shatter stone.
+89,Scrapling,Metal,,,common,Copperline Causeway; Cogwheel Canyon,A scavenger that builds nests from scrap.
+90,Scrapjaw,Metal,Scrapling,22,uncommon,evolution,Bites through iron bars with a grin.
+91,Halolet,Spirit,,,rare,Skyrail Steps (dawn),A tiny winged light with a ring above its head.
+92,Auralyn,Spirit,Halolet,20,rare,evolution,Its glow heals wounded kin nearby.
+93,Seraphion,Spirit,Auralyn,42,rare,evolution,A radiant guardian with six wings of light.
+94,Wishwisp,Spirit,,,rare,Gull Isle (dawn),Grants no wishes but listens to all of them.
+95,Dreamoth,Spirit,,,uncommon,Mistveil Moor,Feeds on happy dreams and leaves sweeter ones behind.
+96,Somnimoth,Spirit,Dreamoth,24,uncommon,evolution,Its wings show scenes from the dreamer's memories.
+97,Runecub,Spirit,,,uncommon,Accord vaults,A bear cub covered in glowing runes from the old Accord.
+98,Glyphion,Spirit,Runecub,30,rare,evolution,Remembers every promise ever made near it.
+99,Lumora,Spirit,,,legendary,Heartspring (post-game),The guardian of warmth. Its light is the voice of every bond.
+100,Aeonhart,Spirit,,,mythical,Accord Vault of Origins (post-game),The first kin to bond with a person. Appears only to those who complete the Kin Atlas.
