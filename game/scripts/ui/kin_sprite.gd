@@ -73,9 +73,25 @@ func show_kin(p_kin: Kin, p_back: bool, p_size: float) -> void:
 	_name.visible = _art.texture == null
 	_name.text = kin.display_name()
 	_name.size = Vector2(p_size, 30)
-	_name.position = Vector2(0, p_size * 0.52)
+	_name.position = Vector2(0, p_size + 2.0)   # below the silhouette
 	visible = true
 	body.queue_redraw()
+	queue_redraw()
+
+
+## Soft dark ellipse under the feet; it stays put while the kin bobs.
+func _draw() -> void:
+	if kin == null:
+		return
+	var r := Vector2(side_size * 0.30, side_size * 0.055)
+	var pts := PackedVector2Array()
+	for i in 32:
+		var a := TAU * i / 32.0
+		pts.append(Vector2(cos(a) * r.x, sin(a) * r.y - side_size * 0.07))
+	draw_colored_polygon(pts, Color(0, 0, 0, 0.14))
+	for i in 32:
+		pts[i] = Vector2(pts[i].x * 0.65, (pts[i].y + side_size * 0.07) * 0.65 - side_size * 0.07)
+	draw_colored_polygon(pts, Color(0, 0, 0, 0.16))
 
 
 func has_art() -> bool:
@@ -102,7 +118,6 @@ func _draw_fallback() -> void:
 	var col := element_color(kin.element())
 	var dark := col.darkened(0.45)
 	var mid := Vector2(s * 0.5, s * 0.66)
-	_ellipse(Vector2(s * 0.5, s * 0.97), Vector2(s * 0.3, s * 0.05), Color(0, 0, 0, 0.25))
 	_ellipse(mid, Vector2(s * 0.3, s * 0.26), dark)
 	_ellipse(mid, Vector2(s * 0.28, s * 0.24), col)
 	var head := Vector2(s * 0.5, s * 0.34)
