@@ -132,8 +132,9 @@ func _physics_process(_delta: float) -> void:
 	player.velocity = dir * WALK_SPEED * (RUN_FACTOR if running else 1.0)
 	var before := player.position
 	player.move_and_slide()
-	var moved := player.position.distance_to(before)
-	player_sprite.set_motion(dir, moved, running)
+	var travel := player.position - before
+	var moved := travel.length()
+	player_sprite.set_motion(travel.normalized() if moved > 0.1 else dir, moved, running)
 	if locked:
 		return
 	if game and game.state and moved > 0.0:
@@ -285,10 +286,7 @@ func _roll_encounter() -> void:
 		return
 	var wild := Kin.create(pick[0], pick[1], game.rng)
 	wild.met_location = map_id
-	var seen: Dictionary = game.state.atlas.get(pick[0], {"seen": 0, "bonded": false,
-		"first_seen": int(Time.get_unix_time_from_system())})
-	seen["seen"] = int(seen["seen"]) + 1
-	game.state.atlas[pick[0]] = seen
+	var seen_count: int = game.state.record_seen(wild.species_id)
 	var mine := Party.new()
 	mine.members = game.state.party.members
 	var foes := Party.new()
@@ -296,7 +294,7 @@ func _roll_encounter() -> void:
 	var config := {"kind": "wild", "ai_tier": 0, "player_party": mine,
 		"enemy_party": foes, "background": "bg_grass_night" if night else "bg_grass_day",
 		"bag": game.state.bag, "level_cap": game.level_cap(), "is_night": night,
-		"seen_counts": {pick[0]: seen["seen"]}, "share_xp": game.settings.get_value("shared_xp"),
+		"seen_counts": {wild.species_id: seen_count}, "share_xp": game.settings.get_value("shared_xp"),
 		"map_id": map_id}
 	_busy = true
 	var out := {}

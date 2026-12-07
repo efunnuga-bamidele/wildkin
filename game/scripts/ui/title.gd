@@ -104,6 +104,7 @@ func _main() -> void:
 	_button("Load", _load)
 	_button("Options", _options)
 	if OS.is_debug_build():
+		_button("3D avatar preview", func(): get_node("/root/Router").change_scene("res://scenes/debug/avatar_3d.tscn"))
 		_button("Debug: start with Cindrel lv 5", func():
 			_game().new_game("Debug", "player_a")
 			_game().state.party.add(Kin.create("cindrel", 5, _game().rng))

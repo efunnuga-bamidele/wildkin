@@ -54,6 +54,15 @@ func can_save() -> bool:
 	return lock_reason == ""
 
 
+func record_seen(species_id: String) -> int:
+	var entry: Dictionary = atlas.get(species_id, {
+		"seen": 0, "bonded": false, "first_seen": int(Time.get_unix_time_from_system()),
+	})
+	entry["seen"] = int(entry.get("seen", 0)) + 1
+	atlas[species_id] = entry
+	return entry["seen"]
+
+
 func bonded_count() -> int:
 	return atlas.values().filter(func(e): return e["bonded"]).size()
 

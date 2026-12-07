@@ -17,12 +17,16 @@ var _mirrored := false
 var _frame := 0
 var _travel := 0.0
 var _moving := false
+var _settle := 0.0
+var _time := 0.0
 
 
 static func supports(portrait: String) -> bool:
 	var prefix := ROOT + portrait
 	if not ResourceLoader.exists(prefix + "_turnaround.png"):
 		return false
+	if ResourceLoader.exists(prefix + "_walk.png"):
+		return true
 	for view in VIEW_INDEX:
 		if not ResourceLoader.exists(prefix + "_walk_" + view + ".png"):
 			return false
@@ -34,8 +38,15 @@ func _init(portrait: String) -> void:
 	if not _cache.has(portrait):
 		var prefix := ROOT + portrait
 		var sheets := {"idle": _read_sheet(load(prefix + "_turnaround.png"), 3, 1)}
-		for view in VIEW_INDEX:
-			sheets[view] = _read_sheet(load(prefix + "_walk_" + view + ".png"), 2, 2)
+		var walk_path := prefix + "_walk.png"
+		if ResourceLoader.exists(walk_path):
+			var atlas := _read_sheet(load(walk_path), 4, 3)
+			for view in VIEW_INDEX:
+				var start: int = VIEW_INDEX[view] * 4
+				sheets[view] = atlas.slice(start, start + 4)
+		else:
+			for view in VIEW_INDEX:
+				sheets[view] = _read_sheet(load(prefix + "_walk_" + view + ".png"), 2, 2)
 		_cache[portrait] = sheets
 	_sheets = _cache[portrait]
 	_reverse_idle_profile = portrait in RIGHT_IDLE_PROFILES
@@ -87,25 +98,44 @@ func set_motion(direction: Vector2, distance: float) -> void:
 	var old_frame := _frame
 	var was_moving := _moving
 	if direction != Vector2.ZERO:
-		if absf(direction.x) > absf(direction.y):
+		# Keep the current axis near a diagonal to avoid rapid profile/front flicker.
+		var axis_bias := -0.13 if _view == "left" else 0.13
+		if absf(direction.x) - absf(direction.y) > axis_bias:
 			_view = "left"
 			_mirrored = direction.x > 0.0
 		else:
 			_view = "back" if direction.y < 0.0 else "front"
 			_mirrored = false
-	_moving = distance > 0.0
-	_travel = fposmod(_travel + distance, STRIDE) if _moving else 0.0
-	_frame = int(4.0 * _travel / STRIDE)
+	_moving = distance > 0.05
+	if _moving:
+		_settle = 0.0
+		_travel = fposmod(_travel + distance, STRIDE)
+		_frame = int(4.0 * _travel / STRIDE)
+	elif was_moving:
+		_settle = 0.07 if old_view == _view and old_mirrored == _mirrored else 0.0
+		# Finish on a contact pose before settling into the neutral stance.
+		_frame -= _frame % 2
+		_travel = 0.0
+	elif old_view != _view or old_mirrored != _mirrored:
+		_settle = 0.0
 	if old_view != _view or old_mirrored != _mirrored or old_frame != _frame or was_moving != _moving:
 		queue_redraw()
 
 
+func _process(delta: float) -> void:
+	_settle = maxf(0.0, _settle - delta)
+	_time = fposmod(_time + delta, 2.4)
+	queue_redraw()
+
+
 func _draw() -> void:
-	var pose: Dictionary = _sheets[_view][_frame] if _moving else _sheets["idle"][VIEW_INDEX[_view]]
+	var walking := _moving or _settle > 0.0
+	var pose: Dictionary = _sheets[_view][_frame] if walking else _sheets["idle"][VIEW_INDEX[_view]]
 	var scale_factor: float = pose["scale"]
+	var breath := 1.0 if walking else 1.0 + 0.009 * (1.0 - cos(_time * TAU / 2.4))
 	var region: Rect2 = pose["region"]
 	var anchor: Vector2 = pose["anchor"]
-	var reverse_pose := _reverse_idle_profile and not _moving and _view == "left"
+	var reverse_pose := _reverse_idle_profile and not walking and _view == "left"
 	var mirror := _mirrored != reverse_pose
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2(-1.0 if mirror else 1.0, 1.0))
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(-1.0 if mirror else 1.0, breath))
 	draw_texture_rect_region(pose["texture"], Rect2(-anchor * scale_factor, region.size * scale_factor), region)

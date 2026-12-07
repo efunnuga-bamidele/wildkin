@@ -104,6 +104,8 @@ func start_battle(config: Dictionary, on_done: Callable) -> void:
 		var battle: Node = load(BATTLE).instantiate()
 		if game:
 			battle.battle_animations = game.settings.get_value("battle_animations")
+		if game and game.state:
+			battle.keeper_kin_seen.connect(game.state.record_seen)
 		layer.add_child(battle)
 		battle.setup(config)
 		await fade(0.0, 0.2)

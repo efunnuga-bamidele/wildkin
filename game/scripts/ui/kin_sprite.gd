@@ -9,8 +9,7 @@ const ELEMENT_COLORS := {
 	"Frost": Color("#A9E4F5"), "Volt": Color("#F2C230"), "Metal": Color("#8D97A8"),
 	"Spirit": Color("#F7E7A8"), "Neutral": Color("#B8B8B8"),
 }
-const BOB_HEIGHT := 5.0
-const BOB_SPEED := 2.2
+const BREATH_SPEED := 2.2
 
 var kin: Kin
 var back_view := false
@@ -30,8 +29,12 @@ static func element_color(element: String) -> Color:
 
 
 static func art_path(p_kin: Kin, back: bool) -> String:
-	var sp := p_kin.species()
-	return "res://assets/kin/%s/%03d_%s.png" % ["back" if back else "front", int(sp["no"]), p_kin.species_id]
+	return species_art_path(p_kin.species_id, back)
+
+
+static func species_art_path(species_id: String, back: bool) -> String:
+	var sp := GameData.species_data(species_id)
+	return "res://assets/kin/%s/%03d_%s.png" % ["back" if back else "front", int(sp["no"]), species_id]
 
 
 func _init() -> void:
@@ -105,10 +108,11 @@ func center() -> Vector2:
 
 func _process(delta: float) -> void:
 	if not bob_enabled:
-		bob.position = Vector2.ZERO
+		bob.scale = Vector2.ONE
 		return
 	_time += delta
-	bob.position.y = -absf(sin(_time * BOB_SPEED + bob_phase)) * BOB_HEIGHT
+	var breath := sin(_time * BREATH_SPEED + bob_phase)
+	bob.scale = Vector2(1.0 + 0.006 * breath, 1.0 + 0.016 * breath)
 
 
 func _draw_fallback() -> void:

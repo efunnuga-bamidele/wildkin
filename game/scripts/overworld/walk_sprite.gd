@@ -3,6 +3,8 @@
 extends Node2D
 
 const Badge := preload("res://scripts/overworld/badge.gd")
+const Avatar3D := preload("res://scripts/overworld/overworld_avatar_3d.gd")
+const AvatarModel := preload("res://scripts/overworld/avatar_model.gd")
 const DirectionalWalkArt := preload("res://scripts/overworld/directional_walk_art.gd")
 const AVATAR_TEXTURE := preload("res://assets/portraits/player_avatar.png")
 const STRIDE := 50.0
@@ -26,6 +28,11 @@ var _moving := false
 
 
 func setup(portrait: String, ring: Color) -> void:
+	if DisplayServer.get_name() != "headless" and ResourceLoader.exists(AvatarModel.model_path(portrait)):
+		_directional = Avatar3D.new(portrait)
+		_directional.name = "SkinnedAvatar"
+		add_child(_directional)
+		return
 	if DirectionalWalkArt.supports(portrait):
 		_directional = DirectionalWalkArt.new(portrait)
 		_directional.name = "DirectionalWalk"

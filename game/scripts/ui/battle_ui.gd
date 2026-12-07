@@ -6,6 +6,7 @@
 extends Control
 
 signal finished(result: Dictionary)
+signal keeper_kin_seen(species_id: String)
 signal _advanced
 signal _chosen(value: int)
 
@@ -271,6 +272,7 @@ func _run_intro() -> void:
 		var keeper: String = config.get("keeper_name", "The Keeper")
 		_show_portrait(config.get("keeper_portrait", ""))
 		await _say("%s wants to battle!" % keeper)
+		keeper_kin_seen.emit(foe.species_id)
 		await _say("%s sent out %s!" % [keeper, foe.display_name()])
 		_portrait.visible = false
 	var mine: Kin = _kin_on[P]
@@ -323,13 +325,14 @@ func _ev_move(ev: Dictionary) -> void:
 	var foe := 1 - side
 	var move: Dictionary = BattleEngine.STRUGGLE if ev["move"] == "struggle" else GameData.move(ev["move"])
 	_show_text("%s used %s!" % [_who(side, ev["kin"]), move["name"]])
-	await _lunge(side)
 	var damaging := BattleMath.is_damaging(move)
+	var makes_contact := bool(ev["hit"]) and damaging and int(ev["damage"]) > 0
+	var on_contact := _hit.bind(foe) if makes_contact else Callable()
+	await _lunge(side, on_contact)
 	if ev["hit"] and damaging:
 		if side == P:
 			_seen_eff["%s>%s" % [move["element"], _kin_on[E].element()]] = float(ev["effectiveness"])
-		if int(ev["damage"]) > 0:
-			await _hit(foe)
+		if makes_contact:
 			await _change_hp(foe, -int(ev["damage"]))
 	await _wait()
 	if not ev["hit"]:
@@ -364,6 +367,8 @@ func _ev_switch(ev: Dictionary) -> void:
 	if side == P:
 		await _say("Go, %s!" % kin.display_name())
 	else:
+		if not _wild:
+			keeper_kin_seen.emit(kin.species_id)
 		await _say("%s sent out %s!" % [config.get("keeper_name", "The foe"), kin.display_name()])
 
 
@@ -566,16 +571,28 @@ func _tween() -> Tween:
 	return create_tween()
 
 
-func _lunge(side: int) -> void:
+func _lunge(side: int, on_contact: Callable) -> void:
 	var t := _tween()
 	if t == null:
 		return
 	var body: Control = _sprites[side].body
 	var base := body.position
+	var scale_home := body.scale
 	var dir := Vector2(60, -30) if side == P else Vector2(-50, 25)
-	t.tween_property(body, "position", base + dir, 0.12).set_ease(Tween.EASE_OUT)
-	t.tween_property(body, "position", base, 0.18).set_ease(Tween.EASE_IN)
+	t.tween_property(body, "position", base - dir * 0.22, 0.082).set_trans(Tween.TRANS_SINE)
+	t.parallel().tween_property(body, "scale", scale_home * Vector2(1.04, 0.94), 0.082)
+	t.tween_property(body, "position", base + dir, 0.115).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.parallel().tween_property(body, "scale", scale_home * Vector2(0.98, 1.04), 0.115)
 	await t.finished
+	var recovery := _tween()
+	if recovery == null:
+		return
+	recovery.tween_property(body, "position", base, 0.21).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	recovery.parallel().tween_property(body, "scale", scale_home, 0.21)
+	if on_contact.is_valid():
+		await on_contact.call()
+	if recovery.is_running():
+		await recovery.finished
 
 
 func _hit(side: int) -> void:

@@ -208,7 +208,8 @@ func test_overworld_walk_preserves_original_character_art() -> void:
 	var character: Node2D = ow.player_sprite
 	var art: Node2D = character.get_node("DirectionalWalk")
 	check(GameNode.LOOKS.has("player_avatar"), "the avatar is selectable")
-	eq(ow.npcs[0]["sprite"]._portrait.resource_path, "res://assets/portraits/parent.png", "NPC uses the dialogue art")
+	eq(ow.npcs[0]["sprite"].get_node("DirectionalWalk")._sheets["front"][0]["texture"].resource_path,
+		"res://assets/animation/parent_walk.png", "parent uses her dedicated directional art")
 	character.set_motion(Vector2.LEFT, 15.0)
 	eq([art._view, art._mirrored, art._frame], ["left", false, 1], "left profile advances to the passing pose")
 	character.set_motion(Vector2.RIGHT, 14.0)
@@ -230,3 +231,15 @@ func test_auburn_player_loads_its_own_directional_art() -> void:
 	eq(art._sheets["back"][0]["texture"].resource_path,
 		"res://assets/animation/player_b_walk_back.png", "auburn character has her own artwork")
 	ow.free()
+
+
+
+func test_all_prologue_characters_have_directional_art() -> void:
+	var WalkArt := preload("res://scripts/overworld/directional_walk_art.gd")
+	for look in GameNode.LOOKS + ["parent", "elder_maren", "shopkeeper", "juno", "order_grunt"]:
+		check(WalkArt.supports(look), "%s has a turnaround and walking sheets" % look)
+		var art := WalkArt.new(look)
+		eq(art._sheets["idle"].size(), 3, "%s has three idle views" % look)
+		for view in ["front", "left", "back"]:
+			eq(art._sheets[view].size(), 4, "%s has four %s walk frames" % [look, view])
+		art.free()

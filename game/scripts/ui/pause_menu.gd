@@ -2,11 +2,13 @@
 extends CanvasLayer
 
 const OptionsPanel := preload("res://scripts/ui/options_panel.gd")
+const KinAtlas := preload("res://scripts/ui/kin_atlas.gd")
 
 signal closed
 
 var _box := VBoxContainer.new()
 var _panel := PanelContainer.new()
+var _atlas: Control
 
 
 func _ready() -> void:
@@ -51,6 +53,8 @@ func _main() -> void:
 	_clear()
 	_button("Party", _party).grab_focus.call_deferred()
 	_button("Bag", _bag)
+	if get_node("/root/Game").state.story["flags"].get("got_atlas", false):
+		_button("Kin Atlas", _open_atlas)
 	_button("Save", _save)
 	_button("Options", _options)
 	_button("Title", func(): _close(); get_node("/root/Router").change_scene(get_node("/root/Router").TITLE))
@@ -60,7 +64,10 @@ func _main() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("menu"):
 		get_viewport().set_input_as_handled()
-		_close()
+		if is_instance_valid(_atlas):
+			_close_atlas()
+		else:
+			_close()
 
 
 func _options() -> void:
@@ -85,6 +92,20 @@ func _party() -> void:
 	for k in get_node("/root/Game").state.party.members:
 		lines.append("%s  Lv %d  %s  HP %d/%d" % [k.display_name(), k.level, k.element(), k.hp, k.max_hp()])
 	_say(["\n".join(lines)] if not lines.is_empty() else ["You have no kin yet."])
+
+
+func _open_atlas() -> void:
+	_panel.hide()
+	_atlas = KinAtlas.new(get_node("/root/Game").state)
+	_atlas.closed.connect(_close_atlas)
+	add_child(_atlas)
+
+
+func _close_atlas() -> void:
+	_atlas.queue_free()
+	_atlas = null
+	_panel.show()
+	_main()
 
 
 func _bag() -> void:
