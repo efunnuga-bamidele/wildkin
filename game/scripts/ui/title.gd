@@ -2,6 +2,8 @@
 extends Control
 
 var _menu := VBoxContainer.new()
+var _col := VBoxContainer.new()
+var _logo := Label.new()
 var _name_edit := LineEdit.new()
 var _look := "player_a"
 
@@ -16,14 +18,12 @@ func _ready() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.modulate = Color(0.62, 0.62, 0.68)
 	add_child(bg)
-	var col := VBoxContainer.new()
-	col.set_anchors_preset(Control.PRESET_CENTER)
+	var col := _col
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_theme_constant_override("separation", 28)
 	col.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	col.grow_vertical = Control.GROW_DIRECTION_BOTH
 	add_child(col)
-	var logo := Label.new()
+	var logo := _logo
 	logo.text = "Wildkin"
 	logo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	logo.add_theme_font_size_override("font_size", 112)
@@ -71,8 +71,19 @@ func _label(text: String, size: int = 24) -> Label:
 	return _add(l)
 
 
+## Centres the menu under the logo, or (for typing a name) drops the logo
+## and pins the menu to the top so a phone keyboard does not cover it.
+func _place(top: bool) -> void:
+	_logo.visible = not top
+	_col.size = Vector2.ZERO  # shrink to the new contents
+	_col.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP if top else Control.PRESET_CENTER,
+		Control.PRESET_MODE_MINSIZE, 32)
+	_col.grow_vertical = Control.GROW_DIRECTION_END if top else Control.GROW_DIRECTION_BOTH
+
+
 func _main() -> void:
 	_clear()
+	_place.call_deferred(false)
 	var recent: int = _game().saves.most_recent()
 	if recent >= 0:
 		_button("Continue", func(): _start_slot(recent)).grab_focus.call_deferred()
@@ -101,6 +112,7 @@ func _start_slot(slot: int) -> void:
 
 func _new_game() -> void:
 	_clear()
+	_place.call_deferred(true)
 	_label("What is your name?")
 	_name_edit.max_length = 12
 	_name_edit.placeholder_text = "Name"
@@ -134,6 +146,7 @@ func _new_game() -> void:
 
 func _load() -> void:
 	_clear()
+	_place.call_deferred(false)
 	for s in _game().saves.list_slots():
 		var name: String = "Autosave" if s["slot"] == SaveSystem.AUTOSAVE else "Slot %d" % s["slot"]
 		if not s["ok"]:

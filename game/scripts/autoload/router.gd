@@ -5,6 +5,7 @@ const OVERWORLD := "res://scenes/overworld/overworld.tscn"
 const TITLE := "res://scenes/title/title.tscn"
 const BATTLE := "res://scenes/battle/battle.tscn"
 const DialogBox := preload("res://scripts/ui/dialog_box.gd")
+const TouchControls := preload("res://scripts/ui/touch_controls.gd")
 
 ## Entry id the next overworld scene places the player at.
 var pending_entry := ""
@@ -27,6 +28,8 @@ func _ready() -> void:
 	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_fade.modulate.a = 0.0
 	add_child(_fade)
+	# Its own CanvasLayer (layer 30): above the map, below menus and dialogue.
+	add_child(TouchControls.new())
 
 
 func fade(to_alpha: float, seconds: float = 0.25) -> void:

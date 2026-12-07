@@ -15,6 +15,7 @@ const DEFAULTS := {
 	"touch_controls_size": ["controls", 1.0],
 	"touch_controls_opacity": ["controls", 0.6],
 	"one_handed": ["controls", false],
+	"force_touch_controls": ["controls", false],  ## show them without a touchscreen
 	"colourblind_icons": ["accessibility", false],
 }
 
