@@ -94,6 +94,75 @@ func test_battle_step_builds_a_keeper_config_and_branches_on_result() -> void:
 	check(r2.state.story["flags"].has("lost") and not r2.state.story["flags"].has("won"), "lost branch")
 
 
+func test_keeper_battle_uses_keeper_data_pays_once_and_never_repeats() -> void:
+	var r := _runner()
+	r.state.party.add(Kin.create("drizzlet", 5, Rng.new(1)))
+	var coins: int = r.state.player["coins"]
+	var charms := r.state.bag.count("bond_charm")
+	var steps := [{"do": "keeper_battle", "id": "tavi", "won": [{"do": "set_flag", "flag": "won"}]}]
+	r.run(steps)
+	eq(r.battles.size(), 1, "one battle")
+	var cfg: Dictionary = r.battles[0]
+	eq([cfg["kind"], cfg["ai_tier"], cfg["keeper_name"], cfg["keeper_portrait"], cfg["background"]],
+		["keeper", 1, "Bridgekeeper Tavi", "tavi", "bg_grass_day"], "config")
+	eq(cfg["enemy_party"].members.map(func(k): return [k.species_id, k.level]), [["puddlop", 5], ["pebbun", 6]], "team")
+	check(cfg["player_party"].members[0] == r.state.party.members[0], "player party is the real party")
+	eq([r.state.player["coins"], r.state.bag.count("bond_charm")], [coins + 240, charms + 3], "prize paid")
+	eq(r.state.story["beaten_keepers"], ["tavi"], "recorded as beaten")
+	check(r.state.story["flags"].has("won"), "won branch")
+	check(_lines(r).has(GameData.keeper("tavi")["defeat"]), "defeat line said")
+	r.state.story["flags"].erase("won")
+	r.run(steps)
+	eq(r.battles.size(), 1, "no rematch once beaten")
+	eq(r.state.player["coins"], coins + 240, "no second prize")
+	check(not r.state.story["flags"].has("won"), "no branch once beaten")
+	var lost := _runner()
+	lost.battle_result = "lost"
+	lost.run(steps)
+	eq(lost.battles.size(), 1, "lost battle fought")
+	eq(lost.state.story["beaten_keepers"], [], "a loss is not recorded")
+	eq(lost.state.player["coins"], coins, "no prize for a loss")
+	lost.run(steps)
+	eq(lost.battles.size(), 2, "can retry after a loss")
+
+
+const COUNCIL := ["corwin", "isolde", "pell", "rhea_goldmantle", "maren"]
+const COUNCIL_RUN := [{"do": "council_run", "ids": COUNCIL,
+	"won": [{"do": "set_flag", "flag": "champion"}], "lost": [{"do": "set_flag", "flag": "fell"}]}]
+
+
+func test_council_run_stops_at_the_first_loss() -> void:
+	var steps := COUNCIL_RUN
+	var r := _runner()
+	r.state.party.add(Kin.create("drizzlet", 70, Rng.new(1)))
+	r.battle_results = ["won", "lost", "won"]
+	r.run(steps)
+	eq(r.battles.map(func(c): return c["keeper_name"]),
+		["Councillor Corwin Ashgrave", "Councillor Isolde Wren-Marr"], "stopped after the loss")
+	eq(r.state.story["beaten_keepers"], ["corwin"], "only the first win recorded")
+	check(r.state.story["flags"].has("fell") and not r.state.story["flags"].has("champion"), "lost branch")
+	eq(r.battle_results, ["won"], "unused results stay queued")
+
+
+func test_council_run_completes_when_every_battle_is_won() -> void:
+	var council := COUNCIL
+	var steps := COUNCIL_RUN
+	var w := _runner()
+	w.state.party.add(Kin.create("drizzlet", 70, Rng.new(1)))
+	var coins: int = w.state.player["coins"]
+	w.run(steps)
+	eq(w.battles.size(), 5, "all five fought")
+	eq(w.battles[4]["ai_tier"], 4, "the Lantern Keeper plays at champion tier")
+	eq(w.state.story["beaten_keepers"], council, "all recorded")
+	check(w.state.story["flags"].has("champion") and not w.state.story["flags"].has("fell"), "won branch")
+	var paid := 0
+	for id in council:
+		paid += int(GameData.keeper(id)["prize"]["coins"])
+	eq(w.state.player["coins"], coins + paid, "every prize paid")
+	w.run(steps)
+	eq(w.battles.size(), 10, "the council is fought again in full on a rerun")
+
+
 func test_warp_ends_the_script() -> void:
 	var r := _runner()
 	r.run([{"do": "warp", "map": "brookhollow_home", "entry": "door"}, {"do": "set_flag", "flag": "x"}])

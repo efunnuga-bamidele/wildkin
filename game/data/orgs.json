@@ -1,0 +1,18 @@
+{
+	"quiet_order": {"id": "quiet_order", "name": "The Quiet Order",
+		"goal": "Silence kin so they can rest from people.",
+		"boss": "ashlow", "admins": ["Rusk", "Wren", "Holt"],
+		"grunt_classes": ["Order Acolyte"]},
+	"gilded_hand": {"id": "gilded_hand", "name": "Gilded Hand Syndicate",
+		"goal": "Buy, breed and sell rare kin to collectors.",
+		"boss": "orla_fenwick", "admins": ["Silas Crane", "Bettina Rooke"],
+		"grunt_classes": ["Syndicate Runner", "Syndicate Broker"]},
+	"feral_vanguard": {"id": "feral_vanguard", "name": "The Feral Vanguard",
+		"goal": "Free all kin from Keepers by force.",
+		"boss": "thorne_kessler", "admins": ["Mira Fang", "Dobbs"],
+		"grunt_classes": ["Vanguard Raider", "Vanguard Tracker"]},
+	"clockwork_assembly": {"id": "clockwork_assembly", "name": "The Clockwork Assembly",
+		"goal": "Replace living kin with machine copies.",
+		"boss": "ansel_voss", "admins": ["Unit Seven", "Prof. Lyle"],
+		"grunt_classes": ["Assembly Technician", "Assembly Drone Handler"]}
+}

@@ -137,12 +137,8 @@
 						"Tradition says the bridgekeeper tests them first. Fancy a battle?"]},
 					{"do": "choice", "portrait": "tavi", "text": "Battle Tavi?", "options": [
 						{"label": "Let's battle!", "steps": [
-							{"do": "battle", "keeper_name": "Bridgekeeper Tavi", "portrait": "tavi",
-								"party": [["puddlop", 5], ["pebbun", 6]], "ai_tier": 1, "background": "bg_grass_day",
+							{"do": "keeper_battle", "id": "tavi", "background": "bg_grass_day",
 								"won": [
-									{"do": "say", "portrait": "tavi", "text": ["Ha! Washed clean off my own bridge. You've earned your crossing."]},
-									{"do": "give_coins", "amount": 240},
-									{"do": "give_item", "item": "bond_charm", "amount": 3},
 									{"do": "set_flag", "flag": "beat_tavi"}],
 								"lost": [
 									{"do": "say", "portrait": "tavi", "text": ["Good try! Here, let me patch your kin up. Come back any time."]},

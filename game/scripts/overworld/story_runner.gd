@@ -16,14 +16,24 @@
 ##   heal_party {}
 ##   battle    {keeper_name, portrait, party: [[species, level]], ai_tier, background,
 ##              won?: steps, lost?: steps}
+##   keeper_battle {id, background?, won?: steps, lost?: steps}
+##                 battles keepers.json[id]: intro, battle, and on a win the defeat
+##                 line, the prize and an entry in story.beaten_keepers. Does
+##                 nothing (no branch either) once that keeper is beaten.
+##   council_run {ids: [...], background?, won?: steps, lost?: steps}
+##                 keepers.json battles back to back with no healing between;
+##                 stops at the first loss. Beaten keepers are fought again.
 ##   move_npc  {npc, to: [x, y]}         source pixels
 ##   hide_npc  {npc}
 ##   push_player {by: [dx, dy]}          source pixels
 ##   warp      {map, entry}              ends the script (the map is replaced)
 ##
 ## In auto mode (tests) nothing waits on UI: choices come from `picks`,
-## battles end with `battle_result`, and lines and battle configs are logged.
+## battles end with `battle_results` in order (then `battle_result`), and
+## lines and battle configs are logged.
 extends RefCounted
+
+const DEFAULT_BACKGROUND := "bg_grass_day"
 
 var state: GameState
 var host: Node = null    ## the overworld, for NPC and player steps; may be null
@@ -32,7 +42,8 @@ var rng: Rng
 var auto := false
 var picks: Array = []        ## auto: option index for each choice step, in order
 var nickname := ""           ## auto: the answer to nickname prompts
-var battle_result := "won"   ## auto: how battles end
+var battle_result := "won"   ## auto: how battles end once battle_results runs out
+var battle_results: Array = []  ## auto: how each battle ends, in order
 var said: Array = []         ## auto: [portrait, line] for every line shown
 var battles: Array = []      ## auto: every battle config started
 var _stopped := false
@@ -100,19 +111,27 @@ func _step(s: Dictionary) -> void:
 		"set_flag":
 			flags()[s["flag"]] = _val(s.get("value", true))
 		"give_item":
-			var n := int(s.get("amount", 1))
-			state.bag.add(s["item"], n)
-			var item_name: String = GameData.item(s["item"])["name"]
-			await _say(["You received %d %s%s." % [n, item_name, "s" if n > 1 else ""]], "")
+			await _give_item(str(s["item"]), int(s.get("amount", 1)))
 		"give_coins":
-			state.player["coins"] = int(state.player["coins"]) + int(s["amount"])
-			await _say(["You received %d coins." % int(s["amount"])], "")
+			await _give_coins(int(s["amount"]))
 		"give_kin":
 			await _give_kin(s)
 		"heal_party":
 			state.party.heal_all()
 		"battle":
 			await _battle(s)
+		"keeper_battle":
+			var id := str(s["id"])
+			if not beaten_keepers().has(id):
+				var won := await _keeper_fight(id, s.get("background", ""))
+				await _run(s.get("won" if won else "lost", []))
+		"council_run":
+			var all_won := true
+			for id in s["ids"]:
+				if not await _keeper_fight(str(id), s.get("background", "")):
+					all_won = false
+					break
+			await _run(s.get("won" if all_won else "lost", []))
 		"move_npc":
 			if host:
 				await host.move_npc(str(s["npc"]), Vector2(s["to"][0], s["to"][1]), auto)
@@ -152,24 +171,71 @@ func _give_kin(s: Dictionary) -> void:
 		kin.nickname = nick.strip_edges().left(12)
 
 
+func _give_item(id: String, n: int) -> void:
+	state.bag.add(id, n)
+	var item_name: String = GameData.item(id)["name"]
+	await _say(["You received %d %s%s." % [n, item_name, "s" if n > 1 else ""]], "")
+
+
+func _give_coins(n: int) -> void:
+	state.player["coins"] = int(state.player["coins"]) + n
+	await _say(["You received %d coins." % n], "")
+
+
+func beaten_keepers() -> Array:
+	return state.story.get_or_add("beaten_keepers", [])
+
+
 func _battle(s: Dictionary) -> void:
+	var result := await _fight(str(s.get("keeper_name", "")), str(s.get("portrait", "")), s["party"],
+		int(s.get("ai_tier", 1)), str(s.get("background", DEFAULT_BACKGROUND)))
+	await _run(s.get("won" if result == "won" else "lost", []))
+
+
+## One keepers.json battle with its lines and prize. True when it was won.
+func _keeper_fight(id: String, background: String) -> bool:
+	var k := GameData.keeper(id)
+	var portrait := str(k.get("portrait", ""))
+	var intro: Variant = k.get("intro", [])
+	await _say(intro if intro is Array else [intro], portrait)
+	if background == "":
+		background = str(k.get("background", DEFAULT_BACKGROUND))
+	var who := "%s %s" % [k["class"], k["name"]]
+	if await _fight(who, portrait, k["party"], int(k["ai_tier"]), background) != "won":
+		return false
+	var defeat: Variant = k.get("defeat", [])
+	await _say(defeat if defeat is Array else [defeat], portrait)
+	var prize: Dictionary = k.get("prize", {})
+	if int(prize.get("coins", 0)) > 0:
+		await _give_coins(int(prize["coins"]))
+	for item in prize.get("items", {}):
+		await _give_item(str(item), int(prize["items"][item]))
+	if not beaten_keepers().has(id):
+		beaten_keepers().append(id)
+	return true
+
+
+## Starts a keeper battle with the real party and returns "won" or "lost".
+func _fight(keeper_name: String, portrait: String, party: Array, ai_tier: int, background: String) -> String:
 	var foes := Party.new()
-	for row in s["party"]:
+	for row in party:
 		var k := Kin.create(str(_val(row[0])), int(row[1]), rng)
-		k.original_keeper_id = str(s.get("keeper_name", ""))
+		k.original_keeper_id = keeper_name
 		foes.add(k)
 	var mine := Party.new()
 	mine.members = state.party.members
-	var config := {"kind": "keeper", "ai_tier": int(s.get("ai_tier", 1)),
-		"keeper_name": s.get("keeper_name", "The Keeper"), "keeper_portrait": s.get("portrait", ""),
-		"player_party": mine, "enemy_party": foes, "background": s.get("background", "bg_grass_day"),
+	var config := {"kind": "keeper", "ai_tier": ai_tier,
+		"keeper_name": keeper_name if keeper_name != "" else "The Keeper", "keeper_portrait": portrait,
+		"player_party": mine, "enemy_party": foes, "background": background,
 		"bag": state.bag, "map_id": state.player.get("map_id", "")}
 	var out := {"result": battle_result}
 	if auto or router == null:
 		battles.append(config)
+		if not battle_results.is_empty():
+			out["result"] = str(battle_results.pop_front())
 	else:
 		await router.start_battle(config, func(r: Dictionary): out["result"] = r.get("result", "lost"))
-	await _run(s.get("won" if out["result"] == "won" else "lost", []))
+	return str(out["result"])
 
 
 func _say(lines: Array, portrait: String) -> void:

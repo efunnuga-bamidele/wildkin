@@ -11,6 +11,8 @@ static var moves: Dictionary = {}
 static var species: Dictionary = {}
 static var traits: Dictionary = {}
 static var items: Dictionary = {}
+static var keepers: Dictionary = {}
+static var orgs: Dictionary = {}
 static var _loaded := false
 
 
@@ -26,6 +28,8 @@ static func load_all() -> void:
 	species = _read("species.json")
 	traits = _read("traits.json")
 	items = _read("items.json")
+	keepers = _read("keepers.json")
+	orgs = _read("orgs.json")
 	_loaded = true
 
 
@@ -55,6 +59,16 @@ static func item(id: String) -> Dictionary:
 static func trait_data(id: String) -> Dictionary:
 	load_all()
 	return traits[id]
+
+
+static func keeper(id: String) -> Dictionary:
+	load_all()
+	return keepers[id]
+
+
+static func org(id: String) -> Dictionary:
+	load_all()
+	return orgs[id]
 
 
 static func elements() -> Array:
