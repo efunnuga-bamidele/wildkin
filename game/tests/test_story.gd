@@ -222,3 +222,64 @@ func test_prologue_awards_starter_and_runs_rival_and_scout_triggers() -> void:
 	check(state.story["flags"].get("got_atlas", false), "Maren gave the Kin Atlas after the battle")
 	eq(state.bag.count("bond_charm"), charms_before + 5, "Maren gave five Bond Charms")
 	_end(town)
+
+
+func _talk_to(ow: Node2D, id: String) -> void:
+	var n: Dictionary = ow.npcs.filter(func(e): return e["data"]["id"] == id)[0]
+	ow.player.position = n["node"].position + Vector2(0, 44)
+	ow.facing = Vector2.UP
+	ow.interact()
+
+
+func test_rhea_and_tavi_stand_clear_of_blocked_ground() -> void:
+	var m: Dictionary = load("res://scripts/overworld/overworld.gd").load_map("brookhollow_town")
+	var clearance := (16.0 + 6.0) / float(m["scale"])
+	for n in m["npcs"].filter(func(e): return e["id"] in ["rhea", "tavi"]):
+		var p := Vector2(n["pos"][0], n["pos"][1])
+		for spot in [p, p + Vector2(0, 30)]:
+			for flat in m["blocked"]:
+				var poly := PackedVector2Array()
+				for i in range(0, flat.size() - 1, 2):
+					poly.append(Vector2(flat[i], flat[i + 1]))
+				check(not Geometry2D.is_point_in_polygon(spot, poly), "%s spot %s is blocked" % [n["id"], spot])
+				for i in poly.size():
+					var c := Geometry2D.get_closest_point_to_segment(spot, poly[i], poly[(i + 1) % poly.size()])
+					check(spot.distance_to(c) >= clearance, "%s spot %s too close to a wall" % [n["id"], spot])
+	eq(m["npcs"].filter(func(e): return e["id"] in ["rhea", "tavi"]).size(), 2, "both placed")
+	# Tavi must not plug the bridge's east end.
+	var town := _overworld("brookhollow_town", "start", GameState.new_game("Ivy", Rng.new(1)))
+	town.player.position = Vector2(748, 663) * town.scale_f
+	check(town.player.move_and_collide(Vector2(800, 672) * town.scale_f - town.player.position) == null,
+		"walking off the bridge's east end is clear")
+	_end(town)
+
+
+func test_rhea_gives_the_hush_garden_clue() -> void:
+	var s := GameState.new_game("Ivy", Rng.new(1))
+	var town := _overworld("brookhollow_town", "start", s)
+	_talk_to(town, "rhea")
+	check(s.story["flags"].get("clue_hush_garden", false), "clue flag set")
+	check(_lines(town.test_runner).any(func(l): return "quiet" in l), "Rhea mentions the quiet kin")
+	_end(town)
+
+
+func test_tavi_offers_a_battle_once_you_have_a_starter() -> void:
+	var s := GameState.new_game("Ivy", Rng.new(1))
+	var town := _overworld("brookhollow_town", "start", s)
+	_talk_to(town, "tavi")
+	eq(town.test_runner.battles.size(), 0, "no battle without a starter")
+	s.story["flags"]["starter"] = "drizzlet"
+	s.party.add(Kin.create("drizzlet", 5, Rng.new(2)))
+	var coins: int = s.player["coins"]
+	var charms := s.bag.count("bond_charm")
+	town.test_runner.picks = [0]
+	_talk_to(town, "tavi")
+	eq(town.test_runner.battles.size(), 1, "battle started")
+	var cfg: Dictionary = town.test_runner.battles[0]
+	eq(cfg["enemy_party"].members.map(func(k): return [k.species_id, k.level]), [["puddlop", 5], ["pebbun", 6]], "team")
+	eq(cfg["ai_tier"], 1, "ai tier")
+	check(s.story["flags"].get("beat_tavi", false), "beat_tavi set")
+	eq([s.player["coins"] > coins, s.bag.count("bond_charm")], [true, charms + 3], "prize paid")
+	_talk_to(town, "tavi")
+	eq(town.test_runner.battles.size(), 1, "no rematch")
+	_end(town)

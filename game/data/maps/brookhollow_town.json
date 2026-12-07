@@ -111,7 +111,46 @@
 					{"do": "say", "portrait": "elder_maren", "text": ["Fill the Atlas and keep your kin close. They will keep you close too."]}]}]}]},
 		{"id": "shopkeeper", "portrait": "shopkeeper", "pos": [1080,600], "facing": "down", "dialogue": [
 			"Welcome to the Trade Post!",
-			"Bond Charms and Salves, freshly stocked. Come back when the shelves are open."]}
+			"Bond Charms and Salves, freshly stocked. Come back when the shelves are open."]},
+		{"id": "rhea", "portrait": "rhea", "pos": [395,555], "facing": "down", "script": [
+			{"do": "cases", "cases": [
+				{"unless": ["clue_hush_garden"], "steps": [
+					{"do": "say", "portrait": "rhea", "text": [
+						"Oh! Mind the bean rows, dear. I'm Rhea. I keep the gardens here in Brookhollow.",
+						"Something's wrong with my patch. The Petalpip that nest in the lettuces used to hum all day long.",
+						"This week they've gone quiet. They still come to the leaves, but they don't make a sound.",
+						"Maren calls it the Hush. I never thought it would reach my own garden."]},
+					{"do": "set_flag", "flag": "clue_hush_garden"},
+					{"do": "say", "text": ["You made a note of Rhea's silent garden."]}]},
+				{"steps": [
+					{"do": "say", "portrait": "rhea", "text": [
+						"Still not a hum from them. If you learn what's quieting the kin, you'll tell me, won't you?"]}]}]}]},
+		{"id": "tavi", "portrait": "tavi", "pos": [795,622], "facing": "left", "script": [
+			{"do": "cases", "cases": [
+				{"unless": ["starter"], "steps": [
+					{"do": "say", "portrait": "tavi", "text": [
+						"Name's Tavi. I keep this bridge.",
+						"Come back with a kin at your side and I'll give you a proper Keeper's welcome."]}]},
+				{"unless": ["beat_tavi"], "steps": [
+					{"do": "say", "portrait": "tavi", "text": [
+						"A new Keeper! Every Keeper in Brookhollow crosses my bridge sooner or later.",
+						"Tradition says the bridgekeeper tests them first. Fancy a battle?"]},
+					{"do": "choice", "portrait": "tavi", "text": "Battle Tavi?", "options": [
+						{"label": "Let's battle!", "steps": [
+							{"do": "battle", "keeper_name": "Bridgekeeper Tavi", "portrait": "tavi",
+								"party": [["puddlop", 5], ["pebbun", 6]], "ai_tier": 1, "background": "bg_grass_day",
+								"won": [
+									{"do": "say", "portrait": "tavi", "text": ["Ha! Washed clean off my own bridge. You've earned your crossing."]},
+									{"do": "give_coins", "amount": 240},
+									{"do": "give_item", "item": "bond_charm", "amount": 3},
+									{"do": "set_flag", "flag": "beat_tavi"}],
+								"lost": [
+									{"do": "say", "portrait": "tavi", "text": ["Good try! Here, let me patch your kin up. Come back any time."]},
+									{"do": "heal_party"}]}]},
+						{"label": "Not now", "steps": [
+							{"do": "say", "portrait": "tavi", "text": ["The bridge isn't going anywhere. Neither am I."]}]}]}]},
+				{"steps": [
+					{"do": "say", "portrait": "tavi", "text": ["The river's been quiet lately. Too quiet. Keep your ears open out there."]}]}]}]}
 	],
 	"signs": [
 		{"rect": [440,610, 50,40], "text": "Brookhollow. South: Fernway Path."}
