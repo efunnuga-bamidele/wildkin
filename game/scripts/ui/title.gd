@@ -89,11 +89,7 @@ func _main() -> void:
 
 
 func _go() -> void:
-	var router := get_node("/root/Router")
-	var map_id: String = _game().state.player["map_id"]
-	if not router.map_exists(map_id):  # brookhollow_home is not authored yet
-		map_id = "brookhollow_town"
-	router.go_to_map(map_id, "start")
+	get_node("/root/Router").go_to_map(_game().state.player["map_id"], "start")
 
 
 func _start_slot(slot: int) -> void:
