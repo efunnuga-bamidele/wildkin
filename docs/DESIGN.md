@@ -1,3 +1,5 @@
+> **Superseded:** the full design now lives in [GAME_DESIGN.md](GAME_DESIGN.md) (10 elements, 100 kin, full campaign, saving). This file is the original MVP spec, kept for reference.
+
 # Wildkin — Game Design Spec (MVP)
 
 Working title **Wildkin**. An original creature-collecting RPG. Every name, creature,
