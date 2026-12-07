@@ -1,4 +1,4 @@
-tools/
+/tools/
 .godot/
 /build/
 *.import.tmp
@@ -7,5 +7,6 @@ export_credentials.cfg
 *.keystore
 art/out/_tmp/
 art/out/_sheet*.png
+art/source/**/*.png
 .env
 .env.*
