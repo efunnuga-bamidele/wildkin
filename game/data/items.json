@@ -1,0 +1,7 @@
+{
+  "bond_charm":  {"name": "Bond Charm",  "price": 200, "kind": "charm", "value": 1.0, "desc": "Try to bond with a wild kin."},
+  "great_charm": {"name": "Great Charm", "price": 600, "kind": "charm", "value": 1.6, "desc": "A stronger charm. 1.6x bond chance."},
+  "salve":       {"name": "Salve",       "price": 150, "kind": "heal",  "value": 30,  "desc": "Restores 30 HP."},
+  "rich_salve":  {"name": "Rich Salve",  "price": 500, "kind": "heal",  "value": 90,  "desc": "Restores 90 HP."},
+  "cleanse":     {"name": "Cleanse",     "price": 100, "kind": "cure",  "value": 0,   "desc": "Cures any status."}
+}

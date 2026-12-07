@@ -1,0 +1,11 @@
+{
+  "elements": ["Ember", "Tide", "Grove", "Gale", "Stone", "Shade"],
+  "chart": {
+    "Ember": {"Ember": 0.5, "Tide": 0.5, "Grove": 2.0, "Gale": 2.0, "Stone": 0.5},
+    "Tide":  {"Ember": 2.0, "Tide": 0.5, "Grove": 0.5, "Stone": 2.0},
+    "Grove": {"Ember": 0.5, "Tide": 2.0, "Grove": 0.5, "Gale": 0.5, "Stone": 2.0},
+    "Gale":  {"Grove": 2.0, "Stone": 0.5, "Shade": 2.0},
+    "Stone": {"Ember": 2.0, "Grove": 0.5, "Gale": 2.0, "Shade": 0.5},
+    "Shade": {"Gale": 0.5, "Stone": 2.0, "Shade": 2.0}
+  }
+}
