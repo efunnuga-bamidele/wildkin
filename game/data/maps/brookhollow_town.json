@@ -39,16 +39,79 @@
 		"from_fernway": [350,960]
 	},
 	"npcs": [
-		{"id": "elder_maren", "portrait": "elder_maren", "pos": [1080,300], "facing": "down", "dialogue": [
-			"Ah, there you are. Did you sleep well?",
-			"My study is up these steps. The stars have been restless lately.",
-			"Come and see me once you have your first kin by your side."]},
+		{"id": "elder_maren", "portrait": "elder_maren", "pos": [1080,300], "facing": "down", "script": [
+			{"do": "cases", "cases": [
+				{"unless": ["starter"], "steps": [
+					{"do": "say", "portrait": "elder_maren", "unless": ["maren_intro"], "text": [
+						"Ah, there you are. Happy birthday, young Keeper.",
+						"You've heard the talk. Kin all over Aldermere are falling silent. We call it the Hush.",
+						"But three young kin here have refused to go quiet. I think one of them has been waiting for you."]},
+					{"do": "set_flag", "flag": "maren_intro"},
+					{"do": "choice", "portrait": "elder_maren", "text": "Which kin will you partner with?", "options": [
+						{"label": "Cindrel (Ember)", "steps": [
+							{"do": "say", "portrait": "elder_maren", "text": ["Cindrel, an Ember fox kit. Its tail tip burns warmer when it's happy. Brave, and a little reckless."]},
+							{"do": "choice", "portrait": "elder_maren", "text": "Partner with Cindrel?", "options": [
+								{"label": "Yes", "flag": "starter", "value": "cindrel", "steps": [
+									{"do": "set_flag", "flag": "juno_starter", "value": "drizzlet"}]},
+								{"label": "Not yet"}]}]},
+						{"label": "Drizzlet (Tide)", "steps": [
+							{"do": "say", "portrait": "elder_maren", "text": ["Drizzlet, a Tide otter pup. Its raindrop crest never dries. Playful, and calm when it counts."]},
+							{"do": "choice", "portrait": "elder_maren", "text": "Partner with Drizzlet?", "options": [
+								{"label": "Yes", "flag": "starter", "value": "drizzlet", "steps": [
+									{"do": "set_flag", "flag": "juno_starter", "value": "sproutle"}]},
+								{"label": "Not yet"}]}]},
+						{"label": "Sproutle (Grove)", "steps": [
+							{"do": "say", "portrait": "elder_maren", "text": ["Sproutle, a Grove seedling. Its two leaves turn to follow the sun. Patient, and hard to knock down."]},
+							{"do": "choice", "portrait": "elder_maren", "text": "Partner with Sproutle?", "options": [
+								{"label": "Yes", "flag": "starter", "value": "sproutle", "steps": [
+									{"do": "set_flag", "flag": "juno_starter", "value": "cindrel"}]},
+								{"label": "Not yet"}]}]},
+						{"label": "Let me think"}]},
+					{"do": "cases", "cases": [
+						{"requires": ["starter"], "steps": [
+							{"do": "give_kin", "species": "$starter", "level": 5, "nickname": true},
+							{"do": "say", "portrait": "elder_maren", "text": ["Look at that. It has already decided to trust you."]},
+							{"do": "say", "portrait": "juno", "text": [
+								"Maren! You're handing out kin? And you didn't wait for me?!",
+								"Hey, birthday Keeper. Don't think you're getting a head start."]},
+							{"do": "say", "portrait": "juno", "requires": ["juno_starter=drizzlet"], "text": ["Cindrel, huh? Then I'm taking Drizzlet. Water puts out fire!"]},
+							{"do": "say", "portrait": "juno", "requires": ["juno_starter=sproutle"], "text": ["Drizzlet, huh? Then I'm taking Sproutle. Roots drink up water!"]},
+							{"do": "say", "portrait": "juno", "requires": ["juno_starter=cindrel"], "text": ["Sproutle, huh? Then I'm taking Cindrel. Fire burns through leaves!"]},
+							{"do": "say", "portrait": "juno", "text": ["Meet me on Fernway Path, south of town. Let's see whose partner is stronger!"]},
+							{"do": "say", "portrait": "elder_maren", "text": [
+								"Juno Ashby, always running ahead. Go after her.",
+								"And come back to see me afterwards. I have something for you."]}]},
+						{"steps": [
+							{"do": "say", "portrait": "elder_maren", "text": ["Take your time. They aren't going anywhere."]}]}]}]},
+				{"requires": ["juno_battled"], "unless": ["got_atlas"], "steps": [
+					{"do": "say", "portrait": "elder_maren", "text": ["Juno came storming past. I gather you two have already battled."]},
+					{"do": "say", "portrait": "elder_maren", "requires": ["scout_seen"], "text": [
+						"A grey robe and a lavender sash? The Quiet Order. They talk of giving kin rest.",
+						"Kind words can hide a cold heart. Keep your partner close."]},
+					{"do": "say", "portrait": "elder_maren", "text": [
+						"Here. This is the Kin Atlas. It records every kin you meet and every kin you bond with.",
+						"Fill it for me. If we are to understand the Hush, we must know who is going quiet."]},
+					{"do": "set_flag", "flag": "got_atlas"},
+					{"do": "say", "text": ["You received the Kin Atlas!"]},
+					{"do": "give_item", "item": "bond_charm", "amount": 5},
+					{"do": "say", "portrait": "elder_maren", "text": ["Offer a Bond Charm to a wild kin, and it may choose to join you."]}]},
+				{"requires": ["starter"], "unless": ["juno_battled"], "steps": [
+					{"do": "say", "portrait": "elder_maren", "text": ["Juno is waiting for you on Fernway Path, south of town."]}]},
+				{"steps": [
+					{"do": "say", "portrait": "elder_maren", "text": ["Fill the Atlas and keep your kin close. They will keep you close too."]}]}]}]},
 		{"id": "shopkeeper", "portrait": "shopkeeper", "pos": [1080,600], "facing": "down", "dialogue": [
 			"Welcome to the Trade Post!",
 			"Bond Charms and Salves, freshly stocked. Come back when the shelves are open."]}
 	],
 	"signs": [
 		{"rect": [440,610, 50,40], "text": "Brookhollow. South: Fernway Path."}
+	],
+	"triggers": [
+		{"id": "no_kin_yet", "rect": [250,965, 200,30], "unless": ["starter"], "script": [
+			{"do": "say", "portrait": "elder_maren", "text": [
+				"Not so fast! The tall grass is no place to wander without a kin by your side.",
+				"Come up to my observatory first."]},
+			{"do": "push_player", "by": [0,-45]}]}
 	],
 	"shrine": {"rect": [700,420, 150,60]},
 	"encounters": {}

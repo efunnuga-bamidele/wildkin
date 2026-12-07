@@ -25,10 +25,38 @@
 		"door": [770,690]
 	},
 	"npcs": [
-		{"id": "parent", "portrait": "parent", "pos": [820,460], "facing": "down", "dialogue": [
-			"Morning, sleepyhead. The fire's warm and breakfast is on the table.",
-			"Elder Maren was asking after you. Her study is up past the shrine.",
-			"Wherever the path takes you today, come home safe. I'll keep a light in the window."]}
+		{"id": "parent", "portrait": "parent", "pos": [820,460], "facing": "down", "script": [
+			{"do": "cases", "cases": [
+				{"unless": ["parent_intro"], "steps": [
+					{"do": "say", "portrait": "parent", "text": [
+						"Morning, sleepyhead. Happy birthday! Fourteen already.",
+						"Elder Maren sent word at dawn. She wants to see you at her observatory, up past the shrine.",
+						"She's been worried. Kin all across Aldermere are going quiet. Folk are calling it the Hush.",
+						"Go on, don't keep her waiting."]},
+					{"do": "set_flag", "flag": "parent_intro"}]},
+				{"requires": ["starter"], "steps": [
+					{"do": "heal_party"},
+					{"do": "say", "portrait": "parent", "text": [
+						"You both look worn out. Sit by the fire a moment.",
+						"There. Your kin are fully rested."]}]},
+				{"steps": [
+					{"do": "say", "portrait": "parent", "text": [
+						"Maren's observatory is the domed house up the hill, past the shrine."]}]}]}]}
+	],
+	"triggers": [
+		{"id": "farewell", "rect": [700,725, 140,40], "unless": ["got_salves"], "script": [
+			{"do": "cases", "cases": [
+				{"unless": ["parent_intro"], "steps": [
+					{"do": "say", "portrait": "parent", "text": [
+						"Hold on! Not even a good morning? Happy birthday, love.",
+						"Elder Maren wants to see you at her observatory. Kin everywhere are going quiet, and she's worried."]},
+					{"do": "set_flag", "flag": "parent_intro"}]}]},
+			{"do": "say", "portrait": "parent", "text": [
+				"Wait, before you go. Take these Salves.",
+				"If a kin of yours gets hurt, a Salve will patch it up."]},
+			{"do": "give_item", "item": "salve", "amount": 5},
+			{"do": "set_flag", "flag": "got_salves"},
+			{"do": "say", "portrait": "parent", "text": ["Come home safe. I'll keep a light in the window."]}]}
 	],
 	"signs": [
 		{"rect": [400,250, 110,90], "text": "The sink still smells of fresh mint from the garden."}

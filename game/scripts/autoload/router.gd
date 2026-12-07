@@ -71,6 +71,24 @@ func say(lines: Array, portrait: String = "") -> void:
 	box.queue_free()
 
 
+## Shows a question with options and returns the chosen index.
+func choose(text: String, options: Array, portrait: String = "") -> int:
+	var box: CanvasLayer = DialogBox.new()
+	get_tree().root.add_child(box)
+	var idx: int = await box.show_choice(text, options, portrait)
+	box.queue_free()
+	return idx
+
+
+## Asks for a short text (a nickname); "" means skipped.
+func ask_text(prompt: String, portrait: String = "") -> String:
+	var box: CanvasLayer = DialogBox.new()
+	get_tree().root.add_child(box)
+	var out: String = await box.ask_text(prompt, portrait)
+	box.queue_free()
+	return out
+
+
 ## Runs a battle overlay and hands its result to on_done.
 func start_battle(config: Dictionary, on_done: Callable) -> void:
 	var game := get_node_or_null("/root/Game")

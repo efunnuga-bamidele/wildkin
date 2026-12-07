@@ -32,7 +32,53 @@
 		"north": [730,50],
 		"south": [650,980]
 	},
-	"npcs": [],
+	"npcs": [
+		{"id": "juno", "portrait": "juno", "pos": [730,300], "facing": "up", "requires": ["starter"], "unless": ["juno_battled"],
+			"dialogue": ["Ready when you are!"]},
+		{"id": "order_scout", "portrait": "order_grunt", "pos": [600,260], "facing": "right", "requires": ["juno_battled"], "unless": ["scout_seen"],
+			"dialogue": ["..."]}
+	],
+	"triggers": [
+		{"id": "juno_battle", "rect": [620,130, 210,50], "requires": ["starter"], "unless": ["juno_battled"], "script": [
+			{"do": "move_npc", "npc": "juno", "to": [730,230]},
+			{"do": "say", "portrait": "juno", "text": [
+				"There you are! I was starting to think you'd chickened out.",
+				"My kin and I have been practising all morning. Ready or not, here we come!"]},
+			{"do": "battle", "keeper_name": "Juno", "portrait": "juno", "party": [["$juno_starter", 5]],
+				"ai_tier": 1, "background": "bg_grass_day",
+				"won": [
+					{"do": "say", "portrait": "juno", "text": [
+						"What?! But I had the advantage!",
+						"Fine. You got lucky. Next time won't be so easy."]},
+					{"do": "give_coins", "amount": 200},
+					{"do": "set_flag", "flag": "juno_won"},
+					{"do": "set_flag", "flag": "juno_battled"}],
+				"lost": [
+					{"do": "say", "portrait": "juno", "text": [
+						"Ha! Told you my kin had the edge.",
+						"Go home and patch yours up. I'll still be ahead when you catch up!"]},
+					{"do": "set_flag", "flag": "juno_lost"},
+					{"do": "set_flag", "flag": "juno_battled"},
+					{"do": "heal_party"},
+					{"do": "say", "text": ["You hurried home, and your kin rested by the fire.", "Your kin are fully restored."]},
+					{"do": "warp", "map": "brookhollow_home", "entry": "door"}]},
+			{"do": "say", "portrait": "juno", "text": ["I'm off to tell Maren. Don't fall behind!"]},
+			{"do": "move_npc", "npc": "juno", "to": [800,40]},
+			{"do": "hide_npc", "npc": "juno"}]},
+		{"id": "order_scout", "rect": [620,120, 210,130], "requires": ["juno_battled"], "unless": ["scout_seen"], "script": [
+			{"do": "move_npc", "npc": "order_scout", "to": [660,220]},
+			{"do": "say", "portrait": "order_grunt", "text": [
+				"Oh, forgive me. I didn't mean to startle you, young Keeper.",
+				"I found this Glimmerfin caught in a snare by the pond. It could barely make a sound."]},
+			{"do": "say", "text": ["The hooded stranger opens their hands. A frightened Glimmerfin wriggles free and darts into the reeds."]},
+			{"do": "say", "portrait": "order_grunt", "text": [
+				"The kin are so tired. All of them. Someone ought to give them rest.",
+				"The Quiet Order means to. Think on it, when your little one starts to tire."]},
+			{"do": "move_npc", "npc": "order_scout", "to": [730,400]},
+			{"do": "hide_npc", "npc": "order_scout"},
+			{"do": "set_flag", "flag": "scout_seen"},
+			{"do": "say", "text": ["The stranger in the grey robe and lavender sash slips away down the path."]}]}
+	],
 	"signs": [
 		{"rect": [90,440, 160,80], "text": "Fernway Trading Stall. Back after the harvest!"}
 	],

@@ -3,12 +3,17 @@
 extends CanvasLayer
 
 signal advanced
+signal chosen(index: int)
+signal typed(text: String)
 
 const SPEEDS := {"slow": 25.0, "normal": 45.0, "fast": 90.0, "instant": 0.0}
 
 var _label := Label.new()
 var _portrait := TextureRect.new()
+var _options := PanelContainer.new()
+var _option_list := VBoxContainer.new()
 var _typing := false
+var _choosing := false
 
 
 func _init() -> void:
@@ -44,37 +49,119 @@ func _init() -> void:
 	_label.add_theme_font_size_override("font_size", 28)
 	_label.add_theme_color_override("font_color", Color(1, 0.96, 0.88))
 	row.add_child(_label)
+	# Choice / text-entry panel: sits on the right, just above the box.
+	_options.anchor_left = 1.0
+	_options.anchor_right = 1.0
+	_options.anchor_top = 1.0
+	_options.anchor_bottom = 1.0
+	_options.offset_right = -24
+	_options.offset_bottom = -212
+	_options.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_options.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_options.add_theme_stylebox_override("panel", sb)
+	_options.visible = false
+	add_child(_options)
+	_option_list.add_theme_constant_override("separation", 8)
+	_options.add_child(_option_list)
 
 
 func show_lines(lines: Array, portrait: String = "") -> void:
+	_set_portrait(portrait)
+	for line in lines:
+		await _type(str(line))
+		await advanced
+
+
+## Shows `text` with a list of options; returns the chosen index.
+func show_choice(text: String, options: Array, portrait: String = "") -> int:
+	_set_portrait(portrait)
+	await _type(text)
+	var buttons: Array = []
+	for i in options.size():
+		var b := _option_button(str(options[i]))
+		b.pressed.connect(func(): chosen.emit(i))
+		buttons.append(b)
+	_options.visible = true
+	_choosing = true
+	buttons[0].grab_focus()
+	var idx: int = await chosen
+	_choosing = false
+	_options.visible = false
+	return idx
+
+
+## Asks for a short text; returns what was typed ("" to skip).
+func ask_text(prompt: String, portrait: String = "") -> String:
+	_set_portrait(portrait)
+	await _type(prompt)
+	var edit := LineEdit.new()
+	edit.max_length = 12
+	edit.placeholder_text = "Name"
+	edit.custom_minimum_size = Vector2(280, 56)
+	edit.add_theme_font_size_override("font_size", 26)
+	edit.virtual_keyboard_enabled = true
+	_option_list.add_child(edit)
+	var done := _option_button("OK")
+	var skip := _option_button("Skip")
+	edit.text_submitted.connect(func(t): typed.emit(t))
+	done.pressed.connect(func(): typed.emit(edit.text))
+	skip.pressed.connect(func(): typed.emit(""))
+	_options.visible = true
+	_choosing = true
+	edit.grab_focus()
+	var out: String = await typed
+	_choosing = false
+	_options.visible = false
+	return out
+
+
+func _option_button(text: String) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size = Vector2(240, 52)
+	b.add_theme_font_size_override("font_size", 24)
+	_option_list.add_child(b)
+	return b
+
+
+func _set_portrait(portrait: String) -> void:
 	var tex_path := "res://assets/portraits/%s.png" % portrait
 	_portrait.visible = portrait != "" and ResourceLoader.exists(tex_path)
 	if _portrait.visible:
 		_portrait.texture = load(tex_path)
+
+
+func _type(text: String) -> void:
 	var game := get_node_or_null("/root/Game")
 	var cps: float = SPEEDS.get(str(game.settings.get_value("text_speed")) if game else "fast", 90.0)
-	for line in lines:
-		_label.text = str(line)
-		_label.visible_ratio = 0.0 if cps > 0.0 else 1.0
-		_typing = cps > 0.0
-		while _typing and _label.visible_ratio < 1.0:
-			await get_tree().process_frame
-			_label.visible_characters = mini(_label.get_total_character_count(),
-				_label.visible_characters + maxi(1, roundi(cps * get_process_delta_time())))
-			if _label.visible_characters >= _label.get_total_character_count():
-				_label.visible_ratio = 1.0
-		_typing = false
-		await advanced
+	_label.text = text
+	_label.visible_ratio = 0.0 if cps > 0.0 else 1.0
+	_typing = cps > 0.0
+	while _typing and _label.visible_ratio < 1.0:
+		await get_tree().process_frame
+		_label.visible_characters = mini(_label.get_total_character_count(),
+			_label.visible_characters + maxi(1, roundi(cps * get_process_delta_time())))
+		if _label.visible_characters >= _label.get_total_character_count():
+			_label.visible_ratio = 1.0
+	_typing = false
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _choosing:
+		# Z (confirm without ui_accept) presses the focused option.
+		if event.is_action_pressed("confirm"):
+			var f := get_viewport().gui_get_focus_owner()
+			if f is Button and _option_list.is_ancestor_of(f):
+				get_viewport().set_input_as_handled()
+				f.pressed.emit()
+		return
 	if event.is_action_pressed("confirm") or (event is InputEventScreenTouch and event.pressed):
 		get_viewport().set_input_as_handled()
 		_next()
 
 
 func _on_gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed:
+	if event is InputEventMouseButton and event.pressed and not _choosing:
 		_next()
 
 
