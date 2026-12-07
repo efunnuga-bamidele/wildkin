@@ -1,16 +1,22 @@
-## Overworld pause menu: Party, Bag, Save, Title. Emits `closed`.
+## Overworld pause menu: Party, Bag, Save, Options, Title. Emits `closed`.
 extends CanvasLayer
+
+const OptionsPanel := preload("res://scripts/ui/options_panel.gd")
 
 signal closed
 
 var _box := VBoxContainer.new()
+var _panel := PanelContainer.new()
 
 
 func _ready() -> void:
 	layer = 40
-	var panel := PanelContainer.new()
-	panel.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
-	panel.position = Vector2(get_viewport().get_visible_rect().size.x - 300, 60)
+	var panel := _panel
+	# Pinned 40 px from the top-right corner; grows leftwards for Options.
+	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	panel.offset_right = -40
+	panel.offset_top = 60
 	panel.custom_minimum_size = Vector2(260, 0)
 	add_child(panel)
 	_box.add_theme_constant_override("separation", 8)
@@ -20,7 +26,15 @@ func _ready() -> void:
 
 func _clear() -> void:
 	for c in _box.get_children():
+		_box.remove_child(c)
 		c.queue_free()
+	_fit.call_deferred()
+
+
+## Shrinks the panel to its new contents, keeping its top-right corner.
+func _fit() -> void:
+	_panel.offset_left = _panel.offset_right
+	_panel.offset_bottom = _panel.offset_top
 
 
 func _button(text: String, cb: Callable) -> Button:
@@ -38,6 +52,7 @@ func _main() -> void:
 	_button("Party", _party).grab_focus.call_deferred()
 	_button("Bag", _bag)
 	_button("Save", _save)
+	_button("Options", _options)
 	_button("Title", func(): _close(); get_node("/root/Router").change_scene(get_node("/root/Router").TITLE))
 	_button("Close", _close)
 
@@ -46,6 +61,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("menu"):
 		get_viewport().set_input_as_handled()
 		_close()
+
+
+func _options() -> void:
+	_clear()
+	var panel := OptionsPanel.new(get_node("/root/Game").settings)
+	panel.done.connect(_main)
+	_box.add_child(panel)
 
 
 func _close() -> void:

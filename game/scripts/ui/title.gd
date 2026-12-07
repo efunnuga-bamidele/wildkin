@@ -1,6 +1,8 @@
 ## Title screen: Continue, New Game, Load, Options (and a debug start).
 extends Control
 
+const OptionsPanel := preload("res://scripts/ui/options_panel.gd")
+
 var _menu := VBoxContainer.new()
 var _col := VBoxContainer.new()
 var _logo := Label.new()
@@ -162,27 +164,7 @@ func _load() -> void:
 
 func _options() -> void:
 	_clear()
-	var st: SettingsStore = _game().settings
-	var speed := OptionButton.new()
-	for s in ["slow", "normal", "fast", "instant"]:
-		speed.add_item("Text speed: " + s)
-		if s == st.get_value("text_speed"):
-			speed.select(speed.item_count - 1)
-	speed.item_selected.connect(func(i): st.set_value("text_speed", ["slow", "normal", "fast", "instant"][i]))
-	speed.custom_minimum_size = Vector2(0, 52)
-	_add(speed)
-	for key in ["music_volume", "sfx_volume", "touch_controls_size"]:
-		_label(key.capitalize(), 20)
-		var sl := HSlider.new()
-		sl.min_value = 0.5 if key == "touch_controls_size" else 0.0
-		sl.max_value = 1.5 if key == "touch_controls_size" else 1.0
-		sl.step = 0.05
-		sl.value = st.get_value(key)
-		sl.value_changed.connect(func(v): st.set_value(key, v))
-		_add(sl)
-	var anims := CheckButton.new()
-	anims.text = "Battle animations"
-	anims.button_pressed = st.get_value("battle_animations")
-	anims.toggled.connect(func(on): st.set_value("battle_animations", on))
-	_add(anims)
-	_button("Done", func(): st.save(); _main())
+	_place.call_deferred(false)
+	var panel := OptionsPanel.new(_game().settings)
+	panel.done.connect(_main)
+	_add(panel)
