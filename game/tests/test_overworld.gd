@@ -3,7 +3,7 @@ extends "res://tests/test_case.gd"
 const MAP_DIR := "res://data/maps/"
 ## Maps that exits may name before they are authored; the Router shows
 ## "The path ahead is not open yet" for them.
-const KNOWN_MISSING := ["brookhollow_home", "fernway_path_1", "fernway_path_2", "willowmere_trail_2"]
+const KNOWN_MISSING := ["willowmere_trail_2"]
 const Overworld := preload("res://scripts/overworld/overworld.gd")
 const GameNode := preload("res://scripts/autoload/game.gd")
 
@@ -110,3 +110,42 @@ func test_encounters_respect_day_and_night() -> void:
 	check(Encounters.is_night(20 * 60) and Encounters.is_night(5 * 60 + 59), "night hours")
 	check(not Encounters.is_night(6 * 60) and not Encounters.is_night(19 * 60 + 59), "day hours")
 	check(Encounters.is_night(24 * 60 + 2 * 60), "wraps days")
+
+
+func test_new_game_starts_at_home() -> void:
+	var s := GameState.new_game("Ivy", Rng.new(3))
+	eq(s.player["map_id"], "brookhollow_home", "start map")
+	check(Overworld.load_map(s.player["map_id"])["entries"].has("start"), "home has a start entry")
+
+
+func test_exits_are_reachable_and_routes_go_both_ways() -> void:
+	var ids := _map_ids()
+	for id in ids:
+		var m := Overworld.load_map(id)
+		for e in m.get("exits", []):
+			var r: Array = e["rect"]
+			var c := Vector2(r[0] + r[2] * 0.5, r[1] + r[3] * 0.5)
+			for poly in m["blocked"]:
+				check(not Geometry2D.is_point_in_polygon(c, _poly(poly)), "%s exit %s is blocked" % [id, e["id"]])
+			if ids.has(e["to_map"]):
+				var back: Array = Overworld.load_map(e["to_map"]).get("exits", []).filter(
+					func(x): return x["to_map"] == id)
+				check(not back.is_empty(), "%s has a way back to %s" % [e["to_map"], id])
+	for link in [["brookhollow_town", "fernway_path_1"], ["fernway_path_1", "fernway_path_2"],
+			["brookhollow_town", "brookhollow_home"], ["fernway_path_2", "willowmere_trail_2"]]:
+		check(Overworld.load_map(link[0])["exits"].any(func(x): return x["to_map"] == link[1]),
+			"%s links to %s" % link)
+
+
+func test_fernway_encounter_tables() -> void:
+	# JSON numbers parse as floats.
+	var day := [["glimmerfin", 2.0, 6.0, 20.0], ["pipwind", 2.0, 6.0, 20.0], ["acornling", 2.0, 6.0, 20.0],
+		["pebbun", 2.0, 6.0, 20.0], ["emberpup", 3.0, 6.0, 4.0]]
+	for id in ["fernway_path_1", "fernway_path_2"]:
+		var m := Overworld.load_map(id)
+		eq(m["encounters"]["day"], day, id + " day table")
+		eq(m["encounters"]["night"], day + [["gloomrat", 3.0, 6.0, 15.0]], id + " night table")
+		check(not m["grass"].is_empty(), id + " has tall grass")
+		for row in m["encounters"]["night"]:
+			GameData.load_all()
+			check(GameData.species.has(row[0]), "%s species %s" % [id, row[0]])
