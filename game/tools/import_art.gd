@@ -17,6 +17,7 @@ const RULES := {
 	"items": ["sprite", 256],
 	"ui": ["sprite", 256],
 	"battle_bg": ["native", 0],
+	"animation": ["native", 0],
 	"areas": ["copy", 0],
 }
 

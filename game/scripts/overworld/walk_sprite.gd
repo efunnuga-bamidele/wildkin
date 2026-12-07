@@ -3,11 +3,12 @@
 extends Node2D
 
 const Badge := preload("res://scripts/overworld/badge.gd")
+const DirectionalWalkArt := preload("res://scripts/overworld/directional_walk_art.gd")
 const AVATAR_TEXTURE := preload("res://assets/portraits/player_avatar.png")
 const STRIDE := 50.0
-const AVATAR_HEIGHT := 104.0
 const PORTRAIT_HEIGHT := 108.0
 const HIP_FRACTION := 0.625
+const LEG_SCALE := 0.16
 
 static var _bounds: Dictionary = {}
 
@@ -17,7 +18,7 @@ var _avatar_rect: Rect2
 var _upper: Node2D
 var _legs: Array[Node2D] = []
 var _fallback: Node2D
-var _avatar := false
+var _directional: Node2D
 var _facing := Vector2.DOWN
 var _stride := 0.0
 var _idle_time := 0.0
@@ -25,6 +26,11 @@ var _moving := false
 
 
 func setup(portrait: String, ring: Color) -> void:
+	if DirectionalWalkArt.supports(portrait):
+		_directional = DirectionalWalkArt.new(portrait)
+		_directional.name = "DirectionalWalk"
+		add_child(_directional)
+		return
 	var path := "res://assets/portraits/%s.png" % portrait
 	if not ResourceLoader.exists(path):
 		_fallback = Badge.new()
@@ -34,7 +40,6 @@ func setup(portrait: String, ring: Color) -> void:
 	_portrait = load(path)
 	_portrait_rect = _visible_bounds(_portrait)
 	_avatar_rect = _visible_bounds(AVATAR_TEXTURE)
-	_avatar = _portrait == AVATAR_TEXTURE
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_upper = Node2D.new()
 	_upper.name = "PortraitCutout"
@@ -56,6 +61,9 @@ static func _visible_bounds(texture: Texture2D) -> Rect2:
 
 
 func set_motion(direction: Vector2, distance: float, fast: bool = false) -> void:
+	if _directional:
+		_directional.set_motion(direction, distance)
+		return
 	if _fallback:
 		_fallback.face(direction.x)
 		_fallback.walk(distance > 0.0, fast)
@@ -91,24 +99,17 @@ func _pose() -> void:
 		leg.rotation = side * swing * (0.36 if absf(_facing.x) > 0.25 else 0.16)
 
 
-func _leg_scale() -> float:
-	return AVATAR_HEIGHT / _avatar_rect.size.y if _avatar else 0.16
-
-
 func _leg_width() -> float:
-	return _avatar_rect.size.x * _leg_scale() * 0.5
+	return _avatar_rect.size.x * LEG_SCALE * 0.5
 
 
 func _leg_height() -> float:
-	return _avatar_rect.size.y * _leg_scale() * (1.0 - HIP_FRACTION)
+	return _avatar_rect.size.y * LEG_SCALE * (1.0 - HIP_FRACTION)
 
 
 func _draw_upper() -> void:
 	var source := _portrait_rect
 	var upper_height := PORTRAIT_HEIGHT - _leg_height()
-	if _avatar:
-		source.size.y = floorf(source.size.y * HIP_FRACTION)
-		upper_height = AVATAR_HEIGHT - _leg_height()
 	var width := upper_height * source.size.x / source.size.y
 	_upper.draw_texture_rect_region(_portrait, Rect2(-width * 0.5, -upper_height, width, upper_height), source)
 

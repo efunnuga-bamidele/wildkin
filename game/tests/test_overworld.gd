@@ -206,15 +206,27 @@ func test_overworld_walk_preserves_original_character_art() -> void:
 	var ow: Node2D = Overworld.new()
 	ow.build("brookhollow_home", "start", "player_avatar")
 	var character: Node2D = ow.player_sprite
-	var upper: Node2D = character.get_node("PortraitCutout")
-	var leg: Node2D = character.get_child(0)
+	var art: Node2D = character.get_node("DirectionalWalk")
 	check(GameNode.LOOKS.has("player_avatar"), "the avatar is selectable")
-	eq(character._portrait.resource_path, "res://assets/portraits/player_avatar.png", "uses the original avatar")
 	eq(ow.npcs[0]["sprite"]._portrait.resource_path, "res://assets/portraits/parent.png", "NPC uses the dialogue art")
-	character.set_motion(Vector2.LEFT, 12.5)
-	check(upper.scale.x < 0, "the portrait faces left")
-	check(absf(leg.rotation) > 0.1, "distance advances the stepping pose")
+	character.set_motion(Vector2.LEFT, 15.0)
+	eq([art._view, art._mirrored, art._frame], ["left", false, 1], "left profile advances to the passing pose")
+	character.set_motion(Vector2.RIGHT, 14.0)
+	eq([art._view, art._mirrored, art._frame], ["left", true, 2], "right mirrors the profile")
+	character.set_motion(Vector2.UP, 14.0)
+	eq([art._view, art._mirrored, art._frame], ["back", false, 3], "up shows the back pose")
 	character.set_motion(Vector2.ZERO, 0.0)
-	eq(leg.rotation, 0.0, "stopping rests foot pose")
-	check(upper.scale.x < 0, "idle retains horizontal facing")
+	eq([art._view, art._moving], ["back", false], "idle keeps the back view")
+	ow.free()
+
+
+
+func test_auburn_player_loads_its_own_directional_art() -> void:
+	var ow: Node2D = Overworld.new()
+	ow.build("brookhollow_home", "start", "player_b")
+	var art: Node2D = ow.player_sprite.get_node("DirectionalWalk")
+	ow.player_sprite.set_motion(Vector2.UP, 16.0)
+	eq(art._view, "back", "moving up uses the auburn character's rear view")
+	eq(art._sheets["back"][0]["texture"].resource_path,
+		"res://assets/animation/player_b_walk_back.png", "auburn character has her own artwork")
 	ow.free()

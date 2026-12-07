@@ -1,9 +1,9 @@
 # Wildkin — project state
 
-_Last updated: 7 Dec 2026, 22:22 (London). Keep this file current when you finish a piece of work._
+_Last updated: 7 Dec 2026, 22:42 (London). Keep this file current when you finish a piece of work._
 
 ## Status
-- Branch: `dev` (latest commit has everything). Tests: **95 passed, 0 failed**.
+- Branch: `dev` (latest commit has everything). Tests: **96 passed, 0 failed**.
 - Builds: `build/linux/Wildkin.x86_64` and `build/android/Wildkin.apk` were built from the latest `dev`. The APK is installed on the user's phone (Android 16, model 24095PCADG).
 - The POCO X7 ran the updated APK in Brookhollow with the touch controls and animated overworld sprites visible.
 
@@ -19,7 +19,7 @@ _Last updated: 7 Dec 2026, 22:22 (London). Keep this file current when you finis
 - Prologue story: parent, starters, Juno's battle, Order scout.
 - Wild encounters, with bonded kin kept and losses handled.
 - Battle screen with animations, controlled by the in-game setting.
-- Portrait-based stepping and idle motion for all four player looks and the five prologue NPCs. The custom avatar is available in New Game.
+- Dedicated full-body front, side and rear idle and walking frames for the custom avatar and auburn-haired look. The remaining player looks and prologue NPCs use portrait-based stepping. The custom avatar is available in New Game.
 - Scripted prologue coverage from the parent through Maren, Juno, the scout and the Atlas reward.
 
 ## In progress / next
@@ -31,5 +31,5 @@ See `HANDOVER.md` §7 for the prioritised list. The full prologue and wild bondi
 ## Decisions log
 - Godot 4.6 + GDScript. Painted 3D-chibi art made by Dele in ChatGPT; Claude doesn't use the API.
 - 100 kin, 10 elements, single-element kin only.
-- Maps are painted images with polygon collision (not tiles). The overworld cutouts share the dialogue textures. Only the avatar source is full-body; the other portraits use layered boot and trouser artwork. Dedicated side and rear poses still need matching art.
+- Maps are painted images with polygon collision (not tiles). The two directional characters use art in `art/source/animation/`, imported at native resolution. The remaining cutouts share the dialogue portraits and still need matching full-body side and rear artwork.
 - Soft level cap: XP stops at the cap level. Flee: the current attempt counts toward the bonus.
