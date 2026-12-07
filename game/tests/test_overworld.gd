@@ -202,18 +202,19 @@ func test_player_cannot_walk_into_the_stream_beside_the_bridge() -> void:
 	ow.free()
 
 
-func test_avatar_walk_frames_follow_direction_and_travel() -> void:
+func test_overworld_walk_preserves_original_character_art() -> void:
 	var ow: Node2D = Overworld.new()
 	ow.build("brookhollow_home", "start", "player_avatar")
-	var sprite: Sprite2D = ow.player_sprite.get_child(0)
+	var character: Node2D = ow.player_sprite
+	var upper: Node2D = character.get_node("PortraitCutout")
+	var leg: Node2D = character.get_child(0)
 	check(GameNode.LOOKS.has("player_avatar"), "the avatar is selectable")
-	check(sprite.texture.resource_path.ends_with("/player_avatar.png"), "the avatar atlas was loaded")
-	for direction in [Vector2.DOWN, Vector2.LEFT, Vector2.UP, Vector2.RIGHT]:
-		var row := [Vector2.DOWN, Vector2.LEFT, Vector2.UP, Vector2.RIGHT].find(direction)
-		ow.player_sprite.set_motion(direction, 0.0)
-		eq(sprite.frame, row * 9, "turning in place uses the directional idle frame")
-		ow.player_sprite.set_motion(direction, 21.0)
-		eq(sprite.frame, row * 9 + 4, "travel advances the directional stride")
-		ow.player_sprite.set_motion(Vector2.ZERO, 0.0)
-		eq(sprite.frame, row * 9, "stopping retains the last direction")
+	eq(character._portrait.resource_path, "res://assets/portraits/player_avatar.png", "uses the original avatar")
+	eq(ow.npcs[0]["sprite"]._portrait.resource_path, "res://assets/portraits/parent.png", "NPC uses the dialogue art")
+	character.set_motion(Vector2.LEFT, 12.5)
+	check(upper.scale.x < 0, "the portrait faces left")
+	check(absf(leg.rotation) > 0.1, "distance advances the stepping pose")
+	character.set_motion(Vector2.ZERO, 0.0)
+	eq(leg.rotation, 0.0, "stopping rests foot pose")
+	check(upper.scale.x < 0, "idle retains horizontal facing")
 	ow.free()
