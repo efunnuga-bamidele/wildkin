@@ -12,14 +12,14 @@ import numpy as np
 from mathutils import Vector
 
 
-CELL = 128
+CELL = 192
 FRAMES = 9
 LOOKS = {
     # Skin, hair, outfit, accent, hairstyle.
-    "player_a": ("a76039", "302122", "a73530", "e9a853", "curls"),
+    "player_a": ("ba774c", "3f2a28", "ce4939", "eab577", "curls"),
     "player_b": ("db9d72", "813c2e", "227b7b", "e3ab54", "pony"),
     "player_c": ("ac6944", "25232b", "cc981f", "f4ce60", "bob"),
-    "player_avatar": ("985633", "302221", "24334f", "46a49e", "glasses"),
+    "player_avatar": ("ad6b43", "422b27", "344b70", "58b6ab", "glasses"),
     "parent": ("ad7150", "49282a", "697a50", "e5c192", "bun"),
     "elder_maren": ("be8668", "d8d4cb", "5a487c", "d4b070", "bun"),
     "shopkeeper": ("c08559", "5e392e", "746549", "efb367", "bob"),
@@ -59,10 +59,14 @@ def character(name, look):
     root = pivot(name, None, (0, 0, 0))
     upper = pivot("Upper body", root, (0, 0, .65))
     oval("Coat", upper, (0, 0, .22), (.33, .225, .37), coat)
-    oval("Collar", upper, (0, -.01, .48), (.24, .21, .10), accent)
-    oval("Zip", upper, (0, -.227, .24), (.023, .025, .24), accent)
+    oval("Collar", upper, (0, -.015, .475), (.245, .215, .092), coat)
+    oval("Zip", upper, (0, -.228, .23), (.015, .025, .226), "bd9874")
+    oval("Zip pull", upper, (0, -.247, .36), (.035, .021, .045), "f2ca87")
+    oval("Coat hem", upper, (0, 0, -.005), (.298, .199, .091), coat)
     if name.startswith("player") and name != "player_avatar":
-        oval("Satchel", upper, (.15, .17, .21), (.24, .18, .25), "946b4b")
+        oval("Satchel", upper, (.08, .19, .25), (.26, .19, .28), "865830")
+        oval("Satchel flap", upper, (.08, .304, .35), (.241, .091, .135), "b27949")
+        oval("Satchel clasp", upper, (.08, .382, .29), (.048, .025, .06), "ecc17a")
     head = pivot("Head", upper, (0, 0, .84))
     oval("Hair silhouette", head, (0, .035, .10), (.405, .355, .38), hair)
     oval("Face", head, (0, -.073, -.015), (.365, .302, .315), skin)
@@ -84,20 +88,32 @@ def character(name, look):
         oval("Ear", head, (side * .351, -.06, -.052), (.076, .071, .094), skin)
         if style == "bob":
             oval("Hair lock", head, (side * .32, -.012, -.05), (.105, .23, .27), hair)
+        eye_x = side * .138
+        front = -.388 if style == "glasses" else -.369
         if style == "glasses":
-            oval("Glasses", head, (side * .135, -.34, -.015), (.127, .038, .103), "252630")
-            oval("Lens", head, (side * .135, -.367, -.015), (.100, .025, .079), skin)
-        oval("Eye", head, (side * .139, -.367 if style != "glasses" else -.388, -.012),
-             (.038, .020, .055), "27202a")
-        oval("Eye light", head, (side * .139 - .011, -.385 if style != "glasses" else -.406, .008),
-             (.012, .01, .015), "fff0d7")
+            oval("Glasses frame", head, (eye_x, -.348, -.017), (.126, .043, .107), "292831")
+            oval("Face inside frame", head, (eye_x, -.373, -.017), (.100, .027, .082), skin)
+        oval("Upper eyelid", head, (eye_x, front, -.012), (.066, .023, .074), "554038")
+        oval("Eye white", head, (eye_x, front - .014, -.017), (.055, .020, .059), "f9e2c4")
+        oval("Iris", head, (eye_x, front - .033, -.017), (.047, .013, .054), "6a432f")
+        oval("Pupil", head, (eye_x, front - .044, -.016), (.029, .009, .040), "282430")
+        oval("Eye catchlight", head, (eye_x - .014, front - .052, .001),
+             (.013, .007, .016), "fff4df")
+        brow = oval("Brow", head, (eye_x, -.341, .095), (.072, .028, .024), hair)
+        brow.rotation_euler.y = side * -.12
+        pocket = oval("Pocket trim", upper, (side * .157, -.192, .138), (.022, .026, .075), accent)
+        pocket.rotation_euler.y = side * -.32
         arm = pivot("Shoulder", upper, (side * .306, 0, .35))
         oval("Sleeve", arm, (side * .033, 0, -.155), (.108, .104, .209), coat)
-        oval("Hand", arm, (side * .046, 0, -.339), (.080, .079, .098), skin)
+        oval("Shoulder trim", arm, (side * .071, -.056, -.064), (.042, .065, .081), accent)
+        oval("Cuff", arm, (side * .045, 0, -.291), (.086, .085, .050), coat)
+        oval("Hand", arm, (side * .046, 0, -.343), (.073, .072, .088), skin)
         arms.append(arm)
         leg = pivot("Hip", root, (side * .145, 0, .65))
         oval("Trouser leg", leg, (0, 0, -.255), (.121, .134, .300), pants)
         oval("Boot", leg, (0, -.065, -.538), (.129, .187, .112), boot)
+        oval("Sole", leg, (0, -.072, -.610), (.129, .189, .041), "54464a")
+        oval("Boot tab", leg, (0, -.141, -.474), (.033, .048, .023), "997b64")
         legs.append(leg)
     if style == "glasses":
         oval("Glasses bridge", head, (0, -.378, 0), (.065, .024, .019), "252630")
@@ -129,12 +145,13 @@ def render(out, names):
     scene.view_settings.view_transform = "Standard"
     shading = scene.display.shading
     shading.light = "STUDIO"
+    shading.studio_light = "outdoor.sl"
     shading.color_type = "OBJECT"
     shading.show_shadows = True
     shading.show_cavity = True
     shading.cavity_type = "WORLD"
-    shading.cavity_ridge_factor = .65
-    shading.cavity_valley_factor = .7
+    shading.cavity_ridge_factor = .85
+    shading.cavity_valley_factor = .45
     shading.show_specular_highlight = False
     scene.display.render_aa = "8"
     bpy.ops.object.camera_add(location=(0, -8, 5.9))

@@ -5,7 +5,7 @@ const OptionsPanel := preload("res://scripts/ui/options_panel.gd")
 
 var _menu := VBoxContainer.new()
 var _col := VBoxContainer.new()
-var _logo := Label.new()
+var _logo := TextureRect.new()
 var _name_edit := LineEdit.new()
 var _look := "player_a"
 
@@ -16,28 +16,37 @@ func _ready() -> void:
 	var custom := "res://assets/ui/title_background.png"
 	bg.texture = load(custom if ResourceLoader.exists(custom) else "res://assets/battle_bg/bg_grass_day.png")
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.modulate = Color(0.62, 0.62, 0.68)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bg.modulate = Color(0.88, 0.88, 0.90)
 	add_child(bg)
+	clip_contents = true
+	resized.connect(_fit_background.bind(bg))
+	_fit_background(bg)
 	var col := _col
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_theme_constant_override("separation", 28)
 	col.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	add_child(col)
 	var logo := _logo
-	logo.text = "Wildkin"
-	logo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	logo.add_theme_font_size_override("font_size", 112)
-	logo.add_theme_color_override("font_color", Color(1.0, 0.92, 0.7))
-	logo.add_theme_color_override("font_outline_color", Color(0.25, 0.14, 0.06))
-	logo.add_theme_constant_override("outline_size", 18)
+	logo.texture = preload("res://assets/ui/title_logo.png")
+	logo.custom_minimum_size = Vector2(460, 154)
+	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(logo)
 	_menu.custom_minimum_size = Vector2(380, 0)
 	_menu.add_theme_constant_override("separation", 10)
 	col.add_child(_menu)
 	_main()
 
+
+
+## Fill wide displays without cropping the foreground kin out of the painting.
+func _fit_background(background: TextureRect) -> void:
+	var source := background.texture.get_size()
+	var factor := maxf(size.x / source.x, size.y / source.y)
+	background.size = source * factor
+	background.position = Vector2((size.x - background.size.x) * 0.5, size.y - background.size.y)
 
 func _game() -> Node:
 	return get_node("/root/Game")

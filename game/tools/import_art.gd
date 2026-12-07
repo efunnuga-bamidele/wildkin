@@ -2,8 +2,7 @@
 ## Run: godot --headless --path game -s tools/import_art.gd -- "<abs art/source dir>"
 ## Transparent art (kin, portraits, items, ui) loses faint glow and isolated
 ## specks, is cropped to its content plus padding, squared and resized.
-## Opaque art (battle_bg, areas) is resized or copied. A file is only
-## reprocessed when its source is newer than the existing output.
+## Scene paintings and title art retain their source resolution and aspect ratio.
 extends SceneTree
 
 const OUT_DIR := "res://assets/"
@@ -17,7 +16,7 @@ const RULES := {
 	"portraits": ["sprite", 512],
 	"items": ["sprite", 256],
 	"ui": ["sprite", 256],
-	"battle_bg": ["width", 1280],
+	"battle_bg": ["native", 0],
 	"areas": ["copy", 0],
 }
 
@@ -38,10 +37,16 @@ func _initialize() -> void:
 			continue
 		var src := src_root + "/" + rel
 		var dst := ProjectSettings.globalize_path(OUT_DIR + rel)
-		if FileAccess.file_exists(dst) and FileAccess.get_modified_time(dst) >= FileAccess.get_modified_time(src):
-			counts["skipped"] += 1
-			continue
-		var err := _convert(src, dst, RULES[top][0], RULES[top][1])
+		var rule: Array = RULES[top]
+		if rel in ["ui/title_background.png", "ui/title_logo.png"]:
+			rule = ["native", 0]
+		if FileAccess.file_exists(dst):
+			var unchanged := FileAccess.get_sha256(src) == FileAccess.get_sha256(dst) if rule[0] == "native" \
+				else FileAccess.get_modified_time(dst) >= FileAccess.get_modified_time(src)
+			if unchanged:
+				counts["skipped"] += 1
+				continue
+		var err := _convert(src, dst, rule[0], rule[1])
 		if err == OK:
 			counts["written"] += 1
 			print("  wrote %s" % rel)
@@ -66,20 +71,19 @@ func _pngs(root: String, rel: String) -> Array:
 
 
 func _convert(src: String, dst: String, kind: String, size: int) -> Error:
+	var err := DirAccess.make_dir_recursive_absolute(dst.get_base_dir())
+	if err != OK:
+		return err
+	if kind == "native":
+		return DirAccess.copy_absolute(src, dst)
 	var img := Image.load_from_file(src)
 	if img == null or img.is_empty():
 		return ERR_FILE_CANT_READ
 	match kind:
 		"sprite":
 			img = sprite(img, size)
-		"width":
-			img.convert(Image.FORMAT_RGB8)
-			img.resize(size, roundi(img.get_height() * float(size) / img.get_width()), Image.INTERPOLATE_LANCZOS)
 		"copy":
 			img.convert(Image.FORMAT_RGB8)
-	var err := DirAccess.make_dir_recursive_absolute(dst.get_base_dir())
-	if err != OK:
-		return err
 	return img.save_png(dst)
 
 
