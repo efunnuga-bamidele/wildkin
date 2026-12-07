@@ -3,6 +3,7 @@
 extends Node2D
 
 const Badge := preload("res://scripts/overworld/badge.gd")
+const StoryRunner := preload("res://scripts/overworld/story_runner.gd")
 const WALK_SPEED := 160.0
 const RUN_FACTOR := 1.8
 const FEET_RADIUS := 16.0
@@ -21,6 +22,8 @@ var _grass: Array = []  ## PackedVector2Array in world coords
 var _grass_travel := 0.0
 var _busy := false
 var _ready_for_exits := false
+## Tests set an auto-mode StoryRunner here; scripts then run without UI.
+var test_runner: RefCounted = null
 
 
 static func load_map(id: String) -> Dictionary:
@@ -36,6 +39,7 @@ func _ready() -> void:
 		game.clock_running = true
 		if game.state.can_save():
 			game.autosave()
+	refresh_npcs()
 	_ready_for_exits = false
 	await get_tree().create_timer(0.3).timeout
 	_ready_for_exits = true
@@ -88,7 +92,8 @@ func build(id: String, entry_id: String, portrait: String = "player_a") -> void:
 		body.add_child(b)
 		b.setup(n["portrait"], Color(0.98, 0.84, 0.55))
 		entities.add_child(body)
-		npcs.append({"node": body, "data": n})
+		npcs.append({"node": body, "data": n, "shape": cs})
+	refresh_npcs()
 	player = CharacterBody2D.new()
 	player.name = "Player"
 	player.motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
@@ -133,6 +138,8 @@ func _physics_process(delta: float) -> void:
 	if game and game.state and moved > 0.0:
 		game.state.player["tile_x"] = int(player.position.x / scale_f)
 		game.state.player["tile_y"] = int(player.position.y / scale_f)
+	if _check_triggers():
+		return
 	_check_exits()
 	if moved > 0.0 and in_grass(player.position):
 		_grass_travel += moved / scale_f
@@ -163,8 +170,11 @@ func in_grass(world_pos: Vector2) -> bool:
 func interact() -> void:
 	var probe := player.position + facing * TALK_REACH
 	for n in npcs:
-		if n["node"].position.distance_to(probe) < TALK_REACH:
-			_run_locked("cutscene", func(): await _router().say(n["data"]["dialogue"], n["data"]["portrait"]))
+		if n["node"].visible and n["node"].position.distance_to(probe) < TALK_REACH:
+			if n["data"].has("script"):
+				_run_locked("cutscene", func(): await run_script(n["data"]["script"]))
+			else:
+				_run_locked("cutscene", func(): await _router().say(n["data"]["dialogue"], n["data"]["portrait"]))
 			return
 	var src := probe / scale_f
 	for s in map.get("signs", []):
@@ -178,6 +188,67 @@ func interact() -> void:
 			game.state.player["last_shrine"] = map_id
 		_run_locked("cutscene", func(): await _router().say(
 			["The Hearth Shrine's warm light washes over you.", "Your kin are fully restored."]))
+
+
+## Runs the first trigger whose area holds the player and whose flags pass.
+## Scripts set the flags that stop their trigger firing again.
+func _check_triggers() -> bool:
+	var state := _state()
+	if state == null:
+		return false
+	var src := player.position / scale_f
+	for t in map.get("triggers", []):
+		if _rect(t["rect"]).has_point(src) and StoryRunner.passes(state.story["flags"], t):
+			_run_locked("cutscene", func(): await run_script(t["script"]))
+			return true
+	return false
+
+
+func run_script(steps: Array) -> void:
+	var runner: RefCounted = test_runner
+	if runner == null:
+		runner = StoryRunner.new(_state(), _game().rng)
+		runner.router = _router()
+	runner.host = self
+	await runner.run(steps)
+	if is_inside_tree():
+		refresh_npcs()
+
+
+## Shows the NPCs whose requires/unless flags pass and hides the rest.
+func refresh_npcs() -> void:
+	var state := _state()
+	var flags: Dictionary = state.story["flags"] if state else {}
+	for n in npcs:
+		var on := StoryRunner.passes(flags, n["data"])
+		n["node"].visible = on
+		n["shape"].set_deferred("disabled", not on)
+
+
+func move_npc(id: String, src_pos: Vector2, instant: bool = false) -> void:
+	for n in npcs:
+		if n["data"]["id"] == id:
+			n["node"].visible = true
+			n["shape"].set_deferred("disabled", false)
+			var to := src_pos * scale_f
+			if instant or not is_inside_tree():
+				n["node"].position = to
+				return
+			var tw := create_tween()
+			tw.tween_property(n["node"], "position", to, clampf(n["node"].position.distance_to(to) / WALK_SPEED, 0.1, 1.5))
+			await tw.finished
+			return
+
+
+func hide_npc(id: String) -> void:
+	for n in npcs:
+		if n["data"]["id"] == id:
+			n["node"].visible = false
+			n["shape"].set_deferred("disabled", true)
+
+
+func push_player(by_src: Vector2) -> void:
+	player.position += by_src * scale_f
 
 
 func _check_exits() -> void:
@@ -255,8 +326,13 @@ static func _rect(a: Array) -> Rect2:
 	return Rect2(a[0], a[1], a[2], a[3])
 
 
+func _state() -> GameState:
+	var game := _game()
+	return game.state if game else null
+
+
 func _game() -> Node:
-	return get_node_or_null("/root/Game")
+	return get_node_or_null("/root/Game") if is_inside_tree() else null
 
 
 func _router() -> Node:
