@@ -1,0 +1,97 @@
+{
+	"vanishing_glimmerfin": {"id": "vanishing_glimmerfin", "title": "The Vanishing Glimmerfin", "region": "Saltreach",
+		"hook": "Glimmerfin keep disappearing from Saltreach harbour.",
+		"clues": [
+			{"id": "glimmerfin_torn_net", "text": "A strip of gold-dyed netting snagged on the harbour pilings."},
+			{"id": "glimmerfin_night_boats", "text": "Fishers saw unlit boats tied under the pier after dark."},
+			{"id": "glimmerfin_gold_coin", "text": "A coin stamped with a gilded hand, dropped on the pier steps."}],
+		"question": "Who is taking the Glimmerfin?",
+		"options": ["Seabirds raiding the harbour", "Gilded Hand nets under the pier", "A storm in the bay", "The harbourmaster"],
+		"answer": "Gilded Hand nets under the pier",
+		"hint": "That doesn't explain the gold netting. Look at the clues again.",
+		"reward": {"coins": 500, "items": {"tide_charm": 3}}},
+
+	"ghost_lights": {"id": "ghost_lights", "title": "Ghost Lights of the Lighthouse", "region": "Saltreach",
+		"hook": "Lights flicker at night on the lighthouse's empty top floor.",
+		"clues": [
+			{"id": "ghost_lights_letters", "text": "A bundle of old letters, tied with ribbon, on the top floor."},
+			{"id": "ghost_lights_wisp_trail", "text": "A faint trail of glowing motes leads up the stairs."},
+			{"id": "ghost_lights_old_keeper", "text": "The last lighthouse keeper left town years ago and never came back."}],
+		"question": "What is making the lights?",
+		"options": ["A smuggler's lantern signal", "A lonely Wishwisp guarding the keeper's letters", "Lightning in the lens"],
+		"answer": "A lonely Wishwisp guarding the keeper's letters",
+		"hint": "Who would stay with the letters all this time? Think again.",
+		"reward": {"coins": 400, "items": {"dusk_charm": 2}}},
+
+	"silent_mine": {"id": "silent_mine", "title": "The Silent Mine", "region": "Cinderpeak",
+		"hook": "The miners' kin have stopped singing in the tunnels.",
+		"clues": [
+			{"id": "silent_mine_brass_box", "text": "A humming brass box bolted to a tunnel wall."},
+			{"id": "silent_mine_cog_mark", "text": "A cog-and-key mark stamped on the box's casing."},
+			{"id": "silent_mine_quiet_zone", "text": "Kin only fall silent in the tunnels where the boxes hang."}],
+		"question": "What silenced the mine?",
+		"options": ["A cave-in", "Clockwork Assembly sound dampers", "The Hush spreading on its own"],
+		"answer": "Clockwork Assembly sound dampers",
+		"hint": "The silence stops where the brass boxes stop. Look again.",
+		"reward": {"coins": 600, "items": {"great_charm": 2}}},
+
+	"stolen_sigil": {"id": "stolen_sigil", "title": "Stolen Sigil", "region": "Voltara",
+		"hook": "Warden Dex's Sigil goes missing on the eve of your match.",
+		"clues": [
+			{"id": "stolen_sigil_wax", "text": "Fresh moulding wax on the Sigil's empty stand."},
+			{"id": "stolen_sigil_note", "text": "A note in tidy handwriting: \"Back by morning. Promise.\""},
+			{"id": "stolen_sigil_kit_seen", "text": "Kit Marlowe was seen leaving the Hall with a velvet bag."}],
+		"question": "Who took the Sigil?",
+		"options": ["A Gilded Hand thief", "Warden Dex, as a test", "Kit Marlowe, to copy it"],
+		"answer": "Kit Marlowe, to copy it",
+		"hint": "A thief doesn't promise to bring things back. Think again.",
+		"reward": {"coins": 700, "items": {"swift_charm": 3}}},
+
+	"frozen_choir": {"id": "frozen_choir", "title": "The Frozen Choir", "region": "Rimefall",
+		"hook": "A whole village has fallen hushed overnight.",
+		"clues": [
+			{"id": "frozen_choir_robes", "text": "Grey robes with lavender sashes seen at the village well."},
+			{"id": "frozen_choir_chart", "text": "A chart of the village marked \"Trial One\" in a careful hand."},
+			{"id": "frozen_choir_first", "text": "Rimefall went quiet months before anywhere else."}],
+		"question": "What happened in Rimefall?",
+		"options": ["A cruel winter", "It was the Quiet Order's first test site", "The kin left of their own accord"],
+		"answer": "It was the Quiet Order's first test site",
+		"hint": "Someone was keeping notes on the village. Look again.",
+		"reward": {"coins": 800, "items": {"full_salve": 2}}},
+
+	"broken_wardstones": {"id": "broken_wardstones", "title": "Broken Wardstones", "region": "All regions",
+		"hook": "Cracks are appearing in the old Wardstones across Aldermere.",
+		"clues": [
+			{"id": "wardstones_warm", "text": "The cracked Wardstones are warm to the touch, like something breathing."},
+			{"id": "wardstones_tracks", "text": "Huge tracks lead away from three of the stones."},
+			{"id": "wardstones_legend", "text": "Old Hollis tells of three Guardians sleeping inside the stones."}],
+		"question": "Why are the Wardstones breaking?",
+		"options": ["Miners are chipping at them", "Old age", "The Wardstone Guardians are waking"],
+		"answer": "The Wardstone Guardians are waking",
+		"hint": "Stones don't leave tracks. Think again.",
+		"reward": {"coins": 1000, "items": {"master_charm": 1}}},
+
+	"ashlows_letters": {"id": "ashlows_letters", "title": "Ashlow's Letters", "region": "Galewatch to Hollowmoor",
+		"hook": "A bundle of old letters hints at Ashlow's past.",
+		"clues": [
+			{"id": "ashlow_letter_partner", "text": "Early letters talk of a beloved partner kin, a Lumora hatchling called Pip."},
+			{"id": "ashlow_letter_grave", "text": "A small grave in Hollowmoor bears the name Pip."},
+			{"id": "ashlow_letter_last", "text": "The last letter reads: \"If they never speak, they can never be lost.\""}],
+		"question": "What drives Ashlow?",
+		"options": ["Greed for power", "Grief over a lost partner kin", "Orders from the Council"],
+		"answer": "Grief over a lost partner kin",
+		"hint": "Read the last letter again.",
+		"reward": {"coins": 800, "items": {"heart_charm": 2}}},
+
+	"auction_ledger": {"id": "auction_ledger", "title": "The Auction Ledger", "region": "Voltara",
+		"hook": "A coded ledger turns up in a Voltara pawn shop.",
+		"clues": [
+			{"id": "ledger_cipher", "text": "The ledger's code swaps each letter for the next kin in the Atlas."},
+			{"id": "ledger_names", "text": "Decoded pages list names beside kin and prices."},
+			{"id": "ledger_night_auction", "text": "Every entry ends with the same date: the Night Auction."}],
+		"question": "What is the ledger?",
+		"options": ["A shopkeeper's accounts", "A list of every Syndicate buyer", "A Warden's training log"],
+		"answer": "A list of every Syndicate buyer",
+		"hint": "Shopkeepers don't sell kin. Look again.",
+		"reward": {"coins": 1500, "items": {"starshard": 1}}}
+}

@@ -55,6 +55,7 @@ func _main() -> void:
 	_button("Bag", _bag)
 	if get_node("/root/Game").state.story["flags"].get("got_atlas", false):
 		_button("Kin Atlas", _open_atlas)
+	_button("Journal", _journal)
 	_button("Save", _save)
 	_button("Options", _options)
 	_button("Title", func(): _close(); get_node("/root/Router").change_scene(get_node("/root/Router").TITLE))
@@ -117,6 +118,31 @@ func _bag() -> void:
 			items.append("%s x%d" % [GameData.item(id)["name"], bag.pockets[pocket][id]])
 		lines.append("%s: %s" % [pocket.capitalize(), ", ".join(items)])
 	_say(["\n".join(lines)] if not lines.is_empty() else ["Your bag is empty."])
+
+
+func _journal() -> void:
+	_say(journal_lines(get_node("/root/Game").state.story["flags"]))
+
+
+## One page per started mystery: its title, whether it is solved and the
+## clues found so far.
+static func journal_lines(flags: Dictionary) -> Array:
+	GameData.load_all()
+	var pages: Array = []
+	for id in GameData.mysteries:
+		if not flags.get("mystery_%s_started" % id, false):
+			continue
+		var m := GameData.mystery(id)
+		var solved: bool = flags.get("mystery_%s_solved" % id, false)
+		var lines := ["%s (%s)" % [m["title"], "Solved" if solved else "Unsolved"]]
+		for c in m["clues"]:
+			if flags.get("clue_" + str(c["id"]), false):
+				lines.append("- " + str(c["text"]))
+		if lines.size() == 1:
+			lines.append(str(m["hook"]))
+			lines.append("No clues yet.")
+		pages.append("\n".join(lines))
+	return pages if not pages.is_empty() else ["Your Journal is empty. Keep an eye out for mysteries."]
 
 
 func _save() -> void:

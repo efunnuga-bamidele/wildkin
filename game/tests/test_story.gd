@@ -352,3 +352,19 @@ func test_tavi_offers_a_battle_once_you_have_a_starter() -> void:
 	_talk_to(town, "tavi")
 	eq(town.test_runner.battles.size(), 1, "no rematch")
 	_end(town)
+
+
+func test_notice_board_sign_runs_its_script_and_starts_the_glimmerfin_mystery() -> void:
+	var s := GameState.new_game("Ivy", Rng.new(1))
+	var town := _overworld("brookhollow_town", "start", s)
+	var board: Dictionary = town.map["signs"].filter(func(e): return e.get("id", "") == "notice_board")[0]
+	var r: Rect2 = town._rect(board["rect"])
+	# Stand below the board, on open ground, facing it.
+	town.player.position = Vector2(r.get_center().x, r.end.y + 25) * town.scale_f
+	check(town.player.move_and_collide(Vector2(0, -4), true) == null, "the reading spot is open ground")
+	town.facing = Vector2.UP
+	town.interact()
+	check(_lines(town.test_runner).any(func(l): return "Glimmerfin" in l), "board text shown")
+	check(s.story["flags"].get("mystery_vanishing_glimmerfin_started", false), "mystery started")
+	eq(s.lock_reason, "", "lock released")
+	_end(town)

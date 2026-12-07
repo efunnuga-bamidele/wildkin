@@ -23,6 +23,13 @@
 ##   council_run {ids: [...], background?, won?: steps, lost?: steps}
 ##                 keepers.json battles back to back with no healing between;
 ##                 stops at the first loss. Beaten keepers are fought again.
+##   start_mystery {mystery}             mysteries.json[mystery]; sets mystery_<id>_started
+##                 and announces it once
+##   add_clue  {mystery, clue}           sets clue_<clue> and shows the clue's text once
+##   deduce    {mystery, portrait?}      asks the mystery's question until it is answered
+##                 right (reward + mystery_<id>_solved) or the player picks
+##                 "Not yet"; a wrong answer shows the hint. Does nothing once
+##                 solved. In auto mode it stops when `picks` runs out.
 ##   move_npc  {npc, to: [x, y]}         source pixels
 ##   hide_npc  {npc}
 ##   push_player {by: [dx, dy]}          source pixels
@@ -132,6 +139,16 @@ func _step(s: Dictionary) -> void:
 					all_won = false
 					break
 			await _run(s.get("won" if all_won else "lost", []))
+		"start_mystery":
+			var id := str(s["mystery"])
+			var flag := "mystery_%s_started" % id
+			if not flags().get(flag, false):
+				flags()[flag] = true
+				await _say(["New mystery in your Journal: %s." % GameData.mystery(id)["title"]], "")
+		"add_clue":
+			await _add_clue(str(s["mystery"]), str(s["clue"]))
+		"deduce":
+			await _deduce(str(s["mystery"]), str(s.get("portrait", "")))
 		"move_npc":
 			if host:
 				await host.move_npc(str(s["npc"]), Vector2(s["to"][0], s["to"][1]), auto)
@@ -205,14 +222,49 @@ func _keeper_fight(id: String, background: String) -> bool:
 		return false
 	var defeat: Variant = k.get("defeat", [])
 	await _say(defeat if defeat is Array else [defeat], portrait)
-	var prize: Dictionary = k.get("prize", {})
+	await _give_prize(k.get("prize", {}))
+	if not beaten_keepers().has(id):
+		beaten_keepers().append(id)
+	return true
+
+
+## Pays {coins?, items?: {id: amount}}.
+func _give_prize(prize: Dictionary) -> void:
 	if int(prize.get("coins", 0)) > 0:
 		await _give_coins(int(prize["coins"]))
 	for item in prize.get("items", {}):
 		await _give_item(str(item), int(prize["items"][item]))
-	if not beaten_keepers().has(id):
-		beaten_keepers().append(id)
-	return true
+
+
+func _add_clue(mystery_id: String, clue_id: String) -> void:
+	var flag := "clue_" + clue_id
+	if flags().get(flag, false):
+		return
+	var clue: Array = GameData.mystery(mystery_id)["clues"].filter(func(c): return c["id"] == clue_id)
+	assert(not clue.is_empty(), "add_clue: %s is not a clue of %s" % [clue_id, mystery_id])
+	flags()[flag] = true
+	await _say(["Clue noted in your Journal: %s" % clue[0]["text"]], "")
+
+
+func _deduce(mystery_id: String, portrait: String) -> void:
+	var solved := "mystery_%s_solved" % mystery_id
+	if flags().get(solved, false):
+		return
+	var m := GameData.mystery(mystery_id)
+	var options: Array = m["options"]
+	var labels: Array = options + ["Not yet"]
+	while true:
+		if (auto or router == null) and picks.is_empty():
+			return
+		var idx := await _choose(str(m["question"]), labels, portrait)
+		if idx >= options.size():
+			return
+		if str(options[idx]) == str(m["answer"]):
+			flags()[solved] = true
+			await _say(["Mystery solved: %s!" % m["title"]], portrait)
+			await _give_prize(m.get("reward", {}))
+			return
+		await _say([str(m["hint"])], portrait)
 
 
 ## Starts a keeper battle with the real party and returns "won" or "lost".

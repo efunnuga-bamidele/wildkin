@@ -149,7 +149,13 @@
 					{"do": "say", "portrait": "tavi", "text": ["The river's been quiet lately. Too quiet. Keep your ears open out there."]}]}]}]}
 	],
 	"signs": [
-		{"rect": [440,610, 50,40], "text": "Brookhollow. South: Fernway Path."}
+		{"rect": [440,610, 50,40], "text": "Brookhollow. South: Fernway Path."},
+		{"id": "notice_board", "rect": [920,525, 50,40], "script": [
+			{"do": "say", "text": [
+				"A notice is pinned to the Trade Post board.",
+				"MISSING: GLIMMERFIN. Fish kin are vanishing from Saltreach harbour, night after night.",
+				"Anyone who has seen anything should ask for Detective Rowan Ashby in Saltreach."]},
+			{"do": "start_mystery", "mystery": "vanishing_glimmerfin"}]}
 	],
 	"triggers": [
 		{"id": "no_kin_yet", "rect": [250,965, 200,30], "unless": ["starter"], "script": [

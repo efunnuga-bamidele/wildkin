@@ -203,7 +203,10 @@ func interact() -> void:
 	var src := probe / scale_f
 	for s in map.get("signs", []):
 		if _rect(s["rect"]).has_point(src):
-			_run_locked("cutscene", func(): await _router().say([s["text"]]))
+			if s.has("script"):
+				_run_locked("cutscene", func(): await run_script(s["script"]))
+			else:
+				_run_locked("cutscene", func(): await _router().say([s["text"]]))
 			return
 	if map.has("shrine") and _rect(map["shrine"]["rect"]).grow(12).has_point(src):
 		var game := _game()
