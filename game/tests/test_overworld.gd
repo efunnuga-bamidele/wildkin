@@ -200,3 +200,20 @@ func test_player_cannot_walk_into_the_stream_beside_the_bridge() -> void:
 			check(false, "player walked into the stream at %s" % p)
 			break
 	ow.free()
+
+
+func test_avatar_walk_frames_follow_direction_and_travel() -> void:
+	var ow: Node2D = Overworld.new()
+	ow.build("brookhollow_home", "start", "player_avatar")
+	var sprite: Sprite2D = ow.player_sprite.get_child(0)
+	check(GameNode.LOOKS.has("player_avatar"), "the avatar is selectable")
+	check(sprite.texture.resource_path.ends_with("/player_avatar.png"), "the avatar atlas was loaded")
+	for direction in [Vector2.DOWN, Vector2.LEFT, Vector2.UP, Vector2.RIGHT]:
+		var row := [Vector2.DOWN, Vector2.LEFT, Vector2.UP, Vector2.RIGHT].find(direction)
+		ow.player_sprite.set_motion(direction, 0.0)
+		eq(sprite.frame, row * 9, "turning in place uses the directional idle frame")
+		ow.player_sprite.set_motion(direction, 21.0)
+		eq(sprite.frame, row * 9 + 4, "travel advances the directional stride")
+		ow.player_sprite.set_motion(Vector2.ZERO, 0.0)
+		eq(sprite.frame, row * 9, "stopping retains the last direction")
+	ow.free()

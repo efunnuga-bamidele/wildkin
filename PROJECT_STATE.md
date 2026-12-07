@@ -1,11 +1,11 @@
 # Wildkin — project state
 
-_Last updated: 7 Dec 2026, 22:10 (London). Keep this file current when you finish a piece of work._
+_Last updated: 7 Dec 2026, 22:15 (London). Keep this file current when you finish a piece of work._
 
 ## Status
-- Branch: `dev` (latest commit has everything). Tests: **92 passed, 0 failed**.
+- Branch: `dev` (latest commit has everything). Tests: **94 passed, 0 failed**.
 - Builds: `build/linux/Wildkin.x86_64` and `build/android/Wildkin.apk` were built from the latest `dev`. The APK is installed on the user's phone (Android 16, model 24095PCADG).
-- Work is paused: the build is being handed over while Claude's usage resets. See `HANDOVER.md`.
+- The POCO X7 ran the updated APK in Brookhollow with the touch controls and animated overworld sprites visible.
 
 ## Done
 - Design doc (`docs/GAME_DESIGN.md`) and ChatGPT art prompt list (`docs/ART_PROMPTS.md`, 305 images).
@@ -18,10 +18,12 @@ _Last updated: 7 Dec 2026, 22:10 (London). Keep this file current when you finis
 - Touch controls.
 - Prologue story: parent, starters, Juno's battle, Order scout.
 - Wild encounters, with bonded kin kept and losses handled.
-- Battle screen with animations.
+- Battle screen with animations, controlled by the in-game setting.
+- Four-direction Blender-rendered walk cycles and idle motion for all four player looks and the five prologue NPCs. The custom avatar is available in New Game.
+- Scripted prologue coverage from the parent through Maren, Juno, the scout and the Atlas reward.
 
 ## In progress / next
-See `HANDOVER.md` §7 for the prioritised list. The first item is a phone playtest of the prologue.
+See `HANDOVER.md` §7 for the prioritised list. The full prologue and wild bonding still need an end-to-end phone playtest.
 
 ## Waiting on
 - 43 creature images (12 front, 31 back). Dele's ChatGPT image limit resets on 8 Dec at 8:24 PM London time.
@@ -29,5 +31,5 @@ See `HANDOVER.md` §7 for the prioritised list. The first item is a phone playte
 ## Decisions log
 - Godot 4.6 + GDScript. Painted 3D-chibi art made by Dele in ChatGPT; Claude doesn't use the API.
 - 100 kin, 10 elements, single-element kin only.
-- Maps are painted images with polygon collision (not tiles). The player and NPCs are round portrait badges until walk sprites exist.
+- Maps are painted images with polygon collision (not tiles). Future NPCs without a walk atlas use the portrait badge fallback. Regenerate the nine overworld atlases with `art/blender/walk_sprites.py`.
 - Soft level cap: XP stops at the cap level. Flee: the current attempt counts toward the bonus.

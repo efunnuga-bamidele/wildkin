@@ -171,3 +171,54 @@ func test_npc_scripts_and_flags_show_move_and_hide_npcs() -> void:
 	ow.hide_npc("shopkeeper")
 	check(not shop["node"].visible, "hide_npc hides")
 	_end(ow)
+
+
+func test_prologue_awards_starter_and_runs_rival_and_scout_triggers() -> void:
+	var state := GameState.new_game("Ivy", Rng.new(1))
+	var salves_before := state.bag.count("salve")
+	var charms_before := state.bag.count("bond_charm")
+	var coins_before: int = state.player["coins"]
+	var home := _overworld("brookhollow_home", "start", state)
+	var parent_pos: Vector2 = home.npcs[0]["node"].position
+	home.player.position = parent_pos + Vector2(0, 44)
+	home.facing = Vector2.UP
+	home.interact()
+	check(state.story["flags"].get("parent_intro", false), "parent introduction completed")
+	home.player.position = Vector2(770, 740) * home.scale_f
+	_step_once(home)
+	eq(state.bag.count("salve"), salves_before + 5, "parent gave five salves at the door")
+	_end(home)
+
+	var town := _overworld("brookhollow_town", "start", state)
+	town.player.position = Vector2(350, 975) * town.scale_f
+	_step_once(town)
+	eq(town.player.position.y, 930.0 * town.scale_f, "Maren stops the player at the south path before they get a starter")
+	town.test_runner.picks = [1, 0]
+	var maren_pos: Vector2 = town.npcs[0]["node"].position
+	town.player.position = maren_pos + Vector2(0, 44)
+	town.facing = Vector2.UP
+	town.interact()
+	eq(state.party.members.map(func(k): return k.species_id), ["drizzlet"], "Drizzlet joined the party")
+	eq(state.story["flags"].get("juno_starter", ""), "sproutle", "Juno took the counter-starter")
+	_end(town)
+
+	var route := _overworld("fernway_path_1", "north", state)
+	route.player.position = Vector2(730, 150) * route.scale_f
+	_step_once(route)
+	var battles: Array = route.test_runner.battles
+	eq(battles.size(), 1, "the first Fernway trigger started one battle")
+	if not battles.is_empty():
+		eq(battles[0]["enemy_party"].members.map(func(k): return k.species_id), ["sproutle"], "Juno used Sproutle")
+	check(state.story["flags"].get("juno_won", false), "rival win recorded")
+	eq(state.player["coins"], coins_before + 200, "Juno paid the battle reward")
+	_step_once(route)
+	check(state.story["flags"].get("scout_seen", false), "the scout scene followed the battle")
+	_end(route)
+
+	town = _overworld("brookhollow_town", "start", state)
+	town.player.position = maren_pos + Vector2(0, 44)
+	town.facing = Vector2.UP
+	town.interact()
+	check(state.story["flags"].get("got_atlas", false), "Maren gave the Kin Atlas after the battle")
+	eq(state.bag.count("bond_charm"), charms_before + 5, "Maren gave five Bond Charms")
+	_end(town)

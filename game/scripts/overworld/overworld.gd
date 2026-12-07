@@ -2,7 +2,8 @@
 ## source-image pixels; everything is multiplied by the map's `scale`.
 extends Node2D
 
-const Badge := preload("res://scripts/overworld/badge.gd")
+const WalkSprite := preload("res://scripts/overworld/walk_sprite.gd")
+const DIRECTIONS := {"down": Vector2.DOWN, "up": Vector2.UP, "left": Vector2.LEFT, "right": Vector2.RIGHT}
 const StoryRunner := preload("res://scripts/overworld/story_runner.gd")
 const WALK_SPEED := 160.0
 const RUN_FACTOR := 1.8
@@ -14,7 +15,7 @@ var map := {}
 var scale_f := 1.5
 var map_size := Vector2.ZERO
 var player: CharacterBody2D
-var player_badge: Node2D
+var player_sprite: Node2D
 var facing := Vector2.DOWN
 var entities := Node2D.new()
 var npcs: Array = []  ## [{node, data}]
@@ -88,11 +89,12 @@ func build(id: String, entry_id: String, portrait: String = "player_a") -> void:
 		cs.shape = CircleShape2D.new()
 		cs.shape.radius = FEET_RADIUS + 6.0
 		body.add_child(cs)
-		var b: Node2D = Badge.new()
-		body.add_child(b)
-		b.setup(n["portrait"], Color(0.98, 0.84, 0.55))
+		var sprite := WalkSprite.new()
+		body.add_child(sprite)
+		sprite.setup(n["portrait"], Color(0.98, 0.84, 0.55))
+		sprite.set_motion(DIRECTIONS.get(n.get("facing", "down"), Vector2.DOWN), 0.0)
 		entities.add_child(body)
-		npcs.append({"node": body, "data": n, "shape": cs})
+		npcs.append({"node": body, "data": n, "shape": cs, "sprite": sprite})
 	refresh_npcs()
 	player = CharacterBody2D.new()
 	player.name = "Player"
@@ -101,9 +103,9 @@ func build(id: String, entry_id: String, portrait: String = "player_a") -> void:
 	shape.shape = CircleShape2D.new()
 	shape.shape.radius = FEET_RADIUS
 	player.add_child(shape)
-	player_badge = Badge.new()
-	player.add_child(player_badge)
-	player_badge.setup(portrait, Color(0.55, 0.85, 1.0))
+	player_sprite = WalkSprite.new()
+	player.add_child(player_sprite)
+	player_sprite.setup(portrait, Color(0.55, 0.85, 1.0))
 	var entries: Dictionary = map.get("entries", {})
 	var pos: Array = entries.get(entry_id, entries.values()[0] if not entries.is_empty() else [100, 100])
 	player.position = _v(pos)
@@ -118,7 +120,7 @@ func build(id: String, entry_id: String, portrait: String = "player_a") -> void:
 	player.add_child(cam)
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if player == null:
 		return
 	var game := _game()
@@ -126,13 +128,12 @@ func _physics_process(delta: float) -> void:
 	var dir := Vector2.ZERO if locked else Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if dir != Vector2.ZERO:
 		facing = dir.normalized()
-		player_badge.face(dir.x)
 	var running := Input.is_action_pressed("run")
 	player.velocity = dir * WALK_SPEED * (RUN_FACTOR if running else 1.0)
 	var before := player.position
 	player.move_and_slide()
-	player_badge.walk(dir != Vector2.ZERO, running)
 	var moved := player.position.distance_to(before)
+	player_sprite.set_motion(dir, moved, running)
 	if locked:
 		return
 	if game and game.state and moved > 0.0:
@@ -234,9 +235,16 @@ func move_npc(id: String, src_pos: Vector2, instant: bool = false) -> void:
 			if instant or not is_inside_tree():
 				n["node"].position = to
 				return
-			var tw := create_tween()
-			tw.tween_property(n["node"], "position", to, clampf(n["node"].position.distance_to(to) / WALK_SPEED, 0.1, 1.5))
+			var body: StaticBody2D = n["node"]
+			var sprite: Node2D = n["sprite"]
+			var direction := body.position.direction_to(to)
+			var duration := clampf(body.position.distance_to(to) / WALK_SPEED, 0.1, 1.5)
+			var tw := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+			tw.tween_method(func(position: Vector2):
+				sprite.set_motion(direction, body.position.distance_to(position))
+				body.position = position, body.position, to, duration)
 			await tw.finished
+			sprite.set_motion(direction, 0.0)
 			return
 
 
