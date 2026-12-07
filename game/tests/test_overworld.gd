@@ -149,3 +149,54 @@ func test_fernway_encounter_tables() -> void:
 		for row in m["encounters"]["night"]:
 			GameData.load_all()
 			check(GameData.species.has(row[0]), "%s species %s" % [id, row[0]])
+
+
+## Holds `action` for `seconds` of physics frames through the real movement
+## code and returns the player's source-pixel position after each frame.
+func _walk(ow: Node2D, start_src: Vector2, action: String, seconds: float) -> Array:
+	ow.player.position = start_src * ow.scale_f
+	var path: Array = []
+	var dt := 1.0 / Engine.physics_ticks_per_second
+	Input.action_press(action)
+	for i in int(seconds / dt):
+		ow._physics_process(dt)
+		path.append(ow.player.position / ow.scale_f)
+	Input.action_release(action)
+	return path
+
+
+func _town() -> Node2D:
+	GameNode.ensure_input()
+	var ow: Node2D = load("res://scenes/overworld/overworld.tscn").instantiate()
+	ow.build("brookhollow_town", "start")
+	(Engine.get_main_loop() as SceneTree).root.add_child(ow)
+	return ow
+
+
+func test_player_cannot_walk_into_a_house() -> void:
+	var ow := _town()
+	var house := PackedVector2Array()
+	for poly in ow.map["blocked"]:
+		if Geometry2D.is_point_in_polygon(Vector2(200, 780), _poly(poly)):
+			house = _poly(poly)
+	check(not house.is_empty(), "south-west house is blocked")
+	var path := _walk(ow, Vector2(260, 925), "move_up", 2.0)
+	check(path[-1].y < 920.0, "player moved up")
+	for p in path:
+		if Geometry2D.is_point_in_polygon(p, house):
+			check(false, "player entered the house at %s" % p)
+			break
+	ow.free()
+
+
+func test_player_cannot_walk_into_the_stream_beside_the_bridge() -> void:
+	var ow := _town()
+	# Open water just north of the bridge's west end, in source pixels.
+	var water := Rect2(470, 570, 60, 50)
+	var path := _walk(ow, Vector2(430, 590), "move_right", 2.0)
+	check(path[-1].x > 435.0, "player moved right")
+	for p in path:
+		if water.has_point(p):
+			check(false, "player walked into the stream at %s" % p)
+			break
+	ow.free()

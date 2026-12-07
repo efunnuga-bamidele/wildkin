@@ -15,6 +15,9 @@ class ErrorWatcher extends Logger:
 
 
 func _initialize() -> void:
+	# Wait until root is inside the tree so tests can add nodes that need a
+	# physics space (movement tests).
+	await process_frame
 	var watcher := ErrorWatcher.new()
 	OS.add_logger(watcher)
 	var passed := 0
