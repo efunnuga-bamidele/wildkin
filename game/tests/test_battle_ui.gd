@@ -73,8 +73,12 @@ func test_fight_menu_shows_moves_and_back() -> void:
 	eq(ui.state, "command", "command menu after intro")
 	ui.open_fight()
 	eq(ui.state, "fight", "fight menu open")
+	eq(ui._msg.visible, false, "message text hidden behind the move list")
 	ui.back()
 	eq(ui.state, "command", "back to commands")
+	eq(ui._msg.visible, true, "message text back with the command menu")
+	ui.open_bag()
+	eq(ui._msg.visible, false, "message text hidden behind the bag list")
 	_close(ui)
 
 

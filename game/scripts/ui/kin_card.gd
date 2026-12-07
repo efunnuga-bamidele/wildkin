@@ -25,6 +25,7 @@ var _hp_bar: ProgressBar
 var _hp_fill: StyleBoxFlat
 var _hp_text: Label
 var _xp_bar: ProgressBar
+var _xp_row: HBoxContainer
 var _max_hp := 1
 var _shown_hp := 0.0
 
@@ -76,15 +77,25 @@ func _init(p_is_player: bool) -> void:
 	_hp_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hp_text.visible = is_player
 	v.add_child(_hp_text)
+	_xp_row = HBoxContainer.new()
+	_xp_row.add_theme_constant_override("separation", 8)
+	_xp_row.visible = is_player
+	v.add_child(_xp_row)
+	var xp_tag := _label(16)
+	xp_tag.text = "XP"
+	xp_tag.custom_minimum_size = hp_tag.get_minimum_size()
+	xp_tag.add_theme_color_override("font_color", XP_BLUE)
+	_xp_row.add_child(xp_tag)
 	_xp_bar = ProgressBar.new()
 	_xp_bar.show_percentage = false
 	_xp_bar.step = 0.0
 	_xp_bar.max_value = 1.0
-	_xp_bar.custom_minimum_size = Vector2(0, 6)
-	_xp_bar.add_theme_stylebox_override("background", _box(Color(0, 0, 0, 0.55), 3))
-	_xp_bar.add_theme_stylebox_override("fill", _box(XP_BLUE, 3))
-	_xp_bar.visible = is_player
-	v.add_child(_xp_bar)
+	_xp_bar.custom_minimum_size = Vector2(0, 8)
+	_xp_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_xp_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_xp_bar.add_theme_stylebox_override("background", _box(Color(0, 0, 0, 0.55), 4))
+	_xp_bar.add_theme_stylebox_override("fill", _box(XP_BLUE, 4))
+	_xp_row.add_child(_xp_bar)
 
 
 ## shown: {hp, max_hp, level, xp, status} as currently displayed.

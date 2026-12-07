@@ -145,6 +145,7 @@ func open_fight() -> void:
 		return
 	state = "fight"
 	_hide_menus()
+	_msg.visible = false
 	_moves_panel.visible = true
 	for i in 4:
 		_fill_move_button(_move_buttons[i], kin, i)
@@ -650,6 +651,7 @@ func _make_charm() -> Control:
 
 func _show_text(text: String, typewriter: bool = true) -> void:
 	_msg.text = text
+	_msg.visible = true
 	_typing = typewriter and battle_animations
 	_chars = 0.0
 	_msg.visible_characters = 0 if _typing else -1
@@ -793,6 +795,7 @@ func _open_party_list(title: String, can_back: bool) -> void:
 func _open_list(title: String, entries: Array, can_back: bool) -> void:
 	_commands.visible = false
 	_moves_panel.visible = false
+	_msg.visible = false
 	_list_title.text = title
 	for c in _list_box.get_children():
 		_list_box.remove_child(c)
@@ -1061,7 +1064,7 @@ func _bg_point(frac: Vector2) -> Vector2:
 func _layout() -> void:
 	if _sprites.is_empty():
 		return
-	_sprites[P].position = _bg_point(PLAYER_PATCH) + Vector2(0, 30)
+	_sprites[P].position = _bg_point(PLAYER_PATCH) + Vector2(0, 62)
 	_sprites[E].position = _bg_point(ENEMY_PATCH) + Vector2(0, 20)
 	_cards[E].position = Vector2(30, 28)
 	_cards[P].position = Vector2(size.x - 430, size.y - PANEL_H - 140)
