@@ -125,7 +125,8 @@ func _step(s: Dictionary) -> void:
 			if auto or router == null:
 				state.player["map_id"] = str(s["map"])
 			else:
-				await router.go_to_map(str(s["map"]), str(s.get("entry", "")))
+				# Not awaited: the scene change frees the overworld running this script.
+				router.go_to_map(str(s["map"]), str(s.get("entry", "")))
 		_:
 			push_error("unknown story step: %s" % s["do"])
 
