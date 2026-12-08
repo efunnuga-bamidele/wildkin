@@ -290,3 +290,50 @@ func test_avatar_does_not_animate_from_subpixel_wall_recovery() -> void:
 	art.set_motion(Vector2.UP, 27.0)
 	eq([art._moving, art._frame], [true, 1], "walk phase only advances on real travel")
 	art.free()
+
+
+## Opaque bounds of one drawn frame in the sprite's own space (origin at the feet).
+func _drawn_bounds(pose: Dictionary) -> Rect2:
+	var image: Image = pose["texture"].get_image()
+	var region := Rect2i(pose["region"])
+	var tile := image.get_region(region)
+	tile.convert(Image.FORMAT_RGBA8)
+	var lo := Vector2i(region.size)
+	var hi := Vector2i(-1, -1)
+	for y in tile.get_height():
+		for x in tile.get_width():
+			if tile.get_pixel(x, y).a >= 0.5:
+				lo = Vector2i(mini(lo.x, x), mini(lo.y, y))
+				hi = Vector2i(maxi(hi.x, x), maxi(hi.y, y))
+	var used := Rect2(lo, hi - lo + Vector2i.ONE)
+	check(used.position.x > 0 and used.position.y > 0 and used.end.x < region.size.x and used.end.y < region.size.y,
+		"frame %s is not clipped by its slice" % region)
+	return Rect2((used.position - pose["anchor"]) * pose["scale"], used.size * pose["scale"])
+
+
+func test_walk_frames_are_registered_by_the_feet_and_not_clipped() -> void:
+	var WalkArt := preload("res://scripts/overworld/directional_walk_art.gd")
+	for look in GameNode.LOOKS + ["parent", "elder_maren", "shopkeeper", "juno", "order_grunt", "rhea", "tavi"]:
+		var art := WalkArt.new(look)
+		for view in ["front", "left", "back"]:
+			var first := _drawn_bounds(art._sheets[view][0])
+			for i in range(1, 4):
+				var b := _drawn_bounds(art._sheets[view][i])
+				check(absf(b.get_center().x - first.get_center().x) <= 4.0,
+					"%s %s frame %d centre x %.1f vs %.1f" % [look, view, i, b.get_center().x, first.get_center().x])
+				check(absf(b.end.y - first.end.y) <= 3.0,
+					"%s %s frame %d ground %.1f vs %.1f" % [look, view, i, b.end.y, first.end.y])
+		art.free()
+
+
+func test_brookhollow_landmarks_are_solid() -> void:
+	var m := Overworld.load_map("brookhollow_town")
+	var landmarks := {"hearth shrine": Vector2(780, 330), "shrine roof": Vector2(780, 160),
+		"general store": Vector2(1150, 470), "observatory": Vector2(1150, 170), "north-west house": Vector2(260, 230),
+		"west house": Vector2(200, 450), "north-east house": Vector2(1380, 350), "south-east house": Vector2(1280, 700),
+		"south-west house": Vector2(200, 780), "stream": Vector2(760, 900)}
+	for name in landmarks:
+		var solid := false
+		for poly in m["blocked"]:
+			solid = solid or Geometry2D.is_point_in_polygon(landmarks[name], _poly(poly))
+		check(solid, "%s is blocked" % name)

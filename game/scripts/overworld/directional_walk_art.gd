@@ -55,20 +55,20 @@ func _init(portrait: String) -> void:
 
 static func _read_sheet(texture: Texture2D, columns: int, rows: int) -> Array[Dictionary]:
 	var source := texture.get_image()
+	if source.is_compressed():
+		source.decompress()
+	source.convert(Image.FORMAT_RGBA8)
 	var frames: Array[Dictionary] = []
 	var height_sum := 0.0
 	for row in rows:
 		for column in columns:
 			var start := Vector2i(column * source.get_width() / columns, row * source.get_height() / rows)
 			var end := Vector2i((column + 1) * source.get_width() / columns, (row + 1) * source.get_height() / rows)
-			var tile := source.get_region(Rect2i(start, end - start))
-			tile.convert(Image.FORMAT_RGBA8)
-			var body := _alpha_bounds(tile)
-			var head_strip := tile.get_region(Rect2i(0, body.position.y, tile.get_width(), maxi(1, int(body.size.y * 0.27))))
-			var head := _alpha_bounds(head_strip)
-			var crop := body.grow(4).intersection(Rect2i(Vector2i.ZERO, tile.get_size()))
-			var anchor := Vector2(head.get_center().x, body.end.y) - Vector2(crop.position)
-			frames.append({"texture": texture, "region": Rect2(start + crop.position, crop.size), "anchor": anchor, "height": body.size.y})
+			var body := _figure_bounds(source, Rect2i(start, end - start))
+			var crop := body.grow(4).intersection(Rect2i(Vector2i.ZERO, source.get_size()))
+			# Register every frame by its feet: body centre on x, lowest opaque row on y.
+			var anchor := Vector2(body.get_center().x, body.end.y) - Vector2(crop.position)
+			frames.append({"texture": texture, "region": Rect2(crop), "anchor": anchor, "height": body.size.y})
 			height_sum += body.size.y
 	for frame in frames:
 		var reference_height: float = frame["height"] if rows == 1 else height_sum / frames.size()
@@ -77,21 +77,51 @@ static func _read_sheet(texture: Texture2D, columns: int, rows: int) -> Array[Di
 
 
 
-## Ignore almost invisible stray alpha pixels when registering the head and feet.
-static func _alpha_bounds(image: Image) -> Rect2i:
+## The figure drawn for one grid cell. Sheets are not packed exactly on their
+## grid (heads and feet cross into neighbouring cells), so the search reaches
+## past the cell and keeps the band of opaque rows, then columns, that overlaps
+## the cell most. Almost invisible stray alpha pixels are ignored.
+static func _figure_bounds(source: Image, cell: Rect2i) -> Rect2i:
+	var reach := Vector2i(cell.size.x / 8, cell.size.y / 8)
+	var window := cell.grow_individual(reach.x, reach.y, reach.x, reach.y).intersection(Rect2i(Vector2i.ZERO, source.get_size()))
+	var image := source.get_region(window)
 	var pixels := image.get_data()
 	var width := image.get_width()
-	var lo := image.get_size()
-	var hi := Vector2i(-1, -1)
-	for index in range(3, width * image.get_height() * 4, 4):
-		if pixels[index] < 128:
-			continue
-		var pixel := (index - 3) >> 2
-		var x := pixel % width
-		var y := pixel / width
-		lo = Vector2i(mini(lo.x, x), mini(lo.y, y))
-		hi = Vector2i(maxi(hi.x, x), maxi(hi.y, y))
-	return Rect2i(lo, hi - lo + Vector2i.ONE) if hi.x >= 0 else Rect2i(Vector2i.ZERO, image.get_size())
+	var rows := PackedInt32Array()
+	rows.resize(image.get_height())
+	for index in range(3, pixels.size(), 4):
+		if pixels[index] >= 128:
+			rows[(index >> 2) / width] += 1
+	var cell_local := Rect2i(cell.position - window.position, cell.size)
+	var band_y := _best_run(rows, cell_local.position.y, cell_local.end.y)
+	var columns := PackedInt32Array()
+	columns.resize(width)
+	for y in range(band_y.x, band_y.y):
+		for x in width:
+			if pixels[(y * width + x) * 4 + 3] >= 128:
+				columns[x] += 1
+	var band_x := _best_run(columns, cell_local.position.x, cell_local.end.x)
+	if band_x.y <= band_x.x or band_y.y <= band_y.x:
+		return cell
+	return Rect2i(window.position + Vector2i(band_x.x, band_y.x), Vector2i(band_x.y - band_x.x, band_y.y - band_y.x))
+
+
+## The [start, end) run of non-empty counts with the most overlap with [lo, hi).
+static func _best_run(counts: PackedInt32Array, lo: int, hi: int) -> Vector2i:
+	var best := Vector2i.ZERO
+	var best_overlap := 0
+	var start := -1
+	for i in counts.size() + 1:
+		var filled := i < counts.size() and counts[i] > 0
+		if filled and start < 0:
+			start = i
+		elif not filled and start >= 0:
+			var overlap := mini(i, hi) - maxi(start, lo)
+			if overlap > best_overlap:
+				best_overlap = overlap
+				best = Vector2i(start, i)
+			start = -1
+	return best
 
 func set_motion(direction: Vector2, distance: float, fast: bool = false) -> void:
 	var old_view := _view
