@@ -3,6 +3,7 @@ extends "res://tests/test_case.gd"
 const TouchControls := preload("res://scripts/ui/touch_controls.gd")
 const GameNode := preload("res://scripts/autoload/game.gd")
 const OptionsPanel := preload("res://scripts/ui/options_panel.gd")
+const DialogBox := preload("res://scripts/ui/dialog_box.gd")
 
 
 func test_touch_controls_shown_iff_forced_or_touchscreen() -> void:
@@ -123,3 +124,81 @@ func test_options_panel_changes_persist() -> void:
 	panel.free()
 	DirAccess.remove_absolute(path)
 	DirAccess.remove_absolute(dir)
+
+
+func _held_controls() -> CanvasLayer:
+	GameNode.ensure_input()
+	var tc: CanvasLayer = TouchControls.new()
+	tc.settings = SettingsStore.new("user://unused_settings.cfg")
+	(Engine.get_main_loop() as SceneTree).root.add_child(tc)
+	tc.visible = true
+	return tc
+
+
+func test_multi_finger_steer_and_buttons_track_each_finger() -> void:
+	var tc := _held_controls()
+	var c: Vector2 = tc.joy_center()
+	tc._input(_touch(0, c, true))
+	tc._input(_drag(0, c + Vector2(TouchControls.JOY_RADIUS, 0)))
+	tc._input(_touch(1, tc._a_center(), true))
+	tc._input(_touch(2, tc._b_center(), true))
+	eq(tc._touches, {0: "joy", 1: "a", 2: "b"}, "three fingers, three controls")
+	tc._input(_drag(1, tc._a_center() + Vector2(4, 0)))
+	tc._input(_drag(0, c + Vector2(0, TouchControls.JOY_RADIUS)))
+	check(Input.is_action_pressed("move_down") and not Input.is_action_pressed("move_right"),
+		"the stick follows its own finger while another rests on A")
+	tc._input(_touch(1, tc._a_center(), false))
+	check(Input.is_action_pressed("move_down"), "lifting A keeps steering")
+	check(Input.is_action_pressed("run"), "lifting A keeps B held")
+	tc._input(_touch(0, c, false))
+	check(not Input.is_action_pressed("move_down"), "lifting the stick finger stops")
+	check(Input.is_action_pressed("run"), "B still held")
+	tc._input(_touch(2, tc._b_center(), false))
+	check(not Input.is_action_pressed("run"), "B lifted")
+	eq(tc._touches, {}, "no fingers left")
+	tc.free()
+
+
+func test_stick_held_by_a_lost_finger_goes_to_the_new_finger() -> void:
+	var tc := _held_controls()
+	var c: Vector2 = tc.joy_center()
+	tc._input(_touch(0, c, true))
+	tc._input(_drag(0, c + Vector2(TouchControls.JOY_RADIUS, 0)))
+	# Finger 0's lift never arrives (system gesture). A new finger grabs the stick.
+	tc._input(_touch(3, c - Vector2(TouchControls.JOY_RADIUS, 0), true))
+	check(Input.is_action_pressed("move_left"), "the new finger steers")
+	check(not Input.is_action_pressed("move_right"), "the lost finger's push is dropped")
+	tc._input(_touch(3, c, false))
+	check(not Input.is_action_pressed("move_left"), "lifting the new finger stops")
+	eq(tc._touches, {}, "the lost finger is forgotten")
+	# The same index pressed again without a lift (reused id) swaps its control.
+	tc._input(_touch(0, tc._b_center(), true))
+	tc._input(_touch(0, c, true))
+	check(not Input.is_action_pressed("run"), "B released when its finger lands on the stick")
+	eq(tc._touches, {0: "joy"}, "one control per finger")
+	tc._release_all()
+	tc.free()
+
+
+func test_losing_focus_releases_every_control() -> void:
+	var tc := _held_controls()
+	var c: Vector2 = tc.joy_center()
+	tc._input(_touch(0, c, true))
+	tc._input(_drag(0, c + Vector2(0, -TouchControls.JOY_RADIUS)))
+	tc._input(_touch(1, tc._b_center(), true))
+	tc.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	check(not Input.is_action_pressed("move_up"), "stick released when the app loses focus")
+	check(not Input.is_action_pressed("run"), "B released when the app loses focus")
+	eq(tc._touches, {}, "no stale fingers")
+	tc.free()
+
+
+func test_dialog_takes_one_tap_once() -> void:
+	var touch := _touch(0, Vector2(10, 10), true)
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	check(ProjectSettings.get_setting("input_devices/pointing/emulate_mouse_from_touch", true),
+		"taps also arrive as mouse clicks")
+	check(DialogBox._is_tap(click), "the click advances")
+	check(not DialogBox._is_tap(touch), "the same tap's screen touch does not advance again")

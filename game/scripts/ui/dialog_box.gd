@@ -155,9 +155,18 @@ func _unhandled_input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 				f.pressed.emit()
 		return
-	if event.is_action_pressed("confirm") or (event is InputEventScreenTouch and event.pressed):
+	if event.is_action_pressed("confirm") or _is_tap(event):
 		get_viewport().set_input_as_handled()
 		_next()
+
+
+## A tap off the panel. With mouse emulation on, each first-finger tap arrives
+## as a mouse click and a screen touch; taking both advanced two lines at once
+## (one through the panel's gui_input, one here).
+static func _is_tap(event: InputEvent) -> bool:
+	if ProjectSettings.get_setting("input_devices/pointing/emulate_mouse_from_touch", true):
+		return event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
+	return event is InputEventScreenTouch and event.pressed
 
 
 func _on_gui_input(event: InputEvent) -> void:

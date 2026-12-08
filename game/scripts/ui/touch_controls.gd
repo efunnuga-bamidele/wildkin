@@ -147,8 +147,15 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 	elif pressed:
 		var what := _hit(pos)
-		if what == "" or _touches.values().has(what):
+		if what == "":
 			return
+		# A finger is only one control. A control still held by another finger
+		# whose lift we never saw (released while hidden, lost on a system
+		# gesture) goes to the new finger instead of locking the control up.
+		for old in _touches.keys():
+			if old == index or _touches[old] == what:
+				_press(_touches[old], false, pos)
+				_touches.erase(old)
 		_touches[index] = what
 		_press(what, true, pos)
 		get_viewport().set_input_as_handled()
@@ -156,6 +163,14 @@ func _input(event: InputEvent) -> void:
 		_press(_touches[index], false, pos)
 		_touches.erase(index)
 		get_viewport().set_input_as_handled()
+
+
+## Leaving the app (notification shade, home gesture, a call) can swallow the
+## finger's lift, which left the player walking and the stick unusable.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED \
+			or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		_release_all()
 
 
 func _press(what: String, down: bool, pos: Vector2) -> void:

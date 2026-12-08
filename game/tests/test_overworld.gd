@@ -319,7 +319,9 @@ func test_walk_frames_are_registered_by_the_feet_and_not_clipped() -> void:
 			var first := _drawn_bounds(art._sheets[view][0])
 			for i in range(1, 4):
 				var b := _drawn_bounds(art._sheets[view][i])
-				check(absf(b.get_center().x - first.get_center().x) <= 4.0,
+				# Side frames register by the torso instead (test_walk), so the
+				# spread legs may shift the box centre there.
+				check(view == "left" or absf(b.get_center().x - first.get_center().x) <= 4.0,
 					"%s %s frame %d centre x %.1f vs %.1f" % [look, view, i, b.get_center().x, first.get_center().x])
 				check(absf(b.end.y - first.end.y) <= 3.0,
 					"%s %s frame %d ground %.1f vs %.1f" % [look, view, i, b.end.y, first.end.y])

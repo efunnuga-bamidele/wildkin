@@ -7,6 +7,8 @@ const RUN_STRIDE := 138.0
 const ROOT := "res://assets/animation/"
 const VIEW_INDEX := {"front": 0, "left": 1, "back": 2}
 const RIGHT_IDLE_PROFILES := ["player_b"]
+## Share of a figure's height, from the top, that holds the head and torso.
+const TORSO_FRACTION := 0.45
 
 static var _cache: Dictionary = {}
 
@@ -66,8 +68,11 @@ static func _read_sheet(texture: Texture2D, columns: int, rows: int) -> Array[Di
 			var end := Vector2i((column + 1) * source.get_width() / columns, (row + 1) * source.get_height() / rows)
 			var body := _figure_bounds(source, Rect2i(start, end - start))
 			var crop := body.grow(4).intersection(Rect2i(Vector2i.ZERO, source.get_size()))
-			# Register every frame by its feet: body centre on x, lowest opaque row on y.
-			var anchor := Vector2(body.get_center().x, body.end.y) - Vector2(crop.position)
+			# Register every frame by its feet on y and its head and torso on x. The
+			# bounding-box centre swings with the stride (legs spread on contact
+			# frames, close on passing ones), which slid the body back and forth
+			# over the planted foot.
+			var anchor := Vector2(_torso_x(source, body), body.end.y) - Vector2(crop.position)
 			frames.append({"texture": texture, "region": Rect2(crop), "anchor": anchor, "height": body.size.y})
 			height_sum += body.size.y
 	for frame in frames:
@@ -75,6 +80,19 @@ static func _read_sheet(texture: Texture2D, columns: int, rows: int) -> Array[Di
 		frame["scale"] = HEIGHT / maxf(1.0, reference_height)
 	return frames
 
+
+
+## Mean x of the opaque pixels in the top part of a figure (head and torso),
+## which stays put over the hips while the legs and arms swing.
+static func _torso_x(source: Image, body: Rect2i) -> float:
+	var sum := 0.0
+	var count := 0
+	for y in range(body.position.y, body.position.y + int(body.size.y * TORSO_FRACTION)):
+		for x in range(body.position.x, body.end.x):
+			if source.get_pixel(x, y).a >= 0.5:
+				sum += x
+				count += 1
+	return sum / count if count > 0 else body.get_center().x
 
 
 ## The figure drawn for one grid cell. Sheets are not packed exactly on their
