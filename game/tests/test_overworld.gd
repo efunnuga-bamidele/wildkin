@@ -236,7 +236,7 @@ func test_auburn_player_loads_its_own_directional_art() -> void:
 
 func test_cast_and_new_character_assets_have_directional_art() -> void:
 	var WalkArt := preload("res://scripts/overworld/directional_walk_art.gd")
-	for look in GameNode.LOOKS + ["parent", "elder_maren", "shopkeeper", "juno", "order_grunt", "rhea", "tavi"]:
+	for look in GameNode.LOOKS + ["parent", "elder_maren", "shopkeeper", "juno", "order_grunt", "rhea", "tavi", "rowan"]:
 		check(ResourceLoader.exists("res://assets/portraits/%s.png" % look), "%s has a dialogue portrait" % look)
 		check(WalkArt.supports(look), "%s has a turnaround and walking sheets" % look)
 		var art := WalkArt.new(look)
@@ -313,7 +313,7 @@ func _drawn_bounds(pose: Dictionary) -> Rect2:
 
 func test_walk_frames_are_registered_by_the_feet_and_not_clipped() -> void:
 	var WalkArt := preload("res://scripts/overworld/directional_walk_art.gd")
-	for look in GameNode.LOOKS + ["parent", "elder_maren", "shopkeeper", "juno", "order_grunt", "rhea", "tavi"]:
+	for look in GameNode.LOOKS + ["parent", "elder_maren", "shopkeeper", "juno", "order_grunt", "rhea", "tavi", "rowan"]:
 		var art := WalkArt.new(look)
 		for view in ["front", "left", "back"]:
 			var first := _drawn_bounds(art._sheets[view][0])
@@ -391,10 +391,12 @@ func test_fernway_path_2_landmarks_are_solid() -> void:
 
 
 func test_saltreach_landmarks_are_solid() -> void:
-	_assert_landmarks("saltreach", {"willow trunk": Vector2(900, 740), "shrine": Vector2(770, 300),
-		"market": Vector2(1150, 480), "observatory": Vector2(1180, 150), "stream": Vector2(800, 900),
-		"upper stream": Vector2(500, 400), "fallen log": Vector2(1320, 910), "mossy log": Vector2(1110, 648),
-		"north-west bushes": Vector2(300, 80), "west bushes": Vector2(370, 400), "lane rock": Vector2(420, 585),
-		"south-west rock": Vector2(225, 940)},
-		{"under the willow": Vector2(960, 650), "bridge deck": Vector2(640, 660)})
-	check(_drawn_over("saltreach", Vector2(960, 650), Vector2(960, 640)), "willow canopy hides a player under it")
+	_assert_landmarks("saltreach", {"tide hall": Vector2(520, 200), "market": Vector2(870, 330),
+		"pier": Vector2(1300, 450), "open sea": Vector2(1300, 150), "lighthouse island": Vector2(1300, 280),
+		"well": Vector2(690, 520), "red cottage": Vector2(300, 450), "thatched cottage": Vector2(300, 720),
+		"blue cottage": Vector2(870, 760), "beach rock": Vector2(1170, 815), "beach fence": Vector2(1160, 892),
+		"south rocks": Vector2(300, 960)},
+		{"tide hall steps": Vector2(595, 345), "market front": Vector2(870, 540), "beach": Vector2(1260, 800),
+			"west lane": Vector2(60, 410), "cinder road": Vector2(1205, 975)})
+	check(_drawn_over("saltreach", Vector2(870, 640), Vector2(870, 630)), "blue cottage roof hides a player behind it")
+	check(_drawn_over("saltreach", Vector2(100, 575), Vector2(100, 560)), "west tree canopy hides a player under it")

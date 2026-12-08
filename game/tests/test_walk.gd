@@ -4,7 +4,7 @@ const Art := preload("res://scripts/overworld/directional_walk_art.gd")
 const Overworld := preload("res://scripts/overworld/overworld.gd")
 const TICK := 1.0 / 60.0
 const SIDE_SHEETS := ["player_a", "player_b", "player_c", "juno", "rhea", "tavi", "parent",
-	"shopkeeper", "elder_maren", "order_grunt"]
+	"shopkeeper", "elder_maren", "order_grunt", "rowan"]
 
 
 ## Frame changes over `ticks` physics ticks moving `step` px per tick.
