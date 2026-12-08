@@ -1,0 +1,68 @@
+## Small original feedback sounds shared by the field, menus and battles.
+extends Node
+
+const ROOT := "res://assets/audio/"
+const NAMES := ["step", "step_grass", "menu", "interact", "cast", "hit", "heal", "success"]
+const MUSIC := {"field": "res://assets/audio/music_field.wav", "battle": "res://assets/audio/music_battle.wav"}
+
+var _streams := {}
+var _music := AudioStreamPlayer.new()
+var _music_scene := ""
+var _music_override := ""
+
+
+func set_music_context(context: String) -> void:
+	_music_override = context
+	_music_scene = ""
+
+
+func _ready() -> void:
+	for name in NAMES:
+		var path: String = ROOT + name + ".wav"
+		if ResourceLoader.exists(path):
+			_streams[name] = load(path)
+	add_child(_music)
+	_music.volume_db = linear_to_db(0.30)
+
+
+func _process(_delta: float) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var game := get_node_or_null("/root/Game")
+	var level := float(game.settings.get_value("music_volume")) if game != null else 0.8
+	_music.volume_db = linear_to_db(maxf(level * 0.30, 0.0001))
+	if level <= 0.001:
+		_music.stream_paused = true
+		return
+	_music.stream_paused = false
+	var scene := get_tree().current_scene
+	var path := scene.scene_file_path if scene != null else ""
+	var context := _music_override if _music_override != "" else "battle" if path.contains("/battle/") else "field" if path.contains("/overworld/") else ""
+	if context == _music_scene:
+		return
+	_music_scene = context
+	_music.stop()
+	if context != "" and ResourceLoader.exists(MUSIC[context]):
+		var stream: AudioStream = load(MUSIC[context]).duplicate()
+		if stream is AudioStreamWAV:
+			stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		_music.stream = stream
+		_music.play()
+	else:
+		_music.stream = null
+
+
+func play(name: String, pitch: float = 1.0) -> void:
+	if DisplayServer.get_name() == "headless" or not _streams.has(name):
+		return
+	var game := get_node_or_null("/root/Game")
+	var volume := float(game.settings.get_value("sfx_volume")) if game != null else 0.8
+	if volume <= 0.001:
+		return
+	var player := AudioStreamPlayer.new()
+	player.stream = _streams[name]
+	player.volume_db = linear_to_db(volume)
+	player.pitch_scale = pitch
+	add_child(player)
+	player.finished.connect(player.queue_free)
+	player.play()

@@ -23,6 +23,7 @@ var entities := Node2D.new()
 var npcs: Array = []  ## [{node, data}]
 var _grass: Array = []  ## PackedVector2Array in world coords
 var _grass_travel := 0.0
+var _step_travel := 0.0
 var _busy := false
 var _ready_for_exits := false
 ## Tests set an auto-mode StoryRunner here; scripts then run without UI.
@@ -102,8 +103,11 @@ func build(id: String, entry_id: String, portrait: String = "player_a") -> void:
 		# "sprite" picks the overworld look for people with a dialogue portrait but no walk art.
 		sprite.setup(n.get("sprite", n["portrait"]), Color(0.98, 0.84, 0.55))
 		sprite.set_motion(DIRECTIONS.get(n.get("facing", "down"), Vector2.DOWN), 0.0)
+		var bubble := _chat_bubble()
+		bubble.pressed.connect(interact)
+		body.add_child(bubble)
 		entities.add_child(body)
-		npcs.append({"node": body, "data": n, "shape": cs, "sprite": sprite})
+		npcs.append({"node": body, "data": n, "shape": cs, "sprite": sprite, "bubble": bubble})
 	refresh_npcs()
 	player = CharacterBody2D.new()
 	player.name = "Player"
@@ -164,8 +168,15 @@ func _physics_process(delta: float) -> void:
 	var travel := player.position - before
 	var moved := travel.length()
 	player_sprite.set_motion(travel.normalized() if moved > 0.1 else dir, moved, running)
+	_update_chat_bubbles(locked)
 	if locked:
 		return
+	if moved > 0.2:
+		_step_travel += moved
+		var stride := 54.0 if running else 39.0
+		if _step_travel >= stride:
+			_step_travel = fmod(_step_travel, stride)
+			_sfx("step_grass" if in_grass(player.position) else "step", randf_range(0.93, 1.07))
 	if game and game.state and moved > 0.0:
 		game.state.player["tile_x"] = int(player.position.x / scale_f)
 		game.state.player["tile_y"] = int(player.position.y / scale_f)
@@ -200,28 +211,78 @@ func in_grass(world_pos: Vector2) -> bool:
 ## Talks to, reads or uses whatever is just in front of the player.
 func interact() -> void:
 	var probe := player.position + facing * TALK_REACH
-	for n in npcs:
-		if n["node"].visible and n["node"].position.distance_to(probe) < TALK_REACH:
-			if n["data"].has("script"):
-				_run_locked("cutscene", func(): await run_script(n["data"]["script"]))
-			else:
-				_run_locked("cutscene", func(): await _router().say(n["data"]["dialogue"], n["data"]["portrait"]))
-			return
+	var near := _chat_target()
+	if not near.is_empty():
+		_sfx("interact")
+		if near["data"].has("script"):
+			_run_locked("cutscene", func(): await run_script(near["data"]["script"]))
+		else:
+			_run_locked("cutscene", func(): await _router().say(near["data"]["dialogue"], near["data"]["portrait"]))
+		return
 	var src := probe / scale_f
 	for s in map.get("signs", []):
 		if _rect(s["rect"]).has_point(src):
+			_sfx("interact")
 			if s.has("script"):
 				_run_locked("cutscene", func(): await run_script(s["script"]))
 			else:
 				_run_locked("cutscene", func(): await _router().say([s["text"]]))
 			return
 	if map.has("shrine") and _rect(map["shrine"]["rect"]).grow(12).has_point(src):
+		_sfx("heal")
 		var game := _game()
 		if game and game.state:
 			game.state.party.heal_all()
 			game.state.player["last_shrine"] = map_id
 		_run_locked("cutscene", func(): await _router().say(
 			["The Hearth Shrine's warm light washes over you.", "Your kin are fully restored."]))
+
+
+func _chat_target() -> Dictionary:
+	if player == null:
+		return {}
+	var nearest := {}
+	var best := TALK_REACH * 1.7
+	for n in npcs:
+		if not n["node"].visible:
+			continue
+		var distance: float = player.position.distance_to(n["node"].position)
+		if distance < best:
+			best = distance
+			nearest = n
+	return nearest
+
+
+func _update_chat_bubbles(locked: bool) -> void:
+	var near := {} if locked else _chat_target()
+	for n in npcs:
+		n["bubble"].visible = n == near
+
+
+func _chat_bubble() -> Button:
+	var button := Button.new()
+	button.text = "Talk"
+	button.position = Vector2(-48, -154)
+	button.size = Vector2(96, 42)
+	button.visible = false
+	button.focus_mode = Control.FOCUS_NONE
+	button.z_index = 3
+	button.add_theme_font_size_override("font_size", 20)
+	button.add_theme_color_override("font_color", Color("#233D38"))
+	for state in ["normal", "hover", "pressed"]:
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color("#FFF4D6") if state != "pressed" else Color("#F4D58A")
+		style.set_corner_radius_all(13)
+		style.set_border_width_all(2)
+		style.border_color = Color("#C79645")
+		button.add_theme_stylebox_override(state, style)
+	return button
+
+
+func _sfx(name: String, pitch: float = 1.0) -> void:
+	var sound := get_node_or_null("/root/Sfx")
+	if sound != null:
+		sound.play(name, pitch)
 
 
 ## Runs the first trigger whose area holds the player and whose flags pass.

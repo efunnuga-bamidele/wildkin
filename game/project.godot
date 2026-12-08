@@ -20,6 +20,7 @@ config/features=PackedStringArray("4.6", "Mobile")
 Data="*res://scripts/core/data.gd"
 Game="*res://scripts/autoload/game.gd"
 Router="*res://scripts/autoload/router.gd"
+Sfx="*res://scripts/autoload/sfx.gd"
 
 [display]
 

@@ -108,6 +108,22 @@ func test_each_map_builds() -> void:
 		ow.free()
 
 
+func test_talk_prompt_appears_only_near_an_npc() -> void:
+	var ow: Node2D = load("res://scenes/overworld/overworld.tscn").instantiate()
+	ow.build("brookhollow_town", "start")
+	check(not ow.npcs.is_empty(), "town has people")
+	var person: Dictionary = ow.npcs[0]
+	ow.player.position = person["node"].position + Vector2(30, 0)
+	ow._update_chat_bubbles(false)
+	check(person["bubble"].visible, "nearby person offers Talk")
+	ow._update_chat_bubbles(true)
+	check(not person["bubble"].visible, "dialogue lock hides the prompt")
+	ow.player.position += Vector2(5000, 5000)
+	ow._update_chat_bubbles(false)
+	check(not person["bubble"].visible, "prompt hides beyond talking range")
+	ow.free()
+
+
 func test_game_new_save_load_round_trip() -> void:
 	var dir := "user://test_saves/game_%d" % Time.get_ticks_usec()
 	var g: Node = GameNode.new()

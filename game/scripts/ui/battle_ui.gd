@@ -335,6 +335,7 @@ func _ev_move(ev: Dictionary) -> void:
 	var foe := 1 - side
 	var move: Dictionary = BattleEngine.STRUGGLE if ev["move"] == "struggle" else GameData.move(ev["move"])
 	_show_text("%s used %s!" % [_who(side, ev["kin"]), move["name"]])
+	_sfx("cast", 1.0 + float(move.get("power", 0)) / 900.0)
 	var damaging := BattleMath.is_damaging(move)
 	var makes_contact := bool(ev["hit"]) and damaging and int(ev["damage"]) > 0
 	await _move_anim(side, move, ev, makes_contact)
@@ -421,6 +422,7 @@ func _ev_bond(ev: Dictionary) -> void:
 			s.tween_property(charm, "rotation", 0.0, 0.12)
 			await s.finished
 	if ev["success"]:
+		_sfx("success")
 		_cards[E].visible = false
 		await _say("You bonded with %s!" % foe.display_name())
 	else:
@@ -436,6 +438,7 @@ func _ev_bond(ev: Dictionary) -> void:
 
 
 func _ev_item(ev: Dictionary, action: Dictionary) -> void:
+	_sfx("heal")
 	var name: String = GameData.item(ev["item"])["name"]
 	await _say("You used a %s on %s." % [name, ev["kin"]])
 	var healed := int(ev.get("healed", 0))
@@ -525,6 +528,7 @@ func _ev_xp(ev: Dictionary) -> void:
 
 
 func _ev_level_up(ev: Dictionary) -> void:
+	_sfx("success")
 	var kin := _find_party_kin(ev["kin"])
 	if kin != null:
 		var sh: Dictionary = _shown[kin]
@@ -661,6 +665,7 @@ func _aura(side: int, element: String) -> void:
 ## The move lands on `side`: element burst, white flash, knockback; a crit
 ## shakes and flashes the screen; effectiveness pops up over the target.
 func _impact(side: int, from_side: int, element: String, crit: bool, eff: float) -> void:
+	_sfx("hit", 0.83 if crit else 1.0)
 	_burst(side, from_side, element, 1.0)
 	var lift := 0.0
 	if crit:
@@ -1245,10 +1250,17 @@ func _plain_label(node_name: String, font_size: int) -> Label:
 func _button(text: String, font_size: int) -> Button:
 	var b := Button.new()
 	b.text = text
+	b.pressed.connect(func(): _sfx("menu"))
 	b.focus_mode = Control.FOCUS_ALL
 	b.custom_minimum_size = Vector2(0, 64)
 	b.add_theme_font_size_override("font_size", font_size)
 	return b
+
+
+func _sfx(name: String, pitch: float = 1.0) -> void:
+	var sound := get_node_or_null("/root/Sfx")
+	if sound != null:
+		sound.play(name, pitch)
 
 
 func _make_theme() -> Theme:

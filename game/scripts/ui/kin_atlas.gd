@@ -54,6 +54,7 @@ func _ready() -> void:
 	close.text = "Back"
 	close.custom_minimum_size = Vector2(110, 48)
 	close.pressed.connect(func(): closed.emit())
+	close.pressed.connect(func(): get_node("/root/Sfx").play("menu"))
 	header.add_child(close)
 
 	var columns := HBoxContainer.new()
@@ -84,6 +85,7 @@ func _ready() -> void:
 		row.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		row.add_theme_font_size_override("font_size", 21)
 		row.pressed.connect(_select.bind(id))
+		row.pressed.connect(func(): get_node("/root/Sfx").play("menu"))
 		entries.add_child(row)
 		if selected == null or (_species_id.is_empty() and status != "Unseen"):
 			selected = row
@@ -101,6 +103,7 @@ func _ready() -> void:
 	info_panel.add_child(_art)
 	_flip.custom_minimum_size.y = 46
 	_flip.pressed.connect(func(): _back = not _back; _update_entry())
+	_flip.pressed.connect(func(): get_node("/root/Sfx").play("menu"))
 	info_panel.add_child(_flip)
 	_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_detail.add_theme_font_size_override("font_size", 22)

@@ -68,6 +68,7 @@ func _button(text: String, cb: Callable) -> Button:
 	b.text = text
 	b.custom_minimum_size = Vector2(0, 56)
 	b.add_theme_font_size_override("font_size", 26)
+	b.pressed.connect(func(): get_node("/root/Sfx").play("menu"))
 	b.pressed.connect(cb)
 	return _add(b)
 

@@ -217,6 +217,7 @@ func _dock_top() -> void:
 func _option_button(text: String) -> Button:
 	var b := Button.new()
 	b.text = text
+	b.pressed.connect(func(): get_node("/root/Sfx").play("menu"))
 	b.custom_minimum_size = Vector2(240, 52)
 	b.add_theme_font_size_override("font_size", 24)
 	_option_list.add_child(b)
@@ -274,6 +275,7 @@ func _on_gui_input(event: InputEvent) -> void:
 
 
 func _next() -> void:
+	get_node("/root/Sfx").play("menu", 0.86)
 	if _typing:
 		_typing = false
 		_label.visible_ratio = 1.0

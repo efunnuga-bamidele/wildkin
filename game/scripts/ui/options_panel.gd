@@ -61,7 +61,9 @@ func _init(st: SettingsStore) -> void:
 	ok.text = "Done"
 	ok.custom_minimum_size = Vector2(0, 52)
 	ok.add_theme_font_size_override("font_size", 24)
-	ok.pressed.connect(func(): done.emit())
+	ok.pressed.connect(func():
+		get_node("/root/Sfx").play("menu")
+		done.emit())
 	add_child(ok)
 	speed.grab_focus.call_deferred()
 
