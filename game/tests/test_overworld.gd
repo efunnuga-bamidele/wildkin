@@ -3,7 +3,7 @@ extends "res://tests/test_case.gd"
 const MAP_DIR := "res://data/maps/"
 ## Maps that exits may name before they are authored; the Router shows
 ## "The path ahead is not open yet" for them.
-const KNOWN_MISSING := ["willowmere_trail_2"]
+const KNOWN_MISSING := []
 const Overworld := preload("res://scripts/overworld/overworld.gd")
 const GameNode := preload("res://scripts/autoload/game.gd")
 
@@ -132,7 +132,7 @@ func test_exits_are_reachable_and_routes_go_both_ways() -> void:
 					func(x): return x["to_map"] == id)
 				check(not back.is_empty(), "%s has a way back to %s" % [e["to_map"], id])
 	for link in [["brookhollow_town", "fernway_path_1"], ["fernway_path_1", "fernway_path_2"],
-			["brookhollow_town", "brookhollow_home"], ["fernway_path_2", "willowmere_trail_2"]]:
+			["brookhollow_town", "brookhollow_home"], ["fernway_path_2", "mossgate_town"]]:
 		check(Overworld.load_map(link[0])["exits"].any(func(x): return x["to_map"] == link[1]),
 			"%s links to %s" % link)
 
