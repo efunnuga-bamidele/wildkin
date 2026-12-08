@@ -1,0 +1,1121 @@
+{
+	"name": "Cinderpeak",
+	"image": "res://assets/areas/willowmere_trail_2.png",
+	"scale": 1.5,
+	"music": "",
+	"blocked": [
+		[
+			340,
+			0,
+			780,
+			0,
+			780,
+			90,
+			650,
+			140,
+			560,
+			170,
+			500,
+			200,
+			420,
+			190,
+			360,
+			140
+		],
+		[
+			450,
+			180,
+			470,
+			170,
+			560,
+			170,
+			585,
+			190,
+			580,
+			240,
+			575,
+			300,
+			550,
+			340,
+			552,
+			400,
+			560,
+			450,
+			580,
+			500,
+			565,
+			530,
+			575,
+			570,
+			600,
+			590,
+			640,
+			596,
+			658,
+			608,
+			645,
+			624,
+			600,
+			634,
+			540,
+			634,
+			500,
+			628,
+			470,
+			615,
+			458,
+			580,
+			452,
+			540,
+			440,
+			490,
+			428,
+			440,
+			422,
+			380,
+			425,
+			320,
+			438,
+			250
+		],
+		[
+			556,
+			705,
+			640,
+			702,
+			735,
+			692,
+			770,
+			722,
+			805,
+			752,
+			880,
+			782,
+			960,
+			797,
+			1005,
+			812,
+			1030,
+			860,
+			1015,
+			920,
+			1000,
+			960,
+			990,
+			1024,
+			540,
+			1024,
+			520,
+			960,
+			556,
+			880,
+			556,
+			740
+		],
+		[
+			570,
+			200,
+			700,
+			110,
+			860,
+			110,
+			970,
+			190,
+			972,
+			384,
+			850,
+			420,
+			840,
+			430,
+			700,
+			430,
+			690,
+			420,
+			560,
+			390
+		],
+		[
+			990,
+			200,
+			1060,
+			90,
+			1130,
+			30,
+			1290,
+			30,
+			1370,
+			120,
+			1370,
+			230,
+			1300,
+			260,
+			1110,
+			250,
+			1050,
+			260
+		],
+		[
+			915,
+			520,
+			960,
+			465,
+			1010,
+			425,
+			1080,
+			395,
+			1180,
+			395,
+			1300,
+			455,
+			1360,
+			510,
+			1360,
+			575,
+			1300,
+			592,
+			950,
+			592,
+			915,
+			560
+		],
+		[
+			1175,
+			330,
+			1185,
+			270,
+			1230,
+			235,
+			1300,
+			225,
+			1430,
+			205,
+			1470,
+			240,
+			1460,
+			300,
+			1340,
+			325,
+			1290,
+			352,
+			1180,
+			352
+		],
+		[
+			1025,
+			700,
+			1130,
+			675,
+			1225,
+			640,
+			1290,
+			615,
+			1420,
+			612,
+			1470,
+			680,
+			1510,
+			760,
+			1505,
+			800,
+			1262,
+			862,
+			1250,
+			812,
+			1185,
+			815,
+			1172,
+			850,
+			1060,
+			850,
+			1030,
+			790
+		],
+		[
+			140,
+			190,
+			200,
+			140,
+			330,
+			130,
+			390,
+			200,
+			390,
+			310,
+			140,
+			310
+		],
+		[
+			60,
+			440,
+			130,
+			370,
+			300,
+			370,
+			330,
+			430,
+			330,
+			470,
+			290,
+			560,
+			60,
+			560
+		],
+		[
+			440,
+			450,
+			520,
+			450,
+			520,
+			540,
+			440,
+			540
+		],
+		[
+			60,
+			680,
+			150,
+			620,
+			300,
+			620,
+			360,
+			700,
+			450,
+			800,
+			460,
+			880,
+			350,
+			900,
+			300,
+			900,
+			40,
+			880
+		],
+		[
+			0,
+			0,
+			345,
+			0,
+			360,
+			140,
+			330,
+			130,
+			250,
+			170,
+			120,
+			180,
+			0,
+			280
+		],
+		[
+			0,
+			280,
+			110,
+			280,
+			110,
+			460,
+			0,
+			460
+		],
+		[
+			0,
+			560,
+			100,
+			560,
+			110,
+			700,
+			0,
+			720
+		],
+		[
+			0,
+			860,
+			180,
+			880,
+			200,
+			1024,
+			0,
+			1024
+		],
+		[
+			1300,
+			0,
+			1536,
+			0,
+			1536,
+			280,
+			1430,
+			280,
+			1320,
+			200
+		],
+		[
+			1430,
+			430,
+			1536,
+			430,
+			1536,
+			600,
+			1430,
+			600
+		],
+		[
+			830,
+			0,
+			1060,
+			0,
+			1060,
+			90,
+			830,
+			90
+		],
+		[
+			1480,
+			600,
+			1536,
+			600,
+			1536,
+			820,
+			1480,
+			820
+		],
+		[
+			495,
+			640,
+			515,
+			630,
+			541,
+			632,
+			574,
+			619,
+			612,
+			611,
+			645,
+			615,
+			669,
+			614,
+			679,
+			627,
+			674,
+			644,
+			644,
+			642,
+			615,
+			636,
+			583,
+			640,
+			551,
+			651,
+			523,
+			667,
+			502,
+			664
+		],
+		[
+			551,
+			699,
+			570,
+			690,
+			587,
+			681,
+			617,
+			675,
+			655,
+			669,
+			686,
+			671,
+			713,
+			681,
+			742,
+			684,
+			747,
+			705,
+			718,
+			709,
+			691,
+			699,
+			656,
+			693,
+			621,
+			697,
+			588,
+			706,
+			569,
+			719,
+			552,
+			717
+		],
+		[
+			328,
+			482,
+			345,
+			459,
+			379,
+			453,
+			411,
+			459,
+			439,
+			470,
+			440,
+			500,
+			418,
+			525,
+			379,
+			531,
+			345,
+			522
+		],
+		[
+			918,
+			720,
+			965,
+			720,
+			975,
+			782,
+			912,
+			784
+		],
+		[
+			890,
+			90,
+			1000,
+			90,
+			990,
+			200,
+			975,
+			195,
+			900,
+			150
+		],
+		[
+			1000,
+			690,
+			1015,
+			668,
+			1060,
+			665,
+			1078,
+			690,
+			1060,
+			712,
+			1010,
+			712
+		],
+		[
+			1380,
+			1024,
+			1400,
+			930,
+			1460,
+			880,
+			1536,
+			870,
+			1536,
+			1024
+		],
+		[
+			310,
+			370,
+			345,
+			340,
+			400,
+			345,
+			425,
+			385,
+			415,
+			440,
+			340,
+			450
+		],
+		[
+			385,
+			580,
+			410,
+			567,
+			445,
+			570,
+			455,
+			595,
+			420,
+			606,
+			385,
+			600
+		],
+		[
+			110,
+			930,
+			150,
+			900,
+			225,
+			905,
+			245,
+			950,
+			220,
+			990,
+			120,
+			990
+		],
+		[
+			565,
+			440,
+			640,
+			445,
+			720,
+			470,
+			742,
+			520,
+			722,
+			562,
+			682,
+			592,
+			620,
+			600,
+			575,
+			592
+		],
+		[
+			1300,
+			470,
+			1335,
+			430,
+			1380,
+			370,
+			1450,
+			345,
+			1500,
+			370,
+			1536,
+			420,
+			1536,
+			548,
+			1300,
+			548
+		]
+	],
+	"foreground": [
+		{
+			"baseline": 718,
+			"shape": [
+				550,
+				696,
+				559,
+				683,
+				559,
+				666,
+				568,
+				652,
+				581,
+				662,
+				584,
+				683,
+				600,
+				675,
+				622,
+				668,
+				653,
+				663,
+				680,
+				664,
+				712,
+				674,
+				723,
+				663,
+				723,
+				652,
+				732,
+				637,
+				745,
+				643,
+				749,
+				663,
+				746,
+				699,
+				728,
+				707,
+				713,
+				702,
+				687,
+				689,
+				657,
+				685,
+				630,
+				688,
+				594,
+				699,
+				567,
+				719,
+				550,
+				718
+			]
+		},
+		{
+			"baseline": 592,
+			"shape": [
+				915,
+				520,
+				960,
+				465,
+				1010,
+				425,
+				1080,
+				395,
+				1180,
+				395,
+				1300,
+				455,
+				1360,
+				510,
+				1360,
+				575,
+				1300,
+				592,
+				950,
+				592
+			]
+		},
+		{
+			"baseline": 430,
+			"shape": [
+				563,
+				391,
+				571,
+				320,
+				597,
+				287,
+				604,
+				220,
+				631,
+				211,
+				654,
+				163,
+				697,
+				114,
+				817,
+				99,
+				875,
+				125,
+				932,
+				179,
+				968,
+				203,
+				978,
+				389,
+				945,
+				405,
+				844,
+				426,
+				700,
+				429
+			]
+		},
+		{
+			"baseline": 782,
+			"shape": [
+				860,
+				680,
+				880,
+				645,
+				940,
+				630,
+				1005,
+				645,
+				1012,
+				700,
+				985,
+				745,
+				965,
+				782,
+				915,
+				784,
+				880,
+				740
+			]
+		}
+	],
+	"grass": [],
+	"exits": [
+		{
+			"id": "south_road",
+			"rect": [
+				1030,
+				1000,
+				110,
+				24
+			],
+			"to_map": "saltreach",
+			"to_entry": "from_cinderpeak"
+		}
+	],
+	"entries": {
+		"start": [
+			770,
+			500
+		],
+		"from_saltreach": [
+			1085,
+			955
+		]
+	},
+	"npcs": [
+		{
+			"id": "foreman_tamsin",
+			"portrait": "shopkeeper",
+			"pos": [
+				1080,
+				300
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"unless": [
+								"mystery_silent_mine_started"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Tamsin: Foreman Tamsin Cole. You've the look of a Keeper with sharp ears.",
+										"Tamsin: Our kin used to sing down the tunnels. Now whole shafts have gone silent.",
+										"Tamsin: Nobody's hurt, nobody's sick. Ask around the town and bring me what you find."
+									]
+								},
+								{
+									"do": "start_mystery",
+									"mystery": "silent_mine"
+								}
+							]
+						},
+						{
+							"requires": [
+								"clue_silent_mine_brass_box",
+								"clue_silent_mine_cog_mark",
+								"clue_silent_mine_quiet_zone"
+							],
+							"unless": [
+								"mystery_silent_mine_solved"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Tamsin: That's enough to go on. Let's work out what's choking the song."
+									]
+								},
+								{
+									"do": "deduce",
+									"mystery": "silent_mine"
+								}
+							]
+						},
+						{
+							"requires": [
+								"mystery_silent_mine_solved"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Tamsin: Hear that? The tunnels are singing again. Thank you, Keeper."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Tamsin: Still asking? Try the miner on the west path, the smith's lad by the bridge, and the old tunnel mouth."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "miner_odo",
+			"portrait": "shopkeeper",
+			"pos": [
+				360,
+				610
+			],
+			"facing": "right",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"mystery_silent_mine_started"
+							],
+							"unless": [
+								"clue_silent_mine_quiet_zone"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Odo: Tamsin's asking? Then here's the odd part.",
+										"Odo: My kin sings fine in the east shafts. Only goes quiet in the tunnels where those brass boxes hang."
+									]
+								},
+								{
+									"do": "add_clue",
+									"mystery": "silent_mine",
+									"clue": "silent_mine_quiet_zone"
+								}
+							]
+						},
+						{
+							"unless": [
+								"mystery_silent_mine_started"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Odo: Long shift. The tunnels feel wrong lately, that's all."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Odo: Quiet where the boxes are, singing where they aren't. Can't be chance."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "smith_lad",
+			"portrait": "shopkeeper",
+			"pos": [
+				800,
+				620
+			],
+			"facing": "left",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"mystery_silent_mine_started"
+							],
+							"unless": [
+								"clue_silent_mine_cog_mark"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Lad: I pried one of those brass boxes open for the forge. Didn't want to melt it, though.",
+										"Lad: Stamped on the casing: a cog with a key through it. That's no Cinderpeak smith's mark."
+									]
+								},
+								{
+									"do": "add_clue",
+									"mystery": "silent_mine",
+									"clue": "silent_mine_cog_mark"
+								}
+							]
+						},
+						{
+							"unless": [
+								"mystery_silent_mine_started"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Lad: Bellows won't pump themselves. Mind the sparks."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Lad: A cog with a key through it. I'd know that mark anywhere now."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "mine_tunnel",
+			"rect": [
+				1195,
+				345,
+				70,
+				30
+			],
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"mystery_silent_mine_started"
+							],
+							"unless": [
+								"clue_silent_mine_brass_box"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Just inside the tunnel mouth, a brass box is bolted to the wall. It hums, very low."
+									]
+								},
+								{
+									"do": "add_clue",
+									"mystery": "silent_mine",
+									"clue": "silent_mine_brass_box"
+								}
+							]
+						},
+						{
+							"unless": [
+								"mystery_silent_mine_started"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"An old tunnel into the mountain. It's quieter in there than it should be."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"An old tunnel into the mountain. Tamsin knows about the brass box now."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "forge_hall",
+			"rect": [
+				1110,
+				585,
+				60,
+				30
+			],
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"unless": [
+								"ember_sigil"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The Forge Hall. Warden Brann Kettering works the bellows beside a furnace that never cools."
+									]
+								},
+								{
+									"do": "choice",
+									"portrait": "warden_brann",
+									"text": "Challenge Warden Brann?",
+									"options": [
+										{
+											"label": "Challenge him!",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "warden_brann",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "ember_sigil"
+														},
+														{
+															"do": "award_sigil",
+															"id": "ember"
+														},
+														{
+															"do": "say",
+															"text": [
+																"You received the Ember Sigil!"
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "say",
+															"portrait": "warden_brann",
+															"text": [
+																"Steel needs more than one heating. Cool off and come back."
+															]
+														},
+														{
+															"do": "heal_party"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Not yet"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "warden_brann",
+									"text": [
+										"Keep that Sigil warm, Keeper. The forge remembers who passed through it."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"triggers": [],
+	"shrine": {
+		"rect": [
+			700,
+			420,
+			150,
+			60
+		]
+	},
+	"encounters": {}
+}

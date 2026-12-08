@@ -715,6 +715,17 @@
 			],
 			"to_map": "fernway_path_2",
 			"to_entry": "west"
+		},
+		{
+			"id": "cinder_road",
+			"rect": [
+				1100,
+				1000,
+				120,
+				24
+			],
+			"to_map": "cinderpeak",
+			"to_entry": "from_saltreach"
 		}
 	],
 	"entries": {
@@ -729,6 +740,10 @@
 		"from_hall": [
 			270,
 			605
+		],
+		"from_cinderpeak": [
+			1150,
+			950
 		]
 	},
 	"npcs": [
