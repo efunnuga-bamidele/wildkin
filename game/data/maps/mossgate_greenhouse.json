@@ -28,7 +28,29 @@
 		"start": [785,900],
 		"door": [785,950]
 	},
-	"npcs": [],
+	"npcs": [
+		{"id": "warden_oren", "portrait": "warden_oren", "pos": [770,440], "facing": "down", "script": [
+			{"do": "cases", "cases": [
+				{"unless": ["grove_sigil"], "steps": [
+					{"do": "say", "portrait": "warden_oren", "text": [
+						"Oren: Ah. A Keeper, come all the way to my greenhouse.",
+						"Oren: The Wardstone flickers, and the hedges feel it. Let's see how deep your roots go."]},
+					{"do": "choice", "portrait": "warden_oren", "text": "Challenge Warden Oren?", "options": [
+						{"label": "Challenge him!", "steps": [
+							{"do": "keeper_battle", "id": "warden_oren",
+								"won": [
+									{"do": "set_flag", "flag": "grove_sigil"},
+									{"do": "award_sigil", "id": "grove"},
+									{"do": "say", "text": ["You received the Grove Sigil!"]}],
+								"lost": [
+									{"do": "say", "portrait": "warden_oren", "text": ["Seeds take time. Rest your kin and come back."]},
+									{"do": "heal_party"}]}]},
+						{"label": "Not yet"}]}]},
+				{"steps": [
+					{"do": "say", "portrait": "warden_oren", "text": ["Oren: Tend that Sigil like a seedling, Keeper. And keep an eye on the Wardstones."]}]}
+			]}
+		]}
+	],
 	"signs": [],
 	"triggers": [],
 	"encounters": {}

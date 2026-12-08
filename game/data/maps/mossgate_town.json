@@ -6,7 +6,8 @@
 	"blocked": [
 		[0,0, 620,0, 560,110, 470,110, 420,150, 380,200, 320,215, 300,260, 160,250, 120,210, 70,330, 70,600, 0,600],
 		[60,330, 80,280, 310,290, 320,340, 330,388, 60,388],
-		[440,110, 560,110, 560,250, 520,330, 470,370, 450,420, 480,470, 510,520, 540,580, 560,640, 520,655, 480,620, 440,560, 410,500, 380,450, 350,400, 350,340, 390,290, 430,240],
+		[440,110, 560,110, 560,250, 520,330, 485,375, 470,430, 430,428, 395,410, 350,385, 350,340, 390,290, 430,240],
+		[395,495, 450,502, 500,507, 535,515, 545,580, 560,640, 520,655, 480,620, 445,565, 415,525],
 		[560,110, 680,0, 1000,0, 1010,120, 1000,200, 1020,260, 1000,330, 920,350, 920,470, 860,490, 690,490, 620,470, 560,450, 510,420, 500,330],
 		[1000,0, 1536,0, 1536,340, 1480,300, 1400,300, 1390,320, 1060,320, 1040,280, 1000,260, 1000,200, 1010,120],
 		[1215,465, 1215,385, 1250,345, 1300,290, 1400,275, 1480,300, 1536,340, 1536,488, 1455,488, 1450,478, 1368,478, 1366,448, 1320,448, 1300,450, 1296,465],
@@ -40,7 +41,24 @@
 		"from_fernway": [385,960],
 		"from_greenhouse": [1342,500]
 	},
-	"npcs": [],
+	"npcs": [
+		{"id": "brother_calder", "portrait": "calder", "pos": [620,570], "facing": "down", "script": [
+			{"do": "say", "portrait": "calder", "text": [
+				"Calder: Brother Calder, of the Quiet Order. Don't let the robes worry you.",
+				"Calder: The Wardstones are dimming, Keeper. We only want people to listen before it's too late.",
+				"Calder: Warden Oren tends his greenhouse to the east. Hear him out too. That's only fair."]}
+		]},
+		{"id": "gardener_wynn", "portrait": "shopkeeper", "pos": [1120,650], "facing": "up", "script": [
+			{"do": "cases", "cases": [
+				{"requires": ["grove_sigil"], "steps": [
+					{"do": "say", "text": ["Wynn: You beat Oren? The hedges by the market grew a hand's width overnight. They must approve."]}]},
+				{"steps": [
+					{"do": "say", "text": [
+						"Wynn: The Wardstone up in the great tree flickers at dusk now. Never used to.",
+						"Wynn: If you're after the Grove Sigil, Oren's greenhouse is past the market. Mind his hedges."]}]}
+			]}
+		]}
+	],
 	"signs": [],
 	"triggers": [],
 	"shrine": {"rect": [700,480, 140,30]},

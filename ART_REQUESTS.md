@@ -36,3 +36,8 @@ Each is 512 x 512 and saved in `game/assets/portraits/`. Use the same portrait s
 - `tamsin.png`: Foreman Tamsin Cole, a sturdy middle-aged woman with a soot-smudged face, a hard hat with a lamp, and work overalls.
 - `odo.png`: Odo, an old miner with a bushy grey beard, a pickaxe on his shoulder and a kind squint.
 - `smith_lad.png`: the smith's apprentice, a teenage boy in a leather apron, with singed sleeves and an eager grin.
+
+## 5. Mossgate townsfolk (portrait, optional)
+Saved as 512 x 512 in `game/assets/portraits/`. Use the same portrait style and background as Rowan. Brother Calder and Warden Oren already have portraits.
+
+- `wynn.png`: Wynn, a cheerful middle-aged village gardener with rosy cheeks, a wide straw hat with a sprig of leaves, a moss-green apron with trowels in the pocket, and soil on her gloves.
