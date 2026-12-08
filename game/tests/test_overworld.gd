@@ -328,14 +328,29 @@ func test_fernway_bridge_deck_and_rail_collision() -> void:
 	world.build("fernway_path_2", "south")
 	(Engine.get_main_loop() as SceneTree).root.add_child(world)
 	world.player.position = Vector2(472, 941) * world.scale_f
-	for point in [Vector2(510, 945), Vector2(549, 944), Vector2(589, 939),
-			Vector2(630, 930), Vector2(674, 919), Vector2(714, 919), Vector2(751, 920), Vector2(791, 926)]:
+	# Below the far-left post, up the steps between the two left posts, over
+	# the deck, then out behind the near-right lantern.
+	for point in [Vector2(500, 962), Vector2(530, 962), Vector2(546, 956), Vector2(563, 945), Vector2(578, 930),
+			Vector2(597, 921), Vector2(615, 915), Vector2(640, 909), Vector2(670, 909), Vector2(700, 909),
+			Vector2(728, 908), Vector2(765, 898), Vector2(791, 900)]:
 		check(_bridge_step(world, point) == null, "walkable Fernway crossing at %s" % point)
-	world.player.position = Vector2(630, 930) * world.scale_f
-	check(_bridge_step(world, Vector2(630, 884)) != null, "far parapet is solid")
-	world.player.position = Vector2(630, 930) * world.scale_f
-	check(_bridge_step(world, Vector2(630, 988)) != null, "near parapet is solid")
+	world.player.position = Vector2(640, 909) * world.scale_f
+	check(_bridge_step(world, Vector2(640, 870)) != null, "far parapet is solid")
+	world.player.position = Vector2(640, 909) * world.scale_f
+	check(_bridge_step(world, Vector2(640, 960)) != null, "near parapet is solid")
 	world.free()
+
+
+func test_fernway_bridge_posts_and_rails_are_not_standable() -> void:
+	var r := preload("res://tests/reachability.gd").new(Overworld.load_map("fernway_path_2"))
+	var solid := {"far-left post base": Vector2(530, 944), "far-right post base": Vector2(690, 900),
+		"near-left post top": Vector2(598, 950), "near-right post top": Vector2(757, 920),
+		"far rail": Vector2(620, 893), "near rail": Vector2(660, 930)}
+	for name in solid:
+		check(not r.standable(solid[name]), "feet cannot stand on the Fernway bridge's %s" % name)
+	for point in [Vector2(500, 960), Vector2(548, 956), Vector2(580, 928), Vector2(616, 916), Vector2(640, 908),
+			Vector2(672, 908), Vector2(700, 908), Vector2(728, 908), Vector2(764, 900)]:
+		check(r.is_reached(point), "Fernway bridge crossing reaches %s" % point)
 
 
 func test_avatar_does_not_animate_from_subpixel_wall_recovery() -> void:
@@ -448,7 +463,7 @@ func test_fernway_path_2_landmarks_are_solid() -> void:
 	_assert_landmarks("fernway_path_2", {"shrine": Vector2(760, 450), "market": Vector2(1100, 720),
 		"observatory": Vector2(1250, 400), "stream": Vector2(430, 500), "meadow tree trunk": Vector2(575, 140),
 		"west house": Vector2(200, 420), "south-west house": Vector2(180, 700)},
-		{"crossroads": Vector2(700, 750), "bridge": Vector2(640, 940)})
+		{"crossroads": Vector2(700, 750), "bridge deck": Vector2(640, 909)})
 	check(_drawn_over("fernway_path_2", Vector2(895, 760), Vector2(915, 730)), "market awning hides a player beside it")
 	check(_drawn_over("fernway_path_2", Vector2(935, 480), Vector2(915, 455)), "shrine banner hides a player beside it")
 
