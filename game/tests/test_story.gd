@@ -267,7 +267,7 @@ func test_prologue_awards_starter_and_runs_rival_and_scout_triggers() -> void:
 	home.facing = Vector2.UP
 	home.interact()
 	check(state.story["flags"].get("parent_intro", false), "parent introduction completed")
-	home.player.position = Vector2(770, 740) * home.scale_f
+	home.player.position = Vector2(770, 600) * home.scale_f
 	_step_once(home)
 	eq(state.bag.count("salve"), salves_before + 5, "parent gave five salves at the door")
 	_end(home)

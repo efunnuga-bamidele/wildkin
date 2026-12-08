@@ -47,6 +47,38 @@ func test_entries_and_npcs_are_outside_blocked() -> void:
 				check(not Geometry2D.is_point_in_polygon(p, _poly(poly)), "%s %s is blocked" % [id, key])
 
 
+## Arriving inside an exit would bounce the player straight back out.
+func test_no_entry_sits_inside_an_exit() -> void:
+	for id in _map_ids():
+		var m := Overworld.load_map(id)
+		for key in m["entries"]:
+			var p := Vector2(m["entries"][key][0], m["entries"][key][1])
+			for e in m.get("exits", []):
+				var r := Rect2(e["rect"][0], e["rect"][1], e["rect"][2], e["rect"][3])
+				check(not r.grow(8.0).has_point(p), "%s entry %s is inside exit %s" % [id, key, e["id"]])
+
+
+## Walking straight down from the home door entry reaches the exit strip on
+## the floor before the player's feet touch the wall or the door canopy.
+func test_home_door_exit_is_reached_on_the_floor_walking_down() -> void:
+	var m := Overworld.load_map("brookhollow_home")
+	var entry := Vector2(m["entries"]["door"][0], m["entries"]["door"][1])
+	var exit: Array = m["exits"][0]["rect"]
+	var r := Rect2(exit[0], exit[1], exit[2], exit[3])
+	var radius := Overworld.FEET_RADIUS / float(m["scale"])
+	var feet := entry
+	var reached := false
+	while feet.y < 1024.0:
+		if m["blocked"].any(func(poly): return Geometry2D.is_point_in_polygon(feet + Vector2(0, radius), _poly(poly))):
+			break
+		if r.has_point(feet):
+			reached = true
+			break
+		feet.y += 1.0
+	check(reached, "home exit reached at %s before the wall" % feet)
+	check(feet.y < 720.0 - radius, "home exit fires above the wall top, at %s" % feet)
+
+
 func test_blocked_polygons_are_valid() -> void:
 	for id in _map_ids():
 		for poly in Overworld.load_map(id)["blocked"]:
@@ -368,8 +400,14 @@ func _drawn_over(id: String, feet: Vector2, body: Vector2) -> bool:
 func test_home_landmarks_are_solid() -> void:
 	_assert_landmarks("brookhollow_home", {"hearth": Vector2(780, 360), "dining table": Vector2(530, 540),
 		"bookshelf": Vector2(1085, 600), "stairs": Vector2(1250, 250), "armchair": Vector2(1250, 540),
-		"kitchen stove": Vector2(220, 480), "south wall": Vector2(400, 760)},
-		{"rug": Vector2(830, 540), "doorway": Vector2(770, 740)})
+		"kitchen stove": Vector2(220, 480), "south wall": Vector2(400, 760),
+		"door canopy": Vector2(770, 700), "canopy cap": Vector2(770, 665), "canopy slope": Vector2(880, 710),
+		"front door": Vector2(770, 780), "front steps": Vector2(770, 930)},
+		{"rug": Vector2(830, 540), "floor above the door": Vector2(770, 630)})
+	# The way out is the floor strip just above the door canopy, never the canopy or wall.
+	var exit: Dictionary = Overworld.load_map("brookhollow_home")["exits"][0]
+	var r := Rect2(exit["rect"][0], exit["rect"][1], exit["rect"][2], exit["rect"][3])
+	check(r.end.y <= 720.0 and r.end.y >= 653.0, "home exit is a floor strip touching the door canopy")
 
 
 func test_fernway_path_1_landmarks_are_solid() -> void:
