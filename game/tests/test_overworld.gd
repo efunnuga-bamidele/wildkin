@@ -289,17 +289,38 @@ func _bridge_step(ow: Node2D, target: Vector2) -> KinematicCollision2D:
 func test_brookhollow_bridge_has_open_deck_and_solid_rails() -> void:
 	var world := _town()
 	world.player.position = Vector2(472, 677) * world.scale_f
-	for point in [Vector2(508, 686), Vector2(535, 687), Vector2(562, 676),
-			Vector2(597, 659), Vector2(636, 655), Vector2(677, 656), Vector2(706, 658), Vector2(748, 663)]:
+	# Below the far-left pier, up the steps, over the deck, then along the
+	# path behind the near-right lantern.
+	for point in [Vector2(495, 705), Vector2(525, 702), Vector2(540, 688), Vector2(562, 676),
+			Vector2(597, 659), Vector2(636, 659), Vector2(677, 659), Vector2(706, 658), Vector2(748, 661)]:
 		check(_bridge_step(world, point) == null, "walkable bridge deck at %s" % point)
-	world.player.position = Vector2(640, 654) * world.scale_f
+	world.player.position = Vector2(640, 659) * world.scale_f
 	check(_bridge_step(world, Vector2(640, 615)) != null, "far rail prevents walking into the water")
-	world.player.position = Vector2(640, 654) * world.scale_f
+	world.player.position = Vector2(640, 659) * world.scale_f
 	check(_bridge_step(world, Vector2(640, 717)) != null, "near rail prevents walking through the parapet")
-	world.player.position = Vector2(640, 654) * world.scale_f
+	world.player.position = Vector2(640, 659) * world.scale_f
 	world.push_player(Vector2(0, 70))
 	check(world.player.position.y / world.scale_f < 677, "scripted pushes also respect the near rail")
 	world.free()
+
+
+func test_brookhollow_bridge_posts_and_rails_are_not_standable() -> void:
+	var r := preload("res://tests/reachability.gd").new(Overworld.load_map("brookhollow_town"))
+	var solid := {"far-left pier": Vector2(515, 680), "far-right pier base": Vector2(660, 655),
+		"near-left post": Vector2(570, 712), "near-right post": Vector2(722, 665),
+		"far rail": Vector2(600, 630), "near rail": Vector2(650, 690)}
+	for name in solid:
+		check(not r.standable(solid[name]), "feet cannot stand on the bridge's %s" % name)
+	for point in [Vector2(500, 704), Vector2(540, 688), Vector2(600, 660), Vector2(660, 660),
+			Vector2(696, 656), Vector2(720, 660), Vector2(760, 660)]:
+		check(r.is_reached(point), "bridge crossing reaches %s" % point)
+
+
+func test_brookhollow_near_right_lantern_is_drawn_over_the_path_behind_it() -> void:
+	var fg: Dictionary = Overworld.load_map("brookhollow_town")["foreground"][0]
+	for point in [Vector2(714, 660), Vector2(722, 645), Vector2(730, 660)]:
+		check(Geometry2D.is_point_in_polygon(point, _poly(fg["shape"])), "lantern at %s is foreground" % point)
+	check(not Geometry2D.is_point_in_polygon(Vector2(742, 650), _poly(fg["shape"])), "path beside the lantern is not")
 
 
 func test_fernway_bridge_deck_and_rail_collision() -> void:
