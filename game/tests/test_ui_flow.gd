@@ -2,6 +2,7 @@ extends "res://tests/test_case.gd"
 
 const TouchControls := preload("res://scripts/ui/touch_controls.gd")
 const DialogBox := preload("res://scripts/ui/dialog_box.gd")
+const KinSprite := preload("res://scripts/ui/kin_sprite.gd")
 const GameNode := preload("res://scripts/autoload/game.gd")
 const OVERWORLD := "res://scenes/overworld/overworld.tscn"
 
@@ -96,3 +97,91 @@ func test_text_entry_sits_above_a_phone_keyboard() -> void:
 	var edit: Node = box._option_list.get_child(0)
 	check(edit is LineEdit and edit.virtual_keyboard_enabled, "field opens the phone keyboard")
 	box.free()
+
+
+## Runs `body` with text typed instantly, so show_choice builds its options
+## before the (un-awaited) call returns.
+func _instant_text(body: Callable) -> void:
+	var settings: SettingsStore = (Engine.get_main_loop() as SceneTree).root.get_node("Game").settings
+	var speed: Variant = settings.get_value("text_speed")
+	settings.set_value("text_speed", "instant")
+	body.call()
+	settings.set_value("text_speed", speed)
+
+
+func test_kin_choice_previews_the_focused_kin_and_a_tap_only_picks() -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	var box: CanvasLayer = DialogBox.new()
+	tree.root.add_child(box)
+	var got: Array = []
+	box.chosen.connect(func(i): got.append(i))
+	_instant_text(func(): box.show_choice("Which kin?", [
+		{"label": "Cindrel (Ember)", "kin": "cindrel", "about": "A fox kit."},
+		{"label": "Drizzlet (Tide)", "kin": "drizzlet", "about": "An otter pup."},
+		"Let me think"]))
+	var buttons: Array = box._option_list.get_children()
+	eq(buttons.size(), 4, "three options and a Choose button")
+	var confirm: Button = buttons[3]
+	check(box._preview.visible, "preview shown on first show")
+	eq(box._preview_name.text, "Cindrel", "first kin previewed")
+	eq(box._preview_type.text, "Ember", "its type")
+	eq(box._preview_type.get_theme_color("font_color"), KinSprite.element_color("Ember"), "type coloured")
+	eq(box._preview_about.text, "A fox kit.", "its about line")
+	check(box._preview_art.texture != null, "its art")
+	eq(confirm.text, "Choose Cindrel", "Choose takes the first kin")
+	buttons[1].grab_focus()
+	eq(box._preview_name.text, "Drizzlet", "focus moves the preview")
+	eq(box._preview_type.text, "Tide", "and the type")
+	eq(confirm.text, "Choose Drizzlet", "focus picks")
+	buttons[0].mouse_entered.emit()
+	eq(box._preview_name.text, "Cindrel", "hover previews")
+	buttons[0].mouse_exited.emit()
+	eq(box._preview_name.text, "Drizzlet", "leaving shows the pick again")
+	buttons[1].pressed.emit()
+	eq(got, [], "a tap on a kin only picks it")
+	check(confirm.has_focus(), "and moves focus to Choose")
+	confirm.pressed.emit()
+	eq(got, [1], "Choose takes the picked kin")
+	check(not box._preview.visible, "preview hidden after choosing")
+	box.free()
+
+
+func test_plain_choice_has_no_preview_and_chooses_at_once() -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	var box: CanvasLayer = DialogBox.new()
+	tree.root.add_child(box)
+	var got: Array = []
+	box.chosen.connect(func(i): got.append(i))
+	_instant_text(func(): box.show_choice("Battle?", ["Yes", "No"]))
+	var buttons: Array = box._option_list.get_children()
+	eq(buttons.size(), 2, "no Choose button")
+	check(not box._preview.visible, "no preview")
+	buttons[1].pressed.emit()
+	eq(got, [1], "pressing chooses")
+	box.free()
+
+
+func test_title_new_game_back_new_game_builds_a_live_name_field() -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	var title: Control = load("res://scenes/title/title.tscn").instantiate()
+	tree.root.add_child(title)
+	# No frame passes here: free each screen's old controls at once, as the
+	# frame end would, so their deferred grab_focus calls do not fire off-tree.
+	var old: Array = title._menu.get_children()
+	title._new_game()
+	old.map(func(n): n.free())
+	var first: LineEdit = title._name_edit
+	old = title._menu.get_children()
+	title._main()
+	check(first.is_queued_for_deletion(), "Back frees the old field")
+	old.map(func(n): n.free())
+	old = title._menu.get_children()
+	title._new_game()
+	old.map(func(n): n.free())
+	var field: LineEdit = title._name_edit
+	check(not field.is_queued_for_deletion(), "the second New Game has a live field")
+	check(field.get_parent() == title._menu, "and it is in the menu")
+	field.text = "Ivy"
+	field.text_submitted.emit("Ivy")
+	check(not field.has_focus(), "Enter still closes the keyboard")
+	title.free()

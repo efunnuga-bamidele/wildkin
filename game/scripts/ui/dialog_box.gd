@@ -6,7 +6,8 @@ signal advanced
 signal chosen(index: int)
 signal typed(text: String)
 
-const SPEEDS := {"slow": 25.0, "normal": 45.0, "fast": 90.0, "instant": 0.0}
+const KinSprite := preload("res://scripts/ui/kin_sprite.gd")
+const SPEEDS :={"slow": 25.0, "normal": 45.0, "fast": 90.0, "instant": 0.0}
 
 var _panel := PanelContainer.new()
 var _label := Label.new()
@@ -15,6 +16,14 @@ var _options := PanelContainer.new()
 var _option_list := VBoxContainer.new()
 var _typing := false
 var _choosing := false
+# Kin choices: a preview panel on the left, above the box.
+var _preview := PanelContainer.new()
+var _preview_art := TextureRect.new()
+var _preview_name := Label.new()
+var _preview_type := Label.new()
+var _preview_about := Label.new()
+var _confirm: Button = null
+var _picked := -1
 
 
 func _init() -> void:
@@ -64,6 +73,36 @@ func _init() -> void:
 	add_child(_options)
 	_option_list.add_theme_constant_override("separation", 8)
 	_options.add_child(_option_list)
+	_build_preview(sb)
+
+
+func _build_preview(sb: StyleBox) -> void:
+	_preview.anchor_left = 0.0
+	_preview.anchor_right = 0.0
+	_preview.anchor_top = 1.0
+	_preview.anchor_bottom = 1.0
+	_preview.offset_left = 24
+	_preview.offset_bottom = -212
+	_preview.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_preview.add_theme_stylebox_override("panel", sb)
+	_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_preview.visible = false
+	add_child(_preview)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 4)
+	_preview.add_child(col)
+	_preview_art.custom_minimum_size = Vector2(320, 200)
+	_preview_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_preview_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	col.add_child(_preview_art)
+	for l: Label in [_preview_name, _preview_type, _preview_about]:
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.add_theme_font_size_override("font_size", 24)
+		l.add_theme_color_override("font_color", Color(1, 0.96, 0.88))
+		col.add_child(l)
+	_preview_name.add_theme_font_size_override("font_size", 30)
+	_preview_about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_preview_about.custom_minimum_size = Vector2(320, 0)
 
 
 func show_lines(lines: Array, portrait: String = "") -> void:
@@ -73,22 +112,64 @@ func show_lines(lines: Array, portrait: String = "") -> void:
 		await advanced
 
 
-## Shows `text` with a list of options; returns the chosen index.
+## Shows `text` with a list of options; returns the chosen index. An option
+## is a label or {label, kin, about}. Kin options show a preview (art, name,
+## type, about) of the focused one, or the hovered one; pressing a kin option
+## (a tap on a phone) only picks it, and a Choose button takes the pick.
 func show_choice(text: String, options: Array, portrait: String = "") -> int:
 	_set_portrait(portrait)
 	await _type(text)
 	var buttons: Array = []
 	for i in options.size():
-		var b := _option_button(str(options[i]))
-		b.pressed.connect(func(): chosen.emit(i))
+		var opt: Variant = options[i]
+		var b := _option_button(str(opt["label"]) if opt is Dictionary else str(opt))
+		if _kin_of(opt) != "":
+			b.focus_entered.connect(_pick.bind(opt, i))
+			b.mouse_entered.connect(_show_preview.bind(opt))
+			b.mouse_exited.connect(func(): if _picked >= 0: _show_preview(options[_picked]))
+			b.pressed.connect(func():
+				_pick(opt, i)
+				_confirm.grab_focus())
+			if _picked < 0:
+				_confirm = _option_button("")
+				_confirm.pressed.connect(func(): chosen.emit(_picked))
+				_pick(opt, i)
+		else:
+			b.pressed.connect(func(): chosen.emit(i))
 		buttons.append(b)
+	if _confirm:
+		_option_list.move_child(_confirm, -1)
 	_options.visible = true
 	_choosing = true
 	buttons[0].grab_focus()
 	var idx: int = await chosen
 	_choosing = false
 	_options.visible = false
+	_preview.visible = false
 	return idx
+
+
+static func _kin_of(opt: Variant) -> String:
+	return str(opt.get("kin", "")) if opt is Dictionary else ""
+
+
+## Makes kin option `i` the one the Choose button takes, and previews it.
+func _pick(opt: Dictionary, i: int) -> void:
+	_picked = i
+	_confirm.text = "Choose %s" % GameData.species_data(_kin_of(opt))["name"]
+	_show_preview(opt)
+
+
+func _show_preview(opt: Dictionary) -> void:
+	var sp := GameData.species_data(_kin_of(opt))
+	var art := KinSprite.species_art_path(_kin_of(opt), false)
+	_preview_art.texture = load(art) if ResourceLoader.exists(art) else null
+	_preview_name.text = str(sp["name"])
+	_preview_type.text = str(sp["element"])
+	_preview_type.add_theme_color_override("font_color", KinSprite.element_color(str(sp["element"])))
+	_preview_about.text = str(opt.get("about", ""))
+	_preview_about.visible = _preview_about.text != ""
+	_preview.visible = true
 
 
 ## Asks for a short text; returns what was typed ("" to skip). The box and

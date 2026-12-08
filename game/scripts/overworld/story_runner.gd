@@ -7,7 +7,9 @@
 ##
 ## Steps:
 ##   say       {text: String|Array, portrait}
-##   choice    {text, portrait, options: [{label, flag?, value?, steps?}]}
+##   choice    {text, portrait, options: [{label, kin?, about?, flag?, value?, steps?}]}
+##             an option with "kin" (a species id) and "about" (one line) shows
+##             that kin's art, name and type while it is focused
 ##   cases     {cases: [{requires?, unless?, steps}]}  runs the first case that passes
 ##   set_flag  {flag, value?}            value defaults to true
 ##   give_item {item, amount?}
@@ -53,6 +55,7 @@ var nickname := ""           ## auto: the answer to nickname prompts
 var battle_result := "won"   ## auto: how battles end once battle_results runs out
 var battle_results: Array = []  ## auto: how each battle ends, in order
 var said: Array = []         ## auto: [portrait, line] for every line shown
+var offered: Array = []      ## auto: the options of every choice shown
 var battles: Array = []      ## auto: every battle config started
 var _stopped := false
 
@@ -105,8 +108,8 @@ func _step(s: Dictionary) -> void:
 			var text: Variant = s["text"]
 			await _say(text if text is Array else [text], s.get("portrait", ""))
 		"choice":
-			var labels: Array = s["options"].map(func(o): return str(o["label"]))
-			var idx := await _choose(str(s.get("text", "")), labels, s.get("portrait", ""))
+			var opts: Array = s["options"].map(_option_view)
+			var idx := await _choose(str(s.get("text", "")), opts, s.get("portrait", ""))
 			var opt: Dictionary = s["options"][idx]
 			if opt.has("flag"):
 				flags()[opt["flag"]] = _val(opt.get("value", true))
@@ -303,11 +306,20 @@ func _say(lines: Array, portrait: String) -> void:
 	await router.say(lines, portrait)
 
 
-func _choose(text: String, labels: Array, portrait: String) -> int:
+## What a choice option shows: its label, or {label, kin, about} for a kin preview.
+static func _option_view(o: Dictionary) -> Variant:
+	if not o.has("kin"):
+		return str(o["label"])
+	return {"label": str(o["label"]), "kin": str(o["kin"]), "about": str(o.get("about", ""))}
+
+
+## `options` holds labels or {label, kin, about} (see DialogBox.show_choice).
+func _choose(text: String, options: Array, portrait: String) -> int:
 	if auto or router == null:
 		said.append([portrait, text])
-		return clampi(int(picks.pop_front()) if not picks.is_empty() else 0, 0, labels.size() - 1)
-	return await router.choose(text, labels, portrait)
+		offered.append(options)
+		return clampi(int(picks.pop_front()) if not picks.is_empty() else 0, 0, options.size() - 1)
+	return await router.choose(text, options, portrait)
 
 
 func _val(v: Variant) -> Variant:

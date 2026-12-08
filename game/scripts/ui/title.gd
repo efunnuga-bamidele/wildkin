@@ -6,7 +6,7 @@ const OptionsPanel := preload("res://scripts/ui/options_panel.gd")
 var _menu := VBoxContainer.new()
 var _col := VBoxContainer.new()
 var _logo := TextureRect.new()
-var _name_edit := LineEdit.new()
+var _name_edit: LineEdit  ## made fresh by each New Game: Back frees it with the menu
 var _look := "player_a"
 
 
@@ -131,13 +131,13 @@ func _new_game() -> void:
 	_clear()
 	_place.call_deferred(true)
 	_label("What is your name?")
+	_name_edit = LineEdit.new()
 	_name_edit.max_length = 12
 	_name_edit.placeholder_text = "Name"
 	_name_edit.virtual_keyboard_enabled = true
 	_name_edit.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_DEFAULT
 	# Enter closes the keyboard so the look choice and Start show again.
-	if not _name_edit.text_submitted.is_connected(_on_name_submitted):
-		_name_edit.text_submitted.connect(_on_name_submitted)
+	_name_edit.text_submitted.connect(_on_name_submitted)
 	_name_edit.custom_minimum_size = Vector2(0, 56)
 	_name_edit.add_theme_font_size_override("font_size", 28)
 	_add(_name_edit)
