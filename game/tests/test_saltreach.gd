@@ -62,6 +62,25 @@ func test_saltreach_people_entries_and_exits_are_outside_blocked() -> void:
 		check(not _blocked(m, Vector2(r[0] + r[2] * 0.5, r[1] + r[3] * 0.5)), "exit %s is walkable" % e["id"])
 
 
+func test_rowan_has_his_own_portrait_and_walk_art() -> void:
+	var m := Overworld.load_map("saltreach")
+	var rowan: Array = m["npcs"].filter(func(n): return n["id"] == "rowan_ashby")
+	eq(rowan[0]["portrait"], "rowan", "Rowan uses his own portrait")
+	check(ResourceLoader.exists("res://assets/portraits/rowan.png"), "Rowan's portrait exists")
+	check(preload("res://scripts/overworld/directional_walk_art.gd").supports("rowan"), "Rowan has directional walk art")
+
+
+func test_saltreach_exits_sit_on_the_painted_roads() -> void:
+	var m := Overworld.load_map("saltreach")
+	var size: Vector2 = load(m["image"]).get_size()
+	for e in m["exits"]:
+		var r: Array = e["rect"]
+		if e["to_map"] == "fernway_path_2":
+			eq(int(r[0]), 0, "the Fernway road leaves by the west edge")
+		if e["id"] == "cinder_road":
+			check(r[0] > size.x * 0.66 and r[1] + r[3] >= size.y, "the Cinder road leaves at the bottom right")
+
+
 func test_saltreach_and_fernway_warp_both_ways() -> void:
 	var town := Overworld.load_map("saltreach")
 	var route := Overworld.load_map("fernway_path_2")
