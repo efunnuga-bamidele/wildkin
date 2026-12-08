@@ -7,8 +7,9 @@ const HEIGHT := 104.0
 ## shorter steps instead, so a pose never holds while the ground slides past.
 const CADENCE := 8.5
 const REFERENCE_SPEED := 148.0
-## Share of CADENCE kept as the speed falls towards zero, before the fade below.
-const CADENCE_BASE := 0.9
+## Low analogue speeds shorten the stride without making it jittery. Running
+## needs noticeably more footfalls than walking to keep the feet from skating.
+const CADENCE_BASE := 0.4
 ## Below this share of REFERENCE_SPEED (a creep along a wall) the cadence fades
 ## to a stop with the speed.
 const CADENCE_FADE := 0.1
@@ -27,13 +28,6 @@ const TORSO_FRACTION := 0.45
 ## Walking toward or away from the camera: the ground is foreshortened on
 ## screen, so a step covers fewer screen pixels than it does side-on.
 const DEPTH_STRIDE := 0.8
-## Front and back steps are drawn as two legs below this share of the height,
-## each lifted in turn, under a head and torso held by the top of the head.
-const HIP_FRACTION := 0.64
-const STEP_LIFT := 5.0
-const STEP_BOB := 1.5
-## Bottom share of a figure searched for the feet and the gap between them.
-const FEET_FRACTION := 0.3
 
 static var _cache: Dictionary = {}
 
@@ -77,7 +71,6 @@ func _init(portrait: String) -> void:
 		else:
 			for view in VIEW_INDEX:
 				sheets[view] = _read_sheet(load(prefix + "_walk_" + view + ".png"), 2, 2)
-		sheets["lead"] = {"front": _lead_leg(sheets["front"]), "back": _lead_leg(sheets["back"])}
 		_cache[portrait] = sheets
 	_sheets = _cache[portrait]
 	_reverse_idle_profile = portrait in RIGHT_IDLE_PROFILES
@@ -102,10 +95,7 @@ static func _read_sheet(texture: Texture2D, columns: int, rows: int) -> Array[Di
 			# over the planted foot.
 			var torso_x := _torso_x(source, body)
 			var anchor := Vector2(torso_x, body.end.y) - Vector2(crop.position)
-			var feet := _feet(source, body, torso_x)
-			frames.append({"texture": texture, "region": Rect2(crop), "anchor": anchor, "height": body.size.y,
-				"top": float(body.position.y - crop.position.y), "split": feet.x - crop.position.x,
-				"lifts": Vector2(body.end.y - feet.y, body.end.y - feet.z)})
+			frames.append({"texture": texture, "region": Rect2(crop), "anchor": anchor, "height": body.size.y})
 			height_sum += body.size.y
 	for frame in frames:
 		var reference_height: float = frame["height"] if rows == 1 else height_sum / frames.size()
@@ -125,79 +115,6 @@ static func _torso_x(source: Image, body: Rect2i) -> float:
 				sum += x
 				count += 1
 	return sum / count if count > 0 else body.get_center().x
-
-
-## The gap between the legs and the lowest row of each foot, as
-## (gap x, left foot bottom y, right foot bottom y), from the bottom profile
-## of the figure: the gap is the highest point of that profile near the torso.
-static func _feet(source: Image, body: Rect2i, torso_x: float) -> Vector3:
-	var from := body.end.y - int(body.size.y * FEET_FRACTION)
-	var bottoms := PackedInt32Array()
-	bottoms.resize(body.size.x)
-	bottoms.fill(-1)
-	for x in body.size.x:
-		for y in range(body.end.y - 1, from - 1, -1):
-			if source.get_pixel(body.position.x + x, y).a >= 0.5:
-				bottoms[x] = y
-				break
-	var reach := int(body.size.x * 0.25)
-	var centre := int(torso_x) - body.position.x
-	var split := clampi(centre, 0, body.size.x - 1)
-	for x in range(maxi(0, centre - reach), mini(body.size.x, centre + reach)):
-		if bottoms[x] < bottoms[split] or (bottoms[x] == bottoms[split] and absi(x - centre) < absi(split - centre)):
-			split = x
-	var lows := Vector2(body.end.y, body.end.y)
-	for side in 2:
-		var low := -1
-		for x in (range(0, split) if side == 0 else range(split + 1, body.size.x)):
-			low = maxi(low, bottoms[x])
-		if low >= 0:
-			lows[side] = low + 1
-	return Vector3(body.position.x + split + 0.5, lows.x, lows.y)
-
-
-## Which leg (1 the left of the picture, -1 the right) the artwork lifts on the
-## second frame and plants on the fourth, so the drawn step agrees with it.
-static func _lead_leg(frames: Array) -> int:
-	var lean := 0.0
-	for i in [1, 3]:
-		var lifts: Vector2 = frames[i]["lifts"]
-		lean += (lifts.x - lifts.y) * (1.0 if i == 1 else -1.0)
-	return 1 if lean >= 0.0 else -1
-
-
-## Screen rectangles and texture regions that draw one front or back frame
-## mid-step: the head and torso registered by the top of the head and raised
-## by `bob`, and each leg stretched from the hip down to the ground, its foot
-## raised by its share of `lifts` (left of the picture, right).
-static func step_pieces(pose: Dictionary, lifts: Vector2, bob: float) -> Array:
-	var s: float = pose["scale"]
-	var region: Rect2 = pose["region"]
-	var anchor: Vector2 = pose["anchor"]
-	var top: float = pose["top"]
-	var hip := top + float(pose["height"]) * HIP_FRACTION
-	var head_y := -HEIGHT - bob
-	var hip_y := head_y + (hip - top) * s
-	var pieces := [[Rect2(-anchor.x * s, head_y - top * s, region.size.x * s, hip * s),
-		Rect2(region.position, Vector2(region.size.x, hip))]]
-	var split: float = pose["split"]
-	for side in 2:
-		var x0 := 0.0 if side == 0 else split
-		var x1 := split if side == 0 else region.size.x
-		# Dest pixels per source pixel, so the bottom of this leg lands on its
-		# lifted ground line whatever the frame's own height.
-		var k := (-lifts[side] - hip_y) / (anchor.y - hip)
-		pieces.append([Rect2((x0 - anchor.x) * s, hip_y, (x1 - x0) * s, (region.size.y - hip) * k),
-			Rect2(region.position + Vector2(x0, hip), Vector2(x1 - x0, region.size.y - hip))])
-	return pieces
-
-
-## Foot lifts (left, right) and body rise at a point of the stride: feet down
-## mid-way through the first and third frames, one foot up mid-way through
-## the second and fourth, the body highest as a leg swings past.
-static func step_shape(travel: float, lead: int) -> Array:
-	var swing := sin(TAU * (travel - 0.125)) * lead
-	return [Vector2(maxf(0.0, swing), maxf(0.0, -swing)) * STEP_LIFT, STEP_BOB * absf(swing)]
 
 
 ## The figure drawn for one grid cell. Sheets are not packed exactly on their
@@ -319,9 +236,7 @@ func _draw() -> void:
 	var reverse_pose := _reverse_idle_profile and not walking and _view == "left"
 	var mirror := _mirrored != reverse_pose
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(-1.0 if mirror else 1.0, breath))
-	if walking and _view != "left":
-		var shape := step_shape(_travel, _sheets["lead"][_view]) if _moving else [Vector2.ZERO, 0.0]
-		for piece in step_pieces(pose, shape[0], shape[1]):
-			draw_texture_rect_region(pose["texture"], piece[0], piece[1])
-		return
+	# The painted frames already contain distinct leg poses. Drawing each as
+	# one rigid image keeps the coat, hips and boots in their authored shape;
+	# splitting and stretching the legs made the walk look rubbery.
 	draw_texture_rect_region(pose["texture"], Rect2(-anchor * scale_factor, region.size * scale_factor), region)

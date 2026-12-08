@@ -3,6 +3,7 @@ extends "res://tests/test_case.gd"
 const Overworld := preload("res://scripts/overworld/overworld.gd")
 const StoryRunner := preload("res://scripts/overworld/story_runner.gd")
 const DialogBox := preload("res://scripts/ui/dialog_box.gd")
+const DirectionalWalkArt := preload("res://scripts/overworld/directional_walk_art.gd")
 const TestCinderpeak := preload("res://tests/test_cinderpeak.gd")
 
 const LETTERS := "ashlows_letters"
@@ -43,6 +44,7 @@ func test_galewatch_map_loads_with_town_services() -> void:
 	var m := Overworld.load_map("galewatch")
 	eq(m.get("name", ""), "Galewatch", "town name")
 	check(ResourceLoader.exists(m["image"]), "background exists")
+	eq(m["image"], "res://assets/areas/galewatch_town.png", "uses the painted Galewatch map")
 	check(m.has("shrine"), "has a Hearth Shrine to heal at")
 	var ids: Array = (m["npcs"] + m["signs"]).map(func(e): return e.get("id", ""))
 	for id in ["courier_lio", "courier_lumi", "post_clerk", "letter_rack", "gale_hall"]:
@@ -53,7 +55,7 @@ func test_galewatch_map_loads_with_town_services() -> void:
 	ow.free()
 
 
-func test_twins_speak_as_themselves_and_walk_as_shopkeepers() -> void:
+func test_twins_speak_as_themselves_and_use_their_own_walk_art() -> void:
 	var ow: Node2D = load("res://scenes/overworld/overworld.tscn").instantiate()
 	ow.build("galewatch", "from_cinderpeak")
 	for n in ow.npcs:
@@ -64,7 +66,9 @@ func test_twins_speak_as_themselves_and_walk_as_shopkeepers() -> void:
 		eq(n["data"]["portrait"], who, "%s has their own portrait id" % id)
 		var said := TestCinderpeak.portraits(n["data"]["script"])
 		check(not said.is_empty() and said.all(func(p): return p == who), "%s speaks with the %s portrait" % [id, who])
-		check(n["sprite"].get_node_or_null("DirectionalWalk") != null, "%s keeps the shopkeeper walk art" % id)
+		eq(n["data"].get("sprite", ""), who + "_runtime", "%s uses their own runtime sheet" % id)
+		check(DirectionalWalkArt.supports(who + "_runtime"), "%s runtime sheet is available" % id)
+		check(n["sprite"].get_node_or_null("DirectionalWalk") != null, "%s has directional walking art" % id)
 	ow.free()
 
 
@@ -74,6 +78,26 @@ func test_a_portrait_not_painted_yet_is_hidden_not_an_error() -> void:
 		box._set_portrait(who)
 		eq(box._portrait.visible, ResourceLoader.exists("res://assets/portraits/%s.png" % who), "%s portrait shown only if painted" % who)
 	box.free()
+
+
+func test_runtime_sheets_have_transparent_paper() -> void:
+	for who in ["lio", "lumi"]:
+		for kind in ["walk", "turnaround"]:
+			var image := Image.new()
+			var path := "res://assets/animation/%s_runtime_%s.png" % [who, kind]
+			eq(image.load(ProjectSettings.globalize_path(path)), OK, path + " decodes")
+			check(image.get_pixel(0, 0).a < 0.05, path + " has no white paper rectangle")
+			check(image.get_pixel(image.get_width() - 1, image.get_height() - 1).a < 0.05,
+				path + " has transparent outer space")
+
+
+func test_painted_galewatch_houses_and_cliff_are_solid_but_path_is_open() -> void:
+	var m := Overworld.load_map("galewatch")
+	for p in [Vector2(250, 500), Vector2(810, 430), Vector2(1140, 270),
+			Vector2(1200, 510), Vector2(980, 700), Vector2(1480, 650)]:
+		check(_blocked(m, p), "painted obstacle %s is solid" % p)
+	for p in [Vector2(735, 950), Vector2(685, 760), Vector2(670, 550), Vector2(940, 500)]:
+		check(not _blocked(m, p), "visible path %s is open" % p)
 
 
 func test_galewatch_people_entries_and_exits_are_outside_blocked() -> void:
