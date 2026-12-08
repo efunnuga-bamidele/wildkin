@@ -10,12 +10,24 @@ const ELEMENT_COLORS := {
 	"Spirit": Color("#F7E7A8"), "Neutral": Color("#B8B8B8"),
 }
 const BREATH_SPEED := 2.2
+const BOB_SPEED := 1.6
+## Mixes the kin's art toward flash_color: hit flashes, glows, send-outs.
+const FLASH_SHADER := """shader_type canvas_item;
+uniform vec4 flash_color : source_color = vec4(1.0);
+uniform float flash = 0.0;
+void fragment() {
+	COLOR.rgb = mix(COLOR.rgb, flash_color.rgb, flash);
+}
+"""
+
+static var _flash_shader: Shader
 
 var kin: Kin
 var back_view := false
 var side_size := 300.0
 var bob_enabled := true
 var bob_phase := 0.0
+var idle_speed := 1.0  ## the two sides breathe at different rates so they never sync
 
 var bob: Control       ## idle bob offset only
 var body: Control      ## lunges, shakes, faints and shrinks move this
@@ -44,9 +56,15 @@ func _init() -> void:
 	add_child(bob)
 	body = Control.new()
 	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if _flash_shader == null:
+		_flash_shader = Shader.new()
+		_flash_shader.code = FLASH_SHADER
+	body.material = ShaderMaterial.new()
+	body.material.shader = _flash_shader
 	bob.add_child(body)
 	_art = TextureRect.new()
 	_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_art.use_parent_material = true
 	_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	body.add_child(_art)
@@ -69,6 +87,7 @@ func show_kin(p_kin: Kin, p_back: bool, p_size: float) -> void:
 	body.scale = Vector2.ONE
 	body.modulate = Color.WHITE
 	body.rotation = 0.0
+	set_flash(0.0)
 	_art.size = body.size
 	var path := art_path(kin, back_view)
 	_art.texture = load(path) if ResourceLoader.exists(path) else null
@@ -106,13 +125,23 @@ func center() -> Vector2:
 	return position + Vector2(0, -side_size * 0.45)
 
 
+## 0 = normal art, 1 = solid `color` silhouette. Tween this for flashes.
+func set_flash(amount: float, color: Color = Color.WHITE) -> void:
+	var m: ShaderMaterial = body.material
+	m.set_shader_parameter("flash", amount)
+	m.set_shader_parameter("flash_color", color)
+
+
+## Idle: breathe (squash and stretch about the feet) and bob gently.
 func _process(delta: float) -> void:
 	if not bob_enabled:
 		bob.scale = Vector2.ONE
+		bob.position = Vector2.ZERO
 		return
-	_time += delta
+	_time += delta * idle_speed
 	var breath := sin(_time * BREATH_SPEED + bob_phase)
-	bob.scale = Vector2(1.0 + 0.006 * breath, 1.0 + 0.016 * breath)
+	bob.scale = Vector2(1.0 - 0.012 * breath, 1.0 + 0.028 * breath)
+	bob.position.y = -side_size * 0.014 * (0.5 + 0.5 * sin(_time * BOB_SPEED + bob_phase * 1.7))
 
 
 func _draw_fallback() -> void:
