@@ -337,3 +337,62 @@ func test_brookhollow_landmarks_are_solid() -> void:
 		for poly in m["blocked"]:
 			solid = solid or Geometry2D.is_point_in_polygon(landmarks[name], _poly(poly))
 		check(solid, "%s is blocked" % name)
+
+
+func _blocked_at(m: Dictionary, p: Vector2) -> bool:
+	for poly in m["blocked"]:
+		if Geometry2D.is_point_in_polygon(p, _poly(poly)):
+			return true
+	return false
+
+
+func _assert_landmarks(id: String, solid: Dictionary, open: Dictionary) -> void:
+	var m := Overworld.load_map(id)
+	for name in solid:
+		check(_blocked_at(m, solid[name]), "%s %s is blocked" % [id, name])
+	for name in open:
+		check(not _blocked_at(m, open[name]), "%s %s is walkable" % [id, name])
+
+
+## True when a foreground piece covers the `body` pixel and sorts in front of
+## a player standing with their feet at `feet` (all in source pixels).
+func _drawn_over(id: String, feet: Vector2, body: Vector2) -> bool:
+	for fg in Overworld.load_map(id).get("foreground", []):
+		if Geometry2D.is_point_in_polygon(body, _poly(fg["shape"])) and float(fg["baseline"]) > feet.y:
+			return true
+	return false
+
+
+func test_home_landmarks_are_solid() -> void:
+	_assert_landmarks("brookhollow_home", {"hearth": Vector2(780, 360), "dining table": Vector2(530, 540),
+		"bookshelf": Vector2(1085, 600), "stairs": Vector2(1250, 250), "armchair": Vector2(1250, 540),
+		"kitchen stove": Vector2(220, 480), "south wall": Vector2(400, 760)},
+		{"rug": Vector2(830, 540), "doorway": Vector2(770, 740)})
+
+
+func test_fernway_path_1_landmarks_are_solid() -> void:
+	_assert_landmarks("fernway_path_1", {"pond": Vector2(850, 600), "pond tree trunk": Vector2(915, 430),
+		"market": Vector2(250, 430), "north-west house": Vector2(250, 180), "east house": Vector2(1350, 450),
+		"west fence": Vector2(200, 620), "south rocks": Vector2(980, 950), "path rock": Vector2(530, 285),
+		"meadow fence": Vector2(1380, 688)},
+		{"path beside the pond tree": Vector2(900, 305), "south path": Vector2(650, 900)})
+	check(_drawn_over("fernway_path_1", Vector2(900, 315), Vector2(900, 305)), "pond tree canopy hides a player behind it")
+
+
+func test_fernway_path_2_landmarks_are_solid() -> void:
+	_assert_landmarks("fernway_path_2", {"shrine": Vector2(760, 450), "market": Vector2(1100, 720),
+		"observatory": Vector2(1250, 400), "stream": Vector2(430, 500), "meadow tree trunk": Vector2(575, 140),
+		"west house": Vector2(200, 420), "south-west house": Vector2(180, 700)},
+		{"crossroads": Vector2(700, 750), "bridge": Vector2(640, 940)})
+	check(_drawn_over("fernway_path_2", Vector2(895, 760), Vector2(915, 730)), "market awning hides a player beside it")
+	check(_drawn_over("fernway_path_2", Vector2(935, 480), Vector2(915, 455)), "shrine banner hides a player beside it")
+
+
+func test_saltreach_landmarks_are_solid() -> void:
+	_assert_landmarks("saltreach", {"willow trunk": Vector2(900, 740), "shrine": Vector2(770, 300),
+		"market": Vector2(1150, 480), "observatory": Vector2(1180, 150), "stream": Vector2(800, 900),
+		"upper stream": Vector2(500, 400), "fallen log": Vector2(1320, 910), "mossy log": Vector2(1110, 648),
+		"north-west bushes": Vector2(300, 80), "west bushes": Vector2(370, 400), "lane rock": Vector2(420, 585),
+		"south-west rock": Vector2(225, 940)},
+		{"under the willow": Vector2(960, 650), "bridge deck": Vector2(640, 660)})
+	check(_drawn_over("saltreach", Vector2(960, 650), Vector2(960, 640)), "willow canopy hides a player under it")
