@@ -58,19 +58,19 @@
 						"But three young kin here have refused to go quiet. I think one of them has been waiting for you."]},
 					{"do": "set_flag", "flag": "maren_intro"},
 					{"do": "choice", "portrait": "elder_maren", "text": "Which kin will you partner with?", "options": [
-						{"label": "Cindrel (Ember)", "steps": [
+						{"label": "Cindrel (Ember)", "kin": "cindrel", "about": "An Ember fox kit. Brave, and a little reckless.", "steps": [
 							{"do": "say", "portrait": "elder_maren", "text": ["Cindrel, an Ember fox kit. Its tail tip burns warmer when it's happy. Brave, and a little reckless."]},
 							{"do": "choice", "portrait": "elder_maren", "text": "Partner with Cindrel?", "options": [
 								{"label": "Yes", "flag": "starter", "value": "cindrel", "steps": [
 									{"do": "set_flag", "flag": "juno_starter", "value": "drizzlet"}]},
 								{"label": "Not yet"}]}]},
-						{"label": "Drizzlet (Tide)", "steps": [
+						{"label": "Drizzlet (Tide)", "kin": "drizzlet", "about": "A Tide otter pup. Playful, and calm when it counts.", "steps": [
 							{"do": "say", "portrait": "elder_maren", "text": ["Drizzlet, a Tide otter pup. Its raindrop crest never dries. Playful, and calm when it counts."]},
 							{"do": "choice", "portrait": "elder_maren", "text": "Partner with Drizzlet?", "options": [
 								{"label": "Yes", "flag": "starter", "value": "drizzlet", "steps": [
 									{"do": "set_flag", "flag": "juno_starter", "value": "sproutle"}]},
 								{"label": "Not yet"}]}]},
-						{"label": "Sproutle (Grove)", "steps": [
+						{"label": "Sproutle (Grove)", "kin": "sproutle", "about": "A Grove seedling. Patient, and hard to knock down.", "steps": [
 							{"do": "say", "portrait": "elder_maren", "text": ["Sproutle, a Grove seedling. Its two leaves turn to follow the sun. Patient, and hard to knock down."]},
 							{"do": "choice", "portrait": "elder_maren", "text": "Partner with Sproutle?", "options": [
 								{"label": "Yes", "flag": "starter", "value": "sproutle", "steps": [

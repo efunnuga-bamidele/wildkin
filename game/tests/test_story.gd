@@ -382,3 +382,24 @@ func test_notice_board_sign_runs_its_script_and_starts_the_glimmerfin_mystery() 
 	check(s.story["flags"].get("mystery_vanishing_glimmerfin_started", false), "mystery started")
 	eq(s.lock_reason, "", "lock released")
 	_end(town)
+
+
+func test_maren_starter_options_carry_kin_for_the_preview() -> void:
+	var s := GameState.new_game("Ivy", Rng.new(1))
+	s.story["flags"]["parent_intro"] = true
+	var town := _overworld("brookhollow_town", "start", s)
+	town.test_runner.picks = [3]  # "Let me think"
+	town.player.position = town.npcs[0]["node"].position + Vector2(0, 44)
+	town.facing = Vector2.UP
+	town.interact()
+	var offered: Array = town.test_runner.offered
+	check(not offered.is_empty(), "Maren offered a choice")
+	if not offered.is_empty():
+		var opts: Array = offered[0]
+		eq(opts.slice(0, 3).map(func(o): return o.get("kin", "") if o is Dictionary else ""),
+			["cindrel", "drizzlet", "sproutle"], "each starter option names its kin")
+		check(opts.slice(0, 3).all(func(o): return o is Dictionary and str(o["about"]) != ""),
+			"each starter option has an about line")
+		eq(opts[3], "Let me think", "a plain option stays a label")
+	eq(s.party.members.size(), 0, "no kin taken")
+	_end(town)

@@ -71,7 +71,8 @@ func say(lines: Array, portrait: String = "") -> void:
 	box.queue_free()
 
 
-## Shows a question with options and returns the chosen index.
+## Shows a question with options and returns the chosen index. Options are
+## labels or {label, kin, about}; kin options get an art preview.
 func choose(text: String, options: Array, portrait: String = "") -> int:
 	var box: CanvasLayer = DialogBox.new()
 	get_tree().root.add_child(box)
