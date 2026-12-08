@@ -119,6 +119,8 @@ func build(id: String, entry_id: String, portrait: String = "player_a") -> void:
 	cam.limit_top = 0
 	cam.limit_right = int(map_size.x)
 	cam.limit_bottom = int(map_size.y)
+	# Moves on physics ticks; physics interpolation smooths it between them.
+	cam.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
 	cam.position_smoothing_enabled = true
 	cam.position_smoothing_speed = 7.0
 	player.add_child(cam)
@@ -260,6 +262,8 @@ func move_npc(id: String, src_pos: Vector2, instant: bool = false) -> void:
 			var to := src_pos * scale_f
 			if instant or not is_inside_tree():
 				n["node"].position = to
+				if n["node"].is_inside_tree():
+					n["node"].reset_physics_interpolation()
 				return
 			var body: StaticBody2D = n["node"]
 			var sprite: Node2D = n["sprite"]

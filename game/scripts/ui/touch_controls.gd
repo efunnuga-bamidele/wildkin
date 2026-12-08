@@ -138,6 +138,10 @@ func _input(event: InputEvent) -> void:
 	else:
 		return
 	if drag:
+		# A finger that lands while the pad is hidden (or whose press is lost)
+		# still grabs a free stick once it drags inside the grab zone.
+		if not _touches.has(index) and not _touches.values().has("joy") and _hit(pos) == "joy":
+			_touches[index] = "joy"
 		if _touches.get(index, "") == "joy":
 			_move_knob(pos)
 			get_viewport().set_input_as_handled()

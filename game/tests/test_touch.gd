@@ -51,6 +51,27 @@ func test_joystick_right_sets_then_clears_move_right() -> void:
 	tc.free()
 
 
+func test_drag_without_seen_press_still_grabs_the_stick() -> void:
+	GameNode.ensure_input()
+	var tc: CanvasLayer = TouchControls.new()
+	tc.settings = SettingsStore.new("user://unused_settings.cfg")
+	(Engine.get_main_loop() as SceneTree).root.add_child(tc)
+	tc.visible = true
+	var c: Vector2 = tc.joy_center()
+	tc._input(_drag(0, c + Vector2(TouchControls.JOY_RADIUS, 0)))
+	near(Input.get_action_strength("move_right"), 1.0, 0.001, "drag grabs the free stick")
+	tc._input(_drag(1, tc._a_center()))
+	eq(tc._touches.get(1, ""), "", "a drag on A does not grab anything")
+	tc._input(_touch(0, c, false))
+	check(not Input.is_action_pressed("move_right"), "lifting the finger releases")
+	tc.free()
+
+
+func test_motion_is_interpolated_for_high_refresh_screens() -> void:
+	check(bool(ProjectSettings.get_setting("physics/common/physics_interpolation")),
+		"60 Hz movement is interpolated on 90/120 Hz phone displays")
+
+
 func test_b_held_runs_while_stick_moves() -> void:
 	GameNode.ensure_input()
 	var tc: CanvasLayer = TouchControls.new()
