@@ -20,6 +20,7 @@
 ##                 battles keepers.json[id]: intro, battle, and on a win the defeat
 ##                 line, the prize and an entry in story.beaten_keepers. Does
 ##                 nothing (no branch either) once that keeper is beaten.
+##   award_sigil {id}                    adds id to story.sigils once (raises the level cap)
 ##   council_run {ids: [...], background?, won?: steps, lost?: steps}
 ##                 keepers.json battles back to back with no healing between;
 ##                 stops at the first loss. Beaten keepers are fought again.
@@ -132,6 +133,10 @@ func _step(s: Dictionary) -> void:
 			if not beaten_keepers().has(id):
 				var won := await _keeper_fight(id, s.get("background", ""))
 				await _run(s.get("won" if won else "lost", []))
+		"award_sigil":
+			var sigils: Array = state.story["sigils"]
+			if not sigils.has(str(s["id"])):
+				sigils.append(str(s["id"]))
 		"council_run":
 			var all_won := true
 			for id in s["ids"]:

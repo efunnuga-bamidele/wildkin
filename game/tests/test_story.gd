@@ -163,6 +163,20 @@ func test_council_run_completes_when_every_battle_is_won() -> void:
 	eq(w.battles.size(), 10, "the council is fought again in full on a rerun")
 
 
+func test_award_sigil_adds_it_once_and_raises_the_level_cap() -> void:
+	var r := _runner()
+	var g: Node = GameNode.new()
+	g.state = r.state
+	eq(g.level_cap(), GameNode.LEVEL_CAPS[0], "cap with no sigils")
+	r.run([{"do": "award_sigil", "id": "tide"}])
+	eq(r.state.story["sigils"], ["tide"], "sigil recorded")
+	eq(g.level_cap(), GameNode.LEVEL_CAPS[1], "one sigil raises the cap")
+	r.run([{"do": "award_sigil", "id": "tide"}])
+	eq(r.state.story["sigils"], ["tide"], "no duplicate sigil")
+	eq(g.level_cap(), GameNode.LEVEL_CAPS[1], "a repeat does not raise the cap")
+	g.free()
+
+
 func test_warp_ends_the_script() -> void:
 	var r := _runner()
 	r.run([{"do": "warp", "map": "brookhollow_home", "entry": "door"}, {"do": "set_flag", "flag": "x"}])

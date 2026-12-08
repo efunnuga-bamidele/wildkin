@@ -106,6 +106,7 @@ func test_tide_hall_runs_the_marisol_battle_and_awards_the_sigil() -> void:
 	eq(lost.battles.size(), 1, "one battle")
 	check(not lost.beaten_keepers().has("warden_marisol"), "a loss is not recorded")
 	check(not lost.state.story["flags"].has("tide_sigil"), "no sigil on a loss")
+	eq(lost.state.story["sigils"], [], "no Sigil awarded on a loss")
 	var r := _runner([0], ["won"])
 	r.run(_script("tide_hall"))
 	eq(r.battles.size(), 1, "one battle")
@@ -113,6 +114,7 @@ func test_tide_hall_runs_the_marisol_battle_and_awards_the_sigil() -> void:
 	eq(r.battles[0]["background"], "arena_marisol", "in her arena")
 	check(r.beaten_keepers().has("warden_marisol"), "Marisol recorded beaten")
 	check(r.state.story["flags"].get("tide_sigil", false), "Tide Sigil flag")
+	eq(r.state.story["sigils"], ["tide"], "Tide Sigil awarded, raising the level cap")
 	r.picks = [0]
 	r.run(_script("tide_hall"))
 	eq(r.battles.size(), 1, "no rematch once the Sigil is won")

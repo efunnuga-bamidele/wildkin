@@ -959,6 +959,10 @@
 															"flag": "tide_sigil"
 														},
 														{
+															"do": "award_sigil",
+															"id": "tide"
+														},
+														{
 															"do": "say",
 															"text": [
 																"You received the Tide Sigil!"
