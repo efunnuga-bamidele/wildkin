@@ -4,6 +4,7 @@ extends Control
 const OptionsPanel := preload("res://scripts/ui/options_panel.gd")
 
 var _menu := VBoxContainer.new()
+var _menu_frame := PanelContainer.new()
 var _col := VBoxContainer.new()
 var _logo := TextureRect.new()
 var _name_edit: LineEdit  ## made fresh by each New Game: Back frees it with the menu
@@ -34,9 +35,17 @@ func _ready() -> void:
 	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(logo)
-	_menu.custom_minimum_size = Vector2(380, 0)
+	_menu.custom_minimum_size = Vector2(470, 0)
 	_menu.add_theme_constant_override("separation", 10)
-	col.add_child(_menu)
+	var frame_style := StyleBoxFlat.new()
+	frame_style.bg_color = Color("#fff7dfec")
+	frame_style.border_color = Color("#c69b54")
+	frame_style.set_border_width_all(4)
+	frame_style.set_corner_radius_all(18)
+	frame_style.set_content_margin_all(15)
+	_menu_frame.add_theme_stylebox_override("panel", frame_style)
+	_menu_frame.add_child(_menu)
+	col.add_child(_menu_frame)
 	_main()
 
 
@@ -68,6 +77,17 @@ func _button(text: String, cb: Callable) -> Button:
 	b.text = text
 	b.custom_minimum_size = Vector2(0, 56)
 	b.add_theme_font_size_override("font_size", 26)
+	b.add_theme_color_override("font_color", Color("#203a34"))
+	b.add_theme_color_override("font_focus_color", Color("#203a34"))
+	b.add_theme_color_override("font_hover_color", Color("#203a34"))
+	b.add_theme_color_override("font_pressed_color", Color("#203a34"))
+	for state in ["normal", "hover", "pressed"]:
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color("#f4e9c9") if state == "normal" else Color("#ffe4a6")
+		style.border_color = Color("#c69b54")
+		style.set_border_width_all(2)
+		style.set_corner_radius_all(10)
+		b.add_theme_stylebox_override(state, style)
 	b.pressed.connect(func(): get_node("/root/Sfx").play("menu"))
 	b.pressed.connect(cb)
 	return _add(b)
@@ -98,7 +118,11 @@ func _main() -> void:
 	_place.call_deferred(false)
 	var recent: int = _game().saves.most_recent()
 	if recent >= 0:
-		_button("Continue", func(): _start_slot(recent)).grab_focus.call_deferred()
+		var saved: Dictionary = _game().saves.list_slots().filter(func(s): return s["slot"] == recent)[0]
+		var time: int = saved["playtime_seconds"]
+		_button("Continue  •  %s" % saved["player_name"], func(): _start_slot(recent)).grab_focus.call_deferred()
+		_label("%d:%02d played   •   %d sigils   •   %d kin" % [time / 3600,
+			(time / 60) % 60, saved["sigils"], saved["bonded"]], 17)
 	var ng := _button("New Game", _new_game)
 	if recent < 0:
 		ng.grab_focus.call_deferred()
@@ -187,7 +211,7 @@ func _load() -> void:
 
 func _options() -> void:
 	_clear()
-	_place.call_deferred(false)
+	_place.call_deferred(true)
 	var panel := OptionsPanel.new(_game().settings)
 	panel.done.connect(_main)
 	_add(panel)

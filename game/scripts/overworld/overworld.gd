@@ -5,6 +5,7 @@ extends Node2D
 const WalkSprite := preload("res://scripts/overworld/walk_sprite.gd")
 const DIRECTIONS := {"down": Vector2.DOWN, "up": Vector2.UP, "left": Vector2.LEFT, "right": Vector2.RIGHT}
 const StoryRunner := preload("res://scripts/overworld/story_runner.gd")
+const WindFoliage := preload("res://scripts/overworld/wind_foliage.gd")
 const WALK_SPEED := 148.0
 const ACCELERATION := 1250.0
 const BRAKING := 1800.0
@@ -22,8 +23,9 @@ var facing := Vector2.DOWN
 var entities := Node2D.new()
 var npcs: Array = []  ## [{node, data}]
 var _grass: Array = []  ## PackedVector2Array in world coords
+var _wind_foliage: Node2D
+var _canopy_material: ShaderMaterial
 var _grass_travel := 0.0
-var _step_travel := 0.0
 var _busy := false
 var _ready_for_exits := false
 ## Tests set an auto-mode StoryRunner here; scripts then run without UI.
@@ -66,6 +68,8 @@ func build(id: String, entry_id: String, portrait: String = "player_a") -> void:
 	scale_f = float(map.get("scale", 1.5))
 	var bg := Sprite2D.new()
 	bg.texture = load(map["image"])
+	WindFoliage.apply_canopy_wind(bg, id)
+	_canopy_material = bg.material as ShaderMaterial
 	bg.centered = false
 	bg.scale = Vector2(scale_f, scale_f)
 	add_child(bg)
@@ -87,6 +91,9 @@ func build(id: String, entry_id: String, portrait: String = "player_a") -> void:
 		walls.add_child(cs)
 	for poly in map.get("grass", []):
 		_grass.append(_pts(poly))
+	_wind_foliage = WindFoliage.new()
+	_wind_foliage.name = "WindFoliage"
+	add_child(_wind_foliage)
 	entities.y_sort_enabled = true
 	add_child(entities)
 	for foreground in map.get("foreground", []):
@@ -123,6 +130,7 @@ func build(id: String, entry_id: String, portrait: String = "player_a") -> void:
 	var pos: Array = entries.get(entry_id, entries.values()[0] if not entries.is_empty() else [100, 100])
 	player.position = _v(pos)
 	entities.add_child(player)
+	_wind_foliage.configure(id, map.get("grass", []), scale_f, player, map_size)
 	var cam := Camera2D.new()
 	cam.limit_left = 0
 	cam.limit_top = 0
@@ -167,16 +175,13 @@ func _physics_process(delta: float) -> void:
 	player.move_and_slide()
 	var travel := player.position - before
 	var moved := travel.length()
+	if _canopy_material != null:
+		_canopy_material.set_shader_parameter("player_uv", player.position / map_size)
+		_canopy_material.set_shader_parameter("player_reaction", clampf(moved / 3.0, 0.0, 1.0))
 	player_sprite.set_motion(travel.normalized() if moved > 0.1 else dir, moved, running)
 	_update_chat_bubbles(locked)
 	if locked:
 		return
-	if moved > 0.2:
-		_step_travel += moved
-		var stride := 54.0 if running else 39.0
-		if _step_travel >= stride:
-			_step_travel = fmod(_step_travel, stride)
-			_sfx("step_grass" if in_grass(player.position) else "step", randf_range(0.93, 1.07))
 	if game and game.state and moved > 0.0:
 		game.state.player["tile_x"] = int(player.position.x / scale_f)
 		game.state.player["tile_y"] = int(player.position.y / scale_f)

@@ -169,3 +169,15 @@ func test_a_steady_diagonal_never_flickers_between_side_and_front() -> void:
 	art.set_motion(Vector2.LEFT, 2.0)
 	eq(art._view, "left", "a clear turn is immediate")
 	art.free()
+
+
+func test_clear_turn_starts_on_a_planted_pose() -> void:
+	var art: Node2D = Art.new("player_a")
+	var step := Overworld.WALK_SPEED * TICK
+	for i in 18:
+		art.set_motion(Vector2.LEFT, step)
+	art.set_motion(Vector2.DOWN, step)
+	eq(art._view, "front", "clear turn changes facing")
+	check(art._turn_pose > 0.0, "turn briefly uses the neutral pose")
+	check(art._frame <= 1, "turn restarts the stride near foot plant")
+	art.free()

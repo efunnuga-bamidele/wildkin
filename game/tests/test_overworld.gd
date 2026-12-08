@@ -6,6 +6,7 @@ const MAP_DIR := "res://data/maps/"
 const KNOWN_MISSING := []
 const Overworld := preload("res://scripts/overworld/overworld.gd")
 const GameNode := preload("res://scripts/autoload/game.gd")
+const WindFoliage := preload("res://scripts/overworld/wind_foliage.gd")
 
 
 func _map_ids() -> Array:
@@ -121,6 +122,21 @@ func test_talk_prompt_appears_only_near_an_npc() -> void:
 	ow.player.position += Vector2(5000, 5000)
 	ow._update_chat_bubbles(false)
 	check(not person["bubble"].visible, "prompt hides beyond talking range")
+	ow.free()
+
+
+func test_wind_sways_painted_canopies_and_grass_reacts_to_player() -> void:
+	var ow: Node2D = Overworld.new()
+	ow.build("fernway_path_1", "north")
+	var background: Sprite2D = ow.get_child(0)
+	check(background.material is ShaderMaterial, "tree canopies get wind displacement")
+	var foliage: Node2D = ow.get_node("WindFoliage")
+	check(not foliage._clumps.is_empty(), "painted grass has animated blades")
+	check(not foliage._motes.is_empty(), "wind carries small leaves")
+	var clump: Vector2 = foliage._clumps[0]
+	var far: float = WindFoliage.blade_sway(clump, clump + Vector2(1000, 0), 0.0, 0)
+	var near: float = WindFoliage.blade_sway(clump, clump + Vector2(-10, 0), 0.0, 0)
+	check(near > far + 8.0, "walking beside grass bends it away from the player")
 	ow.free()
 
 
@@ -263,10 +279,12 @@ func test_overworld_walk_preserves_original_character_art() -> void:
 	eq([art._view, art._mirrored, art._frame], ["left", false, 1], "left profile advances to the passing pose")
 	for i in 8:
 		character.set_motion(Vector2.RIGHT, 2.5)
-	eq([art._view, art._mirrored, art._frame], ["left", true, 2], "right mirrors the profile")
+	eq([art._view, art._mirrored], ["left", true], "right mirrors the profile")
+	check(art._frame > 0, "right profile continues walking after its planted turn")
 	for i in 8:
 		character.set_motion(Vector2.UP, 2.5)
-	eq([art._view, art._mirrored, art._frame], ["back", false, 3], "up shows the back pose")
+	eq([art._view, art._mirrored], ["back", false], "up shows the back pose")
+	check(art._frame > 0, "back view continues walking after its planted turn")
 	character.set_motion(Vector2.ZERO, 0.0)
 	eq([art._view, art._moving], ["back", false], "idle keeps the back view")
 	ow.free()

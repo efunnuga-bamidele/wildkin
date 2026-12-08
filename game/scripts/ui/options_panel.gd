@@ -16,6 +16,8 @@ const SLIDERS := {
 }
 const TOGGLES := {
 	"battle_animations": "Battle animations",
+	"screen_shake": "Screen shake",
+	"shared_xp": "Shared experience",
 	"force_touch_controls": "Always show touch controls",
 }
 
@@ -26,6 +28,11 @@ func _init(st: SettingsStore) -> void:
 	settings = st
 	custom_minimum_size = Vector2(400, 0)
 	add_theme_constant_override("separation", 6)
+	var heading := Label.new()
+	heading.text = "Adventure settings"
+	heading.add_theme_font_size_override("font_size", 27)
+	heading.add_theme_color_override("font_color", Color("#203a34"))
+	add_child(heading)
 	var speed := OptionButton.new()
 	for s in SPEEDS:
 		speed.add_item("Text speed: " + s)
@@ -33,12 +40,21 @@ func _init(st: SettingsStore) -> void:
 	speed.item_selected.connect(func(i): set_setting("text_speed", SPEEDS[i]))
 	speed.custom_minimum_size = Vector2(0, 48)
 	speed.add_theme_font_size_override("font_size", 22)
+	speed.add_theme_color_override("font_color", Color("#203a34"))
+	speed.add_theme_color_override("font_focus_color", Color("#203a34"))
+	speed.add_theme_color_override("font_hover_color", Color("#203a34"))
+	var speed_style := StyleBoxFlat.new()
+	speed_style.bg_color = Color("#f2e5c7")
+	speed_style.border_color = Color("#c69b54")
+	speed_style.set_border_width_all(2)
+	speed_style.set_corner_radius_all(8)
+	speed.add_theme_stylebox_override("normal", speed_style)
+	speed.add_theme_stylebox_override("hover", speed_style)
 	add_child(speed)
 	for key in SLIDERS:
 		var label := Label.new()
 		label.add_theme_font_size_override("font_size", 20)
-		label.add_theme_color_override("font_outline_color", Color.BLACK)
-		label.add_theme_constant_override("outline_size", 6)
+		label.add_theme_color_override("font_color", Color("#203a34"))
 		add_child(label)
 		var sl := HSlider.new()
 		sl.min_value = SLIDERS[key][1]
@@ -55,17 +71,22 @@ func _init(st: SettingsStore) -> void:
 		cb.text = TOGGLES[key]
 		cb.button_pressed = settings.get_value(key)
 		cb.add_theme_font_size_override("font_size", 22)
+		cb.add_theme_color_override("font_color", Color("#203a34"))
+		for theme_state in ["font_pressed_color", "font_hover_color", "font_hover_pressed_color", "font_focus_color"]:
+			cb.add_theme_color_override(theme_state, Color("#203a34"))
 		cb.toggled.connect(func(on): set_setting(key, on))
 		add_child(cb)
 	var ok := Button.new()
 	ok.text = "Done"
 	ok.custom_minimum_size = Vector2(0, 52)
 	ok.add_theme_font_size_override("font_size", 24)
+	ok.add_theme_color_override("font_color", Color("#203a34"))
+	ok.add_theme_color_override("font_focus_color", Color("#203a34"))
+	ok.add_theme_color_override("font_hover_color", Color("#203a34"))
 	ok.pressed.connect(func():
 		get_node("/root/Sfx").play("menu")
 		done.emit())
 	add_child(ok)
-	speed.grab_focus.call_deferred()
 
 
 func set_setting(key: String, value: Variant) -> void:

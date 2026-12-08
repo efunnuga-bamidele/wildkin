@@ -20,6 +20,9 @@ const VERTICAL_RATIO := 1.6
 const SIDE_RATIO := 1.15
 const DIAGONAL_RATIO := 2.5
 const TURN_TICKS := 6
+## Hold the neutral turnaround pose briefly when direction changes, so the
+## planted foot reads as a pivot instead of jumping between two stride poses.
+const TURN_POSE_SECONDS := 0.07
 const ROOT := "res://assets/animation/"
 const VIEW_INDEX := {"front": 0, "left": 1, "back": 2}
 const RIGHT_IDLE_PROFILES := ["player_b"]
@@ -43,6 +46,7 @@ var _settle := 0.0
 var _time := 0.0
 var _pending_view := ""
 var _pending_ticks := 0
+var _turn_pose := 0.0
 
 
 static func supports(portrait: String) -> bool:
@@ -205,6 +209,10 @@ func set_motion(direction: Vector2, distance: float, _fast: bool = false) -> voi
 			_pending_view = ""
 		_view = view
 		_mirrored = direction.x > 0.0 if _view == "left" else false
+	if old_view != _view or old_mirrored != _mirrored:
+		_turn_pose = TURN_POSE_SECONDS
+		_travel = 0.0
+		_frame = 0
 	if _moving:
 		_settle = 0.0
 		var speed := distance * Engine.physics_ticks_per_second
@@ -222,12 +230,13 @@ func set_motion(direction: Vector2, distance: float, _fast: bool = false) -> voi
 
 func _process(delta: float) -> void:
 	_settle = maxf(0.0, _settle - delta)
+	_turn_pose = maxf(0.0, _turn_pose - delta)
 	_time = fposmod(_time + delta, 2.4)
 	queue_redraw()
 
 
 func _draw() -> void:
-	var walking := _moving or _settle > 0.0
+	var walking := (_moving or _settle > 0.0) and _turn_pose <= 0.0
 	var pose: Dictionary = _sheets[_view][_frame] if walking else _sheets["idle"][VIEW_INDEX[_view]]
 	var scale_factor: float = pose["scale"]
 	var breath := 1.0 if walking else 1.0 + 0.009 * (1.0 - cos(_time * TAU / 2.4))

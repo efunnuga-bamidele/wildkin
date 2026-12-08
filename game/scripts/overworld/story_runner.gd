@@ -152,7 +152,9 @@ func _step(s: Dictionary) -> void:
 			var flag := "mystery_%s_started" % id
 			if not flags().get(flag, false):
 				flags()[flag] = true
+				_event_music("mystery")
 				await _say(["New mystery in your Journal: %s." % GameData.mystery(id)["title"]], "")
+				_event_music("")
 		"add_clue":
 			await _add_clue(str(s["mystery"]), str(s["clue"]))
 		"deduce":
@@ -251,7 +253,9 @@ func _add_clue(mystery_id: String, clue_id: String) -> void:
 	var clue: Array = GameData.mystery(mystery_id)["clues"].filter(func(c): return c["id"] == clue_id)
 	assert(not clue.is_empty(), "add_clue: %s is not a clue of %s" % [clue_id, mystery_id])
 	flags()[flag] = true
+	_event_music("mystery")
 	await _say(["Clue noted in your Journal: %s" % clue[0]["text"]], "")
+	_event_music("")
 
 
 func _deduce(mystery_id: String, portrait: String) -> void:
@@ -261,18 +265,30 @@ func _deduce(mystery_id: String, portrait: String) -> void:
 	var m := GameData.mystery(mystery_id)
 	var options: Array = m["options"]
 	var labels: Array = options + ["Not yet"]
+	_event_music("mystery")
 	while true:
 		if (auto or router == null) and picks.is_empty():
+			_event_music("")
 			return
 		var idx := await _choose(str(m["question"]), labels, portrait)
 		if idx >= options.size():
+			_event_music("")
 			return
 		if str(options[idx]) == str(m["answer"]):
 			flags()[solved] = true
 			await _say(["Mystery solved: %s!" % m["title"]], portrait)
 			await _give_prize(m.get("reward", {}))
+			_event_music("")
 			return
 		await _say([str(m["hint"])], portrait)
+
+
+func _event_music(context: String) -> void:
+	if auto or router == null:
+		return
+	var sound := router.get_node_or_null("/root/Sfx")
+	if sound != null:
+		sound.set_music_context(context)
 
 
 ## Starts a keeper battle with the real party and returns "won" or "lost".

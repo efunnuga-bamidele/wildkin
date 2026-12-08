@@ -106,12 +106,12 @@ func test_options_panel_changes_persist() -> void:
 	var toggles: Array = panel.get_children().filter(func(c): return c is CheckButton)
 	var speed: OptionButton = panel.get_children().filter(func(c): return c is OptionButton)[0]
 	eq(sliders.size(), 4, "music, sfx, touch size, touch opacity")
-	eq(toggles.size(), 2, "battle animations, force touch")
+	eq(toggles.size(), 4, "battle animations, screen shake, shared xp, force touch")
 	speed.item_selected.emit(0)
 	sliders[0].value = 0.25
 	sliders[3].value = 0.4
 	toggles[0].button_pressed = false
-	toggles[1].button_pressed = true
+	toggles[3].button_pressed = true
 	panel.get_children().filter(func(c): return c is Button and c.text == "Done")[0].pressed.emit()
 	check(done[0], "Done emits done")
 	var again := SettingsStore.new(path)

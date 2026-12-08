@@ -98,7 +98,7 @@ func start_battle(config: Dictionary, on_done: Callable) -> void:
 	var result: Dictionary = {"result": "won"}
 	if ResourceLoader.exists(BATTLE):
 		await fade(1.0, 0.2)
-		get_node("/root/Sfx").set_music_context("battle")
+		get_node("/root/Sfx").set_music_context("keeper" if config.get("kind", "wild") == "keeper" else "battle")
 		# Own canvas layer: the overworld camera must not move the battle screen.
 		var layer := CanvasLayer.new()
 		layer.layer = 20
@@ -114,8 +114,12 @@ func start_battle(config: Dictionary, on_done: Callable) -> void:
 		result = await battle.finished
 		await fade(1.0, 0.2)
 		layer.queue_free()
-		get_node("/root/Sfx").set_music_context("")
+		var won: bool = result.get("result", "") == "won"
+		get_node("/root/Sfx").set_music_context("victory" if won else "")
 		await fade(0.0, 0.2)
+		if won:
+			await get_tree().create_timer(1.5).timeout
+			get_node("/root/Sfx").set_music_context("")
 	else:
 		await say(["Battle! A wild %s appeared." % config["enemy_party"][0].display_name()])
 	if game and game.state:
