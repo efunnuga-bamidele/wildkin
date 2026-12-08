@@ -1,8 +1,9 @@
 ## On-screen battle. Plays BattleEngine events in order with tweens and turns
 ## mouse, touch and keyboard input into engine actions. Call setup(config)
 ## (in the tree or not; outside it nothing animates).
-## With battle_animations off nothing waits on a timer, so a headless caller
-## can drive a whole battle through the public handlers below.
+## With battle_animations off, or under a headless display server, nothing
+## waits on a timer, so a test can drive a whole battle through the public
+## handlers below.
 extends Control
 
 signal finished(result: Dictionary)
@@ -12,6 +13,7 @@ signal _chosen(value: int)
 
 const KinSprite := preload("res://scripts/ui/kin_sprite.gd")
 const KinCard := preload("res://scripts/ui/kin_card.gd")
+const BattleFX := preload("res://scripts/ui/battle_fx.gd")
 const P := BattleEngine.PLAYER
 const E := BattleEngine.ENEMY
 const PANEL_H := 180.0
@@ -29,6 +31,10 @@ const WEATHER_START := {"sun": "The sunlight turned harsh!", "rain": "It started
 	"storm": "A thunderstorm rolled in!", "fog": "A thick fog rolled in!"}
 const WEATHER_END := {"sun": "The sunlight faded.", "rain": "The rain stopped.", "snow": "The snow stopped.",
 	"wind": "The wind died down.", "storm": "The storm passed.", "fog": "The fog lifted."}
+## Status-move effects that play as an aura on the user, not a projectile.
+## Button state -> how far the element colour is darkened for its fill.
+const MOVE_BOX_DARKEN := {"normal": 0.62, "hover": 0.5, "pressed": 0.72, "disabled": 0.82}
+const SELF_KINDS := ["heal", "rest", "root_heal", "guard", "weather"]
 const CONFIRM_KEYS := [KEY_Z, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]
 const BACK_KEYS := [KEY_X, KEY_ESCAPE, KEY_BACKSPACE]
 const DIR_KEYS := {KEY_UP: SIDE_TOP, KEY_W: SIDE_TOP, KEY_DOWN: SIDE_BOTTOM, KEY_S: SIDE_BOTTOM,
@@ -67,6 +73,8 @@ var _list_panel: PanelContainer
 var _list_title: Label
 var _list_box: VBoxContainer
 var _list_back: Button
+var _fx_layer: Control
+var _flash_rect: ColorRect
 
 
 func _ready() -> void:
@@ -107,9 +115,9 @@ func setup(p_config: Dictionary) -> void:
 	engine.start(player.members, enemy.members, Rng.new(seed_value), options)
 	_set_background(config.get("background", ""))
 	for c in _cards:
-		c.animate = battle_animations
+		c.animate = _anim_on()
 	for s in _sprites:
-		s.bob_enabled = battle_animations
+		s.bob_enabled = _anim_on()
 	_layout()
 	_run_intro()
 
@@ -264,20 +272,22 @@ func _run_intro() -> void:
 		_cards[side].visible = false
 	var foe: Kin = _kin_on[E]
 	_place_sprite(E)
-	await _slide_in(E)
-	_cards[E].show_kin(foe, _shown[foe])
 	if _wild:
+		await _slide_in(E)
+		_cards[E].show_kin(foe, _shown[foe])
 		await _say("A wild %s appeared!" % foe.display_name())
 	else:
 		var keeper: String = config.get("keeper_name", "The Keeper")
 		_show_portrait(config.get("keeper_portrait", ""))
 		await _say("%s wants to battle!" % keeper)
 		keeper_kin_seen.emit(foe.species_id)
+		await _send_out(E)
+		_cards[E].show_kin(foe, _shown[foe])
 		await _say("%s sent out %s!" % [keeper, foe.display_name()])
 		_portrait.visible = false
 	var mine: Kin = _kin_on[P]
 	_place_sprite(P)
-	await _slide_in(P)
+	await _send_out(P)
 	_cards[P].show_kin(mine, _shown[mine])
 	await _say("Go, %s!" % mine.display_name())
 	var w: String = config.get("weather", "")
@@ -327,8 +337,7 @@ func _ev_move(ev: Dictionary) -> void:
 	_show_text("%s used %s!" % [_who(side, ev["kin"]), move["name"]])
 	var damaging := BattleMath.is_damaging(move)
 	var makes_contact := bool(ev["hit"]) and damaging and int(ev["damage"]) > 0
-	var on_contact := _hit.bind(foe) if makes_contact else Callable()
-	await _lunge(side, on_contact)
+	await _move_anim(side, move, ev, makes_contact)
 	if ev["hit"] and damaging:
 		if side == P:
 			_seen_eff["%s>%s" % [move["element"], _kin_on[E].element()]] = float(ev["effectiveness"])
@@ -362,7 +371,7 @@ func _ev_switch(ev: Dictionary) -> void:
 	var kin: Kin = engine.parties[side][int(ev["slot"])]
 	_kin_on[side] = kin
 	_place_sprite(side)
-	await _slide_in(side)
+	await _send_out(side)
 	_cards[side].show_kin(kin, _shown[kin])
 	if side == P:
 		await _say("Go, %s!" % kin.display_name())
@@ -377,7 +386,9 @@ func _ev_faint(ev: Dictionary) -> void:
 	var body: Control = _sprites[side].body
 	var t := _tween()
 	if t != null:
-		t.set_parallel(true)
+		t.tween_method(_sprites[side].set_flash.bind(Color(0.15, 0.15, 0.2)), 0.0, 0.6, 0.25)
+		t.parallel().tween_property(body, "scale", Vector2(1.08, 0.9), 0.25)
+		t.chain().set_parallel(true)
 		t.tween_property(body, "position:y", body.position.y + 90.0, 0.45).set_ease(Tween.EASE_IN)
 		t.tween_property(body, "modulate:a", 0.0, 0.45)
 		t.tween_property(_cards[side], "modulate:a", 0.0, 0.45)
@@ -564,11 +575,154 @@ func _ev_end(ev: Dictionary) -> void:
 
 # --- animation helpers ---------------------------------------------------
 
+## Animations play only in a real window, in the tree, with the setting on.
+func _anim_on() -> bool:
+	return battle_animations and is_inside_tree() and DisplayServer.get_name() != "headless"
+
+
 ## A tween bound to this node, or null when animations are off.
 func _tween() -> Tween:
-	if not battle_animations or not is_inside_tree():
+	if not _anim_on():
 		return null
 	return create_tween()
+
+
+## A move's whole animation: strike = lunge, focus = rear up, glow and fire a
+## projectile, status = glow plus an aura (self) or a projectile (foe). When
+## `contact` the target is hit: burst, flash, knockback, crit shake, popup.
+func _move_anim(side: int, move: Dictionary, ev: Dictionary, contact: bool) -> void:
+	if not _anim_on():
+		return
+	var foe := 1 - side
+	var element: String = move["element"]
+	var on_hit := Callable()
+	if contact:
+		on_hit = _impact.bind(foe, side, element, bool(ev["crit"]), float(ev["effectiveness"]))
+	match move["category"]:
+		"strike":
+			await _lunge(side, on_hit)
+		"focus":
+			await _cast(side, element, on_hit)
+		_:
+			var effect: Dictionary = move.get("effect", {})
+			if effect.get("target", "foe") == "self" or effect.get("kind", "") in SELF_KINDS:
+				await _aura(side, element)
+			else:
+				await _cast(side, element, _burst.bind(foe, side, element, 0.7) if ev["hit"] else Callable())
+
+
+## Rear up and glow in the move's colour, then send a projectile at the foe.
+func _cast(side: int, element: String, on_arrive: Callable) -> void:
+	var t := _tween()
+	if t == null:
+		return
+	var sprite = _sprites[side]
+	var body: Control = sprite.body
+	var base := body.position
+	var home_scale := body.scale
+	var glow := KinSprite.element_color(element).lightened(0.25)
+	t.set_parallel(true)
+	t.tween_property(body, "position:y", base.y - 28.0, 0.24).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	t.tween_property(body, "scale", home_scale * Vector2(0.94, 1.08), 0.24)
+	t.tween_method(sprite.set_flash.bind(glow), 0.0, 0.6, 0.24)
+	await t.finished
+	var orb := BattleFX.make_projectile(element)
+	_spawn(orb, sprite.center())
+	var fly := _tween()
+	fly.tween_property(orb, "position", _sprites[1 - side].center(), 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	var settle := _tween()
+	settle.set_parallel(true)
+	settle.tween_property(body, "position:y", base.y, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	settle.tween_property(body, "scale", home_scale, 0.3)
+	settle.tween_method(sprite.set_flash.bind(glow), 0.6, 0.0, 0.3)
+	await fly.finished
+	orb.stop()
+	if on_arrive.is_valid():
+		await on_arrive.call()
+	if settle.is_running():
+		await settle.finished
+
+
+## Self-targeted move: glow and an aura rising from the kin's feet.
+func _aura(side: int, element: String) -> void:
+	var t := _tween()
+	if t == null:
+		return
+	var sprite = _sprites[side]
+	var glow := KinSprite.element_color(element).lightened(0.3)
+	_spawn(BattleFX.make_aura(element, sprite.side_size / 300.0), sprite.position)
+	t.tween_method(sprite.set_flash.bind(glow), 0.0, 0.65, 0.25)
+	t.parallel().tween_property(sprite.body, "scale", Vector2(1.06, 1.06), 0.25)
+	t.tween_method(sprite.set_flash.bind(glow), 0.65, 0.0, 0.35)
+	t.parallel().tween_property(sprite.body, "scale", Vector2.ONE, 0.35)
+	await t.finished
+
+
+## The move lands on `side`: element burst, white flash, knockback; a crit
+## shakes and flashes the screen; effectiveness pops up over the target.
+func _impact(side: int, from_side: int, element: String, crit: bool, eff: float) -> void:
+	_burst(side, from_side, element, 1.0)
+	var lift := 0.0
+	if crit:
+		_screen_flash(0.7)
+		_shake(16.0, 0.3)
+		_popup(side, "Critical!", Color("#FFE27A"), 0.0)
+		lift = 44.0
+	if eff > 1.0:
+		_popup(side, "Super effective!", Color("#FF8A5C"), lift)
+	elif eff < 1.0:
+		_popup(side, "Not very effective", Color("#B8C4D6"), lift)
+	await _hit(side)
+
+
+func _burst(side: int, from_side: int, element: String, scale_f: float) -> void:
+	var at: Vector2 = _sprites[side].center()
+	var size_f: float = _sprites[side].side_size / 260.0
+	_spawn(BattleFX.make_burst(element, scale_f * size_f, _sprites[from_side].center() - at), at)
+
+
+func _spawn(fx: Node2D, at: Vector2) -> void:
+	fx.position = at
+	_fx_layer.add_child(fx)
+
+
+func _shake(amount: float, time: float) -> void:
+	var t := _tween()
+	if t == null:
+		return
+	var steps := 6
+	for i in steps:
+		var f := 1.0 - float(i) / steps
+		t.tween_property(self, "position", Vector2(randf_range(-1, 1), randf_range(-1, 1)) * amount * f, time / steps)
+	t.tween_property(self, "position", Vector2.ZERO, time / steps)
+
+
+func _screen_flash(alpha: float) -> void:
+	var t := _tween()
+	if t == null:
+		return
+	_flash_rect.modulate.a = alpha
+	t.tween_property(_flash_rect, "modulate:a", 0.0, 0.3)
+
+
+## Floating text over a kin that rises and fades.
+func _popup(side: int, text: String, color: Color, lift: float) -> void:
+	var t := _tween()
+	if t == null:
+		return
+	var l := Label.new()
+	l.text = text
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.add_theme_font_size_override("font_size", 34)
+	l.add_theme_color_override("font_color", color)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	l.add_theme_constant_override("outline_size", 8)
+	_fx_layer.add_child(l)
+	l.size = l.get_minimum_size()
+	l.position = _sprites[side].center() - Vector2(l.size.x / 2.0, 90.0 + lift)
+	t.tween_property(l, "position:y", l.position.y - 60.0, 0.9).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	t.parallel().tween_property(l, "modulate:a", 0.0, 0.35).set_delay(0.55)
+	t.tween_callback(l.queue_free)
 
 
 func _lunge(side: int, on_contact: Callable) -> void:
@@ -595,17 +749,20 @@ func _lunge(side: int, on_contact: Callable) -> void:
 		await recovery.finished
 
 
+## Flash white and get knocked back away from the attacker, then recover.
 func _hit(side: int) -> void:
 	var t := _tween()
 	if t == null:
 		return
-	var body: Control = _sprites[side].body
+	var sprite = _sprites[side]
+	var body: Control = sprite.body
 	var base := body.position
-	for i in 3:
-		t.tween_property(body, "modulate:a", 0.15, 0.05)
-		t.parallel().tween_property(body, "position:x", base.x + (12.0 if i % 2 == 0 else -12.0), 0.05)
-		t.tween_property(body, "modulate:a", 1.0, 0.05)
-		t.parallel().tween_property(body, "position:x", base.x, 0.05)
+	var push := Vector2(-34, 14) if side == P else Vector2(30, -12)
+	t.tween_property(body, "position", base + push, 0.07).set_ease(Tween.EASE_OUT)
+	t.parallel().tween_property(body, "rotation", -0.08 if side == P else 0.08, 0.07)
+	t.parallel().tween_method(sprite.set_flash.bind(Color.WHITE), 1.0, 0.0, 0.34)
+	t.tween_property(body, "position", base, 0.26).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.parallel().tween_property(body, "rotation", 0.0, 0.26)
 	await t.finished
 
 
@@ -632,6 +789,34 @@ func _slide_in(side: int) -> void:
 	t.tween_property(body, "position", home, 0.4).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	t.tween_property(body, "modulate:a", 1.0, 0.25)
 	await t.finished
+
+
+## Sending a kin out: a charm pops open with a flash and the kin grows out
+## of it as a bright silhouette that settles into its colours.
+func _send_out(side: int) -> void:
+	var sprite = _sprites[side]
+	sprite.visible = true
+	var t := _tween()
+	if t == null:
+		return
+	var body: Control = sprite.body
+	body.modulate.a = 0.0
+	var charm := _make_charm()
+	charm.position = sprite.center() - charm.size / 2.0
+	charm.scale = Vector2(0.2, 0.2)
+	t.tween_property(charm, "scale", Vector2(1.3, 1.3), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(charm, "rotation", 0.5, 0.08)
+	t.tween_property(charm, "rotation", -0.5, 0.1)
+	await t.finished
+	charm.queue_free()
+	_spawn(BattleFX.make_send_out(_kin_on[side].element(), sprite.side_size / 260.0), sprite.center())
+	body.modulate.a = 1.0
+	body.scale = Vector2(0.15, 0.15)
+	sprite.set_flash(1.0)
+	var grow := _tween()
+	grow.tween_property(body, "scale", Vector2.ONE, 0.32).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	grow.parallel().tween_method(sprite.set_flash.bind(Color.WHITE), 1.0, 0.0, 0.45)
+	await grow.finished
 
 
 func _slide_out(side: int) -> void:
@@ -669,7 +854,7 @@ func _make_charm() -> Control:
 func _show_text(text: String, typewriter: bool = true) -> void:
 	_msg.text = text
 	_msg.visible = true
-	_typing = typewriter and battle_animations
+	_typing = typewriter and _anim_on()
 	_chars = 0.0
 	_msg.visible_characters = 0 if _typing else -1
 	_arrow.visible = false
@@ -754,17 +939,25 @@ func _fill_move_button(b: Button, kin: Kin, i: int) -> void:
 	var chip: PanelContainer = b.get_node("V/Top/Chip")
 	var hint: Label = b.get_node("V/Bottom/Hint")
 	var uses_l: Label = b.get_node("V/Bottom/Uses")
+	var power_l: Label = b.get_node("V/Bottom/Power")
+	for st in MOVE_BOX_DARKEN:
+		b.remove_theme_stylebox_override(st)
 	if i >= kin.moves.size():
 		b.disabled = true
 		name_l.text = "-"
 		chip.visible = false
 		hint.text = ""
+		power_l.text = ""
 		uses_l.text = ""
 		return
 	var m: Dictionary = kin.moves[i]
 	var data := GameData.move(m["id"])
 	b.disabled = int(m["uses"]) <= 0
 	name_l.text = data["name"]
+	var col := KinSprite.element_color(data["element"])
+	for st in MOVE_BOX_DARKEN:
+		b.add_theme_stylebox_override(st, _move_box(col, MOVE_BOX_DARKEN[st]))
+	power_l.text = ("Pow %d" % int(data["power"])) if BattleMath.is_damaging(data) else "Status"
 	chip.visible = true
 	chip.add_theme_stylebox_override("panel", KinCard._box(KinSprite.element_color(data["element"]), 6))
 	chip.get_node("L").text = " %s " % data["element"]
@@ -852,8 +1045,19 @@ func _build() -> void:
 		var s := KinSprite.new()
 		s.bob_phase = 1.3 * side
 		_sprites.append(s)
+	_sprites[P].idle_speed = 0.87
 	add_child(_sprites[E])   # enemy is further away: drawn first
 	add_child(_sprites[P])
+	_fx_layer = Control.new()
+	_fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fx_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_fx_layer)
+	_flash_rect = ColorRect.new()
+	_flash_rect.color = Color.WHITE
+	_flash_rect.modulate.a = 0.0
+	_flash_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_flash_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_flash_rect)
 	for side in [P, E]:
 		var c := KinCard.new(side == P)
 		c.visible = false
@@ -1011,8 +1215,23 @@ func _move_button() -> Button:
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hint.add_theme_color_override("font_color", Color("#F2D27A"))
 	v.get_node("Bottom").add_child(hint)
+	var power := _plain_label("Power", 18)
+	power.add_theme_color_override("font_color", Color(1, 1, 1, 0.8))
+	v.get_node("Bottom").add_child(power)
+	var gap := Control.new()
+	gap.custom_minimum_size = Vector2(16, 0)
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.get_node("Bottom").add_child(gap)
 	v.get_node("Bottom").add_child(_plain_label("Uses", 18))
 	return b
+
+
+## Move button tinted with its element colour: dark fill, bright left edge.
+func _move_box(col: Color, darken: float) -> StyleBoxFlat:
+	var sb := KinCard._box(col.darkened(darken), 12, Color(col, 0.7))
+	sb.border_width_left = 10
+	sb.border_color = col
+	return sb
 
 
 func _plain_label(node_name: String, font_size: int) -> Label:
