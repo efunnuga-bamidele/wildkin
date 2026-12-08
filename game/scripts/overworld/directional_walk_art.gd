@@ -2,8 +2,23 @@
 extends Node2D
 
 const HEIGHT := 104.0
-const WALK_STRIDE := 108.0
-const RUN_STRIDE := 138.0
+## Walk frames per second on the side view at the overworld walking speed
+## (REFERENCE_SPEED px/s). Slower movement keeps most of the cadence and takes
+## shorter steps instead, so a pose never holds while the ground slides past.
+const CADENCE := 8.5
+const REFERENCE_SPEED := 148.0
+## Share of CADENCE kept as the speed falls towards zero, before the fade below.
+const CADENCE_BASE := 0.9
+## Below this share of REFERENCE_SPEED (a creep along a wall) the cadence fades
+## to a stop with the speed.
+const CADENCE_FADE := 0.1
+## Facing: a diagonal keeps (or takes) the side view unless the vertical axis
+## clearly dominates, and a turn between side and front/back while moving
+## diagonally must hold for TURN_TICKS ticks, so stick jitter cannot flicker it.
+const VERTICAL_RATIO := 1.6
+const SIDE_RATIO := 1.15
+const DIAGONAL_RATIO := 2.5
+const TURN_TICKS := 6
 const ROOT := "res://assets/animation/"
 const VIEW_INDEX := {"front": 0, "left": 1, "back": 2}
 const RIGHT_IDLE_PROFILES := ["player_b"]
@@ -32,6 +47,8 @@ var _travel := 0.0
 var _moving := false
 var _settle := 0.0
 var _time := 0.0
+var _pending_view := ""
+var _pending_ticks := 0
 
 
 static func supports(portrait: String) -> bool:
@@ -229,25 +246,53 @@ static func _best_run(counts: PackedInt32Array, lo: int, hi: int) -> Vector2i:
 			start = -1
 	return best
 
-func set_motion(direction: Vector2, distance: float, fast: bool = false) -> void:
+## Walk frames per second on the side view at `speed` px/s.
+static func cadence(speed: float) -> float:
+	var share := speed / REFERENCE_SPEED
+	return CADENCE * (CADENCE_BASE + (1.0 - CADENCE_BASE) * share) * clampf(share / CADENCE_FADE, 0.0, 1.0)
+
+
+## The view for `direction` seen from `view`: near-45° diagonals take the side
+## view, and the band between SIDE_RATIO and VERTICAL_RATIO keeps the current one.
+static func facing_view(direction: Vector2, view: String) -> String:
+	var ratio := absf(direction.y) / maxf(absf(direction.x), 0.0001)
+	var vertical := ratio > (SIDE_RATIO if view != "left" else VERTICAL_RATIO)
+	if not vertical:
+		return "left"
+	return "back" if direction.y < 0.0 else "front"
+
+
+## `distance` is the travel over one physics tick.
+func set_motion(direction: Vector2, distance: float, _fast: bool = false) -> void:
 	var old_view := _view
 	var old_mirrored := _mirrored
 	var old_frame := _frame
 	var was_moving := _moving
-	if direction != Vector2.ZERO:
-		# Keep the current axis near a diagonal to avoid rapid profile/front flicker.
-		var axis_bias := -0.13 if _view == "left" else 0.13
-		if absf(direction.x) - absf(direction.y) > axis_bias:
-			_view = "left"
-			_mirrored = direction.x > 0.0
-		else:
-			_view = "back" if direction.y < 0.0 else "front"
-			_mirrored = false
 	_moving = distance > 0.12
+	if direction != Vector2.ZERO:
+		var view := facing_view(direction, _view)
+		var ratio := absf(direction.y) / maxf(absf(direction.x), 0.0001)
+		var diagonal := ratio > 1.0 / DIAGONAL_RATIO and ratio < DIAGONAL_RATIO
+		# Side <-> front/back while walking a diagonal waits for the input to
+		# settle; a clear turn, a reversal or a start from rest is immediate.
+		var crossing := (view == "left") != (_view == "left")
+		if crossing and diagonal and was_moving and _moving:
+			_pending_ticks = _pending_ticks + 1 if _pending_view == view else 1
+			_pending_view = view
+		else:
+			_pending_ticks = 0
+		if _pending_ticks > 0 and _pending_ticks < TURN_TICKS:
+			view = _view
+		else:
+			_pending_ticks = 0
+			_pending_view = ""
+		_view = view
+		_mirrored = direction.x > 0.0 if _view == "left" else false
 	if _moving:
 		_settle = 0.0
-		var stride := (RUN_STRIDE if fast else WALK_STRIDE) * (1.0 if _view == "left" else DEPTH_STRIDE)
-		_travel = fposmod(_travel + distance / stride, 1.0)
+		var speed := distance * Engine.physics_ticks_per_second
+		var frames := cadence(speed) * (1.0 if _view == "left" else 1.0 / DEPTH_STRIDE)
+		_travel = fposmod(_travel + frames / (4.0 * Engine.physics_ticks_per_second), 1.0)
 		_frame = int(4.0 * _travel)
 	elif was_moving:
 		_settle = 0.055 if old_view == _view and old_mirrored == _mirrored else 0.0

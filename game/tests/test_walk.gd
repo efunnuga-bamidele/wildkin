@@ -25,9 +25,9 @@ func test_walk_frames_advance_and_cadence_scales_with_speed() -> void:
 	var step := Overworld.WALK_SPEED * TICK
 	var walk_changes := _frame_changes(walk, Vector2.LEFT, step, 120)
 	var run_changes := _frame_changes(run, Vector2.LEFT, step * 2.0, 120)
-	# 4 frames per stride: 2 s at 148 px/s over a 108 px stride is ~11 frames.
-	check(walk_changes >= 10 and walk_changes <= 12, "walk cycles about 5.5 frames/s (%d)" % walk_changes)
-	check(absi(run_changes - 2 * walk_changes) <= 2, "double speed, double cadence (%d vs %d)" % [run_changes, walk_changes])
+	# 2 s of a full-speed walk at 8.5 frames/s is 17 frames.
+	check(walk_changes >= 16 and walk_changes <= 18, "walk cycles about 8.5 frames/s (%d)" % walk_changes)
+	check(run_changes > walk_changes + 1, "running steps faster than walking (%d vs %d)" % [run_changes, walk_changes])
 	walk.free()
 	run.free()
 
@@ -87,8 +87,8 @@ func test_walking_toward_or_away_from_the_camera_steps_at_a_depth_matched_cadenc
 	var side_changes := _frame_changes(side, Vector2.LEFT, step, 120)
 	var down_changes := _frame_changes(down, Vector2.DOWN, step, 120)
 	var up_changes := _frame_changes(up, Vector2.UP, step, 120)
-	# 2 s at 148 px/s over a 0.8 x 108 px on-screen stride is ~13.7 frames.
-	check(down_changes >= 13 and down_changes <= 15, "walking down cycles about 6.8 frames/s (%d)" % down_changes)
+	# 2 s at 8.5 / 0.8 frames/s is ~21 frames.
+	check(down_changes >= 20 and down_changes <= 22, "walking down cycles about 10.6 frames/s (%d)" % down_changes)
 	eq(up_changes, down_changes, "walking up keeps the same cadence as walking down")
 	check(down_changes > side_changes, "a foreshortened step is shorter on screen (%d vs %d)" % [down_changes, side_changes])
 	side.free()
@@ -140,3 +140,78 @@ func test_front_and_back_frames_hold_the_head_and_plant_the_feet() -> void:
 				check(split > frame["anchor"].x - region.size.x * 0.3 and split < frame["anchor"].x + region.size.x * 0.3,
 					"%s %s legs part near the middle of the body" % [look, view])
 		art.free()
+
+
+## Longest run of ticks, in seconds, that one pose is held while moving.
+func _longest_hold(art: Node2D, direction: Vector2, step: float, ticks: int) -> float:
+	var held := 0
+	var longest := 0
+	var last := -1
+	for i in ticks:
+		art.set_motion(direction, step)
+		held = held + 1 if art._frame == last else 1
+		last = art._frame
+		longest = maxi(longest, held)
+	return longest * TICK
+
+
+func test_a_partly_pushed_stick_still_steps_without_skidding() -> void:
+	# The touch stick sets the move actions' strengths; get_vector rescales
+	# them past the deadzone, so a half-pushed stick walks well below full speed.
+	for push in [0.3, 0.5, 1.0]:
+		for direction in [Vector2.LEFT, Vector2.DOWN, Vector2(-1, 1).normalized(), Vector2(1, -0.4).normalized()]:
+			Input.action_press("move_left" if direction.x < 0.0 else "move_right", absf(direction.x) * push)
+			Input.action_press("move_up" if direction.y < 0.0 else "move_down", absf(direction.y) * push)
+			var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+			for action in ["move_left", "move_right", "move_up", "move_down"]:
+				Input.action_release(action)
+			check(input.length() > 0.0, "a %.1f push moves the player" % push)
+			var art: Node2D = Art.new("player_a")
+			var hold := _longest_hold(art, input.normalized(), input.length() * Overworld.WALK_SPEED * TICK, 180)
+			check(hold <= 0.15, "%.1f push towards %s holds a pose at most 0.15 s (%.3f s)" % [push, direction, hold])
+			art.free()
+
+
+func test_full_speed_walk_steps_eight_to_ten_frames_a_second_on_every_view() -> void:
+	for direction in [Vector2.LEFT, Vector2.UP, Vector2.DOWN]:
+		var art: Node2D = Art.new("player_a")
+		var rate := _frame_changes(art, direction, Overworld.WALK_SPEED * TICK, 120) / 2.0
+		check(rate >= 8.0 and rate <= 11.0, "walking %s turns over %.1f frames/s" % [direction, rate])
+		art.free()
+
+
+## View changes over `ticks` of walking at `degrees` below the horizontal
+## (towards the left), wobbling by up to `wobble` degrees each tick.
+func _view_flips(degrees: float, wobble: float, ticks: int) -> int:
+	var art: Node2D = Art.new("player_a")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var flips := 0
+	var view := ""
+	for i in ticks:
+		var angle := deg_to_rad(degrees + rng.randf_range(-wobble, wobble))
+		art.set_motion(Vector2(-cos(angle), sin(angle)), Overworld.WALK_SPEED * TICK)
+		var shown: String = art._view + str(art._mirrored)
+		if i > 0 and shown != view:
+			flips += 1
+		view = shown
+	art.free()
+	return flips
+
+
+func test_a_steady_diagonal_never_flickers_between_side_and_front() -> void:
+	for degrees in [0.0, 25.0, 45.0, 60.0, 90.0]:
+		var flips := _view_flips(degrees, 8.0, 240)
+		eq(flips, 0, "a wobbling %d degree walk keeps one view" % degrees)
+	var art: Node2D = Art.new("player_a")
+	art.set_motion(Vector2(-1, 1).normalized(), 2.0)
+	eq(art._view, "left", "a 45 degree diagonal shows the side view")
+	var steep := Vector2(-cos(deg_to_rad(65.0)), sin(deg_to_rad(65.0)))
+	for i in 5:
+		art.set_motion(steep, 2.0)
+	eq(art._view, "left", "a brief steer down the diagonal does not turn the sprite")
+	art.set_motion(steep, 2.0)
+	eq(art._view, "front", "holding the steeper line turns to the front")
+	art.set_motion(Vector2.LEFT, 2.0)
+	eq(art._view, "left", "a clear turn is immediate")
+	art.free()

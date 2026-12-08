@@ -242,11 +242,14 @@ func test_overworld_walk_preserves_original_character_art() -> void:
 	check(GameNode.LOOKS.has("player_avatar"), "the avatar is selectable")
 	eq(ow.npcs[0]["sprite"].get_node("DirectionalWalk")._sheets["front"][0]["texture"].resource_path,
 		"res://assets/animation/parent_walk.png", "parent uses her dedicated directional art")
-	character.set_motion(Vector2.LEFT, 29.0)
+	for i in 8:
+		character.set_motion(Vector2.LEFT, 2.5)
 	eq([art._view, art._mirrored, art._frame], ["left", false, 1], "left profile advances to the passing pose")
-	character.set_motion(Vector2.RIGHT, 26.0)
+	for i in 8:
+		character.set_motion(Vector2.RIGHT, 2.5)
 	eq([art._view, art._mirrored, art._frame], ["left", true, 2], "right mirrors the profile")
-	character.set_motion(Vector2.UP, 27.0)
+	for i in 8:
+		character.set_motion(Vector2.UP, 2.5)
 	eq([art._view, art._mirrored, art._frame], ["back", false, 3], "up shows the back pose")
 	character.set_motion(Vector2.ZERO, 0.0)
 	eq([art._view, art._moving], ["back", false], "idle keeps the back view")
@@ -319,7 +322,8 @@ func test_avatar_does_not_animate_from_subpixel_wall_recovery() -> void:
 	var art := WalkArt.new("player_avatar")
 	art.set_motion(Vector2.UP, 0.08)
 	eq([art._moving, art._travel], [false, 0.0], "collision recovery is not walking")
-	art.set_motion(Vector2.UP, 27.0)
+	for i in 8:
+		art.set_motion(Vector2.UP, 2.5)
 	eq([art._moving, art._frame], [true, 1], "walk phase only advances on real travel")
 	art.free()
 
