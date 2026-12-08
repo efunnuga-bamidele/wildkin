@@ -374,6 +374,17 @@
 			],
 			"to_map": "saltreach",
 			"to_entry": "from_cinderpeak"
+		},
+		{
+			"id": "north_path",
+			"rect": [
+				795,
+				300,
+				60,
+				24
+			],
+			"to_map": "galewatch",
+			"to_entry": "from_cinderpeak"
 		}
 	],
 	"entries": {
@@ -384,6 +395,10 @@
 		"from_saltreach": [
 			720,
 			960
+		],
+		"from_galewatch": [
+			825,
+			350
 		]
 	},
 	"npcs": [

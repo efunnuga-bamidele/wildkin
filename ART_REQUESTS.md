@@ -41,3 +41,19 @@ Each is 512 x 512 and saved in `game/assets/portraits/`. Use the same portrait s
 Saved as 512 x 512 in `game/assets/portraits/`. Use the same portrait style and background as Rowan. Brother Calder and Warden Oren already have portraits.
 
 - `wynn.png`: Wynn, a cheerful middle-aged village gardener with rosy cheeks, a wide straw hat with a sprig of leaves, a moss-green apron with trowels in the pocket, and soil on her gloves.
+
+## 6. Galewatch courier town (map background, portraits, walk sheets)
+- **Save as:** `game/assets/areas/galewatch_town.png`
+- **Size:** 1536 x 1024, landscape
+- **Currently using:** `willowmere_trail_2.png`
+
+> A top-down three-quarter view painted map of a small cliffside courier post town high on windy sea cliffs, in a warm hand-painted storybook RPG style. A path enters from the bottom edge. Include a courier post with parcel racks, mail sacks and a letter rack under an awning, colourful kites flying on long strings, two or three wooden windmills with turning sails, a tall stone watch house with a big wind banner on a pole (the Warden hall), a Hearth Shrine with a soft glow, two cottages with weathered shingle roofs, wind-bent grass, rope fences along the cliff edge kept far from paths. Fresh sky-blue and cream palette with bright breezy daylight. Open walkable paths between buildings. No people, no text. 1536x1024.
+
+Lio and Lumi are cheerful teenage twin couriers in Galewatch: windswept sandy hair, sky-blue courier jackets with brass buttons, leather satchels stuffed with letters, aviator goggles pushed up on their foreheads. Lio has short hair and a scarf; Lumi has a long braid and a kite tucked under her arm.
+
+- **Portraits:** `game/assets/portraits/lio.png` and `game/assets/portraits/lumi.png`, 512 x 512 each
+  > Bust portrait of the courier described above, grinning, goggles on forehead, satchel strap across the chest. Chibi-proportioned cozy RPG character art in the same style as the other portraits. Plain soft cream background. 512x512.
+- **Turnarounds:** `game/assets/animation/lio_turnaround.png` and `game/assets/animation/lumi_turnaround.png`, about 1774 x 887
+  > Character turnaround sheet of the same courier, full body, chibi proportions, facing front, side and back in a single row. Same outfit. Evenly spaced, plain white background, feet on one ground line.
+- **Walk cycles:** `game/assets/animation/lio_walk.png` and `game/assets/animation/lumi_walk.png`, about 1448 x 1086
+  > Walk cycle sprite sheet of the same courier. One row each for walking down, up, left and right, 4 frames per row, on an even grid. Feet on the same ground line in every frame, nothing crossing into neighbouring cells. Plain white background.

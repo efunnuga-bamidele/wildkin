@@ -1,0 +1,140 @@
+extends "res://tests/test_case.gd"
+
+const Overworld := preload("res://scripts/overworld/overworld.gd")
+const StoryRunner := preload("res://scripts/overworld/story_runner.gd")
+const DialogBox := preload("res://scripts/ui/dialog_box.gd")
+const TestCinderpeak := preload("res://tests/test_cinderpeak.gd")
+
+const LETTERS := "ashlows_letters"
+const TWINS := {"courier_lio": "lio", "courier_lumi": "lumi"}
+
+
+func _poly(flat: Array) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	for i in range(0, flat.size() - 1, 2):
+		out.append(Vector2(flat[i], flat[i + 1]))
+	return out
+
+
+func _blocked(m: Dictionary, p: Vector2) -> bool:
+	return m["blocked"].any(func(poly): return Geometry2D.is_point_in_polygon(p, _poly(poly)))
+
+
+## The script of the NPC or sign with this id on the Galewatch map.
+func _script(id: String) -> Array:
+	var m := Overworld.load_map("galewatch")
+	for e in m.get("npcs", []) + m.get("signs", []):
+		if e.get("id", "") == id:
+			return e["script"]
+	check(false, "galewatch has no %s" % id)
+	return []
+
+
+func _runner(picks: Array = [], results: Array = []) -> StoryRunner:
+	var r := StoryRunner.new(GameState.new_game("Ivy", Rng.new(5)), Rng.new(7))
+	r.auto = true
+	r.picks = picks
+	r.battle_results = results
+	r.state.player["map_id"] = "galewatch"
+	return r
+
+
+func test_galewatch_map_loads_with_town_services() -> void:
+	var m := Overworld.load_map("galewatch")
+	eq(m.get("name", ""), "Galewatch", "town name")
+	check(ResourceLoader.exists(m["image"]), "background exists")
+	check(m.has("shrine"), "has a Hearth Shrine to heal at")
+	var ids: Array = (m["npcs"] + m["signs"]).map(func(e): return e.get("id", ""))
+	for id in ["courier_lio", "courier_lumi", "post_clerk", "letter_rack", "gale_hall"]:
+		check(id in ids, "galewatch has " + id)
+	var ow: Node2D = load("res://scenes/overworld/overworld.tscn").instantiate()
+	ow.build("galewatch", "from_cinderpeak")
+	eq(ow.npcs.size(), m["npcs"].size(), "npcs built")
+	ow.free()
+
+
+func test_twins_speak_as_themselves_and_walk_as_shopkeepers() -> void:
+	var ow: Node2D = load("res://scenes/overworld/overworld.tscn").instantiate()
+	ow.build("galewatch", "from_cinderpeak")
+	for n in ow.npcs:
+		var id: String = n["data"]["id"]
+		if not TWINS.has(id):
+			continue
+		var who: String = TWINS[id]
+		eq(n["data"]["portrait"], who, "%s has their own portrait id" % id)
+		var said := TestCinderpeak.portraits(n["data"]["script"])
+		check(not said.is_empty() and said.all(func(p): return p == who), "%s speaks with the %s portrait" % [id, who])
+		check(n["sprite"].get_node_or_null("DirectionalWalk") != null, "%s keeps the shopkeeper walk art" % id)
+	ow.free()
+
+
+func test_a_portrait_not_painted_yet_is_hidden_not_an_error() -> void:
+	var box := DialogBox.new()
+	for who in TWINS.values():
+		box._set_portrait(who)
+		eq(box._portrait.visible, ResourceLoader.exists("res://assets/portraits/%s.png" % who), "%s portrait shown only if painted" % who)
+	box.free()
+
+
+func test_galewatch_people_entries_and_exits_are_outside_blocked() -> void:
+	var m := Overworld.load_map("galewatch")
+	for n in m["npcs"]:
+		check(not _blocked(m, Vector2(n["pos"][0], n["pos"][1])), "npc %s is walkable" % n["id"])
+	for key in m["entries"]:
+		check(not _blocked(m, Vector2(m["entries"][key][0], m["entries"][key][1])), "entry %s is walkable" % key)
+	for e in m["exits"]:
+		var r: Array = e["rect"]
+		check(not _blocked(m, Vector2(r[0] + r[2] * 0.5, r[1] + r[3] * 0.5)), "exit %s is walkable" % e["id"])
+
+
+func test_galewatch_and_cinderpeak_warp_both_ways() -> void:
+	var town := Overworld.load_map("galewatch")
+	var mine := Overworld.load_map("cinderpeak")
+	var out: Array = town["exits"].filter(func(e): return e["to_map"] == "cinderpeak")
+	var back: Array = mine["exits"].filter(func(e): return e["to_map"] == "galewatch")
+	eq(out.size(), 1, "galewatch exits to Cinderpeak")
+	eq(back.size(), 1, "Cinderpeak exits to galewatch")
+	check(mine["entries"].has(out[0]["to_entry"]), "cinderpeak has the arrival entry")
+	check(town["entries"].has(back[0]["to_entry"]), "galewatch has the arrival entry")
+	var r: Array = back[0]["rect"]
+	check(r[1] <= 330, "cinderpeak's exit to Galewatch leads north")
+	check(not _blocked(mine, Vector2(r[0] + r[2] * 0.5, r[1] + r[3] * 0.5)), "cinderpeak exit is walkable")
+	var e: Array = mine["entries"][out[0]["to_entry"]]
+	check(not _blocked(mine, Vector2(e[0], e[1])), "cinderpeak arrival entry is walkable")
+	check(not Rect2(r[0], r[1], r[2], r[3]).has_point(Vector2(e[0], e[1])), "arriving does not warp straight back")
+
+
+func test_ashlows_letters_starts_here_with_its_first_clue() -> void:
+	var r := _runner()
+	var f: Dictionary = r.state.story["flags"]
+	r.run(_script("letter_rack"))
+	check(not f.has("clue_ashlow_letter_partner"), "no clue before the clerk opens the case")
+	r.run(_script("post_clerk"))
+	check(f.get("mystery_%s_started" % LETTERS, false), "the clerk starts the mystery")
+	r.run(_script("letter_rack"))
+	check(f.get("clue_ashlow_letter_partner", false), "the rack gives the first clue")
+	check(not f.has("clue_ashlow_letter_grave") and not f.has("clue_ashlow_letter_last"), "later clues stay in Hollowmoor")
+	check(not f.has("mystery_%s_solved" % LETTERS), "not solvable in Galewatch")
+
+
+func test_gale_hall_runs_the_ilka_battle_and_awards_the_sigil() -> void:
+	var nope := _runner([1])
+	nope.run(_script("gale_hall"))
+	eq(nope.battles.size(), 0, "Not yet starts no battle")
+	var lost := _runner([0], ["lost"])
+	lost.run(_script("gale_hall"))
+	eq(lost.battles.size(), 1, "one battle")
+	check(not lost.beaten_keepers().has("warden_ilka"), "a loss is not recorded")
+	check(not lost.state.story["flags"].has("gale_sigil"), "no sigil on a loss")
+	eq(lost.state.story["sigils"], [], "no Sigil awarded on a loss")
+	var r := _runner([0], ["won"])
+	r.run(_script("gale_hall"))
+	eq(r.battles.size(), 1, "one battle")
+	eq(r.battles[0]["keeper_name"], "Warden Ilka Moraine", "fights Ilka")
+	eq(r.battles[0]["background"], "arena_ilka", "in her arena")
+	check(r.beaten_keepers().has("warden_ilka"), "Ilka recorded beaten")
+	check(r.state.story["flags"].get("gale_sigil", false), "Gale Sigil flag")
+	eq(r.state.story["sigils"], ["gale"], "Gale Sigil awarded")
+	r.picks = [0]
+	r.run(_script("gale_hall"))
+	eq(r.battles.size(), 1, "no rematch once the Sigil is won")

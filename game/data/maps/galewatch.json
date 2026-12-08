@@ -1,0 +1,566 @@
+{
+	"name": "Galewatch",
+	"image": "res://assets/areas/willowmere_trail_2.png",
+	"scale": 1.5,
+	"music": "",
+	"blocked": [
+		[
+			0,
+			0,
+			600,
+			0,
+			600,
+			30,
+			545,
+			100,
+			480,
+			160,
+			462,
+			240,
+			460,
+			320,
+			400,
+			325,
+			385,
+			305,
+			330,
+			305,
+			300,
+			345,
+			330,
+			400,
+			330,
+			440,
+			460,
+			440,
+			470,
+			530,
+			330,
+			540,
+			230,
+			585,
+			60,
+			585,
+			0,
+			590
+		],
+		[
+			0,
+			640,
+			110,
+			640,
+			140,
+			615,
+			250,
+			607,
+			350,
+			650,
+			340,
+			700,
+			450,
+			710,
+			460,
+			850,
+			380,
+			900,
+			350,
+			930,
+			345,
+			1024,
+			0,
+			1024
+		],
+		[
+			600,
+			0,
+			1536,
+			0,
+			1536,
+			360,
+			1450,
+			360,
+			1440,
+			300,
+			1380,
+			380,
+			1290,
+			370,
+			1240,
+			360,
+			1175,
+			330,
+			1175,
+			280,
+			1130,
+			262,
+			1045,
+			262,
+			1020,
+			300,
+			995,
+			340,
+			990,
+			400,
+			960,
+			425,
+			850,
+			430,
+			835,
+			415,
+			745,
+			415,
+			730,
+			430,
+			650,
+			430,
+			600,
+			400,
+			580,
+			330,
+			580,
+			250,
+			595,
+			190,
+			660,
+			110,
+			690,
+			30,
+			600,
+			30
+		],
+		[
+			545,
+			100,
+			600,
+			30,
+			690,
+			30,
+			660,
+			110,
+			595,
+			190,
+			580,
+			250,
+			580,
+			330,
+			600,
+			400,
+			650,
+			430,
+			700,
+			460,
+			720,
+			520,
+			740,
+			570,
+			775,
+			600,
+			700,
+			595,
+			560,
+			605,
+			530,
+			600,
+			495,
+			560,
+			485,
+			480,
+			440,
+			450,
+			430,
+			400,
+			462,
+			330,
+			462,
+			240,
+			480,
+			160
+		],
+		[
+			600,
+			690,
+			760,
+			662,
+			790,
+			760,
+			880,
+			810,
+			960,
+			880,
+			1000,
+			960,
+			1000,
+			1024,
+			740,
+			1024,
+			715,
+			940,
+			700,
+			860,
+			680,
+			790,
+			630,
+			740
+		],
+		[
+			915,
+			470,
+			1020,
+			440,
+			1100,
+			415,
+			1200,
+			430,
+			1330,
+			490,
+			1360,
+			560,
+			1340,
+			600,
+			1150,
+			605,
+			960,
+			600,
+			920,
+			560
+		],
+		[
+			1300,
+			440,
+			1340,
+			380,
+			1440,
+			350,
+			1536,
+			400,
+			1536,
+			540,
+			1400,
+			540,
+			1300,
+			500
+		],
+		[
+			1440,
+			560,
+			1536,
+			540,
+			1536,
+			780,
+			1440,
+			770
+		],
+		[
+			1028,
+			700,
+			1100,
+			690,
+			1180,
+			690,
+			1230,
+			640,
+			1290,
+			615,
+			1360,
+			620,
+			1440,
+			700,
+			1470,
+			740,
+			1500,
+			750,
+			1500,
+			790,
+			1260,
+			850,
+			1200,
+			850,
+			1065,
+			845,
+			1028,
+			810
+		],
+		[
+			870,
+			700,
+			1000,
+			700,
+			1000,
+			770,
+			870,
+			770
+		]
+	],
+	"foreground": [],
+	"grass": [],
+	"exits": [
+		{
+			"id": "south_road",
+			"rect": [
+				350,
+				1004,
+				85,
+				20
+			],
+			"to_map": "cinderpeak",
+			"to_entry": "from_galewatch"
+		}
+	],
+	"entries": {
+		"start": [
+			850,
+			520
+		],
+		"from_cinderpeak": [
+			392,
+			970
+		]
+	},
+	"npcs": [
+		{
+			"id": "courier_lio",
+			"portrait": "lio",
+			"sprite": "shopkeeper",
+			"pos": [
+				1110,
+				650
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Lio: Lio and Lumi, Galewatch couriers! Twins, before you ask.",
+						"Lio: Kites carry the light post along the cliffs. Heavy parcels go on foot, with us."
+					],
+					"portrait": "lio"
+				}
+			]
+		},
+		{
+			"id": "courier_lumi",
+			"portrait": "lumi",
+			"sprite": "shopkeeper",
+			"pos": [
+				1170,
+				650
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Lumi: Read the wind before you read the address. That's the first courier rule.",
+						"Lumi: When the mills spin backwards, nobody flies. Not even Lio."
+					],
+					"portrait": "lumi"
+				}
+			]
+		},
+		{
+			"id": "post_clerk",
+			"portrait": "shopkeeper",
+			"pos": [
+				880,
+				560
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"unless": [
+								"mystery_ashlows_letters_started"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Clerk: Every post has a dead-letter rack. Ours holds one bundle nobody will claim.",
+										"Clerk: Old letters, all signed by someone called Ashlow. Read them if you like, at the rack by the stalls."
+									],
+									"portrait": "shopkeeper"
+								},
+								{
+									"do": "start_mystery",
+									"mystery": "ashlows_letters"
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Clerk: The rest of those letters went out toward Hollowmoor, I'd guess. Ilka might know."
+									],
+									"portrait": "shopkeeper"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "letter_rack",
+			"rect": [
+				1040,
+				560,
+				80,
+				45
+			],
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"mystery_ashlows_letters_started"
+							],
+							"unless": [
+								"clue_ashlow_letter_partner"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The oldest letters in the bundle talk of a beloved partner kin: a Lumora hatchling called Pip."
+									]
+								},
+								{
+									"do": "add_clue",
+									"mystery": "ashlows_letters",
+									"clue": "ashlow_letter_partner"
+								}
+							]
+						},
+						{
+							"unless": [
+								"mystery_ashlows_letters_started"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"A rack of letters nobody came to collect. One thick bundle is tied with faded ribbon."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The bundle of Ashlow's letters. The rest of the trail leads toward Hollowmoor."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "gale_hall",
+			"rect": [
+				1045,
+				215,
+				85,
+				45
+			],
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"unless": [
+								"gale_sigil"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The Watch House. A wind banner snaps above the door, where Warden Ilka Moraine reads the sky."
+									]
+								},
+								{
+									"do": "choice",
+									"portrait": "warden_ilka",
+									"text": "Challenge Warden Ilka?",
+									"options": [
+										{
+											"label": "Challenge her!",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "warden_ilka",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "gale_sigil"
+														},
+														{
+															"do": "award_sigil",
+															"id": "gale"
+														},
+														{
+															"do": "say",
+															"text": [
+																"You received the Gale Sigil!"
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "say",
+															"portrait": "warden_ilka",
+															"text": [
+																"The wind turned on you. Rest, then come back and listen to it."
+															]
+														},
+														{
+															"do": "heal_party"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Not yet"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "warden_ilka",
+									"text": [
+										"Fly true, Keeper. The Gale Sigil knows which way the wind blows."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"triggers": [],
+	"shrine": {
+		"rect": [
+			745,
+			360,
+			90,
+			50
+		]
+	},
+	"encounters": {}
+}
