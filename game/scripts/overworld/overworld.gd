@@ -37,6 +37,10 @@ static func load_map(id: String) -> Dictionary:
 func _ready() -> void:
 	var game := _game()
 	if map_id == "" and game and game.state:
+		# A fresh map has nothing running yet. A script that warped (e.g. home
+		# after a lost battle) was freed mid-run and never released its lock,
+		# which hid the touch controls and froze movement here.
+		game.state.lock_reason = ""
 		var router := get_node_or_null("/root/Router")
 		build(game.state.player["map_id"], router.pending_entry if router else "", game.portrait())
 		game.clock_running = true
@@ -328,13 +332,14 @@ func _roll_encounter() -> void:
 	_busy = true
 	var out := {}
 	await _router().start_battle(config, func(r: Dictionary): out.merge(r))
-	await _after_wild_battle(out)
-	_busy = false
+	# A loss warps home; stay busy so no exit or encounter fires during the fade.
+	_busy = await _after_wild_battle(out)
 
 
 ## Applies a wild battle's outcome to the save: bonded kin join the party
 ## (or the box when it is full), a loss sends the player home healed.
-func _after_wild_battle(out: Dictionary) -> void:
+## True when the player is leaving this map.
+func _after_wild_battle(out: Dictionary) -> bool:
 	var game := _game()
 	var state = game.state
 	match str(out.get("result", "")):
@@ -360,6 +365,8 @@ func _after_wild_battle(out: Dictionary) -> void:
 			await _router().say(["You hurried home to rest...",
 				"You dropped %d coins on the way." % lost_coins])
 			_router().go_to_map("brookhollow_home", "start")
+			return true
+	return false
 
 
 func _open_menu() -> void:

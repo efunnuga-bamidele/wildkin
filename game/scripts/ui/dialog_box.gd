@@ -8,6 +8,7 @@ signal typed(text: String)
 
 const SPEEDS := {"slow": 25.0, "normal": 45.0, "fast": 90.0, "instant": 0.0}
 
+var _panel := PanelContainer.new()
 var _label := Label.new()
 var _portrait := TextureRect.new()
 var _options := PanelContainer.new()
@@ -18,7 +19,7 @@ var _choosing := false
 
 func _init() -> void:
 	layer = 50
-	var panel := PanelContainer.new()
+	var panel := _panel
 	panel.anchor_left = 0.0
 	panel.anchor_right = 1.0
 	panel.anchor_top = 1.0
@@ -90,22 +91,25 @@ func show_choice(text: String, options: Array, portrait: String = "") -> int:
 	return idx
 
 
-## Asks for a short text; returns what was typed ("" to skip).
+## Asks for a short text; returns what was typed ("" to skip). The box and
+## field move to the top of the screen: a phone keyboard covers the bottom.
 func ask_text(prompt: String, portrait: String = "") -> String:
 	_set_portrait(portrait)
-	await _type(prompt)
 	var edit := LineEdit.new()
 	edit.max_length = 12
 	edit.placeholder_text = "Name"
 	edit.custom_minimum_size = Vector2(280, 56)
 	edit.add_theme_font_size_override("font_size", 26)
 	edit.virtual_keyboard_enabled = true
+	edit.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_DEFAULT
 	_option_list.add_child(edit)
 	var done := _option_button("OK")
 	var skip := _option_button("Skip")
 	edit.text_submitted.connect(func(t): typed.emit(t))
 	done.pressed.connect(func(): typed.emit(edit.text))
 	skip.pressed.connect(func(): typed.emit(""))
+	_dock_top()
+	await _type(prompt)
 	_options.visible = true
 	_choosing = true
 	edit.grab_focus()
@@ -113,6 +117,20 @@ func ask_text(prompt: String, portrait: String = "") -> String:
 	_choosing = false
 	_options.visible = false
 	return out
+
+
+## Pins the dialogue to the top-left and the options beside it, top-right.
+func _dock_top() -> void:
+	_panel.anchor_top = 0.0
+	_panel.anchor_bottom = 0.0
+	_panel.offset_top = 16
+	_panel.offset_bottom = 16
+	_panel.offset_right = -(24 + 16 + _options.get_combined_minimum_size().x)
+	_options.anchor_top = 0.0
+	_options.anchor_bottom = 0.0
+	_options.offset_top = 16
+	_options.offset_bottom = 16
+	_options.grow_vertical = Control.GROW_DIRECTION_END
 
 
 func _option_button(text: String) -> Button:

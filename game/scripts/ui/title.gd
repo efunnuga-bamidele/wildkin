@@ -135,6 +135,9 @@ func _new_game() -> void:
 	_name_edit.placeholder_text = "Name"
 	_name_edit.virtual_keyboard_enabled = true
 	_name_edit.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_DEFAULT
+	# Enter closes the keyboard so the look choice and Start show again.
+	if not _name_edit.text_submitted.is_connected(_on_name_submitted):
+		_name_edit.text_submitted.connect(_on_name_submitted)
 	_name_edit.custom_minimum_size = Vector2(0, 56)
 	_name_edit.add_theme_font_size_override("font_size", 28)
 	_add(_name_edit)
@@ -159,6 +162,10 @@ func _new_game() -> void:
 		_go())
 	_button("Back", _main)
 	_name_edit.grab_focus.call_deferred()
+
+
+func _on_name_submitted(_text: String) -> void:
+	_name_edit.release_focus()
 
 
 func _load() -> void:
