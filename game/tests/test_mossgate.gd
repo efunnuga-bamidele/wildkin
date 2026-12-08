@@ -54,6 +54,20 @@ func test_mossgate_maps_load_with_their_people() -> void:
 	eq(calder[0]["portrait"], "calder", "Calder uses his portrait")
 
 
+func test_wynn_speaks_with_her_portrait_and_keeps_her_walk_art() -> void:
+	var ow: Node2D = load("res://scenes/overworld/overworld.tscn").instantiate()
+	ow.build("mossgate_town", "start")
+	var wynn: Dictionary = ow.npcs.filter(func(n): return n["data"]["id"] == "gardener_wynn")[0]
+	eq(wynn["data"]["portrait"], "wynn", "Wynn has her own portrait")
+	check(ResourceLoader.exists("res://assets/portraits/wynn.png"), "wynn portrait exists")
+	var said := []
+	for c in wynn["data"]["script"][0]["cases"]:
+		said += c["steps"].filter(func(s): return s["do"] == "say").map(func(s): return s.get("portrait", ""))
+	check(not said.is_empty() and said.all(func(p): return p == "wynn"), "every Wynn line shows her portrait")
+	check(wynn["sprite"].get_node_or_null("DirectionalWalk") != null, "Wynn keeps the shopkeeper walk art")
+	ow.free()
+
+
 func test_mossgate_people_entries_and_exits_are_outside_blocked() -> void:
 	for id in MAPS:
 		var m := Overworld.load_map(id)

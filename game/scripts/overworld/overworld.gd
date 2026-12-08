@@ -99,7 +99,8 @@ func build(id: String, entry_id: String, portrait: String = "player_a") -> void:
 		body.add_child(cs)
 		var sprite := WalkSprite.new()
 		body.add_child(sprite)
-		sprite.setup(n["portrait"], Color(0.98, 0.84, 0.55))
+		# "sprite" picks the overworld look for people with a dialogue portrait but no walk art.
+		sprite.setup(n.get("sprite", n["portrait"]), Color(0.98, 0.84, 0.55))
 		sprite.set_motion(DIRECTIONS.get(n.get("facing", "down"), Vector2.DOWN), 0.0)
 		entities.add_child(body)
 		npcs.append({"node": body, "data": n, "shape": cs, "sprite": sprite})

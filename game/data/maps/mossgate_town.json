@@ -48,12 +48,12 @@
 				"Calder: The Wardstones are dimming, Keeper. We only want people to listen before it's too late.",
 				"Calder: Warden Oren tends his greenhouse to the east. Hear him out too. That's only fair."]}
 		]},
-		{"id": "gardener_wynn", "portrait": "shopkeeper", "pos": [1120,650], "facing": "up", "script": [
+		{"id": "gardener_wynn", "portrait": "wynn", "sprite": "shopkeeper", "pos": [1120,650], "facing": "up", "script": [
 			{"do": "cases", "cases": [
 				{"requires": ["grove_sigil"], "steps": [
-					{"do": "say", "text": ["Wynn: You beat Oren? The hedges by the market grew a hand's width overnight. They must approve."]}]},
+					{"do": "say", "portrait": "wynn", "text": ["Wynn: You beat Oren? The hedges by the market grew a hand's width overnight. They must approve."]}]},
 				{"steps": [
-					{"do": "say", "text": [
+					{"do": "say", "portrait": "wynn", "text": [
 						"Wynn: The Wardstone up in the great tree flickers at dusk now. Never used to.",
 						"Wynn: If you're after the Grove Sigil, Oren's greenhouse is past the market. Mind his hedges."]}]}
 			]}

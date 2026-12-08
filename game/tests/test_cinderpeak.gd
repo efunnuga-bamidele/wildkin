@@ -5,6 +5,18 @@ const StoryRunner := preload("res://scripts/overworld/story_runner.gd")
 
 const MINE := "silent_mine"
 const CLUE_SOURCES := ["miner_odo", "smith_lad", "mine_tunnel"]
+const PEOPLE := {"foreman_tamsin": "tamsin", "miner_odo": "odo", "smith_lad": "smith_lad"}
+
+
+## The portrait of every line these steps say, ask or deduce, nested steps included.
+static func portraits(steps: Array) -> Array:
+	var out := []
+	for s in steps:
+		if s.get("do", "") in ["say", "choice", "deduce"]:
+			out.append(s.get("portrait", ""))
+		for c in s.get("cases", []) + s.get("options", []):
+			out += portraits(c.get("steps", []))
+	return out
 
 
 func _poly(flat: Array) -> PackedVector2Array:
@@ -48,6 +60,21 @@ func test_cinderpeak_map_loads_with_town_services() -> void:
 	var ow: Node2D = load("res://scenes/overworld/overworld.tscn").instantiate()
 	ow.build("cinderpeak", "from_saltreach")
 	eq(ow.npcs.size(), m["npcs"].size(), "npcs built")
+	ow.free()
+
+
+func test_cinderpeak_people_speak_with_their_portraits_and_keep_their_walk_art() -> void:
+	var ow: Node2D = load("res://scenes/overworld/overworld.tscn").instantiate()
+	ow.build("cinderpeak", "from_saltreach")
+	eq(ow.npcs.size(), PEOPLE.size(), "one entry per person")
+	for n in ow.npcs:
+		var id: String = n["data"]["id"]
+		var who: String = PEOPLE[id]
+		eq(n["data"]["portrait"], who, "%s has their own portrait" % id)
+		check(ResourceLoader.exists("res://assets/portraits/%s.png" % who), "%s portrait exists" % who)
+		var said := portraits(n["data"]["script"])
+		check(not said.is_empty() and said.all(func(p): return p == who), "%s speaks with the %s portrait" % [id, who])
+		check(n["sprite"].get_node_or_null("DirectionalWalk") != null, "%s keeps the shopkeeper walk art" % id)
 	ow.free()
 
 
