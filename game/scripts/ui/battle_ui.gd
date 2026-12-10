@@ -22,6 +22,8 @@ const ENEMY_SIZE := 230.0
 ## Ground patches in the background image, as fractions of its size.
 const PLAYER_PATCH := Vector2(0.273, 0.60)
 const ENEMY_PATCH := Vector2(0.738, 0.40)
+## Optional per-background painting and platform spots (fractions of the image).
+const BG_TABLE := "res://data/battle_backgrounds.json"
 const TEXT_CPS := 70.0
 const MAJOR_STATUSES := ["scorch", "blight", "drowse", "chill", "jolt"]
 const STAT_NAMES := {"atk": "Attack", "def": "Defense", "foc": "Focus", "res": "Resolve",
@@ -58,6 +60,7 @@ var _typing := false
 var _chars := 0.0
 
 var _bg: TextureRect
+var _patches: Array = [PLAYER_PATCH, ENEMY_PATCH]
 var _bg_fallback: ColorRect
 var _sprites: Array = []
 var _cards: Array = []
@@ -1044,8 +1047,7 @@ func _build() -> void:
 	_bg = TextureRect.new()
 	_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_bg.stretch_mode = TextureRect.STRETCH_SCALE
 	add_child(_bg)
 	for side in [P, E]:
 		var s := KinSprite.new()
@@ -1286,8 +1288,32 @@ func _focus_box() -> StyleBoxFlat:
 
 
 func _set_background(bg_name: String) -> void:
-	var path := "res://assets/battle_bg/%s.png" % bg_name
+	var entry: Dictionary = background_entry(bg_name)
+	var path: String = entry.get("image", "res://assets/battle_bg/%s.png" % bg_name)
 	_bg.texture = load(path) if bg_name != "" and ResourceLoader.exists(path) else null
+	_patches = [PLAYER_PATCH, ENEMY_PATCH]
+	if entry.has("player") and entry.has("enemy"):
+		_patches = [Vector2(entry["player"][0], entry["player"][1]), Vector2(entry["enemy"][0], entry["enemy"][1])]
+
+
+## The painted-background entry for a battle background name, or {}.
+static func background_entry(bg_name: String) -> Dictionary:
+	if bg_name == "" or not FileAccess.file_exists(BG_TABLE):
+		return {}
+	var table: Variant = JSON.parse_string(FileAccess.get_file_as_string(BG_TABLE))
+	return table.get(bg_name, {}) if table is Dictionary else {}
+
+
+## Where the background is drawn: it covers the screen, centred across, and
+## is shifted (and zoomed in if it must be) so the player's platform always
+## sits the same height above the message panel.
+static func background_rect(view: Vector2, tex_size: Vector2, player_patch: Vector2) -> Rect2:
+	var target_y := view.y - PANEL_H - 95.0
+	var scale_f := maxf(view.x / tex_size.x, view.y / tex_size.y)
+	scale_f = maxf(scale_f, (view.y - target_y) / ((1.0 - player_patch.y) * tex_size.y))
+	scale_f = maxf(scale_f, target_y / (player_patch.y * tex_size.y))
+	var drawn := tex_size * scale_f
+	return Rect2(Vector2((view.x - drawn.x) / 2.0, target_y - player_patch.y * drawn.y), drawn)
 
 
 func _show_portrait(portrait: String) -> void:
@@ -1305,16 +1331,19 @@ func _bg_point(frac: Vector2) -> Vector2:
 	var tex_size := Vector2(1280, 853)
 	if _bg.texture != null:
 		tex_size = _bg.texture.get_size()
-	var scale_f := maxf(size.x / tex_size.x, size.y / tex_size.y)
-	var drawn := tex_size * scale_f
-	return (size - drawn) / 2.0 + frac * drawn
+	var rect := background_rect(size, tex_size, _patches[P])
+	return rect.position + frac * rect.size
 
 
 func _layout() -> void:
 	if _sprites.is_empty():
 		return
-	_sprites[P].position = _bg_point(PLAYER_PATCH) + Vector2(0, 62)
-	_sprites[E].position = _bg_point(ENEMY_PATCH) + Vector2(0, 20)
+	if _bg.texture != null:
+		var rect := background_rect(size, _bg.texture.get_size(), _patches[P])
+		_bg.position = rect.position
+		_bg.size = rect.size
+	_sprites[P].position = _bg_point(_patches[P]) + Vector2(0, 62)
+	_sprites[E].position = _bg_point(_patches[E]) + Vector2(0, 20)
 	_cards[E].position = Vector2(30, 28)
 	_cards[P].position = Vector2(size.x - 430, size.y - PANEL_H - 140)
 

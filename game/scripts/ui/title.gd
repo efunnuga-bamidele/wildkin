@@ -17,7 +17,7 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var bg := TextureRect.new()
 	var custom := "res://assets/ui/title_background.png"
-	bg.texture = load(custom if ResourceLoader.exists(custom) else "res://assets/battle_bg/bg_grass_day.png")
+	bg.texture = load(custom if ResourceLoader.exists(custom) else "res://assets/battle_bg/painted/bg_grass_day.png")
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg.modulate = Color(0.88, 0.88, 0.90)

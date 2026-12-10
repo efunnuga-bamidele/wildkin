@@ -1,0 +1,277 @@
+{
+	"arena_brann": {
+		"image": "res://assets/battle_bg/painted/arena_brann.png",
+		"player": [
+			0.29,
+			0.71
+		],
+		"enemy": [
+			0.68,
+			0.47
+		]
+	},
+	"arena_dex": {
+		"image": "res://assets/battle_bg/painted/arena_dex.png",
+		"player": [
+			0.35,
+			0.65
+		],
+		"enemy": [
+			0.7,
+			0.4
+		]
+	},
+	"arena_ilka": {
+		"image": "res://assets/battle_bg/painted/arena_ilka.png",
+		"player": [
+			0.34,
+			0.64
+		],
+		"enemy": [
+			0.71,
+			0.36
+		]
+	},
+	"arena_kael": {
+		"image": "res://assets/battle_bg/painted/arena_kael.png",
+		"player": [
+			0.35,
+			0.73
+		],
+		"enemy": [
+			0.7,
+			0.45
+		]
+	},
+	"arena_marisol": {
+		"image": "res://assets/battle_bg/painted/arena_marisol.png",
+		"player": [
+			0.33,
+			0.62
+		],
+		"enemy": [
+			0.69,
+			0.38
+		]
+	},
+	"arena_nyra": {
+		"image": "res://assets/battle_bg/painted/arena_nyra.png",
+		"player": [
+			0.32,
+			0.71
+		],
+		"enemy": [
+			0.67,
+			0.48
+		]
+	},
+	"arena_oren": {
+		"image": "res://assets/battle_bg/painted/arena_oren.png",
+		"player": [
+			0.37,
+			0.71
+		],
+		"enemy": [
+			0.7,
+			0.55
+		]
+	},
+	"arena_sigrun": {
+		"image": "res://assets/battle_bg/painted/arena_sigrun.png",
+		"player": [
+			0.31,
+			0.66
+		],
+		"enemy": [
+			0.72,
+			0.48
+		]
+	},
+	"bg_beach": {
+		"image": "res://assets/battle_bg/painted/bg_beach.png",
+		"player": [
+			0.3,
+			0.63
+		],
+		"enemy": [
+			0.68,
+			0.46
+		]
+	},
+	"bg_canyon": {
+		"image": "res://assets/battle_bg/painted/bg_canyon.png",
+		"player": [
+			0.4,
+			0.69
+		],
+		"enemy": [
+			0.79,
+			0.39
+		]
+	},
+	"bg_citadel": {
+		"image": "res://assets/battle_bg/painted/bg_citadel.png",
+		"player": [
+			0.35,
+			0.75
+		],
+		"enemy": [
+			0.67,
+			0.54
+		]
+	},
+	"bg_city": {
+		"image": "res://assets/battle_bg/painted/bg_city.png",
+		"player": [
+			0.36,
+			0.75
+		],
+		"enemy": [
+			0.7,
+			0.54
+		]
+	},
+	"bg_cliffs": {
+		"image": "res://assets/battle_bg/painted/bg_cliffs.png",
+		"player": [
+			0.3,
+			0.7
+		],
+		"enemy": [
+			0.72,
+			0.42
+		]
+	},
+	"bg_forest": {
+		"image": "res://assets/battle_bg/painted/bg_forest.png",
+		"player": [
+			0.35,
+			0.76
+		],
+		"enemy": [
+			0.64,
+			0.52
+		]
+	},
+	"bg_grass_day": {
+		"image": "res://assets/battle_bg/painted/bg_grass_day.png",
+		"player": [
+			0.35,
+			0.74
+		],
+		"enemy": [
+			0.73,
+			0.57
+		]
+	},
+	"bg_grass_night": {
+		"image": "res://assets/battle_bg/painted/bg_grass_night.png",
+		"player": [
+			0.32,
+			0.73
+		],
+		"enemy": [
+			0.66,
+			0.55
+		]
+	},
+	"bg_heartspring": {
+		"image": "res://assets/battle_bg/painted/bg_heartspring.png",
+		"player": [
+			0.33,
+			0.68
+		],
+		"enemy": [
+			0.73,
+			0.45
+		]
+	},
+	"bg_icecave": {
+		"image": "res://assets/battle_bg/painted/bg_icecave.png",
+		"player": [
+			0.4,
+			0.69
+		],
+		"enemy": [
+			0.72,
+			0.45
+		]
+	},
+	"bg_marsh": {
+		"image": "res://assets/battle_bg/painted/bg_marsh.png",
+		"player": [
+			0.35,
+			0.76
+		],
+		"enemy": [
+			0.7,
+			0.51
+		]
+	},
+	"bg_mine": {
+		"image": "res://assets/battle_bg/painted/bg_mine.png",
+		"player": [
+			0.29,
+			0.68
+		],
+		"enemy": [
+			0.77,
+			0.39
+		]
+	},
+	"bg_moor": {
+		"image": "res://assets/battle_bg/painted/bg_moor.png",
+		"player": [
+			0.32,
+			0.66
+		],
+		"enemy": [
+			0.7,
+			0.45
+		]
+	},
+	"bg_ruins": {
+		"image": "res://assets/battle_bg/painted/bg_ruins.png",
+		"player": [
+			0.33,
+			0.74
+		],
+		"enemy": [
+			0.69,
+			0.52
+		]
+	},
+	"bg_sea": {
+		"image": "res://assets/battle_bg/painted/bg_sea.png",
+		"player": [
+			0.32,
+			0.62
+		],
+		"enemy": [
+			0.74,
+			0.4
+		]
+	},
+	"bg_snow": {
+		"image": "res://assets/battle_bg/painted/bg_snow.png",
+		"player": [
+			0.34,
+			0.69
+		],
+		"enemy": [
+			0.7,
+			0.52
+		]
+	},
+	"bg_volcano": {
+		"image": "res://assets/battle_bg/painted/bg_volcano.png",
+		"player": [
+			0.38,
+			0.67
+		],
+		"enemy": [
+			0.65,
+			0.42
+		]
+	}
+}

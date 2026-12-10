@@ -14,7 +14,7 @@ Wildkin is an **original** creature-collecting RPG: explore, bond with ("catch")
 
 The whole campaign is built: chapters 1–9 from the prologue to the Lantern Council and credits (80 required and 411 optional battles, including Order Captains Rusk and Holt), 36 maps (including two optional villages: Canopy Hollow up a ladder in Thornwood Gate, with its greenhouse, and Rillbrook west of Brinecoast Meadow, with Ivo's house), field skills (Glide, Lumen, Frostbridge, Tidewalk, Nightsight), fishing, the Echo Arena, Council and faction rematches, and Nyxhal, Lumora and Aeonhart. Most of it was written by ChatGPT/Codex and left uncommitted; it was saved as-is on branch `feat/campaign-to-credits`, which now holds all current work. `dev` is behind it.
 
-291 automated tests pass, including a scripted route through all 80 main battles and an opening-balance gate (`tests/test_balance.gd`).
+294 automated tests pass, including a scripted route through all 80 main battles and an opening-balance gate (`tests/test_balance.gd`).
 
 Still open: a full Android playthrough, balance past the first Sigil, remaining postgame activities, and release work (see §7).
 
@@ -92,6 +92,8 @@ game/                      Godot project root (project.godot)
 build/                     export output (gitignored)
 tools/                     Godot, JDK, Android SDK (gitignored)
 ```
+
+**Battle backgrounds** are the painted set in `game/assets/battle_bg/painted/`, listed in `game/data/battle_backgrounds.json` with each painting's two platform spots (fractions of the image). The battle screen shifts, and if needed zooms, the painting so the player's platform always sits just above the message panel; `tests/test_battle_backgrounds.gd` checks every background in use has an entry and both kin stay on screen at phone and desktop sizes. The old glossy set was removed; `tools/import_art.gd` would bring it back from `art/source/battle_bg/bg_*.png`, so don't run its battle_bg step.
 
 **Map JSON** (`game/data/maps/*.json`): coordinates are in pixels of the 1536×1024 source painting, and the game scales them ×1.5. The keys are:
 - `image`, `scale`
