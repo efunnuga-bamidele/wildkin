@@ -340,7 +340,8 @@
 			],
 			"text": "Thornwood Maze. Keep to the paths, and never pull a root lever you can't see the end of."
 		},
-		{"id": "glade_glowseed", "rect": [1023, 377, 50, 50], "script": [{"do": "cases", "cases": [{"unless": ["glade_glowseed_taken"], "steps": [{"do": "say", "text": ["A seed glows softly in the moss."]}, {"do": "give_item", "item": "glowseed"}, {"do": "set_flag", "flag": "glade_glowseed_taken"}]}, {"steps": [{"do": "say", "text": ["Only moss now."]}]}]}], "prompt": "Look in the moss"}
+		{"id": "glade_glowseed", "rect": [1023, 377, 50, 50], "script": [{"do": "cases", "cases": [{"unless": ["glade_glowseed_taken"], "steps": [{"do": "say", "text": ["A seed glows softly in the moss."]}, {"do": "give_item", "item": "glowseed"}, {"do": "set_flag", "flag": "glade_glowseed_taken"}]}, {"steps": [{"do": "say", "text": ["Only moss now."]}]}]}], "prompt": "Look in the moss"},
+		{"id": "lantern_4", "rect": [657, 457, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["lantern_4_found"], "steps": [{"do": "say", "text": ["The lantern burns steadily."]}]}, {"requires": ["quest_lantern_lighter_started"], "steps": [{"do": "say", "text": ["You strike a match. The old lantern catches and glows warm gold."]}, {"do": "set_flag", "flag": "lantern_4_found"}, {"do": "cases", "cases": [{"requires": ["lantern_1_found", "lantern_2_found", "lantern_3_found", "lantern_4_found"], "steps": [{"do": "set_flag", "flag": "lanterns_relit"}, {"do": "say", "text": ["That's the last one!"]}]}]}]}, {"steps": [{"do": "say", "text": ["Nothing catches your eye here."]}]}]}], "prompt": "Light the lantern"}
 	],
 	"encounters": {
 		"day": [

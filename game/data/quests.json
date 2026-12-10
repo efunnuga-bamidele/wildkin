@@ -154,5 +154,75 @@
 				"text": "Show Host Marlo your four Great Rank wins."
 			}
 		]
+	},
+	"ice_sculptor": {
+		"title": "The Ice Sculptor",
+		"region": "Rimefall",
+		"steps": [
+			{
+				"flag": "halde_models_seen",
+				"text": "Visit Halde with a Frost, a Gale and a Spirit kin in your party."
+			},
+			{
+				"flag": "quest_ice_sculptor_done",
+				"text": "Watch Halde finish the statues."
+			}
+		]
+	},
+	"forge_apprentice": {
+		"title": "Forge Apprentice",
+		"region": "Ironhold",
+		"steps": [
+			{
+				"flag": "forge_ore_found",
+				"text": "Find three ore veins: two in Cinderpeak's lower mine, one in the Ironhold foundry."
+			},
+			{
+				"flag": "quest_forge_apprentice_done",
+				"text": "Bring the ore to Tamsin in Ironhold."
+			}
+		]
+	},
+	"lantern_lighter": {
+		"title": "Lantern Lighter",
+		"region": "Mossgate",
+		"steps": [
+			{
+				"flag": "lanterns_relit",
+				"text": "Light the four dark lanterns in Thornwood and on the Willowmere trail."
+			},
+			{
+				"flag": "quest_lantern_lighter_done",
+				"text": "Tell Osk in Mossgate."
+			}
+		]
+	},
+	"kite_festival": {
+		"title": "Kite Festival",
+		"region": "Galewatch",
+		"steps": [
+			{
+				"flag": "kites_flown",
+				"text": "Fly a kite from three high points around Galewatch."
+			},
+			{
+				"flag": "quest_kite_festival_done",
+				"text": "Collect your ribbon from Bree."
+			}
+		]
+	},
+	"spring_pilgrim": {
+		"title": "The Spring Pilgrim",
+		"region": "Saltreach",
+		"steps": [
+			{
+				"flag": "pilgrim_offering_left",
+				"text": "Carry Ama's shell to the shrine keeper at the Heartspring."
+			},
+			{
+				"flag": "quest_spring_pilgrim_done",
+				"text": "Tell Ama in Saltreach."
+			}
+		]
 	}
 }

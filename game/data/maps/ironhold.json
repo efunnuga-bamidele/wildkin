@@ -346,7 +346,8 @@
 					]
 				}
 			]
-		}
+		},
+		{"id": "apprentice_tamsin", "portrait": "", "sprite": "rowan_runtime", "pos": [500, 700], "facing": "down", "script": [{"do": "cases", "cases": [{"requires": ["quest_forge_apprentice_done"], "steps": [{"do": "say", "text": ["Tamsin: The foreman put my charm on the shelf. Lopsided and all."]}]}, {"requires": ["forge_ore_found"], "steps": [{"do": "say", "text": ["Tamsin: Three chunks! Watch this...", "Sparks fly. Tamsin holds up a small, slightly lopsided charm and beams."]}, {"do": "give_item", "item": "power_tonic", "amount": 3}, {"do": "give_coins", "amount": 4500}, {"do": "complete_quest", "quest": "forge_apprentice"}]}, {"requires": ["quest_forge_apprentice_started"], "steps": [{"do": "say", "text": ["Tamsin: Two veins in the Cinderpeak lower mine, one in the foundry. Look for the bright streaks."]}]}, {"steps": [{"do": "say", "text": ["Tamsin: The foreman says I can forge my first piece if I find my own ore.", "Tamsin: Two good veins in Cinderpeak's lower mine, one in the foundry. Will you help?"]}, {"do": "start_quest", "quest": "forge_apprentice"}]}]}], "requires": ["starter"]}
 	],
 	"signs": [
 		{

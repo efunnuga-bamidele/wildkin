@@ -1111,7 +1111,9 @@
 					]
 				}
 			]
-		}
+		},
+		{"id": "ore_vein_1", "rect": [475, 575, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["ore_vein_1_found"], "steps": [{"do": "say", "text": ["The vein is bare now."]}]}, {"requires": ["quest_forge_apprentice_started"], "steps": [{"do": "say", "text": ["You chip a chunk of bright ore from the vein and pack it away."]}, {"do": "set_flag", "flag": "ore_vein_1_found"}, {"do": "cases", "cases": [{"requires": ["ore_vein_1_found", "ore_vein_2_found", "ore_vein_3_found"], "steps": [{"do": "set_flag", "flag": "forge_ore_found"}, {"do": "say", "text": ["That's the last one!"]}]}]}]}, {"steps": [{"do": "say", "text": ["Nothing catches your eye here."]}]}]}], "prompt": "Check the rock"},
+		{"id": "ore_vein_2", "rect": [1025, 535, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["ore_vein_2_found"], "steps": [{"do": "say", "text": ["The vein is bare now."]}]}, {"requires": ["quest_forge_apprentice_started"], "steps": [{"do": "say", "text": ["You chip a chunk of bright ore from the vein and pack it away."]}, {"do": "set_flag", "flag": "ore_vein_2_found"}, {"do": "cases", "cases": [{"requires": ["ore_vein_1_found", "ore_vein_2_found", "ore_vein_3_found"], "steps": [{"do": "set_flag", "flag": "forge_ore_found"}, {"do": "say", "text": ["That's the last one!"]}]}]}]}, {"steps": [{"do": "say", "text": ["Nothing catches your eye here."]}]}]}], "prompt": "Check the rock"}
 	],
 	"sunbeam": [
 		1180,

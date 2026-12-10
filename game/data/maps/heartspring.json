@@ -156,7 +156,8 @@
 					"portrait": "ashlow"
 				}
 			]
-		}
+		},
+		{"id": "heartspring_shrine_keeper", "portrait": "", "sprite": "rhea", "pos": [600, 700], "facing": "down", "script": [{"do": "cases", "cases": [{"requires": ["pilgrim_offering_left"], "steps": [{"do": "say", "text": ["Keeper Ysolde: Ama's offering rests by the spring. The water is warmer, I'd swear."]}]}, {"requires": ["quest_spring_pilgrim_started"], "steps": [{"do": "say", "text": ["Keeper Ysolde: An offering from Ama of Saltreach? I'll set it by the water.", "Keeper Ysolde: Tell her it arrived safely."]}, {"do": "set_flag", "flag": "pilgrim_offering_left"}]}, {"steps": [{"do": "say", "text": ["Keeper Ysolde: The Heartspring has been here longer than any Order or Council."]}]}]}], "requires": ["starter"]}
 	],
 	"signs": [
 		{

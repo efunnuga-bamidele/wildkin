@@ -218,3 +218,46 @@ func test_daily_visitor_changes_each_day_and_gifts_once_a_day() -> void:
 	await _do(r, "brookhollow_town", "daily_visitor")
 	check(str(r.said[said]) != first, "a new day brings a different visitor")
 	eq(int(r.state.world["daily_visitor_day"]), 701, "the gift day is recorded")
+
+
+func test_ice_sculptor_needs_all_three_elements_over_any_visits() -> void:
+	var r := _runner()
+	await _do(r, "rimefall", "sculptor_halde")
+	r.state.party.add(Kin.create("snowlet", 30, Rng.new(1)))
+	await _do(r, "rimefall", "sculptor_halde")
+	check(_flag(r, "halde_saw_frost") and not _flag(r, "quest_ice_sculptor_done"), "a Frost kin alone is not enough")
+	r.state.party.add(Kin.create("ventail", 30, Rng.new(1)))
+	r.state.party.add(Kin.create("halolet", 30, Rng.new(1)))
+	await _do(r, "rimefall", "sculptor_halde")
+	check(_flag(r, "quest_ice_sculptor_done"), "Frost, Gale and Spirit finish the statues")
+
+
+func test_collection_quests_finish_when_every_spot_is_found() -> void:
+	var tours := [
+		["ironhold", "apprentice_tamsin", "forge_apprentice", [["cinderpeak_lower_mine", "ore_vein_1"], ["cinderpeak_lower_mine", "ore_vein_2"], ["ironhold_foundry", "ore_vein_3"]]],
+		["mossgate_town", "lamplighter_osk", "lantern_lighter", [["thornwood_gate", "lantern_1"], ["thornwood_heart", "lantern_2"], ["willowmere_trail_a", "lantern_3"], ["willowmere_trail_b", "lantern_4"]]],
+		["galewatch", "kite_maker_bree", "kite_festival", [["galewatch_courier_ridge", "kite_point_1"], ["galewatch_courier_ridge", "kite_point_2"], ["galewatch", "kite_point_3"]]],
+	]
+	for t in tours:
+		var r := _runner()
+		await _do(r, t[3][0][0], t[3][0][1])
+		check(not _flag(r, t[3][0][1] + "_found"), "%s: spots do nothing before the quest" % t[2])
+		await _do(r, t[0], t[1])
+		for i in t[3].size():
+			await _do(r, t[3][i][0], t[3][i][1])
+			if i < t[3].size() - 1:
+				await _do(r, t[0], t[1])
+				check(not _flag(r, "quest_%s_done" % t[2]), "%s: not done with spots missing" % t[2])
+		await _do(r, t[0], t[1])
+		check(_flag(r, "quest_%s_done" % t[2]), "%s: done once every spot is found" % t[2])
+
+
+func test_spring_pilgrim_carries_the_shell_to_the_heartspring() -> void:
+	var r := _runner()
+	await _do(r, "heartspring", "heartspring_shrine_keeper")
+	check(not _flag(r, "pilgrim_offering_left"), "no shell, no offering")
+	await _do(r, "saltreach", "pilgrim_ama")
+	await _do(r, "heartspring", "heartspring_shrine_keeper")
+	await _do(r, "saltreach", "pilgrim_ama")
+	check(_flag(r, "quest_spring_pilgrim_done"), "the shell reaches the spring")
+	eq(r.state.bag.count("good_rod"), 1, "Ama gives her husband's rod")

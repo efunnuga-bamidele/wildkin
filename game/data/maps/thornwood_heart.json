@@ -216,5 +216,7 @@
 			]
 		}
 	],
-	"signs": []
+	"signs": [
+		{"id": "lantern_2", "rect": [687, 563, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["lantern_2_found"], "steps": [{"do": "say", "text": ["The lantern burns steadily."]}]}, {"requires": ["quest_lantern_lighter_started"], "steps": [{"do": "say", "text": ["You strike a match. The old lantern catches and glows warm gold."]}, {"do": "set_flag", "flag": "lantern_2_found"}, {"do": "cases", "cases": [{"requires": ["lantern_1_found", "lantern_2_found", "lantern_3_found", "lantern_4_found"], "steps": [{"do": "set_flag", "flag": "lanterns_relit"}, {"do": "say", "text": ["That's the last one!"]}]}]}]}, {"steps": [{"do": "say", "text": ["Nothing catches your eye here."]}]}]}], "prompt": "Light the lantern"}
+	]
 }
