@@ -74,5 +74,19 @@
 				"text": "Juno's journal pages blew away in Galewatch, Voltara, Rimefall and Ironhold. Find all 4."
 			}
 		]
+	},
+	"mapmaker": {
+		"title": "The Mapmaker",
+		"region": "Brookhollow to Saltreach",
+		"steps": [
+			{
+				"flag": "mapmaker_region_1",
+				"text": "Walk every path from Brookhollow to Mossgate, Willowmere and Thornwood, then see Quill in Brookhollow."
+			},
+			{
+				"flag": "quest_mapmaker_done",
+				"text": "Walk the Brinecoast routes, Saltreach and its headland, then see Quill again."
+			}
+		]
 	}
 }

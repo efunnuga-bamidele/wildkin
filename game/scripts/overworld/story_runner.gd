@@ -50,6 +50,7 @@
 ##   take_item {item, amount?, have?: steps, lack?: steps}
 ##                 removes the items and runs have, or runs lack if there are too few
 ##   party_check {element, yes?: steps, no?: steps}  a party kin of that element?
+##   visited   {maps, yes?: steps, no?: steps}       has the player been to every map?
 ##
 ## In auto mode (tests) nothing waits on UI: choices come from `picks`,
 ## battles end with `battle_results` in order (then `battle_result`), and
@@ -161,6 +162,9 @@ func _step(s: Dictionary) -> void:
 				await _run(s.get("have", []))
 			else:
 				await _run(s.get("lack", []))
+		"visited":
+			var ok := state.has_visited(s["maps"])
+			await _run(s.get("yes", []) if ok else s.get("no", []))
 		"party_check":
 			var element := str(s["element"])
 			var found := state.party.members.any(func(k): return GameData.species_data(k.species_id)["element"] == element)

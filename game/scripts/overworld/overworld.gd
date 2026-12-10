@@ -79,6 +79,8 @@ func _exit_tree() -> void:
 func build(id: String, entry_id: String, portrait: String = "player_a") -> void:
 	map_id = id
 	map = load_map(id)
+	if _state():
+		_state().visit_map(id)
 	scale_f = float(map.get("scale", 1.5))
 	var character_scale := float(map.get("character_scale", 1.0))
 	var bg := Sprite2D.new()

@@ -131,3 +131,28 @@ func test_journal_lists_started_and_finished_quests() -> void:
 	lines = PauseMenu.quest_lines(flags)
 	check(str(lines[0]).begins_with("1 of"), "one quest done")
 	check("Done" in str(lines[1]), "a finished quest says so")
+
+
+func test_mapmaker_pays_once_per_region_walked() -> void:
+	var r := _runner()
+	await _do(r, "brookhollow_town", "cartographer_quill")
+	await _do(r, "brookhollow_town", "cartographer_quill")
+	check(not _flag(r, "mapmaker_region_1"), "nothing is paid before the walk")
+	for m in ["brookhollow_town", "fernway_path_1", "fernway_path_2", "willowmere_trail_a", "willowmere_trail_b",
+			"mossgate_town", "thornwood_gate", "thornwood_heart"]:
+		r.state.visit_map(m)
+	await _do(r, "brookhollow_town", "cartographer_quill")
+	check(_flag(r, "mapmaker_region_1"), "the first region is paid")
+	for m in ["brinecoast_meadow", "brinecoast_road", "saltreach", "saltreach_headland"]:
+		r.state.visit_map(m)
+	await _do(r, "brookhollow_town", "cartographer_quill")
+	check(_flag(r, "quest_mapmaker_done"), "the coast completes the map")
+
+
+func test_visited_maps_are_remembered_and_saved() -> void:
+	var st := GameState.new_game("Ivy", Rng.new(1))
+	st.visit_map("fernway_path_1")
+	check(st.has_visited(["fernway_path_1"]), "a visit is remembered")
+	check(not st.has_visited(["fernway_path_1", "saltreach"]), "an unvisited map is not")
+	var back := GameState.from_dict(st.to_dict())
+	check(back.has_visited(["fernway_path_1"]), "visits survive a save round trip")

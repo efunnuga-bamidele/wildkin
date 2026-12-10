@@ -57,6 +57,18 @@ func can_save() -> bool:
 	return lock_reason == ""
 
 
+## Remembers every map the player has stood on (for The Mapmaker).
+func visit_map(map_id: String) -> void:
+	var seen: Array = world.get_or_add("visited_maps", [])
+	if not seen.has(map_id):
+		seen.append(map_id)
+
+
+func has_visited(maps: Array) -> bool:
+	var seen: Array = world.get("visited_maps", [])
+	return maps.all(func(m): return seen.has(m))
+
+
 func visit_shrine(map_id: String) -> void:
 	var visited: Array = world.get_or_add("visited_shrines", [])
 	var previous := str(player.get("last_shrine", ""))
