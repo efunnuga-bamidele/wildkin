@@ -29,4 +29,4 @@ The chapter script describes the intended sequence. Existing story flags and map
 
 ## Asset direction
 
-Author original tile maps and sprites for a 240 × 160 reference canvas. Use small directional walk sheets with three poses per direction, hard pixel edges, short effects, and restrained idle animation. Build and test a single map, NPC, wild kin, and battle background at native size before extending the tileset to the remaining regions. Define story flags, rewards and travel links alongside each map so battles are playable from a fresh save.
+Decided 10 Dec 2026: Wildkin keeps the **painted look**. Every map, portrait, kin and battle scene is a painted image, and the overworld characters use painted directional walk sheets. The earlier 240 × 160 pixel-art plan is dropped, and the `pixel_*` sheets are experiments only. New areas follow `ART_REQUESTS.md`: a 1536 × 1024 painted map with polygon collision, plus portraits and walk sheets in the same style.
