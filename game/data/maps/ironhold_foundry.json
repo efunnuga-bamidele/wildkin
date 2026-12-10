@@ -466,26 +466,80 @@
 					705
 				]
 			]
+		},
+		{
+			"id": "juno_ironhold_foundry",
+			"portrait": "juno",
+			"sprite": "juno",
+			"pos": [
+				700,
+				800
+			],
+			"facing": "down",
+			"requires": [
+				"starter"
+			],
+			"unless": [
+				"juno_rejoined"
+			],
+			"script": [
+				{
+					"do": "say",
+					"portrait": "juno",
+					"text": [
+						"Juno: Come on, then."
+					]
+				}
+			]
 		}
 	],
 	"signs": [
 		{
 			"id": "accord_cabinet",
-			"rect": [1430, 406, 42, 54],
+			"rect": [
+				1430,
+				406,
+				42,
+				54
+			],
 			"prompt": "Accord cabinet",
 			"script": [
 				{
 					"do": "cases",
 					"cases": [
-						{"requires": ["foundry_accord_cabinet_open"], "steps": [{"do": "say", "text": "The Accord cabinet is empty."}]},
-						{"steps": [{
-							"do": "ironkey",
-							"open": [
-								{"do": "set_flag", "flag": "foundry_accord_cabinet_open"},
-								{"do": "say", "text": "The cabinet opens. An Accord shard sits inside, wrapped in cloth."},
-								{"do": "give_item", "item": "old_accord_shard", "save": true}
+						{
+							"requires": [
+								"foundry_accord_cabinet_open"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": "The Accord cabinet is empty."
+								}
 							]
-						}]}
+						},
+						{
+							"steps": [
+								{
+									"do": "ironkey",
+									"open": [
+										{
+											"do": "set_flag",
+											"flag": "foundry_accord_cabinet_open"
+										},
+										{
+											"do": "say",
+											"text": "The cabinet opens. An Accord shard sits inside, wrapped in cloth."
+										},
+										{
+											"do": "give_item",
+											"item": "old_accord_shard",
+											"save": true
+										}
+									]
+								}
+							]
+						}
 					]
 				}
 			]
@@ -883,6 +937,54 @@
 						{
 							"label": "Stay here",
 							"steps": []
+						}
+					]
+				}
+			]
+		}
+	],
+	"triggers": [
+		{
+			"id": "juno_foundry_reveal",
+			"rect": [
+				0,
+				850,
+				1536,
+				50
+			],
+			"requires": [
+				"starter"
+			],
+			"unless": [
+				"juno_rejoined"
+			],
+			"script": [
+				{
+					"do": "say",
+					"portrait": "juno",
+					"text": [
+						"Juno: There you are. Keep walking, the guards think I'm escorting you in.",
+						"Juno: I've been passing Calder's routes to Rowan since Voltara. The Order is building the Stillheart's core in this foundry.",
+						"Juno: I'm done pretending. Whatever's at the end of this, we face it together."
+					]
+				},
+				{
+					"do": "set_flag",
+					"flag": "juno_rejoined"
+				},
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"juno_rejoined"
+							],
+							"steps": [
+								{
+									"do": "hide_npc",
+									"npc": "juno_ironhold_foundry"
+								}
+							]
 						}
 					]
 				}

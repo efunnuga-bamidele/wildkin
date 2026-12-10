@@ -12,9 +12,9 @@ Wildkin is an **original** creature-collecting RPG: explore, bond with ("catch")
 
 **`docs/BUILD_PHASES.md` is the live progress log** and `docs/CAMPAIGN.md` the chapter plan; read both. `PROJECT_STATE.md` has the short status.
 
-The whole campaign is built: chapters 1–9 from the prologue to the Lantern Council and credits (74 required and 411 optional battles), 32 maps, field skills (Glide, Lumen, Frostbridge, Tidewalk, Nightsight), fishing, the Echo Arena, Council and faction rematches, and Nyxhal, Lumora and Aeonhart. Most of it was written by ChatGPT/Codex and left uncommitted; it was saved as-is on branch `feat/campaign-to-credits`, which now holds all current work. `dev` is behind it.
+The whole campaign is built: chapters 1–9 from the prologue to the Lantern Council and credits (77 required and 411 optional battles), 32 maps, field skills (Glide, Lumen, Frostbridge, Tidewalk, Nightsight), fishing, the Echo Arena, Council and faction rematches, and Nyxhal, Lumora and Aeonhart. Most of it was written by ChatGPT/Codex and left uncommitted; it was saved as-is on branch `feat/campaign-to-credits`, which now holds all current work. `dev` is behind it.
 
-257 automated tests pass, including a scripted route through all 74 main battles and an opening-balance gate (`tests/test_balance.gd`).
+257 automated tests pass, including a scripted route through all 77 main battles and an opening-balance gate (`tests/test_balance.gd`).
 
 Still open: a full Android playthrough, balance past the first Sigil, remaining postgame activities, and release work (see §7).
 

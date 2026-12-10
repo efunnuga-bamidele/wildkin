@@ -474,6 +474,31 @@
 					680
 				]
 			]
+		},
+		{
+			"id": "juno_rimefall_high_pass",
+			"portrait": "juno",
+			"sprite": "juno",
+			"pos": [
+				700,
+				800
+			],
+			"facing": "down",
+			"requires": [
+				"starter"
+			],
+			"unless": [
+				"juno_pass_won"
+			],
+			"script": [
+				{
+					"do": "say",
+					"portrait": "juno",
+					"text": [
+						"Juno: Come on, then."
+					]
+				}
+			]
 		}
 	],
 	"signs": [
@@ -716,6 +741,270 @@
 									"text": [
 										"The overflow shelters are waiting for a safe route from the Vanguard."
 									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"triggers": [
+		{
+			"id": "juno_pass_battle",
+			"rect": [
+				0,
+				850,
+				1536,
+				50
+			],
+			"requires": [
+				"starter"
+			],
+			"unless": [
+				"juno_pass_won"
+			],
+			"script": [
+				{
+					"do": "say",
+					"portrait": "juno",
+					"text": [
+						"Juno: The herds up here are going silent too. The Order says it's mercy. I've stopped believing that.",
+						"Juno: But I'm not done yet. One more battle, and then I'm going to Ironhold to finish this."
+					]
+				},
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"steps": [
+								{
+									"do": "battle",
+									"keeper_name": "Juno",
+									"portrait": "juno",
+									"party": [
+										[
+											"tempestral",
+											38
+										],
+										[
+											"nocturrine",
+											38
+										],
+										[
+											"prismadon",
+											38
+										],
+										[
+											"nightgnaw",
+											38
+										],
+										[
+											"maelstrusk",
+											40
+										]
+									],
+									"ai_tier": 2,
+									"background": "bg_cliffs",
+									"won": [
+										{
+											"do": "say",
+											"portrait": "juno",
+											"text": [
+												"Juno: That's it. You're ready for whatever is in the Foundry.",
+												"Juno: When you get there, trust me. Whatever it looks like."
+											]
+										},
+										{
+											"do": "give_coins",
+											"amount": 2400
+										},
+										{
+											"do": "set_flag",
+											"flag": "juno_pass_won"
+										}
+									],
+									"lost": [
+										{
+											"do": "say",
+											"portrait": "juno",
+											"text": [
+												"Juno: Not yet, then. Warm up by the shelter fire and come find me."
+											]
+										},
+										{
+											"do": "heal_party"
+										},
+										{
+											"do": "push_player",
+											"by": [
+												0,
+												70
+											]
+										}
+									]
+								}
+							],
+							"requires": [
+								"juno_starter=drizzlet"
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "battle",
+									"keeper_name": "Juno",
+									"portrait": "juno",
+									"party": [
+										[
+											"tempestral",
+											38
+										],
+										[
+											"nocturrine",
+											38
+										],
+										[
+											"prismadon",
+											38
+										],
+										[
+											"nightgnaw",
+											38
+										],
+										[
+											"elderbramble",
+											40
+										]
+									],
+									"ai_tier": 2,
+									"background": "bg_cliffs",
+									"won": [
+										{
+											"do": "say",
+											"portrait": "juno",
+											"text": [
+												"Juno: That's it. You're ready for whatever is in the Foundry.",
+												"Juno: When you get there, trust me. Whatever it looks like."
+											]
+										},
+										{
+											"do": "give_coins",
+											"amount": 2400
+										},
+										{
+											"do": "set_flag",
+											"flag": "juno_pass_won"
+										}
+									],
+									"lost": [
+										{
+											"do": "say",
+											"portrait": "juno",
+											"text": [
+												"Juno: Not yet, then. Warm up by the shelter fire and come find me."
+											]
+										},
+										{
+											"do": "heal_party"
+										},
+										{
+											"do": "push_player",
+											"by": [
+												0,
+												70
+											]
+										}
+									]
+								}
+							],
+							"requires": [
+								"juno_starter=sproutle"
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "battle",
+									"keeper_name": "Juno",
+									"portrait": "juno",
+									"party": [
+										[
+											"tempestral",
+											38
+										],
+										[
+											"nocturrine",
+											38
+										],
+										[
+											"prismadon",
+											38
+										],
+										[
+											"nightgnaw",
+											38
+										],
+										[
+											"solarvane",
+											40
+										]
+									],
+									"ai_tier": 2,
+									"background": "bg_cliffs",
+									"won": [
+										{
+											"do": "say",
+											"portrait": "juno",
+											"text": [
+												"Juno: That's it. You're ready for whatever is in the Foundry.",
+												"Juno: When you get there, trust me. Whatever it looks like."
+											]
+										},
+										{
+											"do": "give_coins",
+											"amount": 2400
+										},
+										{
+											"do": "set_flag",
+											"flag": "juno_pass_won"
+										}
+									],
+									"lost": [
+										{
+											"do": "say",
+											"portrait": "juno",
+											"text": [
+												"Juno: Not yet, then. Warm up by the shelter fire and come find me."
+											]
+										},
+										{
+											"do": "heal_party"
+										},
+										{
+											"do": "push_player",
+											"by": [
+												0,
+												70
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"juno_pass_won"
+							],
+							"steps": [
+								{
+									"do": "hide_npc",
+									"npc": "juno_rimefall_high_pass"
 								}
 							]
 						}

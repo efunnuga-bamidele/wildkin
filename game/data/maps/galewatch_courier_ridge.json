@@ -759,6 +759,31 @@
 					740
 				]
 			]
+		},
+		{
+			"id": "juno_galewatch_courier_ridge",
+			"portrait": "juno",
+			"sprite": "juno",
+			"pos": [
+				700,
+				800
+			],
+			"facing": "down",
+			"requires": [
+				"starter"
+			],
+			"unless": [
+				"juno_ridge_won"
+			],
+			"script": [
+				{
+					"do": "say",
+					"portrait": "juno",
+					"text": [
+						"Juno: Come on, then."
+					]
+				}
+			]
 		}
 	],
 	"signs": [
@@ -1076,6 +1101,259 @@
 									"text": [
 										"You find signs of wild kin. Bring a partner before following their tracks."
 									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"triggers": [
+		{
+			"id": "juno_ridge_battle",
+			"rect": [
+				0,
+				850,
+				1536,
+				50
+			],
+			"requires": [
+				"starter"
+			],
+			"unless": [
+				"juno_ridge_won"
+			],
+			"script": [
+				{
+					"do": "say",
+					"portrait": "juno",
+					"text": [
+						"Juno: Don't look at me like that. Yes, it's an Order coat.",
+						"Juno: Calder says they're measuring the drain, not causing it. Someone has to see what they really do, from the inside.",
+						"Juno: And if I'm going in there, I need to know I can still beat you."
+					]
+				},
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"steps": [
+								{
+									"do": "battle",
+									"keeper_name": "Juno",
+									"portrait": "juno",
+									"party": [
+										[
+											"squallow",
+											27
+										],
+										[
+											"hexcat",
+											27
+										],
+										[
+											"nightgnaw",
+											28
+										],
+										[
+											"torrentusk",
+											29
+										]
+									],
+									"ai_tier": 2,
+									"background": "bg_cliffs",
+									"won": [
+										{
+											"do": "say",
+											"portrait": "juno",
+											"text": [
+												"Juno: ...Fine. You're still better than me.",
+												"Juno: Don't tell Aunt Rowan where I am. I'll explain when I can."
+											]
+										},
+										{
+											"do": "give_coins",
+											"amount": 1400
+										},
+										{
+											"do": "set_flag",
+											"flag": "juno_ridge_won"
+										}
+									],
+									"lost": [
+										{
+											"do": "say",
+											"portrait": "juno",
+											"text": [
+												"Juno: See? I can handle myself. Go rest, then come back if you want another go."
+											]
+										},
+										{
+											"do": "heal_party"
+										},
+										{
+											"do": "push_player",
+											"by": [
+												0,
+												70
+											]
+										}
+									]
+								}
+							],
+							"requires": [
+								"juno_starter=drizzlet"
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "battle",
+									"keeper_name": "Juno",
+									"portrait": "juno",
+									"party": [
+										[
+											"squallow",
+											27
+										],
+										[
+											"hexcat",
+											27
+										],
+										[
+											"nightgnaw",
+											28
+										],
+										[
+											"bramblehorn",
+											29
+										]
+									],
+									"ai_tier": 2,
+									"background": "bg_cliffs",
+									"won": [
+										{
+											"do": "say",
+											"portrait": "juno",
+											"text": [
+												"Juno: ...Fine. You're still better than me.",
+												"Juno: Don't tell Aunt Rowan where I am. I'll explain when I can."
+											]
+										},
+										{
+											"do": "give_coins",
+											"amount": 1400
+										},
+										{
+											"do": "set_flag",
+											"flag": "juno_ridge_won"
+										}
+									],
+									"lost": [
+										{
+											"do": "say",
+											"portrait": "juno",
+											"text": [
+												"Juno: See? I can handle myself. Go rest, then come back if you want another go."
+											]
+										},
+										{
+											"do": "heal_party"
+										},
+										{
+											"do": "push_player",
+											"by": [
+												0,
+												70
+											]
+										}
+									]
+								}
+							],
+							"requires": [
+								"juno_starter=sproutle"
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "battle",
+									"keeper_name": "Juno",
+									"portrait": "juno",
+									"party": [
+										[
+											"squallow",
+											27
+										],
+										[
+											"hexcat",
+											27
+										],
+										[
+											"nightgnaw",
+											28
+										],
+										[
+											"pyrovane",
+											29
+										]
+									],
+									"ai_tier": 2,
+									"background": "bg_cliffs",
+									"won": [
+										{
+											"do": "say",
+											"portrait": "juno",
+											"text": [
+												"Juno: ...Fine. You're still better than me.",
+												"Juno: Don't tell Aunt Rowan where I am. I'll explain when I can."
+											]
+										},
+										{
+											"do": "give_coins",
+											"amount": 1400
+										},
+										{
+											"do": "set_flag",
+											"flag": "juno_ridge_won"
+										}
+									],
+									"lost": [
+										{
+											"do": "say",
+											"portrait": "juno",
+											"text": [
+												"Juno: See? I can handle myself. Go rest, then come back if you want another go."
+											]
+										},
+										{
+											"do": "heal_party"
+										},
+										{
+											"do": "push_player",
+											"by": [
+												0,
+												70
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"juno_ridge_won"
+							],
+							"steps": [
+								{
+									"do": "hide_npc",
+									"npc": "juno_galewatch_courier_ridge"
 								}
 							]
 						}
