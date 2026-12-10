@@ -4,27 +4,27 @@
 	"scale": 1.5,
 	"music": "",
 	"blocked": [
-		[340,0, 780,0, 780,90, 650,140, 560,170, 500,200, 420,190, 360,140],
-		[450,180, 470,170, 560,170, 585,190, 580,240, 575,300, 550,340, 552,400, 560,450, 580,500, 565,530, 575,570, 600,590, 640,596, 658,608, 645,624, 600,634, 540,634, 500,628, 470,615, 458,580, 452,540, 440,490, 428,440, 422,380, 425,320, 438,250],
-		[556,705, 640,702, 735,692, 770,722, 805,752, 880,782, 960,797, 1005,812, 1030,860, 1015,920, 1000,960, 990,1024, 540,1024, 520,960, 556,880, 556,740],
-		[570,200, 700,110, 860,110, 970,190, 972,384, 850,420, 840,430, 700,430, 690,420, 560,390],
-		[990,200, 1060,90, 1130,30, 1290,30, 1370,120, 1370,230, 1300,260, 1110,250, 1050,260],
-		[935,455, 1000,412, 1040,378, 1120,330, 1240,340, 1360,450, 1370,540, 1300,570, 950,560, 920,510],
-		[1250,350, 1300,290, 1350,255, 1480,265, 1510,330, 1510,440, 1250,440],
-		[1030,700, 1100,660, 1220,600, 1440,600, 1480,700, 1480,790, 1300,810, 1040,800],
-		[140,190, 200,140, 330,130, 390,200, 390,310, 140,310],
-		[60,440, 130,370, 300,370, 330,430, 330,470, 290,560, 60,560],
-		[440,450, 520,450, 520,540, 440,540],
-		[60,680, 150,620, 300,620, 360,700, 450,800, 460,880, 350,900, 300,900, 40,880],
-		[0,0, 250,0, 250,170, 120,180, 0,280],
-		[0,280, 110,280, 110,460, 0,460],
-		[0,560, 100,560, 110,700, 0,720],
-		[0,860, 180,880, 200,1024, 0,1024],
-		[1300,0, 1536,0, 1536,280, 1430,280, 1320,200],
-		[1430,430, 1536,430, 1536,600, 1430,600],
-		[850,620, 1010,620, 1010,720, 850,720],
-		[830,0, 1060,0, 1060,90, 830,90],
-		[1480,600, 1536,600, 1536,820, 1480,820],
+		[340, 0, 780, 0, 780, 90, 650, 140, 560, 170, 500, 200, 420, 190, 360, 140],
+		[450, 180, 470, 170, 560, 170, 585, 190, 580, 240, 575, 300, 550, 340, 552, 400, 560, 450, 580, 500, 565, 530, 575, 570, 600, 590, 640, 596, 658, 608, 645, 624, 600, 634, 540, 634, 500, 628, 470, 615, 458, 580, 452, 540, 440, 490, 428, 440, 422, 380, 425, 320, 438, 250],
+		[556, 705, 640, 702, 735, 692, 770, 722, 805, 752, 880, 782, 960, 797, 1005, 812, 1030, 860, 1015, 920, 1000, 960, 990, 1024, 540, 1024, 520, 960, 556, 880, 556, 740],
+		[570, 200, 700, 110, 860, 110, 970, 190, 972, 384, 850, 420, 840, 430, 700, 430, 690, 420, 560, 390],
+		[990, 200, 1060, 90, 1130, 30, 1290, 30, 1370, 120, 1370, 230, 1300, 260, 1110, 250, 1050, 260],
+		[935, 455, 1000, 412, 1040, 378, 1120, 330, 1240, 340, 1360, 450, 1370, 540, 1300, 570, 950, 560, 920, 510],
+		[1250, 350, 1300, 290, 1350, 255, 1480, 265, 1510, 330, 1510, 440, 1250, 440],
+		[1030, 700, 1100, 660, 1220, 600, 1440, 600, 1480, 700, 1480, 790, 1300, 810, 1040, 800],
+		[140, 190, 200, 140, 330, 130, 390, 200, 390, 310, 140, 310],
+		[60, 440, 130, 370, 300, 370, 330, 430, 330, 470, 290, 560, 60, 560],
+		[440, 450, 520, 450, 520, 540, 440, 540],
+		[60, 680, 150, 620, 300, 620, 360, 700, 450, 800, 460, 880, 350, 900, 300, 900, 40, 880],
+		[0, 0, 250, 0, 250, 170, 120, 180, 0, 280],
+		[0, 280, 110, 280, 110, 460, 0, 460],
+		[0, 560, 100, 560, 110, 700, 0, 720],
+		[0, 860, 180, 880, 200, 1024, 0, 1024],
+		[1300, 0, 1536, 0, 1536, 280, 1430, 280, 1320, 200],
+		[1430, 430, 1536, 430, 1536, 600, 1430, 600],
+		[850, 620, 1010, 620, 1010, 720, 850, 720],
+		[830, 0, 1060, 0, 1060, 90, 830, 90],
+		[1480, 600, 1536, 600, 1536, 820, 1480, 820],
 		[495, 640, 515, 630, 541, 632, 574, 619, 612, 611, 645, 615, 669, 614, 679, 627, 676, 646, 644, 646, 615, 636, 583, 640, 551, 651, 532, 662, 530, 676, 522, 686, 500, 686, 496, 662],
 		[551, 699, 570, 690, 587, 681, 617, 675, 655, 673, 686, 673, 704, 675, 722, 671, 742, 674, 747, 705, 718, 709, 691, 699, 656, 693, 621, 697, 588, 706, 569, 719, 552, 717],
 		[328, 482, 345, 459, 379, 453, 411, 459, 439, 470, 440, 500, 418, 525, 379, 531, 345, 522],
@@ -32,138 +32,540 @@
 		[950, 691, 963, 697, 977, 725, 974, 754, 952, 758, 938, 739, 940, 711]
 	],
 	"foreground": [
-		{"baseline": 718, "shape": [550, 696, 559, 683, 559, 666, 568, 652, 581, 662, 584, 683, 600, 675, 622, 668, 653, 663, 680, 664, 706, 671, 711, 667, 711, 655, 709, 651, 718, 647, 720, 639, 725, 639, 727, 647, 737, 651, 735, 655, 735, 666, 744, 671, 746, 699, 728, 707, 713, 702, 687, 689, 657, 685, 630, 688, 594, 699, 567, 719, 550, 718]},
-		{"baseline": 558, "shape": [918, 504, 930, 446, 990, 421, 990, 400, 1081, 359, 1172, 346, 1243, 369, 1290, 420, 1340, 453, 1368, 536, 1320, 559, 950, 560]},
-		{"baseline": 400, "shape": [563, 391, 571, 320, 597, 287, 604, 220, 631, 211, 654, 163, 697, 114, 817, 99, 875, 125, 932, 179, 968, 203, 978, 389, 945, 405, 844, 426, 700, 429]}
+		{
+			"baseline": 718,
+			"shape": [550, 696, 559, 683, 559, 666, 568, 652, 581, 662, 584, 683, 600, 675, 622, 668, 653, 663, 680, 664, 706, 671, 711, 667, 711, 655, 709, 651, 718, 647, 720, 639, 725, 639, 727, 647, 737, 651, 735, 655, 735, 666, 744, 671, 746, 699, 728, 707, 713, 702, 687, 689, 657, 685, 630, 688, 594, 699, 567, 719, 550, 718]
+		},
+		{
+			"baseline": 558,
+			"shape": [918, 504, 930, 446, 990, 421, 990, 400, 1081, 359, 1172, 346, 1243, 369, 1290, 420, 1340, 453, 1368, 536, 1320, 559, 950, 560]
+		},
+		{
+			"baseline": 400,
+			"shape": [563, 391, 571, 320, 597, 287, 604, 220, 631, 211, 654, 163, 697, 114, 817, 99, 875, 125, 932, 179, 968, 203, 978, 389, 945, 405, 844, 426, 700, 429]
+		}
 	],
 	"grass": [
-		[1100,860, 1300,820, 1536,800, 1536,1024, 1100,1024]
+		[1100, 860, 1300, 820, 1536, 800, 1536, 1024, 1100, 1024]
 	],
 	"exits": [
-		{"id": "home_door", "rect": [245,555, 40,25], "to_map": "brookhollow_home", "to_entry": "door"},
-		{"id": "south_path", "rect": [250,1000, 200,24], "to_map": "fernway_path_1", "to_entry": "north"}
+		{
+			"id": "home_door",
+			"rect": [245, 555, 40, 25],
+			"to_map": "brookhollow_home",
+			"to_entry": "door"
+		},
+		{
+			"id": "south_path",
+			"rect": [250, 1000, 200, 24],
+			"to_map": "fernway_path_1",
+			"to_entry": "north"
+		}
 	],
 	"entries": {
-		"start": [770,500],
-		"from_home": [270,605],
-		"from_fernway": [350,960]
+		"start": [770, 500],
+		"from_home": [270, 605],
+		"from_fernway": [350, 960],
+		"shrine": [775, 515]
 	},
 	"npcs": [
-		{"id": "elder_maren", "portrait": "elder_maren", "pos": [1080,300], "facing": "down", "script": [
-			{"do": "cases", "cases": [
-				{"unless": ["starter"], "steps": [
-					{"do": "say", "portrait": "elder_maren", "unless": ["maren_intro"], "text": [
-						"Ah, there you are. Happy birthday, young Keeper.",
-						"You've heard the talk. Kin all over Aldermere are falling silent. We call it the Hush.",
-						"But three young kin here have refused to go quiet. I think one of them has been waiting for you."]},
-					{"do": "set_flag", "flag": "maren_intro"},
-					{"do": "choice", "portrait": "elder_maren", "text": "Which kin will you partner with?", "options": [
-						{"label": "Cindrel (Ember)", "kin": "cindrel", "about": "An Ember fox kit. Brave, and a little reckless.", "steps": [
-							{"do": "say", "portrait": "elder_maren", "text": ["Cindrel, an Ember fox kit. Its tail tip burns warmer when it's happy. Brave, and a little reckless."]},
-							{"do": "choice", "portrait": "elder_maren", "text": "Partner with Cindrel?", "options": [
-								{"label": "Yes", "flag": "starter", "value": "cindrel", "steps": [
-									{"do": "set_flag", "flag": "juno_starter", "value": "drizzlet"}]},
-								{"label": "Not yet"}]}]},
-						{"label": "Drizzlet (Tide)", "kin": "drizzlet", "about": "A Tide otter pup. Playful, and calm when it counts.", "steps": [
-							{"do": "say", "portrait": "elder_maren", "text": ["Drizzlet, a Tide otter pup. Its raindrop crest never dries. Playful, and calm when it counts."]},
-							{"do": "choice", "portrait": "elder_maren", "text": "Partner with Drizzlet?", "options": [
-								{"label": "Yes", "flag": "starter", "value": "drizzlet", "steps": [
-									{"do": "set_flag", "flag": "juno_starter", "value": "sproutle"}]},
-								{"label": "Not yet"}]}]},
-						{"label": "Sproutle (Grove)", "kin": "sproutle", "about": "A Grove seedling. Patient, and hard to knock down.", "steps": [
-							{"do": "say", "portrait": "elder_maren", "text": ["Sproutle, a Grove seedling. Its two leaves turn to follow the sun. Patient, and hard to knock down."]},
-							{"do": "choice", "portrait": "elder_maren", "text": "Partner with Sproutle?", "options": [
-								{"label": "Yes", "flag": "starter", "value": "sproutle", "steps": [
-									{"do": "set_flag", "flag": "juno_starter", "value": "cindrel"}]},
-								{"label": "Not yet"}]}]},
-						{"label": "Let me think"}]},
-					{"do": "cases", "cases": [
-						{"requires": ["starter"], "steps": [
-							{"do": "give_kin", "species": "$starter", "level": 5, "nickname": true},
-							{"do": "say", "portrait": "elder_maren", "text": ["Look at that. It has already decided to trust you."]},
-							{"do": "say", "portrait": "juno", "text": [
-								"Maren! You're handing out kin? And you didn't wait for me?!",
-								"Hey, birthday Keeper. Don't think you're getting a head start."]},
-							{"do": "say", "portrait": "juno", "requires": ["juno_starter=drizzlet"], "text": ["Cindrel, huh? Then I'm taking Drizzlet. Water puts out fire!"]},
-							{"do": "say", "portrait": "juno", "requires": ["juno_starter=sproutle"], "text": ["Drizzlet, huh? Then I'm taking Sproutle. Roots drink up water!"]},
-							{"do": "say", "portrait": "juno", "requires": ["juno_starter=cindrel"], "text": ["Sproutle, huh? Then I'm taking Cindrel. Fire burns through leaves!"]},
-							{"do": "say", "portrait": "juno", "text": ["Meet me on Fernway Path, south of town. Let's see whose partner is stronger!"]},
-							{"do": "say", "portrait": "elder_maren", "text": [
-								"Juno Ashby, always running ahead. Go after her.",
-								"And come back to see me afterwards. I have something for you."]}]},
-						{"steps": [
-							{"do": "say", "portrait": "elder_maren", "text": ["Take your time. They aren't going anywhere."]}]}]}]},
-				{"requires": ["juno_battled"], "unless": ["got_atlas"], "steps": [
-					{"do": "say", "portrait": "elder_maren", "text": ["Juno came storming past. I gather you two have already battled."]},
-					{"do": "say", "portrait": "elder_maren", "requires": ["scout_seen"], "text": [
-						"A grey robe and a lavender sash? The Quiet Order. They talk of giving kin rest.",
-						"Kind words can hide a cold heart. Keep your partner close."]},
-					{"do": "say", "portrait": "elder_maren", "text": [
-						"Here. This is the Kin Atlas. It records every kin you meet and every kin you bond with.",
-						"Fill it for me. If we are to understand the Hush, we must know who is going quiet."]},
-					{"do": "set_flag", "flag": "got_atlas"},
-					{"do": "say", "text": ["You received the Kin Atlas!"]},
-					{"do": "give_item", "item": "bond_charm", "amount": 5},
-					{"do": "say", "portrait": "elder_maren", "text": ["Offer a Bond Charm to a wild kin, and it may choose to join you."]}]},
-				{"requires": ["starter"], "unless": ["juno_battled"], "steps": [
-					{"do": "say", "portrait": "elder_maren", "text": ["Juno is waiting for you on Fernway Path, south of town."]}]},
-				{"steps": [
-					{"do": "say", "portrait": "elder_maren", "text": ["Fill the Atlas and keep your kin close. They will keep you close too."]}]}]}]},
-		{"id": "shopkeeper", "portrait": "shopkeeper", "pos": [1080,600], "facing": "down", "dialogue": [
-			"Welcome to the Trade Post!",
-			"Bond Charms and Salves, freshly stocked. Come back when the shelves are open."]},
-		{"id": "rhea", "portrait": "rhea", "pos": [395,555], "facing": "down", "script": [
-			{"do": "cases", "cases": [
-				{"unless": ["clue_hush_garden"], "steps": [
-					{"do": "say", "portrait": "rhea", "text": [
-						"Oh! Mind the bean rows, dear. I'm Rhea. I keep the gardens here in Brookhollow.",
-						"Something's wrong with my patch. The Petalpip that nest in the lettuces used to hum all day long.",
-						"This week they've gone quiet. They still come to the leaves, but they don't make a sound.",
-						"Maren calls it the Hush. I never thought it would reach my own garden."]},
-					{"do": "set_flag", "flag": "clue_hush_garden"},
-					{"do": "say", "text": ["You made a note of Rhea's silent garden."]}]},
-				{"steps": [
-					{"do": "say", "portrait": "rhea", "text": [
-						"Still not a hum from them. If you learn what's quieting the kin, you'll tell me, won't you?"]}]}]}]},
-		{"id": "tavi", "portrait": "tavi", "pos": [795,622], "facing": "left", "script": [
-			{"do": "cases", "cases": [
-				{"unless": ["starter"], "steps": [
-					{"do": "say", "portrait": "tavi", "text": [
-						"Name's Tavi. I keep this bridge.",
-						"Come back with a kin at your side and I'll give you a proper Keeper's welcome."]}]},
-				{"unless": ["beat_tavi"], "steps": [
-					{"do": "say", "portrait": "tavi", "text": [
-						"A new Keeper! Every Keeper in Brookhollow crosses my bridge sooner or later.",
-						"Tradition says the bridgekeeper tests them first. Fancy a battle?"]},
-					{"do": "choice", "portrait": "tavi", "text": "Battle Tavi?", "options": [
-						{"label": "Let's battle!", "steps": [
-							{"do": "keeper_battle", "id": "tavi", "background": "bg_grass_day",
-								"won": [
-									{"do": "set_flag", "flag": "beat_tavi"}],
-								"lost": [
-									{"do": "say", "portrait": "tavi", "text": ["Good try! Here, let me patch your kin up. Come back any time."]},
-									{"do": "heal_party"}]}]},
-						{"label": "Not now", "steps": [
-							{"do": "say", "portrait": "tavi", "text": ["The bridge isn't going anywhere. Neither am I."]}]}]}]},
-				{"steps": [
-					{"do": "say", "portrait": "tavi", "text": ["The river's been quiet lately. Too quiet. Keep your ears open out there."]}]}]}]}
+		{
+			"id": "elder_maren",
+			"portrait": "elder_maren",
+			"pos": [1080, 300],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"unless": ["starter"],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "elder_maren",
+									"unless": ["maren_intro"],
+									"text": ["Ah, there you are. Happy birthday, young Keeper.", "You've heard the talk. Kin all over Aldermere are falling silent. We call it the Hush.", "But three young kin here have refused to go quiet. I think one of them has been waiting for you."]
+								},
+								{
+									"do": "set_flag",
+									"flag": "maren_intro"
+								},
+								{
+									"do": "choice",
+									"portrait": "elder_maren",
+									"text": "Which kin will you partner with?",
+									"options": [
+										{
+											"label": "Cindrel (Ember)",
+											"kin": "cindrel",
+											"about": "An Ember fox kit. Brave, and a little reckless.",
+											"steps": [
+												{
+													"do": "say",
+													"portrait": "elder_maren",
+													"text": ["Cindrel, an Ember fox kit. Its tail tip burns warmer when it's happy. Brave, and a little reckless."]
+												},
+												{
+													"do": "choice",
+													"portrait": "elder_maren",
+													"text": "Partner with Cindrel?",
+													"options": [
+														{
+															"label": "Yes",
+															"flag": "starter",
+															"value": "cindrel",
+															"steps": [
+																{
+																	"do": "set_flag",
+																	"flag": "juno_starter",
+																	"value": "drizzlet"
+																}
+															]
+														},
+														{
+															"label": "Not yet"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Drizzlet (Tide)",
+											"kin": "drizzlet",
+											"about": "A Tide otter pup. Playful, and calm when it counts.",
+											"steps": [
+												{
+													"do": "say",
+													"portrait": "elder_maren",
+													"text": ["Drizzlet, a Tide otter pup. Its raindrop crest never dries. Playful, and calm when it counts."]
+												},
+												{
+													"do": "choice",
+													"portrait": "elder_maren",
+													"text": "Partner with Drizzlet?",
+													"options": [
+														{
+															"label": "Yes",
+															"flag": "starter",
+															"value": "drizzlet",
+															"steps": [
+																{
+																	"do": "set_flag",
+																	"flag": "juno_starter",
+																	"value": "sproutle"
+																}
+															]
+														},
+														{
+															"label": "Not yet"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Sproutle (Grove)",
+											"kin": "sproutle",
+											"about": "A Grove seedling. Patient, and hard to knock down.",
+											"steps": [
+												{
+													"do": "say",
+													"portrait": "elder_maren",
+													"text": ["Sproutle, a Grove seedling. Its two leaves turn to follow the sun. Patient, and hard to knock down."]
+												},
+												{
+													"do": "choice",
+													"portrait": "elder_maren",
+													"text": "Partner with Sproutle?",
+													"options": [
+														{
+															"label": "Yes",
+															"flag": "starter",
+															"value": "sproutle",
+															"steps": [
+																{
+																	"do": "set_flag",
+																	"flag": "juno_starter",
+																	"value": "cindrel"
+																}
+															]
+														},
+														{
+															"label": "Not yet"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Let me think"
+										}
+									]
+								},
+								{
+									"do": "cases",
+									"cases": [
+										{
+											"requires": ["starter"],
+											"steps": [
+												{
+													"do": "give_kin",
+													"species": "$starter",
+													"level": 5,
+													"nickname": true
+												},
+												{
+													"do": "say",
+													"portrait": "elder_maren",
+													"text": ["Look at that. It has already decided to trust you."]
+												},
+												{
+													"do": "say",
+													"portrait": "juno",
+													"text": ["Maren! You're handing out kin? And you didn't wait for me?!", "Hey, birthday Keeper. Don't think you're getting a head start."]
+												},
+												{
+													"do": "say",
+													"portrait": "juno",
+													"requires": ["juno_starter=drizzlet"],
+													"text": ["Cindrel, huh? Then I'm taking Drizzlet. Water puts out fire!"]
+												},
+												{
+													"do": "say",
+													"portrait": "juno",
+													"requires": ["juno_starter=sproutle"],
+													"text": ["Drizzlet, huh? Then I'm taking Sproutle. Roots drink up water!"]
+												},
+												{
+													"do": "say",
+													"portrait": "juno",
+													"requires": ["juno_starter=cindrel"],
+													"text": ["Sproutle, huh? Then I'm taking Cindrel. Fire burns through leaves!"]
+												},
+												{
+													"do": "say",
+													"portrait": "juno",
+													"text": ["Meet me on Fernway Path, south of town. Let's see whose partner is stronger!"]
+												},
+												{
+													"do": "say",
+													"portrait": "elder_maren",
+													"text": ["Juno Ashby, always running ahead. Go after her.", "And come back to see me afterwards. I have something for you."]
+												}
+											]
+										},
+										{
+											"steps": [
+												{
+													"do": "say",
+													"portrait": "elder_maren",
+													"text": ["Take your time. They aren't going anywhere."]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"requires": ["juno_battled"],
+							"unless": ["got_atlas"],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "elder_maren",
+									"text": ["Juno came storming past. I gather you two have already battled."]
+								},
+								{
+									"do": "say",
+									"portrait": "elder_maren",
+									"requires": ["scout_seen"],
+									"text": ["A grey robe and a lavender sash? The Quiet Order. They talk of giving kin rest.", "Kind words can hide a cold heart. Keep your partner close."]
+								},
+								{
+									"do": "say",
+									"portrait": "elder_maren",
+									"text": ["Here. This is the Kin Atlas. It records every kin you meet and every kin you bond with.", "Fill it for me. If we are to understand the Hush, we must know who is going quiet."]
+								},
+								{
+									"do": "set_flag",
+									"flag": "got_atlas"
+								},
+								{
+									"do": "say",
+									"text": ["You received the Kin Atlas!"]
+								},
+								{
+									"do": "give_item",
+									"item": "bond_charm",
+									"amount": 5
+								},
+								{
+									"do": "say",
+									"portrait": "elder_maren",
+									"text": ["Offer a Bond Charm to a wild kin, and it may choose to join you."]
+								}
+							]
+						},
+						{
+							"requires": ["starter"],
+							"unless": ["juno_battled"],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "elder_maren",
+									"text": ["Juno is waiting for you on Fernway Path, south of town."]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "elder_maren",
+									"text": ["Fill the Atlas and keep your kin close. They will keep you close too."]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "shopkeeper",
+			"portrait": "shopkeeper",
+			"pos": [1080, 600],
+			"facing": "down",
+			"dialogue": ["Welcome to the Trade Post!", "Bond Charms and Salves, freshly stocked. Come back when the shelves are open."]
+		},
+		{
+			"id": "rhea",
+			"portrait": "rhea",
+			"pos": [395, 555],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"unless": ["clue_hush_garden"],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "rhea",
+									"text": ["Oh! Mind the bean rows, dear. I'm Rhea. I keep the gardens here in Brookhollow.", "Something's wrong with my patch. The Petalpip that nest in the lettuces used to hum all day long.", "This week they've gone quiet. They still come to the leaves, but they don't make a sound.", "Maren calls it the Hush. I never thought it would reach my own garden."]
+								},
+								{
+									"do": "set_flag",
+									"flag": "clue_hush_garden"
+								},
+								{
+									"do": "say",
+									"text": ["You made a note of Rhea's silent garden."]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "rhea",
+									"text": ["Still not a hum from them. If you learn what's quieting the kin, you'll tell me, won't you?"]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "tavi",
+			"portrait": "tavi",
+			"pos": [795, 622],
+			"facing": "left",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"unless": ["starter"],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "tavi",
+									"text": ["Name's Tavi. I keep this bridge.", "Come back with a kin at your side and I'll give you a proper Keeper's welcome."]
+								}
+							]
+						},
+						{
+							"unless": ["beat_tavi"],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "tavi",
+									"text": ["A new Keeper! Every Keeper in Brookhollow crosses my bridge sooner or later.", "Tradition says the bridgekeeper tests them first. Fancy a battle?"]
+								},
+								{
+									"do": "choice",
+									"portrait": "tavi",
+									"text": "Battle Tavi?",
+									"options": [
+										{
+											"label": "Let's battle!",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "tavi",
+													"background": "bg_grass_day",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "beat_tavi"
+														}
+													],
+													"lost": [
+														{
+															"do": "say",
+															"portrait": "tavi",
+															"text": ["Good try! Here, let me patch your kin up. Come back any time."]
+														},
+														{
+															"do": "heal_party"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Not now",
+											"steps": [
+												{
+													"do": "say",
+													"portrait": "tavi",
+													"text": ["The bridge isn't going anywhere. Neither am I."]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "tavi",
+									"text": ["The river's been quiet lately. Too quiet. Keep your ears open out there."]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "courtyard",
+			"portrait": "",
+			"sprite": "rhea",
+			"pos": [681, 475],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "courtyard"
+				}
+			],
+			"requires": ["starter"]
+		},
+		{
+			"id": "tobias",
+			"portrait": "lio",
+			"sprite": "lio_runtime",
+			"pos": [
+				575,
+				565
+			],
+			"facing": "down",
+			"requires": [
+				"starter"
+			],
+			"script": [
+				{
+					"do": "say",
+					"requires": [
+						"tobias_rod"
+					],
+					"text": "Tobias: Look for the fishing marker by the Fernway footbridge. There are deeper spots on the coast."
+				},
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"unless": [
+								"tobias_rod"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": "Tobias: I fixed this old rod for you. Try it by the stone bridge on Fernway. Reel gently if a kin bites!"
+								},
+								{
+									"do": "set_flag",
+									"flag": "tobias_rod"
+								},
+								{
+									"do": "give_item",
+									"item": "old_rod",
+									"save": true
+								}
+							]
+						}
+					]
+				}
+			]
+		}
 	],
 	"signs": [
-		{"rect": [440,610, 50,40], "text": "Brookhollow. South: Fernway Path."},
-		{"id": "notice_board", "rect": [920,525, 50,40], "script": [
-			{"do": "say", "text": [
-				"A notice is pinned to the Trade Post board.",
-				"MISSING: GLIMMERFIN. Fish kin are vanishing from Saltreach harbour, night after night.",
-				"Anyone who has seen anything should ask for Detective Rowan Ashby in Saltreach."]},
-			{"do": "start_mystery", "mystery": "vanishing_glimmerfin"}]}
+		{
+			"rect": [440, 610, 50, 40],
+			"text": "Brookhollow. South: Fernway Path."
+		},
+		{
+			"id": "notice_board",
+			"rect": [920, 525, 50, 40],
+			"script": [
+				{
+					"do": "say",
+					"text": ["A notice is pinned to the Trade Post board.", "MISSING: GLIMMERFIN. Fish kin are vanishing from Saltreach harbour, night after night.", "Anyone who has seen anything should ask for Detective Rowan Ashby in Saltreach."]
+				},
+				{
+					"do": "start_mystery",
+					"mystery": "vanishing_glimmerfin"
+				}
+			]
+		}
 	],
 	"triggers": [
-		{"id": "no_kin_yet", "rect": [250,965, 200,30], "unless": ["starter"], "script": [
-			{"do": "say", "portrait": "elder_maren", "text": [
-				"Not so fast! The tall grass is no place to wander without a kin by your side.",
-				"Come up to my observatory first."]},
-			{"do": "push_player", "by": [0,-45]}]}
+		{
+			"id": "no_kin_yet",
+			"rect": [250, 965, 200, 30],
+			"unless": ["starter"],
+			"script": [
+				{
+					"do": "say",
+					"portrait": "elder_maren",
+					"text": ["Not so fast! The tall grass is no place to wander without a kin by your side.", "Come up to my observatory first."]
+				},
+				{
+					"do": "push_player",
+					"by": [0, -45]
+				}
+			]
+		}
 	],
-	"shrine": {"rect": [700,420, 150,60]},
+	"shrine": {
+		"rect": [700, 420, 150, 60]
+	},
 	"encounters": {}
 }

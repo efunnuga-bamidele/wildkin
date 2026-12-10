@@ -1,0 +1,519 @@
+{
+	"name": "Heartspring",
+	"image": "res://assets/areas/heartspring.png",
+	"scale": 1.5,
+	"indoors": true,
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			435,
+			1432,
+			428,
+			1362,
+			321,
+			1191,
+			268,
+			1101,
+			276,
+			1053,
+			308,
+			968,
+			344,
+			867,
+			365,
+			727,
+			372,
+			610,
+			359,
+			552,
+			342,
+			465,
+			306,
+			415,
+			264,
+			335,
+			262,
+			238,
+			309,
+			189,
+			354,
+			84,
+			408,
+			0,
+			520
+		],
+		[
+			0,
+			520,
+			84,
+			408,
+			86,
+			492,
+			75,
+			606,
+			105,
+			703,
+			147,
+			784,
+			188,
+			842,
+			259,
+			899,
+			362,
+			919,
+			491,
+			883,
+			560,
+			843,
+			686,
+			800,
+			684,
+			958,
+			635,
+			1000,
+			635,
+			1024,
+			0,
+			1024
+		],
+		[
+			1536,
+			435,
+			1432,
+			428,
+			1458,
+			494,
+			1466,
+			546,
+			1430,
+			637,
+			1419,
+			705,
+			1380,
+			751,
+			1309,
+			812,
+			1251,
+			870,
+			1165,
+			903,
+			1087,
+			906,
+			1005,
+			882,
+			939,
+			837,
+			847,
+			802,
+			851,
+			957,
+			901,
+			999,
+			901,
+			1024,
+			1536,
+			1024
+		]
+	],
+	"entries": {
+		"start": [
+			768,
+			944
+		],
+		"from_citadel": [
+			768,
+			944
+		],
+		"from_vault": [
+			1351,
+			504
+		]
+	},
+	"exits": [],
+	"grass": [],
+	"encounters": {},
+	"npcs": [
+		{
+			"id": "heartspring_ashlow",
+			"portrait": "ashlow",
+			"sprite": "calder",
+			"pos": [
+				503,
+				546
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Ashlow: Lumora kept the Heartspring warm while the Wardstones were dark.",
+						"Let it choose whether to follow you. The eastern passage goes deeper than the spring."
+					],
+					"portrait": "ashlow"
+				}
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "lumora_pool",
+			"rect": [
+				671,
+				322,
+				197,
+				76
+			],
+			"prompt": "Lumora",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"postgame_lumora_bonded"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The pool is warm. Lumora journeys with you now."
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"wildkin_credits_seen"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "A warm light moves under the spring. A kin answers your call.",
+									"options": [
+										{
+											"label": "Approach Lumora",
+											"steps": [
+												{
+													"do": "wild_battle",
+													"species": "lumora",
+													"level": 76,
+													"background": "bg_heartspring",
+													"bonded": [
+														{
+															"do": "set_flag",
+															"flag": "postgame_lumora_bonded"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Lumora has chosen to travel with you."
+															]
+														}
+													],
+													"otherwise": [
+														{
+															"do": "say",
+															"text": [
+																"Lumora retreats. You can return when you are ready."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Stay here"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The shrine lies quiet."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "vault_stairs",
+			"rect": [
+				1377,
+				403,
+				96,
+				117
+			],
+			"prompt": "Vault of Origins",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"wildkin_credits_seen"
+							],
+							"steps": [
+								{
+									"do": "atlas_gate",
+									"exclude": "aeonhart",
+									"open": [
+										{
+											"do": "choice",
+											"text": "Your completed Atlas opens the Vault of Origins.",
+											"options": [
+												{
+													"label": "Enter the vault",
+													"steps": [
+														{
+															"do": "warp",
+															"map": "origins_vault",
+															"entry": "from_heartspring"
+														}
+													]
+												},
+												{
+													"label": "Stay here"
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The old stone door is still."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "heartspring_exit",
+			"rect": [
+				683,
+				980,
+				170,
+				44
+			],
+			"prompt": "Stillheart",
+			"script": [
+				{
+					"do": "choice",
+					"text": "Climb back to Stillheart?",
+					"options": [
+						{
+							"label": "Return",
+							"steps": [
+								{
+									"do": "warp",
+									"map": "stillheart_citadel",
+									"entry": "from_heartspring"
+								}
+							]
+						},
+						{
+							"label": "Stay here"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "field_tracks_spirit",
+			"rect": [
+				463,
+				703,
+				109,
+				54
+			],
+			"prompt": "Spring tracks",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"starter"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Soft prints gather where the air is warm. Which tracks will you follow?",
+									"options": [
+										{
+											"label": "Follow the near tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "Soft prints gather where the air is warm. Which tracks will you follow?",
+													"options": [
+														{
+															"label": "Halolet",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "halolet",
+																	"level": 45,
+																	"background": "bg_heartspring",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Halolet chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Wishwisp",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "wishwisp",
+																	"level": 42,
+																	"background": "bg_heartspring",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Wishwisp chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Dreamoth",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "dreamoth",
+																	"level": 44,
+																	"background": "bg_heartspring",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Dreamoth chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Follow the far tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "Soft prints gather where the air is warm. Which tracks will you follow?",
+													"options": [
+														{
+															"label": "Runecub",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "runecub",
+																	"level": 46,
+																	"background": "bg_heartspring",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Runecub chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Leave"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"You find signs of wild kin. Bring a partner before following their tracks."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -22,15 +22,18 @@
 	],
 	"grass": [],
 	"exits": [
-		{"id": "front_door", "rect": [690,612, 160,48], "to_map": "brookhollow_town", "to_entry": "from_home"}
+		{"id": "front_door", "rect": [690,612, 160,48], "to_map": "brookhollow_town", "to_entry": "from_home"},
+		{"id": "workroom", "label": "Workroom", "rect": [915, 392, 52, 32], "to_map": "brookhollow_workroom", "to_entry": "door"}
 	],
 	"entries": {
 		"start": [1000,400],
-		"door": [770,560]
+		"door": [770,560],
+		"from_workroom": [945,450]
 	},
 	"npcs": [
 		{"id": "parent", "portrait": "parent", "pos": [820,460], "facing": "down", "script": [
 			{"do": "cases", "cases": [
+				{"requires": ["lantern_council_complete"], "steps": [{"do": "cases", "cases": [{"requires": ["brookhollow_homecoming", "wildkin_credits_seen"], "steps": [{"do": "say", "portrait": "parent", "text": ["I left a lamp in the window. Go on, the whole village wants to hear about the trip."]}]}, {"requires": ["brookhollow_homecoming"], "unless": ["wildkin_credits_seen"], "steps": [{"do": "credits"}]}, {"steps": [{"do": "say", "portrait": "parent", "text": ["You’re home. I heard your partner call from halfway down the lane.", "I asked you to bring me back a sound you recognised. Listen. The whole village is answering."]}, {"do": "set_flag", "flag": "brookhollow_homecoming"}, {"do": "heal_party"}, {"do": "credits"}]}]}]},
 				{"unless": ["parent_intro"], "steps": [
 					{"do": "say", "portrait": "parent", "text": [
 						"Morning, sleepyhead. Happy birthday! Fourteen already.",

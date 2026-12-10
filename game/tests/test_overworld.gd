@@ -5,6 +5,7 @@ const MAP_DIR := "res://data/maps/"
 ## "The path ahead is not open yet" for them.
 const KNOWN_MISSING := []
 const Overworld := preload("res://scripts/overworld/overworld.gd")
+const DirectionalWalkArt := preload("res://scripts/overworld/directional_walk_art.gd")
 const GameNode := preload("res://scripts/autoload/game.gd")
 const WindFoliage := preload("res://scripts/overworld/wind_foliage.gd")
 
@@ -59,6 +60,21 @@ func test_no_entry_sits_inside_an_exit() -> void:
 				check(not r.grow(8.0).has_point(p), "%s entry %s is inside exit %s" % [id, key, e["id"]])
 
 
+func test_wild_loss_routes_to_the_most_recent_hearth_shrine() -> void:
+	var state := GameState.new_game("Ivy", Rng.new(92))
+	eq(Overworld.wild_loss_destination(state), PackedStringArray(["brookhollow_town", "shrine"]),
+		"the legacy Brookhollow shrine id still resolves")
+	for map_id in _map_ids():
+		var data := Overworld.load_map(map_id)
+		if data.has("shrine"):
+			state.player["last_shrine"] = map_id
+			eq(Overworld.wild_loss_destination(state), PackedStringArray([map_id, "shrine"]),
+				"the last used shrine chooses its authored arrival")
+	state.player["last_shrine"] = "missing"
+	eq(Overworld.wild_loss_destination(state), PackedStringArray([GameState.START_MAP, "start"]),
+		"an unavailable shrine recovers at home")
+
+
 ## Walking straight down from the home door entry reaches the exit strip on
 ## the floor before the player's feet touch the wall or the door canopy.
 func test_home_door_exit_is_reached_on_the_floor_walking_down() -> void:
@@ -104,7 +120,8 @@ func test_each_map_builds() -> void:
 		var entry: String = m["entries"].keys()[0]
 		ow.build(id, entry)
 		eq(ow.player.position, Vector2(m["entries"][entry][0], m["entries"][entry][1]) * float(m["scale"]), id + " player at entry")
-		eq(ow.get_node("Blocked").get_child_count(), m["blocked"].size() + 4, id + " collision polygons + edges")
+		eq(ow.get_node("Blocked").get_child_count(), m["blocked"].size() + 4 + int(m.has("frostbridge")),
+			id + " collision polygons + edges")
 		eq(ow.npcs.size(), m.get("npcs", []).size(), id + " npcs")
 		ow.free()
 
@@ -122,6 +139,18 @@ func test_talk_prompt_appears_only_near_an_npc() -> void:
 	ow.player.position += Vector2(5000, 5000)
 	ow._update_chat_bubbles(false)
 	check(not person["bubble"].visible, "prompt hides beyond talking range")
+	ow.free()
+
+
+func test_thaw_pool_only_opens_the_authored_frostbridge_strip() -> void:
+	var ow := Overworld.new()
+	ow.build("rimefall_shelter_basin", "start")
+	var crossing := Vector2(765, 257)
+	check(not ow._ice.visible, "the open water has no ice art")
+	check(Geometry2D.is_point_in_polygon(crossing * ow.scale_f, ow._ice_barrier.polygon),
+		"the temporary barrier covers the crossing")
+	check(not _blocked_at(ow.map, crossing), "the fixed cliff collision leaves room for the bridge")
+	check(_blocked_at(ow.map, Vector2(690, 257)), "the water beside it remains blocked")
 	ow.free()
 
 
@@ -280,11 +309,9 @@ func test_overworld_walk_preserves_original_character_art() -> void:
 	for i in 8:
 		character.set_motion(Vector2.RIGHT, 2.5)
 	eq([art._view, art._mirrored], ["left", true], "right mirrors the profile")
-	check(art._frame > 0, "right profile continues walking after its planted turn")
 	for i in 8:
 		character.set_motion(Vector2.UP, 2.5)
 	eq([art._view, art._mirrored], ["back", false], "up shows the back pose")
-	check(art._frame > 0, "back view continues walking after its planted turn")
 	character.set_motion(Vector2.ZERO, 0.0)
 	eq([art._view, art._moving], ["back", false], "idle keeps the back view")
 	ow.free()
@@ -373,6 +400,19 @@ func test_fernway_bridge_deck_and_rail_collision() -> void:
 	world.player.position = Vector2(640, 909) * world.scale_f
 	check(_bridge_step(world, Vector2(640, 960)) != null, "near parapet is solid")
 	world.free()
+
+
+func test_fernway_return_exit_follows_the_painted_bridge_approach() -> void:
+	var map := Overworld.load_map("fernway_path_2")
+	var reach := preload("res://tests/reachability.gd").new(map)
+	var exit: Dictionary = map["exits"].filter(func(e): return e["to_map"] == "fernway_path_1")[0]
+	var area: Array = exit["rect"]
+	var trigger := Rect2(area[0], area[1], area[2], area[3])
+	check(trigger.has_point(Vector2(514, 1000)), "the return trigger is on the dirt path west of the stream")
+	for y in range(968, 1001, 4):
+		check(reach.is_reached(Vector2(514, y)), "straight approach to the return exit at y %d" % y)
+	check(not trigger.has_point(Vector2(514, 968)), "arriving from Path 1 does not immediately send the player back")
+	eq(exit["to_entry"], "south", "return spawns at the matching end of Path 1")
 
 
 func test_fernway_bridge_posts_and_rails_are_not_standable() -> void:
@@ -512,3 +552,101 @@ func test_saltreach_landmarks_are_solid() -> void:
 			"west lane": Vector2(60, 410), "cinder road": Vector2(1205, 975)})
 	check(_drawn_over("saltreach", Vector2(870, 640), Vector2(870, 630)), "blue cottage roof hides a player behind it")
 	check(_drawn_over("saltreach", Vector2(100, 575), Vector2(100, 560)), "west tree canopy hides a player under it")
+
+
+func test_workroom_preserves_detailed_art_for_all_player_looks() -> void:
+	for look in GameNode.LOOKS:
+		var world: Node2D = Overworld.new()
+		world.build("brookhollow_workroom", "door", look)
+		var background: Sprite2D = world.get_child(0)
+		eq(background.texture.get_size(), Vector2(1536, 1024), "room keeps the full-resolution texture")
+		eq(world.map_size, Vector2(1440, 960), "room returns to its original size")
+		near(world.player_sprite.scale.y, 1.85, 0.001, "workroom character is scaled to the furniture")
+		eq(world.player.position, Vector2(720, 792), "feet stay aligned to the door spawn")
+		check(world.player.find_children("*", "Camera2D", false, false).size() == 1, "camera follows the player through the room")
+		check(background.texture_filter != CanvasItem.TEXTURE_FILTER_NEAREST, "painted room uses smooth sampling")
+		var art: Node2D = world.player_sprite.get_node_or_null("DirectionalWalk")
+		check(art != null, "%s has directional art in the workroom" % look)
+		if art != null:
+			var frame: Dictionary = art._sheets["front"][0]
+			check(frame["texture"].resource_path.get_file().begins_with("%s_walk" % look),
+				"%s keeps its selected full-resolution walking art" % look)
+		world.free()
+
+
+func test_workroom_notebook_shows_read_prompt_and_records_field_note() -> void:
+	var world: Node2D = Overworld.new()
+	world.build("brookhollow_workroom", "door")
+	var notebook: Dictionary = world.map["signs"][1]
+	var rect := Rect2(notebook["rect"][0], notebook["rect"][1], notebook["rect"][2], notebook["rect"][3])
+	var prompt: Button = world._sign_prompts[1]
+	world._update_chat_bubbles(false)
+	check(not prompt.visible, "reading prompt stays hidden at the entrance")
+	world.facing = Vector2.UP
+	world.player.position = rect.get_center() * world.scale_f + Vector2.DOWN * Overworld.TALK_REACH
+	world._update_chat_bubbles(false)
+	check(prompt.visible, "reading prompt appears when facing the notebook")
+	world.facing = Vector2.RIGHT
+	world._update_chat_bubbles(false)
+	check(prompt.visible, "reading prompt remains available when walking past the notebook")
+	var runner := preload("res://scripts/overworld/story_runner.gd").new(GameState.new_game("Ivy", Rng.new(1)))
+	runner.auto = true
+	runner.run(notebook["script"])
+	var menu := preload("res://scripts/ui/pause_menu.gd")
+	check("The Quiet Brook" in menu.journal_lines(runner.flags())[0], "reading records the clue in the Journal")
+	world.free()
+
+
+func test_every_npc_has_full_body_field_art() -> void:
+	for filename in DirAccess.get_files_at("res://data/maps"):
+		if not filename.ends_with(".json"):
+			continue
+		var map := Overworld.load_map(filename.get_basename())
+		for npc in map.get("npcs", []):
+			var art_id: String = npc.get("sprite", npc["portrait"])
+			check(DirectionalWalkArt.supports(art_id), "%s needs a full-body walk sheet" % npc["id"])
+
+
+func test_late_campaign_landmarks_leave_real_openings() -> void:
+	var landmarks := {
+		"rimefall": [Vector2(765, 219), Vector2(608, 909), Vector2(927, 910)],
+		"rimefall_shelter_basin": [Vector2(390, 212), Vector2(690, 257), Vector2(1173, 208),
+			Vector2(570, 913), Vector2(907, 911)],
+		"ironhold": [Vector2(756, 202), Vector2(551, 924), Vector2(973, 921)],
+		"hollowmoor": [Vector2(709, 214), Vector2(620, 881), Vector2(874, 875), Vector2(1500, 485)],
+		"stillheart_citadel": [Vector2(766, 290), Vector2(643, 974), Vector2(894, 971)],
+		"summit_sanctum": [Vector2(283, 371), Vector2(593, 371), Vector2(940, 371), Vector2(1251, 371),
+			Vector2(636, 940), Vector2(891, 941)],
+	}
+	for map_id in landmarks:
+		var map := Overworld.load_map(map_id)
+		for point in landmarks[map_id]:
+			check(_blocked_at(map, point), "%s has a solid footprint at %s" % [map_id, point])
+		check(not _blocked_at(map, Vector2(768, 974)), "%s leaves the centre gate open" % map_id)
+
+
+func test_resident_patrol_walks_pauses_near_player_and_stops_at_wall() -> void:
+	var ow: Node2D = load("res://scenes/overworld/overworld.tscn").instantiate()
+	ow.build("rimefall", "start")
+	(Engine.get_main_loop() as SceneTree).root.add_child(ow)
+	var actor: Dictionary = ow.npcs.filter(func(n): return n["data"]["id"] == "rimefall_bex")[0]
+	var body: CharacterBody2D = actor["node"]
+	var start := body.position
+	actor["pause"] = 0.0
+	for i in 30:
+		ow._update_resident_patrols(1.0 / 60.0, false)
+	check(body.position.x > start.x + 20.0, "Bex walks toward the next waypoint")
+
+	ow.player.position = body.position + Vector2(75, 0)
+	var paused := body.position
+	for i in 30:
+		ow._update_resident_patrols(1.0 / 60.0, false)
+	eq(body.position, paused, "Bex stops within interaction range")
+
+	ow.player.position = Vector2(760, 956) * ow.scale_f
+	actor["patrol"] = PackedVector2Array([start, Vector2(505, 260) * ow.scale_f])
+	actor["target"] = 1
+	for i in 360:
+		ow._update_resident_patrols(1.0 / 60.0, false)
+		check(not _blocked_at(ow.map, body.position / ow.scale_f), "the resident stays out of the building")
+	ow.free()

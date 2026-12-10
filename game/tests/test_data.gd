@@ -7,7 +7,7 @@ func test_counts() -> void:
 	eq(GameData.moves.size(), 160, "moves")
 	eq(GameData.species.size(), 100, "species")
 	eq(GameData.traits.size(), 40, "traits")
-	eq(GameData.items.size(), 25, "items")
+	eq(GameData.items.size(), 27, "items")
 
 
 func test_all_species_create_at_50_with_valid_refs() -> void:

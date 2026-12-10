@@ -3,6 +3,18 @@ extends "res://tests/test_case.gd"
 const PauseMenu := preload("res://scripts/ui/pause_menu.gd")
 
 
+func test_glide_lists_visited_shrines_after_the_gale_sigil() -> void:
+	var state := GameState.new_game("Ivy", Rng.new(1))
+	state.player["last_shrine"] = "fernway_path_2"
+	state.visit_shrine("galewatch")
+	state.visit_shrine("galewatch")
+	check(state.glide_destinations().is_empty(), "Glide is unavailable before the Gale Sigil")
+	state.story["sigils"].append("gale")
+	var loaded := GameState.from_dict(state.to_dict())
+	eq(loaded.glide_destinations(), ["fernway_path_2", "galewatch"] as Array[String],
+		"visited and legacy shrine destinations persist without duplicates")
+
+
 func test_party_bag_journal_and_options_render_as_pages() -> void:
 	var game := (Engine.get_main_loop() as SceneTree).root.get_node("Game")
 	var previous: GameState = game.state

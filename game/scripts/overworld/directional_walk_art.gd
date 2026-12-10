@@ -20,9 +20,7 @@ const VERTICAL_RATIO := 1.6
 const SIDE_RATIO := 1.15
 const DIAGONAL_RATIO := 2.5
 const TURN_TICKS := 6
-## Hold the neutral turnaround pose briefly when direction changes, so the
-## planted foot reads as a pivot instead of jumping between two stride poses.
-const TURN_POSE_SECONDS := 0.07
+const FieldCutout := preload("res://assets/shaders/field_cutout.gdshader")
 const ROOT := "res://assets/animation/"
 const VIEW_INDEX := {"front": 0, "left": 1, "back": 2}
 const RIGHT_IDLE_PROFILES := ["player_b"]
@@ -31,11 +29,13 @@ const TORSO_FRACTION := 0.45
 ## Walking toward or away from the camera: the ground is foreshortened on
 ## screen, so a step covers fewer screen pixels than it does side-on.
 const DEPTH_STRIDE := 0.8
+const STOP_BLEND_SECONDS := 0.10
 
 static var _cache: Dictionary = {}
 
 var _sheets: Dictionary
 var _reverse_idle_profile := false
+var _repair_depth_stride := false
 
 var _view := "front"
 var _mirrored := false
@@ -46,11 +46,12 @@ var _settle := 0.0
 var _time := 0.0
 var _pending_view := ""
 var _pending_ticks := 0
-var _turn_pose := 0.0
 
 
 static func supports(portrait: String) -> bool:
 	var prefix := ROOT + portrait
+	if ResourceLoader.exists(prefix + "_field.png"):
+		return true
 	if not ResourceLoader.exists(prefix + "_turnaround.png"):
 		return false
 	if ResourceLoader.exists(prefix + "_walk.png"):
@@ -63,11 +64,27 @@ static func supports(portrait: String) -> bool:
 
 func _init(portrait: String) -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	if portrait == "iris" or portrait.begins_with("pixel_"):
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var prefix := ROOT + portrait
+	var field_path := prefix + "_field.png"
+	var has_field := ResourceLoader.exists(field_path)
+	if has_field:
+		var cutout := ShaderMaterial.new()
+		cutout.shader = FieldCutout
+		material = cutout
 	if not _cache.has(portrait):
-		var prefix := ROOT + portrait
-		var sheets := {"idle": _read_sheet(load(prefix + "_turnaround.png"), 3, 1)}
+		var sheets := {}
 		var walk_path := prefix + "_walk.png"
-		if ResourceLoader.exists(walk_path):
+		if has_field:
+			var atlas := _read_sheet(load(field_path), 4, 3, 192)
+			var idle: Array[Dictionary] = []
+			for view in VIEW_INDEX:
+				var start: int = VIEW_INDEX[view] * 4
+				sheets[view] = atlas.slice(start, start + 4)
+				idle.append(atlas[start])
+			sheets["idle"] = idle
+		elif ResourceLoader.exists(walk_path):
 			var atlas := _read_sheet(load(walk_path), 4, 3)
 			for view in VIEW_INDEX:
 				var start: int = VIEW_INDEX[view] * 4
@@ -75,12 +92,15 @@ func _init(portrait: String) -> void:
 		else:
 			for view in VIEW_INDEX:
 				sheets[view] = _read_sheet(load(prefix + "_walk_" + view + ".png"), 2, 2)
+		if not sheets.has("idle"):
+			sheets["idle"] = _read_sheet(load(prefix + "_turnaround.png"), 3, 1)
 		_cache[portrait] = sheets
 	_sheets = _cache[portrait]
 	_reverse_idle_profile = portrait in RIGHT_IDLE_PROFILES
+	_repair_depth_stride = portrait == "player_a"
 
 
-static func _read_sheet(texture: Texture2D, columns: int, rows: int) -> Array[Dictionary]:
+static func _read_sheet(texture: Texture2D, columns: int, rows: int, alpha_min: int = 128) -> Array[Dictionary]:
 	var source := texture.get_image()
 	if source.is_compressed():
 		source.decompress()
@@ -91,13 +111,17 @@ static func _read_sheet(texture: Texture2D, columns: int, rows: int) -> Array[Di
 		for column in columns:
 			var start := Vector2i(column * source.get_width() / columns, row * source.get_height() / rows)
 			var end := Vector2i((column + 1) * source.get_width() / columns, (row + 1) * source.get_height() / rows)
-			var body := _figure_bounds(source, Rect2i(start, end - start))
+			var cell := Rect2i(start, end - start)
+			var body := _figure_bounds(source, cell, alpha_min)
 			var crop := body.grow(4).intersection(Rect2i(Vector2i.ZERO, source.get_size()))
+			if cell.size.x <= 32:
+				body = body.intersection(cell)
+				crop = crop.intersection(cell)
 			# Register every frame by its feet on y and its head and torso on x. The
 			# bounding-box centre swings with the stride (legs spread on contact
 			# frames, close on passing ones), which slid the body back and forth
 			# over the planted foot.
-			var torso_x := _torso_x(source, body)
+			var torso_x := _torso_x(source, body, alpha_min / 255.0)
 			var anchor := Vector2(torso_x, body.end.y) - Vector2(crop.position)
 			frames.append({"texture": texture, "region": Rect2(crop), "anchor": anchor, "height": body.size.y})
 			height_sum += body.size.y
@@ -110,12 +134,12 @@ static func _read_sheet(texture: Texture2D, columns: int, rows: int) -> Array[Di
 
 ## Mean x of the opaque pixels in the top part of a figure (head and torso),
 ## which stays put over the hips while the legs and arms swing.
-static func _torso_x(source: Image, body: Rect2i) -> float:
+static func _torso_x(source: Image, body: Rect2i, alpha_min: float) -> float:
 	var sum := 0.0
 	var count := 0
 	for y in range(body.position.y, body.position.y + int(body.size.y * TORSO_FRACTION)):
 		for x in range(body.position.x, body.end.x):
-			if source.get_pixel(x, y).a >= 0.5:
+			if source.get_pixel(x, y).a >= alpha_min:
 				sum += x
 				count += 1
 	return sum / count if count > 0 else body.get_center().x
@@ -125,7 +149,7 @@ static func _torso_x(source: Image, body: Rect2i) -> float:
 ## grid (heads and feet cross into neighbouring cells), so the search reaches
 ## past the cell and keeps the band of opaque rows, then columns, that overlaps
 ## the cell most. Almost invisible stray alpha pixels are ignored.
-static func _figure_bounds(source: Image, cell: Rect2i) -> Rect2i:
+static func _figure_bounds(source: Image, cell: Rect2i, alpha_min: int) -> Rect2i:
 	var reach := Vector2i(cell.size.x / 8, cell.size.y / 8)
 	var window := cell.grow_individual(reach.x, reach.y, reach.x, reach.y).intersection(Rect2i(Vector2i.ZERO, source.get_size()))
 	var image := source.get_region(window)
@@ -134,7 +158,7 @@ static func _figure_bounds(source: Image, cell: Rect2i) -> Rect2i:
 	var rows := PackedInt32Array()
 	rows.resize(image.get_height())
 	for index in range(3, pixels.size(), 4):
-		if pixels[index] >= 128:
+		if pixels[index] >= alpha_min:
 			rows[(index >> 2) / width] += 1
 	var cell_local := Rect2i(cell.position - window.position, cell.size)
 	var band_y := _best_run(rows, cell_local.position.y, cell_local.end.y)
@@ -142,7 +166,7 @@ static func _figure_bounds(source: Image, cell: Rect2i) -> Rect2i:
 	columns.resize(width)
 	for y in range(band_y.x, band_y.y):
 		for x in width:
-			if pixels[(y * width + x) * 4 + 3] >= 128:
+			if pixels[(y * width + x) * 4 + 3] >= alpha_min:
 				columns[x] += 1
 	var band_x := _best_run(columns, cell_local.position.x, cell_local.end.x)
 	if band_x.y <= band_x.x or band_y.y <= band_y.x:
@@ -209,10 +233,6 @@ func set_motion(direction: Vector2, distance: float, _fast: bool = false) -> voi
 			_pending_view = ""
 		_view = view
 		_mirrored = direction.x > 0.0 if _view == "left" else false
-	if old_view != _view or old_mirrored != _mirrored:
-		_turn_pose = TURN_POSE_SECONDS
-		_travel = 0.0
-		_frame = 0
 	if _moving:
 		_settle = 0.0
 		var speed := distance * Engine.physics_ticks_per_second
@@ -220,8 +240,9 @@ func set_motion(direction: Vector2, distance: float, _fast: bool = false) -> voi
 		_travel = fposmod(_travel + frames / (4.0 * Engine.physics_ticks_per_second), 1.0)
 		_frame = int(4.0 * _travel)
 	elif was_moving:
-		_settle = 0.055 if old_view == _view and old_mirrored == _mirrored else 0.0
-		_travel = 0.0
+		_settle = STOP_BLEND_SECONDS if old_view == _view and old_mirrored == _mirrored else 0.0
+		if _settle == 0.0:
+			_travel = 0.0
 	elif old_view != _view or old_mirrored != _mirrored:
 		_settle = 0.0
 	if old_view != _view or old_mirrored != _mirrored or old_frame != _frame or was_moving != _moving:
@@ -229,23 +250,44 @@ func set_motion(direction: Vector2, distance: float, _fast: bool = false) -> voi
 
 
 func _process(delta: float) -> void:
-	_settle = maxf(0.0, _settle - delta)
-	_turn_pose = maxf(0.0, _turn_pose - delta)
+	if _settle > 0.0:
+		_settle = maxf(0.0, _settle - delta)
+		if _settle == 0.0 and not _moving:
+			_travel = 0.0
 	_time = fposmod(_time + delta, 2.4)
 	queue_redraw()
 
 
 func _draw() -> void:
-	var walking := (_moving or _settle > 0.0) and _turn_pose <= 0.0
-	var pose: Dictionary = _sheets[_view][_frame] if walking else _sheets["idle"][VIEW_INDEX[_view]]
+	var walking := _moving or _settle > 0.0
+	var depth_walk := walking and _repair_depth_stride and _view != "left"
+	# The original front/rear art repeatedly leads with the same boot. Reuse
+	# the neutral silhouette as a passing pose between opposite steps.
+	var passing := depth_walk and _frame % 2 == 1
+	var walk_frame := 0 if depth_walk else _frame
+	var idle: Dictionary = _sheets["idle"][VIEW_INDEX[_view]]
+	var idle_mirror := _mirrored != (_reverse_idle_profile and _view == "left")
+	if not walking or passing:
+		var breath := 1.0 if walking else 1.0 + 0.009 * (1.0 - cos(_time * TAU / 2.4))
+		_draw_pose(idle, idle_mirror, breath)
+		return
+	var pose: Dictionary = _sheets[_view][walk_frame]
+	var mirror := _mirrored or (depth_walk and _frame == 2)
+	if _moving:
+		_draw_pose(pose, mirror)
+	else:
+		var remaining := smoothstep(0.0, 1.0, _settle / STOP_BLEND_SECONDS)
+		_draw_pose(idle, idle_mirror)
+		_draw_pose(pose, mirror, 1.0, remaining)
+
+
+func _draw_pose(pose: Dictionary, mirror: bool, breath: float = 1.0, opacity: float = 1.0) -> void:
 	var scale_factor: float = pose["scale"]
-	var breath := 1.0 if walking else 1.0 + 0.009 * (1.0 - cos(_time * TAU / 2.4))
 	var region: Rect2 = pose["region"]
 	var anchor: Vector2 = pose["anchor"]
-	var reverse_pose := _reverse_idle_profile and not walking and _view == "left"
-	var mirror := _mirrored != reverse_pose
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(-1.0 if mirror else 1.0, breath))
 	# The painted frames already contain distinct leg poses. Drawing each as
 	# one rigid image keeps the coat, hips and boots in their authored shape;
 	# splitting and stretching the legs made the walk look rubbery.
-	draw_texture_rect_region(pose["texture"], Rect2(-anchor * scale_factor, region.size * scale_factor), region)
+	draw_texture_rect_region(pose["texture"], Rect2(-anchor * scale_factor, region.size * scale_factor),
+		region, Color(1.0, 1.0, 1.0, opacity))

@@ -22,8 +22,8 @@ func _blocked(m: Dictionary, p: Vector2) -> bool:
 
 
 ## The script of the NPC or sign with this id on the Galewatch map.
-func _script(id: String) -> Array:
-	var m := Overworld.load_map("galewatch")
+func _script(id: String, map_id: String = "galewatch") -> Array:
+	var m := Overworld.load_map(map_id)
 	for e in m.get("npcs", []) + m.get("signs", []):
 		if e.get("id", "") == id:
 			return e["script"]
@@ -143,15 +143,18 @@ func test_ashlows_letters_starts_here_with_its_first_clue() -> void:
 
 func test_gale_hall_runs_the_ilka_battle_and_awards_the_sigil() -> void:
 	var nope := _runner([1])
+	nope.flags()["gale_relay_watch_won"] = true
 	nope.run(_script("gale_hall"))
 	eq(nope.battles.size(), 0, "Not yet starts no battle")
 	var lost := _runner([0], ["lost"])
+	lost.flags()["gale_relay_watch_won"] = true
 	lost.run(_script("gale_hall"))
 	eq(lost.battles.size(), 1, "one battle")
 	check(not lost.beaten_keepers().has("warden_ilka"), "a loss is not recorded")
 	check(not lost.state.story["flags"].has("gale_sigil"), "no sigil on a loss")
 	eq(lost.state.story["sigils"], [], "no Sigil awarded on a loss")
 	var r := _runner([0], ["won"])
+	r.flags()["gale_relay_watch_won"] = true
 	r.run(_script("gale_hall"))
 	eq(r.battles.size(), 1, "one battle")
 	eq(r.battles[0]["keeper_name"], "Warden Ilka Moraine", "fights Ilka")
@@ -162,3 +165,62 @@ func test_gale_hall_runs_the_ilka_battle_and_awards_the_sigil() -> void:
 	r.picks = [0]
 	r.run(_script("gale_hall"))
 	eq(r.battles.size(), 1, "no rematch once the Sigil is won")
+
+
+func test_couriers_restore_the_relay_before_ilkas_gale_challenge() -> void:
+	var r := _runner()
+	r.flags()["ember_sigil"] = true
+	r.run(_script("gale_porter"))
+	eq(r.battles.size(), 0, "Eleri waits for the recovered letter")
+	r.run(_script("post_clerk"))
+	r.run(_script("letter_rack"))
+	r.run(_script("gale_porter"))
+	r.run(_script("courier_ridge_path"))
+	eq(r.state.player["map_id"], "galewatch_courier_ridge", "Eleri opens the ridge")
+	r.run(_script("relay_mast", "galewatch_courier_ridge"))
+	check(not r.flags().get("gale_mast_realigned", false), "the false courier still controls the signal")
+	for id in ["gale_lio_run", "gale_lumi_run", "gale_interceptor"]:
+		r.run(_script(id, "galewatch_courier_ridge"))
+	r.picks = [1, 0]
+	r.run(_script("relay_mast", "galewatch_courier_ridge"))
+	check(not r.flags().get("gale_mast_realigned", false), "reconnecting the loop does not solve it")
+	r.run(_script("relay_mast", "galewatch_courier_ridge"))
+	check(r.flags().get("gale_mast_realigned", false), "the live channel is restored")
+	for id in ["gale_mast_test", "gale_relay_watch", "ridge_return"]:
+		r.run(_script(id, "galewatch_courier_ridge"))
+	eq(r.state.player["map_id"], "galewatch", "the ridge path returns to town")
+	r.run(_script("gale_hall"))
+	eq(r.battles.size(), 7, "seven story bouts")
+	eq(r.state.story["sigils"], ["gale"], "Ilka awards the sigil without any practice bouts")
+
+
+func test_galewatch_practice_hosts_offer_forty_six_distinct_bouts() -> void:
+	var r := _runner()
+	var boards: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/practice_trials.json"))
+	var names := {}
+	for id in boards:
+		if not id.begins_with("gale_"):
+			continue
+		var town: bool = id in ["gale_market", "gale_south"]
+		var script := _script(id, "galewatch" if town else "galewatch_courier_ridge")
+		var groups: Array = boards[id]["groups"]
+		r.picks = [groups.size()]
+		var before := r.battles.size()
+		r.run(script)
+		eq(r.battles.size(), before, "declining practice is always available")
+		for i in groups.size():
+			var trainers: Array = groups[i]["trainers"]
+			for j in trainers.size():
+				var name: String = trainers[j]["name"]
+				check(not names.has(name), "unique challenger " + name)
+				names[name] = true
+				r.picks = [i, j]
+				r.run(script)
+				eq(r.battles.back()["keeper_name"], "Keeper " + name, "selects the authored team")
+	eq(r.battles.size(), 46, "46 optional Galewatch matches")
+
+
+func test_watch_house_skyline_is_solid_but_ridge_approach_is_open() -> void:
+	var m := Overworld.load_map("galewatch")
+	check(_blocked(m, Vector2(913, 268)), "the blue skyline next to the Watch House is solid")
+	check(not _blocked(m, Vector2(914, 399)), "the return from the ridge lands on the approach")

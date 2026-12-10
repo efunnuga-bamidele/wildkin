@@ -1,0 +1,818 @@
+{
+	"courtyard": {"host": "Arden", "background": "bg_grass_day", "groups": [
+		{"label": "Courtyard starters", "trainers": [
+			{"id": "ida", "name": "Ida", "intro": "My partner knows one good move. Let’s see how far one move can take us.", "party": [["cindrel", 4]]},
+			{"id": "kit", "name": "Kit", "intro": "My kin likes to dig in by the hearth before it strikes.", "party": [["pebbun", 4]]},
+			{"id": "noll", "name": "Noll", "intro": "I taught my Sproutle to watch for openings between attacks.", "party": [["sproutle", 5]]}
+		]},
+		{"label": "Market patrol", "trainers": [
+			{"id": "lena", "name": "Lena", "intro": "Pipwind races me from the stalls to the bridge.", "party": [["pipwind", 4], ["breezel", 4]]},
+			{"id": "ben", "name": "Ben", "intro": "I work the ferry. My crew practises against fast kin.", "party": [["shellby", 5], ["puddlop", 4]]}
+		]},
+		{"label": "Bridge picnic", "trainers": [
+			{"id": "mabli", "name": "Mabli", "intro": "Petalpip takes the first turn when we practise on grass.", "party": [["petalpip", 5], ["breezel", 5]]},
+			{"id": "osric", "name": "Osric", "intro": "Win or lose, we eat at the bridge after the match.", "party": [["emberpup", 5], ["acornling", 5]]}
+		]}
+	]},
+	"fernway_pond": {"host": "Hal", "background": "bg_grass_day", "groups": [
+		{"label": "Pond keepers", "trainers": [
+			{"id": "effie", "name": "Effie", "intro": "A Glimmerfin always looks slow until it moves.", "party": [["glimmerfin", 5], ["puddlop", 5]]},
+			{"id": "bramley", "name": "Bramley", "intro": "My Shellby sets the pace in shallow water.", "party": [["shellby", 5], ["glimmerfin", 6]]},
+			{"id": "pax", "name": "Pax", "intro": "My ditches are full of mud. Puddlops love the place.", "party": [["puddlop", 6], ["dustmole", 5]]}
+		]},
+		{"label": "Fence crew", "trainers": [
+			{"id": "maud", "name": "Maud", "intro": "I give these two a turn each so nobody gets tired.", "party": [["acornling", 6], ["flickit", 5]]},
+			{"id": "teal", "name": "Teal", "intro": "The wind carries Cinderwasp past my fence posts.", "party": [["cinderwasp", 6], ["pipwind", 5]]}
+		]},
+		{"label": "Trail campers", "trainers": [
+			{"id": "ellen", "name": "Ellen", "intro": "My pair wakes before dawn. I’m still catching up.", "party": [["wishwisp", 5], ["wispurr", 6]]},
+			{"id": "jory", "name": "Jory", "intro": "A gust is a warning to make space around the rocks.", "party": [["ventail", 6], ["gravelgrub", 6]]}
+		]}
+	]},
+	"fernway_bridge": {"host": "Cora", "background": "bg_grass_day", "groups": [
+		{"label": "Bridge crew", "trainers": [
+			{"id": "netta", "name": "Netta", "intro": "I fish in the shallows on clear days.", "party": [["glimmerfin", 7], ["coralance", 7]]},
+			{"id": "orrin", "name": "Orrin", "intro": "The hill path taught us to take one step at a time.", "party": [["pebbun", 7], ["cragling", 7]]},
+			{"id": "silvi", "name": "Silvi", "intro": "I favour mixed pairs. You never know what’s beyond the bridge.", "party": [["emberpup", 7], ["puddlop", 7]]}
+		]},
+		{"label": "Shrine visitors", "trainers": [
+			{"id": "cyr", "name": "Cyr", "intro": "Wishwisp usually follows the light from the shrine.", "party": [["wishwisp", 7], ["halolet", 7]]},
+			{"id": "alwyn", "name": "Alwyn", "intro": "Runecub guards my pack while I go for water.", "party": [["runecub", 8], ["dreamoth", 7]]}
+		]},
+		{"label": "West-road camp", "trainers": [
+			{"id": "merron", "name": "Merron", "intro": "I’ve travelled the coast. My lead likes an early advantage.", "party": [["puddlop", 8], ["zaplet", 7]]},
+			{"id": "joce", "name": "Joce", "intro": "We train a fresh partner whenever someone learns a new move.", "party": [["mossback", 7], ["gravelgrub", 7], ["breezel", 8]]}
+		]}
+	]},
+	"mossgate_yard": {"host": "Nessa", "background": "bg_grass_day", "groups": [
+		{"label": "Market regulars", "trainers": [
+			{"id": "edie", "name": "Edie", "intro": "My stall has herbs for kin with tired wings.", "party": [["fluffeather", 8], ["petalpip", 8]]},
+			{"id": "len", "name": "Len", "intro": "The baskets outside my house always smell of moss.", "party": [["mossback", 8], ["acornling", 8]]},
+			{"id": "brin", "name": "Brin", "intro": "My team rarely has to use the same plan twice.", "party": [["boltpup", 8], ["glimmerfin", 9]]}
+		]},
+		{"label": "Gardeners", "trainers": [
+			{"id": "isla", "name": "Isla", "intro": "I keep Grove and Tide close to help the seedlings.", "party": [["sproutle", 8], ["shellby", 9]]},
+			{"id": "olwen", "name": "Olwen", "intro": "I brought Petalpip’s older cousin from the orchard.", "party": [["bloomeye", 9], ["pipwind", 8]]}
+		]},
+		{"label": "Roof runners", "trainers": [
+			{"id": "remi", "name": "Remi", "intro": "My kin race along the rails above the market.", "party": [["breezel", 9], ["squallow", 9]]},
+			{"id": "ness", "name": "Ness", "intro": "I start with a spark and save the strong wind for later.", "party": [["buzzbit", 8], ["ventail", 9], ["mossback", 9]]}
+		]}
+	]},
+	"grove_practice": {"host": "Briar", "background": "arena_oren", "groups": [
+		{"label": "Watering crews", "trainers": [
+			{"id": "idaia", "name": "Idaia", "intro": "The pond team gets the early shift here.", "party": [["glimmerfin", 9], ["shellby", 9], ["petalpip", 10]]},
+			{"id": "kerry", "name": "Kerry", "intro": "My kin cross both the pond and the dry beds.", "party": [["mirefrog", 10], ["dustmole", 9]]},
+			{"id": "joss", "name": "Joss", "intro": "Two small kin can keep a watering crew moving.", "party": [["puddlop", 10], ["acornling", 10]]}
+		]},
+		{"label": "Seed apprentices", "trainers": [
+			{"id": "aldwin", "name": "Aldwin", "intro": "Sometimes my slowest partner gets the last word.", "party": [["bloomeye", 10], ["oakhusk", 10]]},
+			{"id": "sana", "name": "Sana", "intro": "I’m testing Grove kin with a fire partner this week.", "party": [["sproutle", 10], ["cinderwasp", 10], ["mossback", 11]]}
+		]},
+		{"label": "Pollinator keepers", "trainers": [
+			{"id": "lyse", "name": "Lyse", "intro": "My dusk team works as the other crews close the doors.", "party": [["dreamoth", 10], ["veilmoth", 10]]},
+			{"id": "ivo", "name": "Ivo", "intro": "I bring three different answers to the same match.", "party": [["pipwind", 10], ["ampbee", 11], ["petalpip", 11]]}
+		]}
+	]},
+	"salt_market": {"host": "Vela", "background": "bg_sea", "groups": [
+		{"label": "Fish stalls", "trainers": [
+			{"id": "pellin", "name": "Pellin", "intro": "The small Shellby come to the shallows before the trawlers leave.", "party": [["shellby", 11], ["glimmerfin", 12]]},
+			{"id": "rosa", "name": "Rosa", "intro": "I train where the sand is soft. A solid stance helps when the tide comes in.", "party": [["pebbun", 12], ["puddlop", 12]]},
+			{"id": "galit", "name": "Galit", "intro": "Pipwind warns me when the shoal turns under the boats.", "party": [["pipwind", 12], ["breezel", 12]]}
+		]},
+		{"label": "Net loft", "trainers": [
+			{"id": "jessa", "name": "Jessa", "intro": "Two kin pulling on different corners can untangle a net in a minute.", "party": [["acornling", 12], ["glimmerfin", 12]]},
+			{"id": "cael", "name": "Cael", "intro": "I lead with a runner and finish with a heavy hauler.", "party": [["boltpup", 12], ["oakhusk", 13]]},
+			{"id": "caro", "name": "Caro", "intro": "A quick spark can tell us whether the old winch still has power.", "party": [["zaplet", 12], ["shellby", 13]]}
+		]},
+		{"label": "Fishmongers", "trainers": [
+			{"id": "niven", "name": "Niven", "intro": "We started with a single bucket. Now three kin carry the catch together.", "party": [["puddlop", 11], ["shellby", 12], ["cindrel", 13]]},
+			{"id": "meris", "name": "Meris", "intro": "The gull kin know which stall tosses scraps after closing.", "party": [["squallow", 13], ["flickit", 12]]}
+		]}
+	]},
+	"salt_crew": {"host": "Renwick", "background": "bg_sea", "groups": [
+		{"label": "Rope crew", "trainers": [
+			{"id": "pol", "name": "Pol", "intro": "I use a fast lead to pull the heavy loads out of the wash.", "party": [["breezel", 12], ["gravelgrub", 13]]},
+			{"id": "kora", "name": "Kora", "intro": "Two steady kin keep a rope from going slack.", "party": [["pebbun", 13], ["shellby", 13]]},
+			{"id": "bren", "name": "Bren", "intro": "My Rivethound checks the winch before every shift.", "party": [["rivethound", 14], ["boltpup", 12]]}
+		]},
+		{"label": "Pilots", "trainers": [
+			{"id": "yael", "name": "Yael", "intro": "I can judge a narrow channel by how a Ventail handles the crosswind.", "party": [["ventail", 13], ["coralance", 14]]},
+			{"id": "cien", "name": "Cien", "intro": "Our boats take shallow water in the morning and rougher water on the way back.", "party": [["puddlop", 13], ["mirefrog", 14]]}
+		]},
+		{"label": "Tug crews", "trainers": [
+			{"id": "ona", "name": "Ona", "intro": "Tide pulls one way and wind pulls another. Watch both.", "party": [["glimmerfin", 13], ["pipwind", 13]]},
+			{"id": "hadley", "name": "Hadley", "intro": "We lead with a wing call before bringing the work team through.", "party": [["fluffeather", 14], ["cinderwasp", 14], ["shellby", 14]]},
+			{"id": "micah", "name": "Micah", "intro": "The oars have minds of their own when the water gets rough.", "party": [["drizzlet", 13], ["mossback", 14]]}
+		]}
+	]},
+	"salt_landing": {"host": "Milo", "background": "bg_sea", "groups": [
+		{"label": "Dune runners", "trainers": [
+			{"id": "suki", "name": "Suki", "intro": "You learn to leap out of a dune hollow before the next wave reaches it.", "party": [["dustmole", 13], ["breezel", 13]]},
+			{"id": "joryn", "name": "Joryn", "intro": "I watch the dunes at dusk. My partners see the shore better than I do.", "party": [["gloomrat", 13], ["wispurr", 14]]},
+			{"id": "ilse", "name": "Ilse", "intro": "I take the longest way down to keep my team warmed up.", "party": [["flickit", 14], ["breezel", 14]]}
+		]},
+		{"label": "Beach regulars", "trainers": [
+			{"id": "mabel", "name": "Mabel", "intro": "Our morning bout gives the tide time to turn.", "party": [["puddlop", 13], ["petalpip", 14]]},
+			{"id": "ari", "name": "Ari", "intro": "My kin don't like to leave the sand before sunset.", "party": [["cragling", 14], ["glimmerfin", 14]]},
+			{"id": "doran", "name": "Doran", "intro": "It takes strong paws to drag a boat up a pebbled beach.", "party": [["gravelgrub", 13], ["boltpup", 14]]}
+		]},
+		{"label": "Lantern picnic", "trainers": [
+			{"id": "willa", "name": "Willa", "intro": "The littlest lantern shines best beside the water.", "party": [["wishwisp", 14], ["halolet", 14]]},
+			{"id": "keir", "name": "Keir", "intro": "Our tide lantern has a thunder guard on storm nights.", "party": [["flickit", 14], ["staticat", 14]]}
+		]}
+	]},
+	"salt_headland_top": {"host": "Ester", "background": "bg_sea", "groups": [
+		{"label": "Lighthouse apprentices", "trainers": [
+			{"id": "sorin", "name": "Sorin", "intro": "I bring the beach team inside before the lamp gets too warm.", "party": [["shellby", 14], ["lanternix", 15]]},
+			{"id": "asa", "name": "Asa", "intro": "I learn my signal rhythm from two kin that answer differently.", "party": [["wishwisp", 14], ["pipwind", 15]]},
+			{"id": "edda", "name": "Edda", "intro": "The lighthouse tests every trainee in gusts and quiet air.", "party": [["ventail", 15], ["coralance", 15]]}
+		]},
+		{"label": "Clifftop walks", "trainers": [
+			{"id": "tansy", "name": "Tansy", "intro": "My Grove kin like the lee side where the rock keeps the wind off.", "party": [["acornling", 15], ["petalpip", 15]]},
+			{"id": "merrick", "name": "Merrick", "intro": "I lead my kin along the ridge one at a time so they can see where the ground breaks.", "party": [["breezel", 14], ["pebbun", 15], ["oakhusk", 15]]}
+		]},
+		{"label": "Lookout crew", "trainers": [
+			{"id": "alba", "name": "Alba", "intro": "The lights on the boats tell me when I can take a break.", "party": [["flickit", 15], ["zaplet", 15]]},
+			{"id": "luz", "name": "Luz", "intro": "If our beacon fails, Glimmerfin can still guide us home.", "party": [["glimmerfin", 15], ["lumibug", 15]]}
+		]}
+	]},
+	"salt_headland_camp": {"host": "Wrenna", "background": "bg_sea", "groups": [
+		{"label": "Rescue camp", "trainers": [
+			{"id": "hart", "name": "Hart", "intro": "A calm Tide pair helps the young kin cross the shallows.", "party": [["puddlop", 15], ["glimmerfin", 15]]},
+			{"id": "fia", "name": "Fia", "intro": "My camp is the first sheltered stopping point for a long way.", "party": [["shellby", 15], ["cinderwasp", 16]]},
+			{"id": "bea", "name": "Bea", "intro": "I watch for lost fledglings along the base of the cliffs.", "party": [["fluffeather", 15], ["skyfang", 16]]}
+		]},
+		{"label": "Tidepool wardens", "trainers": [
+			{"id": "pippa", "name": "Pippa", "intro": "When a storm makes the water muddy, we take the higher trail.", "party": [["crystoad", 15], ["coralance", 16]]},
+			{"id": "greer", "name": "Greer", "intro": "Bouldrake sits perfectly still until I point out where to step.", "party": [["pebbun", 15], ["bouldrake", 16]]}
+		]},
+		{"label": "Fire watch", "trainers": [
+			{"id": "neal", "name": "Neal", "intro": "You would be surprised how far a small spark carries over a bay at night.", "party": [["zaplet", 15], ["lanternix", 16]]},
+			{"id": "ivie", "name": "Ivie", "intro": "My lead keeps the camp warm while the others watch the water.", "party": [["kilnhound", 16], ["glimmerfin", 16], ["pipwind", 16]]}
+		]}
+	]},
+	"salt_headland_watch": {"host": "Lenn", "background": "bg_sea", "groups": [
+		{"label": "North point", "trainers": [
+			{"id": "ewan", "name": "Ewan", "intro": "The wind swings round the lighthouse in the evening.", "party": [["ventail", 16], ["gustrider", 17]]},
+			{"id": "zora", "name": "Zora", "intro": "My team is used to rain blowing inland off the sea.", "party": [["coralance", 16], ["rivethound", 16]]}
+		]},
+		{"label": "Bell station", "trainers": [
+			{"id": "neri", "name": "Neri", "intro": "I only ring a main bell after I hear the lookout answer.", "party": [["bellwick", 16], ["wishwisp", 16]]},
+			{"id": "kester", "name": "Kester", "intro": "The little bells are for fog. The large one is for the tide.", "party": [["halolet", 16], ["shellby", 17]]}
+		]},
+		{"label": "Headland visitors", "trainers": [
+			{"id": "amon", "name": "Amon", "intro": "My team comes from the mountain road and still takes its time on sand.", "party": [["cragling", 16], ["gravelgrub", 17]]},
+			{"id": "jules", "name": "Jules", "intro": "I walk the coastal path with a new team every season.", "party": [["veilmoth", 16], ["emberpup", 16], ["coralance", 17]]}
+		]}
+	]},
+	"cinder_smiths": {"host": "Della", "background": "bg_volcano", "groups": [
+		{"label": "Forge visitors", "trainers": [
+			{"id": "erl", "name": "Erl", "intro": "The forge is busiest when the heat finally comes down.", "party": [["emberpup", 18], ["cinderwasp", 18]]},
+			{"id": "peta", "name": "Peta", "intro": "My supply kin carry water and fuel in separate trips.", "party": [["puddlop", 18], ["kilnhound", 19]]},
+			{"id": "eda", "name": "Eda", "intro": "The hammer marks time for us when the town bell goes quiet.", "party": [["bellwick", 19], ["gravelgrub", 18]]}
+		]},
+		{"label": "Metalworkers", "trainers": [
+			{"id": "farren", "name": "Farren", "intro": "I brought a bit of copper for every torch hook.", "party": [["coilworm", 19], ["zaplet", 18]]},
+			{"id": "jori", "name": "Jori", "intro": "My lead checks the tongs before we work with hot metal.", "party": [["rivethound", 19], ["emberpup", 19]]}
+		]},
+		{"label": "Rivet crew", "trainers": [
+			{"id": "ledan", "name": "Ledan", "intro": "We sort the cool rods from the hot ones before dinner.", "party": [["gearsprout", 19], ["cinderwasp", 19]]},
+			{"id": "halla", "name": "Halla", "intro": "I train my working team with breaks between the heavy loads.", "party": [["pebbun", 19], ["mossback", 19], ["lanternix", 20]]},
+			{"id": "kale", "name": "Kale", "intro": "Our forge does repair work for the bridge crews.", "party": [["ironshell", 20], ["tinkit", 19]]}
+		]}
+	]},
+	"cinder_yard": {"host": "Abbott", "background": "bg_volcano", "groups": [
+		{"label": "Fuel carriers", "trainers": [
+			{"id": "sera", "name": "Sera", "intro": "We only go as far as the well when the air is heavy.", "party": [["pebbun", 18], ["glimmerfin", 18]]},
+			{"id": "renn", "name": "Renn", "intro": "My crew can make it through a scrub path in any weather.", "party": [["emberpup", 19], ["acornling", 18]]},
+			{"id": "quinlan", "name": "Quinlan", "intro": "Shellby helps keep the water clear of falling ash.", "party": [["shellby", 19], ["pipwind", 18]]}
+		]},
+		{"label": "Hearth stewards", "trainers": [
+			{"id": "asen", "name": "Asen", "intro": "I keep a second lantern lit in case a traveller arrives late.", "party": [["flickit", 19], ["wishwisp", 19]]},
+			{"id": "tori", "name": "Tori", "intro": "My kin like to rest by the hearth after their last match.", "party": [["petalpip", 19], ["bouldrake", 19]]}
+		]},
+		{"label": "Yard sparring", "trainers": [
+			{"id": "miro", "name": "Miro", "intro": "The small ones lead our practice because they know the corners.", "party": [["cragling", 19], ["dustmole", 19]]},
+			{"id": "marenna", "name": "Marenna", "intro": "I switch when the ground is too hot for my first kin.", "party": [["mirefrog", 20], ["gravelgrub", 19]]},
+			{"id": "dake", "name": "Dake", "intro": "My team spends the whole afternoon between the ore scales.", "party": [["cragmaw", 20], ["ampbee", 19]]}
+		]}
+	]},
+	"cinder_bridge": {"host": "Orlaine", "background": "bg_volcano", "groups": [
+		{"label": "Bridge tenders", "trainers": [
+			{"id": "enid", "name": "Enid", "intro": "We clear the bridge as soon as the spring runoff starts.", "party": [["glimmerfin", 19], ["bouldrake", 20]]},
+			{"id": "hew", "name": "Hew", "intro": "The bridge timbers flex when the ore cart crosses.", "party": [["sproutle", 19], ["boltpup", 20]]},
+			{"id": "leni", "name": "Leni", "intro": "A strong gust taught us to spread out near the rails.", "party": [["breezel", 20], ["cragling", 20]]}
+		]},
+		{"label": "Stream crew", "trainers": [
+			{"id": "jana", "name": "Jana", "intro": "A wet stone shines long before it becomes slippery.", "party": [["shellby", 20], ["mossmantle", 20]]},
+			{"id": "kipp", "name": "Kipp", "intro": "The stream keeps our fire kin cool after a shift.", "party": [["coralance", 20], ["cinderwasp", 20]]}
+		]},
+		{"label": "Overlook regulars", "trainers": [
+			{"id": "caia", "name": "Caia", "intro": "I take the long route so my kin can climb safely, one at a time.", "party": [["pipwind", 20], ["gravelgrub", 20], ["pyrelume", 21]]},
+			{"id": "seth", "name": "Seth", "intro": "The old path has three places to rest behind the basalt.", "party": [["ventail", 20], ["pebbun", 21]]},
+			{"id": "lona", "name": "Lona", "intro": "My last partner knows every bridge entry by smell.", "party": [["petalpip", 20], ["duskfang", 21]]}
+		]}
+	]},
+	"cinder_lamps": {"host": "Miri", "background": "bg_mine", "groups": [
+		{"label": "Lamp fitters", "trainers": [
+			{"id": "safi", "name": "Safi", "intro": "The lowest wick gives me the clearest view of the crossbeam.", "party": [["flickit", 20], ["lumibug", 21]]},
+			{"id": "galenna", "name": "Galenna", "intro": "I wait for my whole crew to see the signal before I move.", "party": [["wishwisp", 21], ["halolet", 20]]},
+			{"id": "oran", "name": "Oran", "intro": "When the lamps go out my dustmole knows the way to the wall.", "party": [["dustmole", 21], ["wispurr", 20]]}
+		]},
+		{"label": "Torch detail", "trainers": [
+			{"id": "lias", "name": "Lias", "intro": "We clear the dry bedding before putting a torch back in its holder.", "party": [["emberpup", 21], ["geodon", 21]]},
+			{"id": "madden", "name": "Madden", "intro": "The shaft echoes every call, even the ones I wish were quiet.", "party": [["bellwick", 21], ["umbraleth", 21]]}
+		]},
+		{"label": "Surveyors", "trainers": [
+			{"id": "josselin", "name": "Josselin", "intro": "A sharp call tells me which direction is open when the shaft forks.", "party": [["pipwind", 21], ["runecub", 22]]},
+			{"id": "vel", "name": "Vel", "intro": "I always count my sparks before leaving the lower tunnel.", "party": [["lanternix", 22], ["zaplet", 21]]}
+		]}
+	]},
+	"cinder_carts": {"host": "Rennick", "background": "bg_mine", "groups": [
+		{"label": "Cart pushers", "trainers": [
+			{"id": "farro", "name": "Farro", "intro": "We use the wide turns to check whether a cart is running true.", "party": [["gravelgrub", 21], ["scrapling", 22]]},
+			{"id": "eska", "name": "Eska", "intro": "The pushing crew switches tasks before anybody gets tired.", "party": [["gearsprout", 21], ["dustmole", 22]]},
+			{"id": "ilin", "name": "Ilin", "intro": "I practice moving by sound because the carts hide so much of the floor.", "party": [["bellwick", 22], ["cragling", 21]]}
+		]},
+		{"label": "Ore sorters", "trainers": [
+			{"id": "navi", "name": "Navi", "intro": "I prefer checking the light ore before the heavy trays arrive.", "party": [["tinkit", 22], ["ironshell", 22]]},
+			{"id": "hett", "name": "Hett", "intro": "I line up my team by speed before the carts are called.", "party": [["coilworm", 21], ["cragmaw", 22]]}
+		]},
+		{"label": "Rail repair", "trainers": [
+			{"id": "maraine", "name": "Maraine", "intro": "Our crew taps a rail to hear whether a joint needs tightening.", "party": [["rivethound", 22], ["bouldrake", 23]]},
+			{"id": "kess", "name": "Kess", "intro": "Only a mixed crew knows how to fix every problem when the rails are cold.", "party": [["pebbun", 21], ["dynamoil", 22], ["cinderwasp", 23]]}
+		]}
+	]},
+	"cinder_rescue": {"host": "Wynne", "background": "bg_mine", "groups": [
+		{"label": "Water carriers", "trainers": [
+			{"id": "faye", "name": "Faye", "intro": "Our first trip goes to the deepest working face.", "party": [["shellby", 22], ["glimmerfin", 22]]},
+			{"id": "jorin", "name": "Jorin", "intro": "I use one strong carrier and keep another kin as a scout.", "party": [["bastioncrab", 23], ["breezel", 22]]}
+		]},
+		{"label": "Rest station", "trainers": [
+			{"id": "aryn", "name": "Aryn", "intro": "A warm drink can be more useful than a shouted order.", "party": [["mossback", 22], ["flickit", 23]]},
+			{"id": "dell", "name": "Dell", "intro": "Our crew practises rotating the kin that run out of energy first.", "party": [["puddlop", 22], ["magmoth", 23]]}
+		]},
+		{"label": "Bell escorts", "trainers": [
+			{"id": "vann", "name": "Vann", "intro": "The team holds back until they hear the bell twice.", "party": [["bellwick", 23], ["cragling", 22]]},
+			{"id": "ionae", "name": "Ionae", "intro": "I guide the escorts with lantern light and watch the last kin in line.", "party": [["lanternix", 23], ["duskfang", 23]]}
+		]}
+	]},
+	"gale_market": {"host": "Pella", "background": "bg_cliffs", "groups": [
+		{"label": "Market deliveries", "trainers": [
+			{"id": "iven", "name": "Iven", "intro": "My lead knows which awnings to avoid in a gust.", "party": [["pipwind", 24], ["geodon", 24]]},
+			{"id": "marit", "name": "Marit", "intro": "I carry bread and water in separate runs so the bundles stay dry.", "party": [["shellby", 24], ["fluffeather", 25]]},
+			{"id": "hester", "name": "Hester", "intro": "The stall signs rattle just before the wind changes.", "party": [["zaplet", 24], ["cinderwasp", 25]]}
+		]},
+		{"label": "Roof repair", "trainers": [
+			{"id": "loring", "name": "Loring", "intro": "The steep roofs taught my team to wait for a clear signal.", "party": [["pebbun", 25], ["squallow", 24]]},
+			{"id": "caroen", "name": "Caroen", "intro": "The roofers always ask for the smallest carrier first.", "party": [["breezel", 25], ["tinkit", 25]]}
+		]},
+		{"label": "Awnings", "trainers": [
+			{"id": "ova", "name": "Ova", "intro": "My second partner keeps the cloth pegged when the first takes flight.", "party": [["ventail", 25], ["oakhusk", 25]]},
+			{"id": "bertie", "name": "Bertie", "intro": "If we finish quick enough, there will still be hot bread.", "party": [["emberpup", 24], ["pipwind", 25], ["bellwick", 25]]},
+			{"id": "tessan", "name": "Tessan", "intro": "I pack for fog as well as bright days on the terrace.", "party": [["wishwisp", 25], ["cindrel", 25]]}
+		]}
+	]},
+	"gale_south": {"host": "Otta", "background": "bg_cliffs", "groups": [
+		{"label": "Footpath crews", "trainers": [
+			{"id": "afton", "name": "Afton", "intro": "My kin make the uphill trip together but take the descent one at a time.", "party": [["bouldrake", 25], ["breezel", 25]]},
+			{"id": "salla", "name": "Salla", "intro": "My team can hear the wind even from the lowest stair.", "party": [["wispurr", 25], ["ventail", 24]]},
+			{"id": "peder", "name": "Peder", "intro": "The rocks are slick after dawn. My lead tests the footing.", "party": [["mirefrog", 25], ["boltpup", 25]]}
+		]},
+		{"label": "Cart escorts", "trainers": [
+			{"id": "dirk", "name": "Dirk", "intro": "A cart needs both a spotter and a kin strong enough to brace it.", "party": [["scrapling", 25], ["squallow", 26]]},
+			{"id": "evie", "name": "Evie", "intro": "I bring quick partners when I run errands down to the mine.", "party": [["pipwind", 25], ["lanternix", 26]]}
+		]},
+		{"label": "Bluff regulars", "trainers": [
+			{"id": "rune", "name": "Rune", "intro": "Chillfin likes to watch the cloud shadows roll over the stone.", "party": [["chillfin", 25], ["petalpip", 26]]},
+			{"id": "vera", "name": "Vera", "intro": "My lead keeps our group together when the road doubles back.", "party": [["frostpaw", 25], ["skyfang", 26]]},
+			{"id": "hollyn", "name": "Hollyn", "intro": "My whole team can turn a steep corner at a moment’s notice.", "party": [["cragling", 25], ["flickit", 25], ["gustrider", 26]]}
+		]}
+	]},
+	"gale_wayfarers": {"host": "Jory", "background": "bg_cliffs", "groups": [
+		{"label": "Travellers", "trainers": [
+			{"id": "edan", "name": "Edan", "intro": "I travel with one steady walker and one keen-eyed scout.", "party": [["mossback", 26], ["fluffeather", 26]]},
+			{"id": "freya", "name": "Freya", "intro": "The first ridge marker always looks closer than it is.", "party": [["pipwind", 25], ["geodon", 26]]},
+			{"id": "tam", "name": "Tam", "intro": "My kin like the high road because they can see the weather coming.", "party": [["squallow", 26], ["halolet", 25]]}
+		]},
+		{"label": "Rest post", "trainers": [
+			{"id": "olin", "name": "Olin", "intro": "I stop here to check the straps on every pack.", "party": [["bastioncrab", 26], ["pipwind", 26]]},
+			{"id": "daria", "name": "Daria", "intro": "A lantern kin means I can keep walking after the sunlight fades.", "party": [["flickit", 26], ["veilmoth", 26]]}
+		]},
+		{"label": "Windbreak crew", "trainers": [
+			{"id": "pern", "name": "Pern", "intro": "The strongest gust comes through the gap beside the old posts.", "party": [["ventail", 26], ["cragmaw", 26]]},
+			{"id": "josette", "name": "Josette", "intro": "I carry a rope in case a flag tears loose.", "party": [["ampbee", 26], ["breezel", 27]]},
+			{"id": "gladwyne", "name": "Gladwyne", "intro": "My kin each have their own way of getting past a headwind.", "party": [["floebeak", 26], ["coilworm", 26], ["gustrider", 27]]}
+		]}
+	]},
+	"gale_windward": {"host": "Sima", "background": "bg_cliffs", "groups": [
+		{"label": "Watch rotation", "trainers": [
+			{"id": "nollie", "name": "Nollie", "intro": "I always train the next watch before the current one goes to rest.", "party": [["bellwick", 26], ["zaplet", 27]]},
+			{"id": "tern", "name": "Tern", "intro": "The watch wears bright scarves so our kin can see us from far away.", "party": [["pyrelume", 27], ["ventail", 26]]},
+			{"id": "hadi", "name": "Hadi", "intro": "We use quick exchanges to practise handing over the watch.", "party": [["staticat", 27], ["flurrina", 26]]}
+		]},
+		{"label": "Weather readers", "trainers": [
+			{"id": "marael", "name": "Marael", "intro": "Thunder makes our youngest partner hide under my coat.", "party": [["boltpup", 27], ["fluffeather", 27]]},
+			{"id": "linus", "name": "Linus", "intro": "From the east side I can see snow long before it reaches the town.", "party": [["snowlet", 26], ["pipwind", 27]]}
+		]},
+		{"label": "Tower service", "trainers": [
+			{"id": "julesa", "name": "Julesa", "intro": "My team tests the tower bells without touching the main relay.", "party": [["bellwick", 27], ["monolux", 27]]},
+			{"id": "erith", "name": "Erith", "intro": "I need different calls to tell one relay from another.", "party": [["lanternix", 27], ["halolet", 27]]},
+			{"id": "odoen", "name": "Odoen", "intro": "My kin are quick, but we leave the top step for the courier.", "party": [["squallow", 27], ["geodon", 26], ["ampbee", 28]]}
+		]}
+	]},
+	"gale_basket": {"host": "Elka", "background": "bg_cliffs", "groups": [
+		{"label": "Dispatch runners", "trainers": [
+			{"id": "yana", "name": "Yana", "intro": "I use downhill runs to teach a smooth handoff.", "party": [["breezel", 27], ["stormkite", 27]]},
+			{"id": "roan", "name": "Roan", "intro": "The courier baskets need a quiet kin when they rattle in the wind.", "party": [["somnimoth", 27], ["pipwind", 27]]},
+			{"id": "harper", "name": "Harper", "intro": "I carry spare ribbons so a torn satchel never strands a dispatch.", "party": [["petalpip", 27], ["ventail", 28]]}
+		]},
+		{"label": "Field repairs", "trainers": [
+			{"id": "anwen", "name": "Anwen", "intro": "I mend the smaller tears before putting a heavy load back in.", "party": [["gearsprout", 27], ["wispurr", 27]]},
+			{"id": "larkspur", "name": "Larkspur", "intro": "My team stands around the repair bench to shield the small parts.", "party": [["ironshell", 27], ["gustrider", 28]]}
+		]},
+		{"label": "Parcel relief", "trainers": [
+			{"id": "kier", "name": "Kier", "intro": "I keep my last kin fresh for the steep part of the route.", "party": [["oakhusk", 27], ["flarefly", 28]]},
+			{"id": "denson", "name": "Denson", "intro": "The fastest partner scouts. Everyone else can set their own pace.", "party": [["zaplet", 27], ["squallow", 28]]}
+		]}
+	]},
+	"gale_flagline": {"host": "Rell", "background": "bg_cliffs", "groups": [
+		{"label": "Flag tenders", "trainers": [
+			{"id": "vessa", "name": "Vessa", "intro": "The blue pennant comes down first if the wind changes direction.", "party": [["pipwind", 28], ["ventail", 27]]},
+			{"id": "brial", "name": "Brial", "intro": "I rehearse my signals against teams that change their order.", "party": [["fluffeather", 27], ["staticat", 28]]},
+			{"id": "caris", "name": "Caris", "intro": "Two pennants tell the next watch when we are returning.", "party": [["fluffeather", 28], ["floebeak", 28]]}
+		]},
+		{"label": "Ridge regulars", "trainers": [
+			{"id": "marlo", "name": "Marlo", "intro": "I lead with a lookout and follow with all the weight my team can carry.", "party": [["squallow", 28], ["bouldrake", 28]]},
+			{"id": "orlae", "name": "Orlae", "intro": "The new relay needs teams that can switch jobs when somebody is tired.", "party": [["tempestral", 28], ["ampbee", 28]]}
+		]},
+		{"label": "Signal practice", "trainers": [
+			{"id": "sorel", "name": "Sorel", "intro": "I keep a familiar light in view whenever we head out from the mast.", "party": [["wishwisp", 28], ["lanternix", 28]]},
+			{"id": "yarrow", "name": "Yarrow", "intro": "Three distinct calls help us count the whole team in thick fog.", "party": [["gustrider", 28], ["veilmoth", 28], ["bellwick", 29]]}
+		]}
+	]},
+	"volt_square": {"host": "Elinor", "background": "bg_city", "groups": [
+		{"label": "Clinic volunteers", "trainers": [
+			{"id": "perrinor", "name": "Perrinor", "intro": "My crew runs the last supply trip before the clinic doors close.", "party": [["puddlop", 28], ["bellwick", 29]]},
+			{"id": "sanna", "name": "Sanna", "intro": "The smallest helper knows where we keep every clean towel.", "party": [["petalpip", 29], ["ampbee", 28]]},
+			{"id": "gram", "name": "Gram", "intro": "We practise for a blackout one afternoon every month.", "party": [["flickit", 29], ["rivethound", 29]]}
+		]},
+		{"label": "Lamp tenders", "trainers": [
+			{"id": "nollan", "name": "Nollan", "intro": "The new lamps come on one at a time. Each one has a different pitch.", "party": [["staticat", 29], ["lanternix", 30]]},
+			{"id": "tilda", "name": "Tilda", "intro": "I work the east lamps when the tram delays come through.", "party": [["zaplet", 29], ["oakhusk", 29]]}
+		]},
+		{"label": "Square regulars", "trainers": [
+			{"id": "rian", "name": "Rian", "intro": "My team meets here to practise beside the warm stone steps.", "party": [["gearsprout", 29], ["pipwind", 30]]},
+			{"id": "selaine", "name": "Selaine", "intro": "We take the high road when the cobbles are slick with rain.", "party": [["ventail", 29], ["coralance", 30]]},
+			{"id": "merritt", "name": "Merritt", "intro": "The square is large enough for each of my kin to have its own starting spot.", "party": [["coilworm", 29], ["floebeak", 29], ["lanternix", 30]]}
+		]}
+	]},
+	"volt_tram": {"host": "Oakley", "background": "bg_city", "groups": [
+		{"label": "Tram hands", "trainers": [
+			{"id": "jera", "name": "Jera", "intro": "My first partner checks the bell while the other inspects the brake.", "party": [["bellwick", 29], ["dynamoil", 29]]},
+			{"id": "farne", "name": "Farne", "intro": "I check the seats before I check the wheels. Someone always leaves a scarf.", "party": [["wishwisp", 29], ["rivethound", 30]]},
+			{"id": "nia", "name": "Nia", "intro": "My crew leaves the tram quietly when there are tired travellers on board.", "party": [["somnimoth", 29], ["shellby", 29]]}
+		]},
+		{"label": "Switch operators", "trainers": [
+			{"id": "emry", "name": "Emry", "intro": "A good switch has to work in both directions under load.", "party": [["staticat", 30], ["boltpup", 30]]},
+			{"id": "devran", "name": "Devran", "intro": "The fastest kin reads my signal first and tells the rest to wait.", "party": [["ampbee", 30], ["gustrider", 29]]}
+		]},
+		{"label": "Platform visitors", "trainers": [
+			{"id": "tala", "name": "Tala", "intro": "A night tram is the easiest way to stay warm on the old road.", "party": [["cinderwasp", 30], ["snowlet", 29]]},
+			{"id": "paz", "name": "Paz", "intro": "These two have travelled on every tram in the region.", "party": [["coralance", 30], ["pipwind", 30]]},
+			{"id": "ilian", "name": "Ilian", "intro": "I give every partner a chance to lead the run home.", "party": [["scrapling", 29], ["emberpup", 30], ["ventail", 31]]}
+		]}
+	]},
+	"volt_loading": {"host": "Rune", "background": "bg_city", "groups": [
+		{"label": "Crate crew", "trainers": [
+			{"id": "tessia", "name": "Tessia", "intro": "I lift the smaller crates first while the path is clear.", "party": [["bouldrake", 30], ["gearsprout", 30]]},
+			{"id": "bent", "name": "Bent", "intro": "Rigging changes with the weight of the load and the way it swings.", "party": [["rivethound", 31], ["gravelgrub", 30]]},
+			{"id": "alvie", "name": "Alvie", "intro": "Our relay goes dark on purpose when a crate is moving.", "party": [["staticat", 31], ["wispurr", 30]]}
+		]},
+		{"label": "Scale crew", "trainers": [
+			{"id": "minna", "name": "Minna", "intro": "Read the old scale twice before you trust its result.", "party": [["monolux", 31], ["geodon", 30]]},
+			{"id": "nerius", "name": "Nerius", "intro": "My crew can compare two loads by the sound they make on the ramp.", "party": [["bellwick", 30], ["ironshell", 31]]}
+		]},
+		{"label": "Carrier regulars", "trainers": [
+			{"id": "linna", "name": "Linna", "intro": "We do the short practice bouts while the wagons cool.", "party": [["flickit", 31], ["coilworm", 31]]},
+			{"id": "ruskie", "name": "Ruskie", "intro": "I start with speed but always keep a steady kin in reserve.", "party": [["breezel", 30], ["cragmaw", 31]]},
+			{"id": "sorenna", "name": "Sorenna", "intro": "A crate keeps every smell from the last harbour it visited.", "party": [["glimmerfin", 30], ["dustmole", 31], ["ampbee", 31]]}
+		]}
+	]},
+	"volt_signals": {"host": "Piet", "background": "bg_city", "groups": [
+		{"label": "Mast crew", "trainers": [
+			{"id": "mial", "name": "Mial", "intro": "I can tell which signal mast rang by listening to its echo.", "party": [["tinkit", 30], ["bellwick", 31]]},
+			{"id": "daven", "name": "Daven", "intro": "The east mast uses a quick pair of signals and then a long pause.", "party": [["zaplet", 31], ["ventail", 31]]},
+			{"id": "perry", "name": "Perry", "intro": "I practise responding without turning my back to the lane.", "party": [["gustrider", 31], ["mossback", 31]]}
+		]},
+		{"label": "Signal testing", "trainers": [
+			{"id": "anselma", "name": "Anselma", "intro": "Every signal needs a matching answer in the next yard.", "party": [["ampbee", 31], ["wispurr", 32]]},
+			{"id": "ori", "name": "Ori", "intro": "My partners test light and sound at the same time.", "party": [["halolet", 31], ["staticat", 32]]}
+		]},
+		{"label": "Fog crew", "trainers": [
+			{"id": "lumin", "name": "Lumin", "intro": "In thick fog we leave longer gaps between replies.", "party": [["veilmoth", 31], ["squallow", 31]]},
+			{"id": "frey", "name": "Frey", "intro": "Two small kin carry farther than one giant lantern.", "party": [["flickit", 31], ["lumibug", 32]]},
+			{"id": "bast", "name": "Bast", "intro": "I make the last round together with the whole crew.", "party": [["cragling", 30], ["bellwick", 32], ["glimmerfin", 31]]}
+		]}
+	]},
+	"volt_freight": {"host": "Caren", "background": "bg_city", "groups": [
+		{"label": "Dispatch trainings", "trainers": [
+			{"id": "isola", "name": "Isola", "intro": "I check the stamped corner first so I can see any torn paper.", "party": [["gearsprout", 31], ["rivethound", 32]]},
+			{"id": "rennet", "name": "Rennet", "intro": "The dispatch basket is made narrow so nothing can slip through the side.", "party": [["pipwind", 31], ["cragmaw", 32]]},
+			{"id": "kerrin", "name": "Kerrin", "intro": "The slowest partner knows where the loading lantern is.", "party": [["lanternix", 32], ["dustmole", 31]]}
+		]},
+		{"label": "Workshop teams", "trainers": [
+			{"id": "fenna", "name": "Fenna", "intro": "We sort the old copper by weight and colour before testing it.", "party": [["coilworm", 32], ["quarrion", 32]]},
+			{"id": "huck", "name": "Huck", "intro": "You can tell a lot about a wagon by how its springs settle.", "party": [["dynamoil", 32], ["squallow", 32]]},
+			{"id": "taren", "name": "Taren", "intro": "I taught my little helper to count the hooks on the roof.", "party": [["tinkit", 31], ["acornling", 32]]}
+		]},
+		{"label": "Evening shift", "trainers": [
+			{"id": "pala", "name": "Pala", "intro": "My crew clears one bay and leaves a clean path for the next shift.", "party": [["mossmantle", 32], ["floebeak", 32]]},
+			{"id": "merrin", "name": "Merrin", "intro": "The evening shifts are quiet enough to hear the tram bells from here.", "party": [["bellwick", 32], ["flurrina", 32]]},
+			{"id": "deyra", "name": "Deyra", "intro": "My team can do gate work, loading work or relief at the clinic.", "party": [["shellby", 31], ["ampbee", 32], ["scrapjaw", 33]]}
+		]}
+	]},
+	"volt_auction_club": {"host": "Edric", "background": "bg_city", "groups": [
+		{"label": "Shippers", "trainers": [
+			{"id": "hollis", "name": "Hollis", "intro": "Now that the hall is open I can train without minding the doors.", "party": [["coralance", 32], ["gustrider", 32]]},
+			{"id": "aline", "name": "Aline", "intro": "I carried a bonded kin here once. I will never hand its charm over again.", "party": [["petalpip", 32], ["veilmoth", 32]]},
+			{"id": "norwyn", "name": "Norwyn", "intro": "I left the dock with two partners and returned with help from both.", "party": [["puddlop", 32], ["breezel", 33]]}
+		]},
+		{"label": "Restoration crew", "trainers": [
+			{"id": "erol", "name": "Erol", "intro": "We fix the floorboards in pairs. Nobody walks alone after dark.", "party": [["monolux", 32], ["rivethound", 33]]},
+			{"id": "jenna", "name": "Jenna", "intro": "The old dais makes every little footstep sound twice as loud.", "party": [["wispurr", 33], ["shellby", 32]]},
+			{"id": "sidra", "name": "Sidra", "intro": "We’re clearing the shelves to make room for an open clinic annex.", "party": [["wishwisp", 32], ["halolet", 33]]}
+		]},
+		{"label": "Open matches", "trainers": [
+			{"id": "rafe", "name": "Rafe", "intro": "My kin like to practise near the door where there’s a draft.", "party": [["breezel", 33], ["bloomeye", 32]]},
+			{"id": "mirian", "name": "Mirian", "intro": "I watched the auction take stock of kin. Now the hall takes visitors instead.", "party": [["lanternix", 32], ["glaciarch", 33]]},
+			{"id": "calda", "name": "Calda", "intro": "I call my whole team before starting so nobody gets left without a turn.", "party": [["staticat", 32], ["nocturrine", 33], ["bellwick", 33]]}
+		]}
+	]},
+	"winter_market": {"host": "Nessae", "background": "bg_snow", "groups": [
+		{"label": "Market warmers", "trainers": [
+			{"id": "tova", "name": "Tova", "intro": "I put out hot stones for kin while the market stalls are still open.", "party": [["emberpup", 36], ["snowlet", 35]]},
+			{"id": "arna", "name": "Arna", "intro": "My stall sells boots that grip polished snow.", "party": [["frostpaw", 36], ["pebbun", 36]]},
+			{"id": "merle", "name": "Merle", "intro": "A cold wind gets under the stall canvas before anyone notices.", "party": [["pipwind", 36], ["floebeak", 36]]}
+		]},
+		{"label": "Weavers", "trainers": [
+			{"id": "oda", "name": "Oda", "intro": "The shelter requested another dozen wool blankets by dusk.", "party": [["petalpip", 36], ["rimewisp", 36]]},
+			{"id": "roe", "name": "Roe", "intro": "My kin stand at opposite ends to keep the cloth stretched.", "party": [["bellwick", 37], ["cinderwasp", 36]]}
+		]},
+		{"label": "Square fixtures", "trainers": [
+			{"id": "elspeth", "name": "Elspeth", "intro": "My pair keeps the path clear while I tend the lanterns.", "party": [["lanternix", 36], ["shellby", 37]]},
+			{"id": "gwenna", "name": "Gwenna", "intro": "I bring several light partners to help carry the boxes indoors.", "party": [["wishwisp", 36], ["tinkit", 36], ["chillfin", 37]]},
+			{"id": "isen", "name": "Isen", "intro": "The market gets quiet enough to hear the pines creak.", "party": [["wispurr", 37], ["flurrina", 37]]}
+		]}
+	]},
+	"winter_tram": {"host": "Vika", "background": "bg_snow", "groups": [
+		{"label": "Rail crews", "trainers": [
+			{"id": "elo", "name": "Elo", "intro": "Smoke can hide the red light by the far switch.", "party": [["rivethound", 36], ["frostpaw", 37]]},
+			{"id": "dal", "name": "Dal", "intro": "I switch crews between the icy track and the warm platform.", "party": [["floebeak", 37], ["emberpup", 37]]},
+			{"id": "soren", "name": "Soren", "intro": "My pair counts the bells before crossing the track.", "party": [["bellwick", 37], ["glimmerfin", 36]]}
+		]},
+		{"label": "Baggage hands", "trainers": [
+			{"id": "marel", "name": "Marel", "intro": "My team knows which cases get brittle in the cold.", "party": [["scrapling", 37], ["chillfin", 37]]},
+			{"id": "tiv", "name": "Tiv", "intro": "Snow slows the tram more than it slows my lead.", "party": [["dynamoil", 37], ["ventail", 37]]}
+		]},
+		{"label": "Passengers", "trainers": [
+			{"id": "lenna", "name": "Lenna", "intro": "I always ask whether the southbound tram has room for kin.", "party": [["shellby", 37], ["hailbear", 38]]},
+			{"id": "rold", "name": "Rold", "intro": "My two like to watch the valley drop away from the window.", "party": [["snowlet", 37], ["wishwisp", 38]]},
+			{"id": "kely", "name": "Kely", "intro": "I can do the baggage line with one kin, but the others like coming too.", "party": [["breezel", 36], ["rimewisp", 37], ["frostpaw", 38]]}
+		]}
+	]},
+	"winter_pass": {"host": "Iver", "background": "bg_snow", "groups": [
+		{"label": "Trail guides", "trainers": [
+			{"id": "orria", "name": "Orria", "intro": "Follow the tracks until the high wind sweeps them smooth.", "party": [["pipwind", 37], ["rimehorn", 38]]},
+			{"id": "gil", "name": "Gil", "intro": "The stream tells me where the wind has left the ice thin.", "party": [["glimmerfin", 37], ["hailbear", 38]]},
+			{"id": "hallae", "name": "Hallae", "intro": "A rock face can turn a soft wind into a sudden gust.", "party": [["pebbun", 37], ["gustrider", 38]]}
+		]},
+		{"label": "Winter scouts", "trainers": [
+			{"id": "edaia", "name": "Edaia", "intro": "I bring one kin that can see ahead and one that can carry a load.", "party": [["floebeak", 38], ["mossback", 38]]},
+			{"id": "tarn", "name": "Tarn", "intro": "The top path stays warmer when there are no clouds.", "party": [["flurrina", 38], ["lanternix", 38]]}
+		]},
+		{"label": "Drift clearing", "trainers": [
+			{"id": "dima", "name": "Dima", "intro": "I check for a crust before my kingfisher jumps to the next drift.", "party": [["chillfin", 38], ["squallow", 38]]},
+			{"id": "runa", "name": "Runa", "intro": "My team takes turns pushing loose snow off the trail.", "party": [["frostpaw", 38], ["bouldrake", 38]]},
+			{"id": "trigg", "name": "Trigg", "intro": "The last climb is a good test for three very different partners.", "party": [["dustmole", 38], ["rimewisp", 38], ["zephyrion", 39]]}
+		]}
+	]},
+	"winter_sleds": {"host": "Avi", "background": "bg_snow", "groups": [
+		{"label": "Sled runners", "trainers": [
+			{"id": "inga", "name": "Inga", "intro": "A quiet team handles a turn better than a fast team.", "party": [["duskfang", 38], ["timbertitan", 39]]},
+			{"id": "orli", "name": "Orli", "intro": "Only the lightest kin walk in front when the runners are cold.", "party": [["pipwind", 38], ["floebeak", 39]]},
+			{"id": "torra", "name": "Torra", "intro": "My partners wait for the same signal before pulling.", "party": [["rimehorn", 39], ["pebbun", 38]]}
+		]},
+		{"label": "Supplies", "trainers": [
+			{"id": "milla", "name": "Milla", "intro": "I set out the warm bottles before I check the ropes.", "party": [["flurrina", 39], ["shellby", 39]]},
+			{"id": "carlo", "name": "Carlo", "intro": "The sled never leaves until the water can is tied sideways.", "party": [["mirefrog", 39], ["frostpaw", 39]]}
+		]},
+		{"label": "Hauling crews", "trainers": [
+			{"id": "asta", "name": "Asta", "intro": "We practise stopping halfway down a hill with a full load.", "party": [["cragmaw", 39], ["cinderwasp", 39]]},
+			{"id": "hedd", "name": "Hedd", "intro": "The hollows need one quick partner and one that can wait.", "party": [["ventail", 39], ["hailbear", 39]]},
+			{"id": "bennor", "name": "Bennor", "intro": "Our last partner pulls only when the lead starts to tire.", "party": [["snowlet", 38], ["duskfang", 39], ["glaciarch", 40]]}
+		]}
+	]},
+	"winter_basin": {"host": "Eskae", "background": "bg_snow", "groups": [
+		{"label": "Pond keepers", "trainers": [
+			{"id": "zela", "name": "Zela", "intro": "Two steps from the bank and the ice sounds completely different.", "party": [["chillfin", 39], ["rimewisp", 39]]},
+			{"id": "nori", "name": "Nori", "intro": "My kin are skittish by the shore because of the echo.", "party": [["crystoad", 39], ["wispurr", 39]]},
+			{"id": "polly", "name": "Polly", "intro": "I sweep a circle around the pond so the cart stays on packed snow.", "party": [["floebeak", 39], ["bouldrake", 40]]}
+		]},
+		{"label": "Shelter stewards", "trainers": [
+			{"id": "nira", "name": "Nira", "intro": "We wake the smallest kin first so they have time to find the door.", "party": [["wishwisp", 39], ["flurrina", 40]]},
+			{"id": "vancey", "name": "Vancey", "intro": "The shelter has two warming stalls. My kin take turns at the stove.", "party": [["lanternix", 40], ["frostpaw", 39]]}
+		]},
+		{"label": "Creek watch", "trainers": [
+			{"id": "clem", "name": "Clem", "intro": "Follow the creek until it splits around the dark rock.", "party": [["puddlop", 39], ["rimehorn", 40]]},
+			{"id": "elvy", "name": "Elvy", "intro": "We use a soft call near the water so the herd does not scatter.", "party": [["bellwick", 40], ["veilmoth", 40]]},
+			{"id": "ula", "name": "Ula", "intro": "We rotate three leads so each shelter hears a call it knows.", "party": [["glimmerfin", 39], ["hailbear", 40], ["pipwind", 40]]}
+		]}
+	]},
+	"winter_campfires": {"host": "Marta", "background": "bg_snow", "groups": [
+		{"label": "Camp regulars", "trainers": [
+			{"id": "elsa", "name": "Elsa", "intro": "I keep one hand near the coals in case my kin get cold.", "party": [["kilnhound", 40], ["snowlet", 39]]},
+			{"id": "joren", "name": "Joren", "intro": "The fire sounds like rain after a fresh snowfall.", "party": [["cinderwasp", 39], ["rimewisp", 40]]},
+			{"id": "viki", "name": "Viki", "intro": "The children watch the sparks and my kin watch the children.", "party": [["flickit", 40], ["flurrina", 40]]}
+		]},
+		{"label": "Late watch", "trainers": [
+			{"id": "otso", "name": "Otso", "intro": "I can read the silhouettes in the snow by where they turn.", "party": [["nightgnaw", 40], ["floebeak", 40]]},
+			{"id": "eira", "name": "Eira", "intro": "We wait for the flame to settle before moving to the next post.", "party": [["pyrelume", 40], ["crystoad", 40]]}
+		]},
+		{"label": "Bedroll crews", "trainers": [
+			{"id": "kaia", "name": "Kaia", "intro": "The ground is softer when you lay the spare blanket underneath.", "party": [["acornling", 39], ["frostpaw", 40]]},
+			{"id": "agnar", "name": "Agnar", "intro": "I stretch my legs with the watch after the last bedroll is out.", "party": [["geodon", 40], ["hailbear", 41]]},
+			{"id": "veera", "name": "Veera", "intro": "The whole crew spends the last hour taking turns at the fire.", "party": [["rimehorn", 40], ["bellwick", 40], ["glaciarch", 41]]}
+		]}
+	]},
+	"iron_practice_hooks": {"host": "Fen", "background": "bg_city", "groups": [
+		{"label": "Winch lesson", "trainers": [
+			{"id": "cadan", "name": "Cadan", "intro": "I check each hook before I trust it with more than a loose rope.", "party": [["rivethound", 39], ["coilworm", 40]]},
+			{"id": "lissa", "name": "Lissa", "intro": "The high hook takes a fast partner and a steady one below.", "party": [["pipwind", 39], ["ironshell", 40]]},
+			{"id": "brae", "name": "Brae", "intro": "We lift in stages so the rope has time to settle.", "party": [["pebbun", 39], ["gearsprout", 40]]}
+		]},
+		{"label": "Loading calls", "trainers": [
+			{"id": "nol", "name": "Nol", "intro": "A whistle never carries as far as a bell in this yard.", "party": [["bellwick", 40], ["staticat", 40]]},
+			{"id": "aven", "name": "Aven", "intro": "I practise taking turns while the next load is weighed.", "party": [["dynamoil", 40], ["shellby", 40]]}
+		]},
+		{"label": "After shift", "trainers": [
+			{"id": "sita", "name": "Sita", "intro": "I let my fire kin set the pace when the tools cool.", "party": [["lanternix", 40], ["cinderwasp", 40]]},
+			{"id": "rannik", "name": "Rannik", "intro": "I bring a third partner to mark the load whenever both hands are full.", "party": [["fluffeather", 39], ["rivethound", 40], ["bouldrake", 41]]}
+		]}
+	]},
+	"iron_practice_warmers": {"host": "Celia", "background": "bg_city", "groups": [
+		{"label": "Foundry shop", "trainers": [
+			{"id": "benna", "name": "Benna", "intro": "My kin warm the stones without overheating the wool covers.", "party": [["emberpup", 40], ["snowlet", 39]]},
+			{"id": "avra", "name": "Avra", "intro": "We check the first warmer on the coldest step.", "party": [["frostpaw", 40], ["kilnhound", 40]]},
+			{"id": "dorran", "name": "Dorran", "intro": "The empty warmers ring differently when the lid is loose.", "party": [["bellwick", 40], ["geodon", 41]]}
+		]},
+		{"label": "Insulation crew", "trainers": [
+			{"id": "orvi", "name": "Orvi", "intro": "Rush fibre catches sparks, so I keep my grass kin near the water.", "party": [["mossback", 40], ["glimmerfin", 41]]},
+			{"id": "cinna", "name": "Cinna", "intro": "The evening stall carries three weights of wool for travelling kin.", "party": [["petalpip", 40], ["hailbear", 41]]}
+		]},
+		{"label": "Warm deliveries", "trainers": [
+			{"id": "belwen", "name": "Belwen", "intro": "My first partner carries a small case. The second keeps the lane clear.", "party": [["tinkit", 40], ["boltpup", 41]]},
+			{"id": "keita", "name": "Keita", "intro": "Some nights we go all the way back to the first Rimefall shelter.", "party": [["rimewisp", 40], ["flickit", 41], ["ventail", 41]]}
+		]}
+	]},
+	"iron_practice_ore": {"host": "Torin", "background": "bg_city", "groups": [
+		{"label": "Core samples", "trainers": [
+			{"id": "petrel", "name": "Petrel", "intro": "Two stones cut from the same seam can still weigh differently.", "party": [["bouldrake", 41], ["gravelgrub", 41]]},
+			{"id": "wyn", "name": "Wyn", "intro": "My smallest kin watches the sample tray while I shift the weights.", "party": [["dustmole", 40], ["bellwick", 41]]},
+			{"id": "cassia", "name": "Cassia", "intro": "A smooth surface is sometimes just a sign that the rock rolled a long way.", "party": [["quarrion", 41], ["shellby", 41]]}
+		]},
+		{"label": "Ore runners", "trainers": [
+			{"id": "ferra", "name": "Ferra", "intro": "We sort the rough chips into wooden tubs to spare the floor.", "party": [["scrapling", 41], ["ironshell", 41]]},
+			{"id": "yon", "name": "Yon", "intro": "I use bright sparks to find the copper in the dark ore.", "party": [["ampbee", 41], ["geodon", 41]]}
+		]},
+		{"label": "Geology club", "trainers": [
+			{"id": "drel", "name": "Drel", "intro": "My partners each know a different shortcut through the rock cuts.", "party": [["cragling", 41], ["wispurr", 42]]},
+			{"id": "olinna", "name": "Olinna", "intro": "I record the sound a hammer makes as well as the colour of the fracture.", "party": [["bellwick", 41], ["lanternix", 41], ["cragmaw", 42]]}
+		]}
+	]},
+	"iron_practice_yard": {"host": "Moss", "background": "bg_city", "groups": [
+		{"label": "Gate shifts", "trainers": [
+			{"id": "iona", "name": "Iona", "intro": "The gate stays open until we hear all the loading signals.", "party": [["boltpup", 41], ["staticat", 42]]},
+			{"id": "perla", "name": "Perla", "intro": "I prefer to send the smallest partner through the gap first.", "party": [["tinkit", 41], ["floebeak", 42]]},
+			{"id": "ardan", "name": "Ardan", "intro": "A keeper who can stop a rolling cart is welcome any shift.", "party": [["bouldrake", 42], ["dynamoil", 41]]}
+		]},
+		{"label": "Depot rounds", "trainers": [
+			{"id": "lasko", "name": "Lasko", "intro": "I count footsteps where the lanterns throw double shadows.", "party": [["duskfang", 42], ["wishwisp", 41]]},
+			{"id": "sive", "name": "Sive", "intro": "I watch the east latch while the other crew brings the freight through.", "party": [["rivethound", 42], ["bellwick", 42]]}
+		]},
+		{"label": "Night visitors", "trainers": [
+			{"id": "renna", "name": "Renna", "intro": "My team can still see the road markers after the lamps go out.", "party": [["veilmoth", 42], ["wispurr", 42]]},
+			{"id": "halden", "name": "Halden", "intro": "We practise leaving the yard in the same order we entered.", "party": [["gearsprout", 41], ["ampbee", 42], ["ironshell", 43]]}
+		]}
+	]},
+	"iron_practice_tools": {"host": "Tess", "background": "bg_mine", "groups": [
+		{"label": "Tool benches", "trainers": [
+			{"id": "rilla", "name": "Rilla", "intro": "My partners sort handles and metal ends in separate boxes.", "party": [["scrapling", 42], ["coilworm", 42]]},
+			{"id": "faron", "name": "Faron", "intro": "I sharpen the blades before I test the moving parts.", "party": [["lanternix", 42], ["rivethound", 43]]},
+			{"id": "zeya", "name": "Zeya", "intro": "A good repair starts with laying every part where you can see it.", "party": [["tinkit", 42], ["gearsprout", 43]]}
+		]},
+		{"label": "Forge service", "trainers": [
+			{"id": "denna", "name": "Denna", "intro": "I take the cold routes so my working kin get a chance to cool off.", "party": [["frostpaw", 42], ["kilnhound", 43]]},
+			{"id": "lennor", "name": "Lennor", "intro": "Worn tongs need a new grip before they go back to a hot bench.", "party": [["ironshell", 42], ["cinderwasp", 43]]}
+		]},
+		{"label": "End of shift", "trainers": [
+			{"id": "willae", "name": "Willae", "intro": "I practise holding the aisle open while someone carries a long beam.", "party": [["mossmantle", 43], ["breezel", 42]]},
+			{"id": "acra", "name": "Acra", "intro": "Keeping three kinds of tools in order takes three very different helpers.", "party": [["dynamoil", 43], ["petalpip", 42], ["scrapjaw", 44]]}
+		]}
+	]},
+	"iron_practice_gauges": {"host": "Fia", "background": "bg_mine", "groups": [
+		{"label": "Calibration crews", "trainers": [
+			{"id": "lorra", "name": "Lorra", "intro": "The needle jumps if the pipe is shaken from either end.", "party": [["coilworm", 43], ["bellwick", 43]]},
+			{"id": "nesto", "name": "Nesto", "intro": "The main dial lies when the small return valve is blocked.", "party": [["staticat", 43], ["glimmerfin", 43]]},
+			{"id": "tolan", "name": "Tolan", "intro": "We compare the old instruments before replacing either one.", "party": [["tinkit", 43], ["ironshell", 44]]}
+		]},
+		{"label": "Pressure trials", "trainers": [
+			{"id": "winna", "name": "Winna", "intro": "I keep my cold kin close when the pressure line gets hot.", "party": [["chillfin", 43], ["pyrelume", 44]]},
+			{"id": "yven", "name": "Yven", "intro": "One team reads the dials while the other team tests the shutoff.", "party": [["rivethound", 43], ["ampbee", 44]]}
+		]},
+		{"label": "Safety drills", "trainers": [
+			{"id": "clara", "name": "Clara", "intro": "I ask everyone to repeat the emergency signal in their own voice.", "party": [["wishwisp", 43], ["flurrina", 44]]},
+			{"id": "halen", "name": "Halen", "intro": "I make the drill noisy so the keeper has to watch the gauges as well.", "party": [["bellwick", 43], ["dynamoil", 44], ["squallow", 44]]}
+		]}
+	]},
+	"iron_practice_crew": {"host": "Orin", "background": "bg_mine", "groups": [
+		{"label": "Crew practice", "trainers": [
+			{"id": "uma", "name": "Uma", "intro": "Most of the people on my shift started as apprentices here.", "party": [["gearsprout", 43], ["mossback", 44]]},
+			{"id": "jask", "name": "Jask", "intro": "I let the lighter pair go ahead when the aisle gets busy.", "party": [["breezel", 43], ["staticat", 44]]},
+			{"id": "lura", "name": "Lura", "intro": "Our first drill is about staying steady while the next team passes.", "party": [["oakhusk", 44], ["shellby", 43]]}
+		]},
+		{"label": "Recorder visitors", "trainers": [
+			{"id": "neris", "name": "Neris", "intro": "The second note always sounds different when it comes from a living partner.", "party": [["wishwisp", 44], ["carillon", 44]]},
+			{"id": "fenni", "name": "Fenni", "intro": "I keep a listening partner on the bench instead of a spare speaker.", "party": [["wispurr", 44], ["bellwick", 44]]}
+		]},
+		{"label": "Break room", "trainers": [
+			{"id": "ceren", "name": "Ceren", "intro": "My shift meets by the warmest vent after the bell.", "party": [["emberpup", 44], ["rimewisp", 44]]},
+			{"id": "malen", "name": "Malen", "intro": "The last bout starts after everyone has had enough time to rest.", "party": [["quarrion", 44], ["lanternix", 44], ["rivethound", 45]]}
+		]}
+	]},
+	"finale_moor_tegan": {"host": "Tegan", "background": "bg_moor", "groups": [
+		{"label": "Cottage guests", "trainers": [
+			{"id": "osla", "name": "Osla", "intro": "My team waits quietly while I tend the memorial.", "party": [["wishwisp", 46], ["shellby", 46]]},
+			{"id": "garran", "name": "Garran", "intro": "I bring a lantern when the road goes silver.", "party": [["lanternix", 46], ["rimewisp", 47]]},
+			{"id": "fenna", "name": "Fenna", "intro": "Wet grass makes the old stone steps easy to miss.", "party": [["petalpip", 46], ["geodon", 47]]},
+			{"id": "heslin", "name": "Heslin", "intro": "We always have room at the cottage for a late arrival.", "party": [["mossback", 47], ["halolet", 46]]}
+		]},
+		{"label": "Moor travellers", "trainers": [
+			{"id": "tarrik", "name": "Tarrik", "intro": "My first partner finds the path and my second lights it.", "party": [["duskfang", 47], ["flickit", 47]]},
+			{"id": "islae", "name": "Islae", "intro": "I use the low trail when the fog hides the hill.", "party": [["glimmerfin", 47], ["squallow", 47]]},
+			{"id": "avril", "name": "Avril", "intro": "The cottage keeps its lantern lit for three families.", "party": [["bellwick", 47], ["oakhusk", 47], ["wispurr", 48]]}
+		]}
+	]},
+	"finale_moor_ellin": {"host": "Ellin", "background": "bg_moor", "groups": [
+		{"label": "Pool readers", "trainers": [
+			{"id": "olia", "name": "Olia", "intro": "Ripples at the bank show where my kin has been.", "party": [["coralance", 46], ["veilmoth", 47]]},
+			{"id": "revin", "name": "Revin", "intro": "A willow branch dips right before a storm reaches us.", "party": [["breezel", 47], ["mossmantle", 47]]},
+			{"id": "pavia", "name": "Pavia", "intro": "I leave the shallow pool for the smallest visitors.", "party": [["puddlop", 47], ["shellby", 48]]},
+			{"id": "brannoc", "name": "Brannoc", "intro": "We wait until the reflection clears before crossing.", "party": [["monolux", 47], ["glimmerfin", 48]]}
+		]},
+		{"label": "Willow walkers", "trainers": [
+			{"id": "sorel", "name": "Sorel", "intro": "My kin rest by the water when the lane grows noisy.", "party": [["somnimoth", 48], ["chillfin", 47]]},
+			{"id": "tivra", "name": "Tivra", "intro": "I practise taking a turn without disturbing the reeds.", "party": [["mirefrog", 47], ["duskfang", 48]]},
+			{"id": "evren", "name": "Evren", "intro": "Three different calls echo from the far bank.", "party": [["carillon", 48], ["wispurr", 47], ["halolet", 48]]}
+		]}
+	]},
+	"finale_moor_vail": {"host": "Vail", "background": "bg_moor", "groups": [
+		{"label": "Field survey", "trainers": [
+			{"id": "emlyn", "name": "Emlyn", "intro": "The upper path disappears whenever the wind turns.", "party": [["ventail", 47], ["oakhusk", 48]]},
+			{"id": "yvette", "name": "Yvette", "intro": "I draw walking routes from the places my kin stop.", "party": [["pipwind", 47], ["rimehorn", 48]]},
+			{"id": "tol", "name": "Tol", "intro": "My trail notes always include a dry place to rest.", "party": [["quarrion", 48], ["mossback", 48]]},
+			{"id": "roven", "name": "Roven", "intro": "I bring two different partners to test narrow turns.", "party": [["geodon", 48], ["pipwind", 48]]}
+		]},
+		{"label": "Path menders", "trainers": [
+			{"id": "daina", "name": "Daina", "intro": "Every marker gets checked from both sides of the road.", "party": [["bellwick", 48], ["gustrider", 48]]},
+			{"id": "kato", "name": "Kato", "intro": "I keep the drawings flat between two stone boards.", "party": [["bouldrake", 48], ["lanternix", 49]]},
+			{"id": "ulven", "name": "Ulven", "intro": "My team can still find the road after I lose my map.", "party": [["fluffeather", 48], ["glaciarch", 49], ["wispurr", 48]]}
+		]}
+	]},
+	"finale_moor_iris": {"host": "Nessa", "background": "bg_moor", "groups": [
+		{"label": "Race partners", "trainers": [
+			{"id": "mirja", "name": "Mirja", "intro": "I try a short course before I run to the lake.", "party": [["staticat", 48], ["floebeak", 48]]},
+			{"id": "kellen", "name": "Kellen", "intro": "My lead likes the run, my second likes the finish.", "party": [["boltpup", 48], ["gustrider", 49]]},
+			{"id": "olwin", "name": "Olwin", "intro": "I always race with one partner who can spot the markers.", "party": [["pipwind", 49], ["chillfin", 48]]},
+			{"id": "risa", "name": "Risa", "intro": "We reach the lake before the lamps come on.", "party": [["flickit", 48], ["wispurr", 49]]}
+		]},
+		{"label": "Evening practice", "trainers": [
+			{"id": "bevan", "name": "Bevan", "intro": "I save my steadiest partner for the hill home.", "party": [["hailbear", 49], ["breezel", 49]]},
+			{"id": "elva", "name": "Elva", "intro": "A quick start helps if the road has one clear turn.", "party": [["squallow", 49], ["emberpup", 49]]},
+			{"id": "sorrel", "name": "Sorrel", "intro": "I train a mixed group so someone is comfortable in any weather.", "party": [["floebeak", 49], ["staticat", 50], ["mossmantle", 49]]}
+		]}
+	]},
+	"finale_citadel_orin": {"host": "Orin", "background": "bg_citadel", "groups": [
+		{"label": "Relief team", "trainers": [
+			{"id": "ziva", "name": "Ziva", "intro": "I check the return list after every trip.", "party": [["carillon", 50], ["oakhusk", 51]]},
+			{"id": "kelda", "name": "Kelda", "intro": "The smallest partner knows which families still need water.", "party": [["petalpip", 50], ["wishwisp", 51]]},
+			{"id": "davin", "name": "Davin", "intro": "We use a quiet call beside the infirmary.", "party": [["somnimoth", 51], ["bellwick", 51]]},
+			{"id": "millae", "name": "Millae", "intro": "We keep the floor clear for the next group of carriers.", "party": [["bouldrake", 51], ["shellby", 50]]}
+		]},
+		{"label": "Restoration crew", "trainers": [
+			{"id": "rennel", "name": "Rennel", "intro": "I move the light boxes before anyone brings a cart.", "party": [["tinkit", 51], ["dynamoil", 51]]},
+			{"id": "hessa", "name": "Hessa", "intro": "The benches are for tired kin and tired keepers alike.", "party": [["rimewisp", 51], ["glimmerfin", 51]]},
+			{"id": "aldren", "name": "Aldren", "intro": "My group takes the longest hallway together.", "party": [["ironshell", 52], ["ventail", 51], ["halolet", 51]]}
+		]}
+	]},
+	"finale_citadel_tevi": {"host": "Tevi", "background": "bg_citadel", "groups": [
+		{"label": "Stair watch", "trainers": [
+			{"id": "cira", "name": "Cira", "intro": "The landing looks wider from below than it does from above.", "party": [["pebbun", 51], ["squallow", 52]]},
+			{"id": "nollis", "name": "Nollis", "intro": "We swap guides halfway up to keep the slow group moving.", "party": [["duskfang", 51], ["bellwick", 52]]},
+			{"id": "yori", "name": "Yori", "intro": "I carry equipment in a narrow pack so both hands stay free.", "party": [["rivethound", 52], ["pipwind", 51]]},
+			{"id": "selma", "name": "Selma", "intro": "My first partner waits at the bottom until the gate is clear.", "party": [["mossmantle", 52], ["floebeak", 51]]}
+		]},
+		{"label": "Gate drills", "trainers": [
+			{"id": "teal", "name": "Teal", "intro": "The upper rail gives a warning before the gate opens.", "party": [["gearsprout", 52], ["lanternix", 52]]},
+			{"id": "elsin", "name": "Elsin", "intro": "Our last round is in darkness so we learn each call by ear.", "party": [["wispurr", 52], ["veilmoth", 52]]},
+			{"id": "renko", "name": "Renko", "intro": "The watch moves in single file when the passage gets crowded.", "party": [["cragmaw", 52], ["flurrina", 52], ["bellwick", 53]]}
+		]}
+	]},
+	"finale_citadel_lee": {"host": "Lee", "background": "bg_citadel", "groups": [
+		{"label": "Water runners", "trainers": [
+			{"id": "lorn", "name": "Lorn", "intro": "The copper canteens hang low so they do not swing.", "party": [["puddlop", 52], ["coilworm", 52]]},
+			{"id": "aska", "name": "Aska", "intro": "My lead finds the thirsty kin before I do.", "party": [["coralance", 52], ["boltpup", 52]]},
+			{"id": "mariel", "name": "Mariel", "intro": "We take fresh water to the upper benches first.", "party": [["shellby", 53], ["mossback", 52]]},
+			{"id": "devna", "name": "Devna", "intro": "I keep the blankets and towels in different crates.", "party": [["rimewisp", 52], ["emberpup", 53]]}
+		]},
+		{"label": "West hall helpers", "trainers": [
+			{"id": "siven", "name": "Siven", "intro": "My lightest partner walks the empty route back.", "party": [["pipwind", 53], ["flickit", 52]]},
+			{"id": "iria", "name": "Iria", "intro": "Water sounds like a signal when the whole hall goes quiet.", "party": [["glimmerfin", 53], ["carillon", 53]]},
+			{"id": "tovin", "name": "Tovin", "intro": "We practise getting through the turn without dropping a bottle.", "party": [["ironshell", 53], ["mirefrog", 53], ["flickit", 52]]}
+		]}
+	]},
+	"finale_citadel_wellie": {"host": "Wellie", "background": "bg_citadel", "groups": [
+		{"label": "Cart regulars", "trainers": [
+			{"id": "riala", "name": "Riala", "intro": "The flat path out is longer, but it keeps the cart steady.", "party": [["bouldrake", 53], ["wispurr", 52]]},
+			{"id": "verren", "name": "Verren", "intro": "I mark the left wheel after every repair.", "party": [["tinkit", 53], ["pebbun", 52]]},
+			{"id": "dellen", "name": "Dellen", "intro": "We always unload the heaviest parcel last on a slope.", "party": [["quarrion", 53], ["dynamoil", 53]]},
+			{"id": "cesta", "name": "Cesta", "intro": "I came back because my first partner remembers the echo here.", "party": [["somnimoth", 53], ["runecub", 53]]}
+		]},
+		{"label": "Wardstone returners", "trainers": [
+			{"id": "jessae", "name": "Jessae", "intro": "The old bell has a different note since the relay came back.", "party": [["bellwick", 53], ["lanternix", 54]]},
+			{"id": "orrick", "name": "Orrick", "intro": "We give Nyxhal’s dais room when we take this path.", "party": [["veilmoth", 54], ["rimehorn", 53]]},
+			{"id": "ludra", "name": "Ludra", "intro": "My group has trained to leave a clear gap between each caller.", "party": [["glyphion", 54], ["staticat", 53], ["halolet", 54]]}
+		]}
+	]},
+	"finale_summit_opal": {"host": "Opal", "background": "bg_heartspring", "groups": [
+		{"label": "Ember seat practice", "trainers": [
+			{"id": "kiren", "name": "Kiren", "intro": "A safe warmup gives every partner a chance to lead.", "party": [["emberpup", 54], ["mossmantle", 54]]},
+			{"id": "adele", "name": "Adele", "intro": "I use the first bout to check that my swings still land.", "party": [["kilnhound", 54], ["pebbun", 54]]},
+			{"id": "barto", "name": "Barto", "intro": "Our practice group rests between rounds beside the brazier.", "party": [["cinderwasp", 55], ["chillfin", 54]]}
+		]},
+		{"label": "Warmup partners", "trainers": [
+			{"id": "iola", "name": "Iola", "intro": "The temperature rises quickly at this end of the hall.", "party": [["lanternix", 55], ["shellby", 55]]},
+			{"id": "fennoc", "name": "Fennoc", "intro": "I keep one cool-headed partner when I train near the hearth.", "party": [["flurrina", 55], ["magmoth", 55]]},
+			{"id": "deylan", "name": "Deylan", "intro": "A mixed team teaches me when to wait for the next turn.", "party": [["pyrelume", 56], ["oakhusk", 55], ["glimmerfin", 54]]}
+		]}
+	]},
+	"finale_summit_wick": {"host": "Wick", "background": "bg_heartspring", "groups": [
+		{"label": "Tide seat practice", "trainers": [
+			{"id": "marn", "name": "Marn", "intro": "I match the pace of whichever partner is carrying water.", "party": [["puddlop", 55], ["rivethound", 55]]},
+			{"id": "ezra", "name": "Ezra", "intro": "My lead studies the other team's first step.", "party": [["coralance", 55], ["duskfang", 55]]},
+			{"id": "gilia", "name": "Gilia", "intro": "I take a slower turn when the course narrows.", "party": [["bastioncrab", 56], ["floebeak", 55]]}
+		]},
+		{"label": "Hearth regulars", "trainers": [
+			{"id": "arvel", "name": "Arvel", "intro": "I like combining a steady lead with a quicker followup.", "party": [["mirefrog", 55], ["staticat", 56]]},
+			{"id": "halva", "name": "Halva", "intro": "My fire partner waits until the damp floor has dried.", "party": [["kilnhound", 56], ["glimmerfin", 56]]},
+			{"id": "iskar", "name": "Iskar", "intro": "We practise changing leads when the tide changes.", "party": [["shellby", 56], ["rimehorn", 56], ["pipwind", 56]]}
+		]}
+	]},
+	"finale_summit_cass": {"host": "Cass", "background": "bg_heartspring", "groups": [
+		{"label": "Gale seat practice", "trainers": [
+			{"id": "merryn", "name": "Merryn", "intro": "High ground makes every gust feel a little faster.", "party": [["gustrider", 56], ["pebbun", 56]]},
+			{"id": "ravin", "name": "Ravin", "intro": "My lead likes corners that give it room to bank.", "party": [["ventail", 56], ["glaciarch", 56]]},
+			{"id": "aisla", "name": "Aisla", "intro": "We run across the ridge before the first practice bout.", "party": [["breezel", 56], ["tinkit", 57]]}
+		]},
+		{"label": "Ridge visitors", "trainers": [
+			{"id": "perran", "name": "Perran", "intro": "The summit is a good place to learn which calls carry.", "party": [["zephyrion", 57], ["bellwick", 56]]},
+			{"id": "osric", "name": "Osric", "intro": "Winds teach the last partner to listen for the lead.", "party": [["skyfang", 57], ["wishwisp", 57]]},
+			{"id": "dova", "name": "Dova", "intro": "My team practises in changing wind with no set opening.", "party": [["squallow", 57], ["floebeak", 57], ["dynamoil", 58]]}
+		]}
+	]},
+	"finale_summit_sol": {"host": "Sol", "background": "bg_heartspring", "groups": [
+		{"label": "Dawn seat practice", "trainers": [
+			{"id": "niva", "name": "Niva", "intro": "My first partner watches for the sunrise before the others wake.", "party": [["halolet", 57], ["cinderwasp", 57]]},
+			{"id": "cillian", "name": "Cillian", "intro": "I like an early bout while the hall is still empty.", "party": [["auralyn", 57], ["flurrina", 57]]},
+			{"id": "eston", "name": "Eston", "intro": "The light moves across the seats before the first match.", "party": [["monolux", 58], ["shellby", 57]]}
+		]},
+		{"label": "Early arrivals", "trainers": [
+			{"id": "velaine", "name": "Velaine", "intro": "I start on the shaded side and listen for a clear call.", "party": [["wispurr", 58], ["pipwind", 57]]},
+			{"id": "yoriq", "name": "Yoriq", "intro": "We take turns watching the hall while the other team warms up.", "party": [["runecub", 58], ["staticat", 58]]},
+			{"id": "miren", "name": "Miren", "intro": "The best part of arriving early is seeing the lights go up.", "party": [["seraphion", 58], ["glimmerfin", 58], ["lanternix", 58]]}
+		]}
+	]},
+	"finale_summit_vess": {"host": "Vess", "background": "bg_heartspring", "groups": [
+		{"label": "Lantern practice", "trainers": [
+			{"id": "frae", "name": "Frae", "intro": "I compare dispatch notes between matches.", "party": [["bellwick", 58], ["gearsprout", 58]]},
+			{"id": "orm", "name": "Orm", "intro": "The team that travels well usually rests well too.", "party": [["mossmantle", 58], ["squallow", 58]]},
+			{"id": "larek", "name": "Larek", "intro": "I bring the same team to every hall so they know one another.", "party": [["rivethound", 58], ["hailbear", 59]]}
+		]},
+		{"label": "Travelling teams", "trainers": [
+			{"id": "dess", "name": "Dess", "intro": "The long route took us through both heat and snow.", "party": [["kilnhound", 59], ["rimehorn", 59]]},
+			{"id": "olya", "name": "Olya", "intro": "I always ask my partners to answer before I write their names.", "party": [["carillon", 59], ["veilmoth", 59]]},
+			{"id": "hestia", "name": "Hestia", "intro": "Our last practice of the day is the first in which we use all three kinds of call.", "party": [["glyphion", 59], ["dynamoil", 59], ["auralyn", 60]]}
+		]}
+	]}
+}

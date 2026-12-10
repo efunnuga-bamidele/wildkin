@@ -1,0 +1,1080 @@
+{
+	"name": "Summit Sanctum",
+	"image": "res://assets/areas/summit_sanctum.png",
+	"scale": 1.5,
+	"indoors": true,
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			287,
+			1429,
+			284,
+			1393,
+			244,
+			1056,
+			231,
+			929,
+			251,
+			619,
+			252,
+			556,
+			226,
+			183,
+			225,
+			134,
+			274,
+			0,
+			301
+		],
+		[
+			0,
+			301,
+			83,
+			308,
+			64,
+			587,
+			78,
+			823,
+			144,
+			949,
+			565,
+			966,
+			647,
+			1024,
+			0,
+			1024
+		],
+		[
+			1536,
+			287,
+			1468,
+			307,
+			1494,
+			569,
+			1464,
+			793,
+			1394,
+			946,
+			958,
+			970,
+			891,
+			1024,
+			1536,
+			1024
+		],
+		[
+			220,
+			245,
+			350,
+			245,
+			361,
+			431,
+			209,
+			431
+		],
+		[
+			527,
+			245,
+			657,
+			245,
+			668,
+			431,
+			516,
+			431
+		],
+		[
+			878,
+			245,
+			1008,
+			245,
+			1019,
+			431,
+			867,
+			431
+		],
+		[
+			1185,
+			245,
+			1315,
+			245,
+			1326,
+			431,
+			1174,
+			431
+		],
+		[
+			605,
+			875,
+			677,
+			870,
+			677,
+			1024,
+			605,
+			1024
+		],
+		[
+			857,
+			874,
+			922,
+			885,
+			929,
+			1024,
+			857,
+			1024
+		]
+	],
+	"entries": {
+		"start": [
+			768,
+			953
+		],
+		"from_hollowmoor": [
+			768,
+			953
+		]
+	},
+	"exits": [],
+	"grass": [],
+	"encounters": {},
+	"npcs": [
+		{
+			"id": "summit_opal",
+			"portrait": "",
+			"sprite": "rhea",
+			"pos": [
+				252,
+				531
+			],
+			"facing": "right",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Opal: The seats light from left to right. You may rest or leave between bouts."
+					]
+				},
+				{
+					"do": "trial_board",
+					"id": "finale_summit_opal",
+					"requires": [
+						"starter"
+					]
+				}
+			],
+			"patrol": [
+				[
+					338,
+					546
+				]
+			]
+		},
+		{
+			"id": "summit_wick",
+			"portrait": "",
+			"sprite": "shopkeeper",
+			"pos": [
+				415,
+				638
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Wick: You can use the steward’s hearth on the east side whenever you need it."
+					]
+				},
+				{
+					"do": "trial_board",
+					"id": "finale_summit_wick",
+					"requires": [
+						"starter"
+					]
+				}
+			],
+			"patrol": [
+				[
+					504,
+					646
+				]
+			]
+		},
+		{
+			"id": "summit_cass",
+			"portrait": "",
+			"sprite": "tavi",
+			"pos": [
+				557,
+				752
+			],
+			"facing": "left",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Cass: I came to watch Pell’s team. I practise against my shadow back home."
+					]
+				},
+				{
+					"do": "trial_board",
+					"id": "finale_summit_cass",
+					"requires": [
+						"starter"
+					]
+				}
+			]
+		},
+		{
+			"id": "summit_berea",
+			"portrait": "",
+			"sprite": "parent",
+			"pos": [
+				948,
+				673
+			],
+			"facing": "left",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Berea: I saw the Wardstones answer each other from the summit steps."
+					]
+				}
+			],
+			"patrol": [
+				[
+					1024,
+					644
+				]
+			]
+		},
+		{
+			"id": "summit_sol",
+			"portrait": "",
+			"sprite": "warden_oren",
+			"pos": [
+				1217,
+				593
+			],
+			"facing": "up",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Sol: Keep your eyes on the Dawn Seat. Rhea reads the field quickly."
+					]
+				},
+				{
+					"do": "trial_board",
+					"id": "finale_summit_sol",
+					"requires": [
+						"starter"
+					]
+				}
+			]
+		},
+		{
+			"id": "summit_elin",
+			"portrait": "",
+			"sprite": "calder",
+			"pos": [
+				1040,
+				786
+			],
+			"facing": "right",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Elin: I attend the Lantern even when there’s no challenge to watch."
+					]
+				}
+			]
+		},
+		{
+			"id": "summit_vess",
+			"portrait": "",
+			"sprite": "rowan_runtime",
+			"pos": [
+				720,
+				527
+			],
+			"facing": "up",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Vess: I’m writing down the names of the teams that came all this way."
+					]
+				},
+				{
+					"do": "trial_board",
+					"id": "finale_summit_vess",
+					"requires": [
+						"starter"
+					]
+				}
+			]
+		},
+		{
+			"id": "summit_amos",
+			"portrait": "",
+			"sprite": "rook",
+			"pos": [
+				324,
+				784
+			],
+			"facing": "right",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Amos: From up here you can almost see the rescue camp above Rimefall."
+					]
+				}
+			],
+			"patrol": [
+				[
+					440,
+					797
+				]
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "corwin",
+			"rect": [
+				228,
+				404,
+				114,
+				66
+			],
+			"prompt": "Ember Seat",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"wildkin_credits_seen"
+							],
+							"steps": [
+								{
+									"do": "weekly_rematch",
+									"id": "corwin",
+									"party": [
+										[
+											"solarvane",
+											78
+										],
+										[
+											"kilnhound",
+											77
+										],
+										[
+											"cragmaw",
+											77
+										],
+										[
+											"pyrelume",
+											78
+										],
+										[
+											"prismadon",
+											79
+										]
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"council_corwin_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The Ember Seat lantern glows. Isolde is waiting at the Tide Seat."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Are you ready to face the Ember Seat?",
+									"options": [
+										{
+											"label": "Begin battle",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "corwin",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "council_corwin_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The Ember Seat lantern glows. Isolde is waiting at the Tide Seat."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The steward helps your kin recover. You can challenge this seat again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Rest first",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "isolde",
+			"rect": [
+				535,
+				404,
+				114,
+				66
+			],
+			"prompt": "Tide Seat",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"wildkin_credits_seen"
+							],
+							"steps": [
+								{
+									"do": "weekly_rematch",
+									"id": "isolde",
+									"party": [
+										[
+											"maelstrusk",
+											79
+										],
+										[
+											"rainvoke",
+											78
+										],
+										[
+											"floebeak",
+											78
+										],
+										[
+											"hailbear",
+											79
+										],
+										[
+											"bastioncrab",
+											80
+										]
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"council_isolde_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The Tide Seat lantern glows. Pell is waiting at the Gale Seat."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"council_corwin_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The Ember Seat must light its lantern first."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Are you ready to face the Tide Seat?",
+									"options": [
+										{
+											"label": "Begin battle",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "isolde",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "council_isolde_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The Tide Seat lantern glows. Pell is waiting at the Gale Seat."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The steward helps your kin recover. You can challenge this seat again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Rest first",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "pell",
+			"rect": [
+				886,
+				404,
+				114,
+				66
+			],
+			"prompt": "Gale Seat",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"wildkin_credits_seen"
+							],
+							"steps": [
+								{
+									"do": "weekly_rematch",
+									"id": "pell",
+									"party": [
+										[
+											"tempestral",
+											80
+										],
+										[
+											"duskfang",
+											79
+										],
+										[
+											"umbraleth",
+											80
+										],
+										[
+											"veilmoth",
+											80
+										],
+										[
+											"nocturrine",
+											81
+										]
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"council_pell_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The Gale Seat lantern glows. Rhea is waiting at the Dawn Seat."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"council_isolde_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The Tide Seat must light its lantern first."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Are you ready to face the Gale Seat?",
+									"options": [
+										{
+											"label": "Begin battle",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "pell",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "council_pell_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The Gale Seat lantern glows. Rhea is waiting at the Dawn Seat."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The steward helps your kin recover. You can challenge this seat again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Rest first",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "rhea_goldmantle",
+			"rect": [
+				1193,
+				404,
+				114,
+				66
+			],
+			"prompt": "Dawn Seat",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"wildkin_credits_seen"
+							],
+							"steps": [
+								{
+									"do": "weekly_rematch",
+									"id": "rhea_goldmantle",
+									"party": [
+										[
+											"seraphion",
+											82
+										],
+										[
+											"carillon",
+											81
+										],
+										[
+											"glyphion",
+											81
+										],
+										[
+											"mechanis",
+											82
+										],
+										[
+											"auralyn",
+											83
+										]
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"council_rhea_goldmantle_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The Dawn Seat lantern glows. Maren is waiting at the main Lantern."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"council_pell_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The Gale Seat must light its lantern first."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Are you ready to face the Dawn Seat?",
+									"options": [
+										{
+											"label": "Begin battle",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "rhea_goldmantle",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "council_rhea_goldmantle_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The Dawn Seat lantern glows. Maren is waiting at the main Lantern."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The steward helps your kin recover. You can challenge this seat again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Rest first",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "maren",
+			"rect": [
+				693,
+				193,
+				151,
+				87
+			],
+			"prompt": "Lantern Keeper",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"wildkin_credits_seen"
+							],
+							"steps": [
+								{
+									"do": "weekly_rematch",
+									"id": "maren",
+									"party": [
+										[
+											"timbertitan",
+											84
+										],
+										[
+											"rimehorn",
+											83
+										],
+										[
+											"bouldrake",
+											83
+										],
+										[
+											"voltail",
+											84
+										],
+										[
+											"somnimoth",
+											84
+										],
+										[
+											"auralyn",
+											86
+										]
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"council_maren_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"All five lanterns shine. In Brookhollow, the kin bells begin to answer each other."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"council_rhea_goldmantle_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The Dawn Seat must light its lantern first."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Are you ready to face the Lantern Keeper?",
+									"options": [
+										{
+											"label": "Begin battle",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "maren",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "council_maren_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"All five lanterns shine. In Brookhollow, the kin bells begin to answer each other."
+															]
+														},
+														{
+															"do": "set_flag",
+															"flag": "lantern_council_complete"
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The steward helps your kin recover. You can challenge this seat again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Rest first",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "sanctum_hearth",
+			"rect": [
+				1143,
+				754,
+				130,
+				89
+			],
+			"prompt": "Rest",
+			"script": [
+				{
+					"do": "heal_party"
+				},
+				{
+					"do": "say",
+					"text": [
+						"The steward restores your party."
+					]
+				}
+			]
+		},
+		{
+			"id": "sanctum_exit",
+			"rect": [
+				685,
+				987,
+				166,
+				37
+			],
+			"prompt": "Trail",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"wildkin_credits_seen"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Where would you like to go?",
+									"options": [
+										{
+											"label": "Return to Hollowmoor",
+											"steps": [
+												{
+													"do": "warp",
+													"map": "hollowmoor",
+													"entry": "from_sanctum"
+												}
+											]
+										},
+										{
+											"label": "Go home to Brookhollow",
+											"steps": [
+												{
+													"do": "warp",
+													"map": "brookhollow_home",
+													"entry": "start"
+												}
+											]
+										},
+										{
+											"label": "Stay here"
+										}
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"lantern_council_complete"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Your family is waiting in Brookhollow.",
+									"options": [
+										{
+											"label": "Return home",
+											"steps": [
+												{
+													"do": "warp",
+													"map": "brookhollow_home",
+													"entry": "start"
+												}
+											]
+										},
+										{
+											"label": "Stay here",
+											"steps": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Return to Hollowmoor?",
+									"options": [
+										{
+											"label": "Return to Hollowmoor",
+											"steps": [
+												{
+													"do": "warp",
+													"map": "hollowmoor",
+													"entry": "from_sanctum"
+												}
+											]
+										},
+										{
+											"label": "Stay here",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

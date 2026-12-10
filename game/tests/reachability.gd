@@ -32,7 +32,7 @@ func _init(m: Dictionary) -> void:
 	# The player's circle meets an NPC's (FEET_RADIUS + 6) body.
 	npc_gap = (Overworld.FEET_RADIUS * 2.0 + 6.0) / s
 	reach = Overworld.TALK_REACH / s
-	size = load(m["image"]).get_size()
+	size = Overworld.coordinate_size(m, load(m["image"]))
 	for flat in m.get("blocked", []):
 		var p := PackedVector2Array()
 		for i in range(0, flat.size() - 1, 2):
@@ -59,7 +59,8 @@ func unreachable() -> Array[String]:
 	var out: Array[String] = []
 	var entries: Dictionary = map.get("entries", {})
 	for key in entries:
-		if not _reached_near(_v(entries[key])):
+		var entry := _v(entries[key])
+		if not standable(entry) or not is_reached(entry):
 			out.append("entry %s" % key)
 	for e in map.get("exits", []):
 		if not _reached_in(_rect(e["rect"])):
@@ -156,11 +157,6 @@ func _nearest_free(p: Vector2) -> int:
 				best = c
 				best_d = _pos(c).distance_to(p)
 	return best
-
-
-func _reached_near(p: Vector2) -> bool:
-	var c := _nearest_free(p)
-	return c >= 0 and _state[c] == 3
 
 
 func _reached_in(r: Rect2) -> bool:

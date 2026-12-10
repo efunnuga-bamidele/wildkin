@@ -52,12 +52,16 @@ func change_scene(path: String) -> void:
 
 ## Moves to a map's entry. Missing maps show a message instead.
 func go_to_map(map_id: String, entry_id: String) -> bool:
+	if _busy:
+		return false
 	if not map_exists(map_id):
 		await say(["The path ahead is not open yet."])
 		return false
 	var game := get_node_or_null("/root/Game")
 	if game and game.state:
+		game.state.lock_reason = "map_transition"
 		game.state.player["map_id"] = map_id
+		game.state.player.erase("position_map")
 	pending_entry = entry_id
 	await change_scene(OVERWORLD)
 	return true
@@ -90,8 +94,20 @@ func ask_text(prompt: String, portrait: String = "") -> String:
 	return out
 
 
+func show_credits() -> void:
+	var credits := preload("res://scripts/ui/credits.gd").new()
+	get_tree().root.add_child(credits)
+	await credits.finished
+	credits.queue_free()
+
+
 ## Runs a battle overlay and hands its result to on_done.
 func start_battle(config: Dictionary, on_done: Callable) -> void:
+	var party: Party = config["player_party"]
+	if party.all_fainted():
+		await say(["Your kin are too worn out to battle. Rest at a Hearth Shrine."])
+		on_done.call({"result": "lost"})
+		return
 	var game := get_node_or_null("/root/Game")
 	if game and game.state:
 		game.state.lock_reason = "battle"
@@ -104,12 +120,14 @@ func start_battle(config: Dictionary, on_done: Callable) -> void:
 		layer.layer = 20
 		get_tree().root.add_child(layer)
 		var battle: Node = load(BATTLE).instantiate()
+		var battle_config := config.duplicate()
 		if game:
 			battle.battle_animations = game.settings.get_value("battle_animations")
+			battle_config["share_xp"] = game.settings.get_value("shared_xp")
 		if game and game.state:
 			battle.keeper_kin_seen.connect(game.state.record_seen)
 		layer.add_child(battle)
-		battle.setup(config)
+		battle.setup(battle_config)
 		await fade(0.0, 0.2)
 		result = await battle.finished
 		await fade(1.0, 0.2)

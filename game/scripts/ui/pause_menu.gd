@@ -155,6 +155,8 @@ func _home() -> void:
 		str(st.player["map_id"]).replace("_", " ").capitalize(), st.story["sigils"].size(), st.bonded_count()], 21))
 	var time: int = st.meta["playtime_seconds"]
 	card.add_child(_label("Play time  %d:%02d" % [time / 3600, (time / 60) % 60], 19))
+	if st.story["sigils"].has("gale"):
+		_button("Glide to a Hearth Shrine", _glide, card, true)
 	var map_file := "res://data/maps/%s.json" % st.player["map_id"]
 	if FileAccess.file_exists(map_file):
 		var map_data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(map_file))
@@ -170,7 +172,194 @@ func _home() -> void:
 			location.add_child(painting)
 	var next := _card(_body)
 	next.add_child(_label("Where to next?", 26))
-	next.add_child(_label("Explore, meet kin, follow clues, and challenge the Wardens.", 21))
+	next.add_child(_label(next_destination(st.story["flags"]), 21))
+
+
+func _glide() -> void:
+	_page("Glide", "Return to a Hearth Shrine where you have rested.")
+	var state: GameState = get_node("/root/Game").state
+	var destinations := state.glide_destinations()
+	if destinations.is_empty():
+		_body.add_child(_label("Rest at a Hearth Shrine to add it as a destination."))
+	for map_id in destinations:
+		var path := "res://data/maps/%s.json" % map_id
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+		var name := "Fernway Path 2" if map_id == "fernway_path_2" else str(data["name"])
+		_button(name, _glide_to.bind(map_id), _body, true)
+	_button("Back to Adventure", _home, _body).grab_focus()
+
+
+func _glide_to(map_id: String) -> void:
+	var state: GameState = get_node("/root/Game").state
+	if not state.glide_destinations().has(map_id):
+		return
+	get_node("/root/Router").go_to_map(map_id, "shrine")
+	_close()
+
+
+static func next_destination(flags: Dictionary) -> String:
+	if not flags.get("starter", false):
+		return "Meet Elder Maren at the observatory in Brookhollow to choose your first kin."
+	if not flags.get("juno_battled", false):
+		return "Head out on Fernway Path and meet Juno."
+	if not flags.get("grove_sigil", false):
+		if not flags.get("fernway_nim_won", false):
+			return "Speak to Trailkeeper Nim beside the west fork on the first Fernway path."
+		if not flags.get("fernway_perrin_won", false):
+			return "Take Nim’s beacon to Perrin near the bridge on the second Fernway path."
+		if not flags.get("fernway_snare_freed", false):
+			return "Find Sela by the shrine on the second Fernway path and free the trapped Glimmerfin."
+		if not flags.get("mossgate_sedge_won", false):
+			return "Meet Gardener Sedge in the Mossgate square."
+		if not flags.get("mossgate_toma_won", false):
+			return "Bring Sedge’s report to Toma beside the Mossgate market."
+		if not flags.get("grove_fern_won", false):
+			return "Help Fern prepare Oren’s greenhouse for the Warden challenge."
+		return "Speak to Oren at the north end of the greenhouse."
+	if not flags.get("mystery_vanishing_glimmerfin_solved", false):
+		return "Take Fernway's west road to Saltreach and help Detective Rowan investigate the missing Glimmerfin."
+	if not flags.get("tide_sigil", false):
+		if not flags.get("bram_manifest_recovered", false):
+			return "Speak to Bram near Rowan to recover the harbour manifest."
+		if not flags.get("salt_dock_check_won", false):
+			return "Show the manifest to Iona, west of the harbour well."
+		if not flags.get("salt_rope_landing_won", false):
+			return "Take the north service path to the headland and help Leda."
+		if not flags.get("salt_false_lights_won", false):
+			return "Speak to Elian by the signal hut at Saltreach Headland."
+		if not flags.get("salt_wren_won", false):
+			return "Confront Captain Wren by the lighthouse steps."
+		if not flags.get("salt_signal_test_won", false):
+			return "Help Dara test a safe lighthouse signal."
+		return "Return to Saltreach and challenge Marisol at the Tide Hall."
+	if not flags.get("ember_sigil", false):
+		if not flags.get("mystery_silent_mine_solved", false):
+			return "Bring Bram’s manifest to Tamsin in Cinderpeak and investigate the silent mine."
+		if not flags.get("cinder_olen_won", false):
+			return "Speak to Lamp Lead Olen by Cinderpeak’s central hearth."
+		if not flags.get("cinder_shift_team_won", false):
+			return "Enter the lower mine beneath the old tunnel mouth and meet Ada."
+		if not flags.get("cinder_cart_keeper_won", false):
+			return "Find cart keeper Ellis on the west side of the lower mine."
+		if not flags.get("cinder_relay_watch_won", false):
+			return "Recover the shipment log from the relay watch."
+		if not flags.get("cinder_hoist_guard_won", false):
+			return "Ask Dea to disconnect the hoist interlock."
+		if not flags.get("cinder_bell_rerouted", false):
+			return "Reroute the safety bell on the east wall."
+		if not flags.get("cinder_grate_trial_won", false):
+			return "Help Sil lift the grate after the safety bell rings."
+		if not flags.get("cinder_signal_crew_won", false):
+			return "Report to Rescue Chief Lark in the lower mine."
+		return "Bring the shipment log back to Brann at the Forge Hall."
+	if not flags.get("gale_sigil", false):
+		if not flags.get("clue_ashlow_letter_partner", false):
+			return "Ask the Galewatch post clerk about the wrecked courier basket, then read the letter rack."
+		if not flags.get("gale_porter_won", false):
+			return "Speak to Post Runner Eleri by the market path."
+		if not flags.get("gale_lio_run_won", false):
+			return "Take the trail beside the Watch House to meet Lio on the courier ridge."
+		if not flags.get("gale_lumi_run_won", false):
+			return "Compare Lio’s dispatch with Lumi’s copy across the ridge."
+		if not flags.get("gale_interceptor_won", false):
+			return "Intercept the false courier at the west signal post."
+		if not flags.get("gale_mast_realigned", false):
+			return "Disconnect the false dispatch and realign the relay mast."
+		if not flags.get("gale_mast_test_won", false):
+			return "Ask Sorrel to test the repaired relay."
+		if not flags.get("gale_relay_watch_won", false):
+			return "Report to the ridge watch."
+		return "Bring the forged dispatch back to Ilka at the Watch House."
+	if not flags.get("voltara_relay_live", false) and not flags.get("volt_sigil", false):
+		return "Take the tram from Galewatch to Voltara and restore power at the depot relay."
+	if not flags.get("volt_sigil", false):
+		return "Challenge Dex in Voltara's Volt Hall."
+	if not flags.get("voltara_auction_lead", false):
+		return "Find Pip east of Voltara's square to ask about the Night Auction."
+	if not flags.get("night_auction_closed", false):
+		if not flags.get("voltara_clearance_won", false) and not flags.get("auction_broker_beaten", false):
+			return "Take Pip’s ticket to the freight yard west of Volt Hall and get the dispatch stamp."
+		return "Use Pip’s stamped ticket at the east service door to enter the Night Auction."
+	if not flags.get("rowan_has_auction_records", false):
+		return "Bring the Night Auction records to Rowan in Voltara's square."
+	if not flags.get("rimefall_shelters_safe", false):
+		return "Take the northbound tram from Voltara and check the west shelter in Rimefall."
+	if not flags.get("frost_sigil", false):
+		return "Challenge Sigrun at Rimefall's Frost Hall."
+	if not flags.get("mystery_frozen_choir_solved", false) and not flags.get("rimefall_herd_evidence", false):
+		return "Search Rimefall’s east hut for the Frozen Choir case, or follow the rescue trail beside Frost Hall."
+	if not flags.get("rimefall_herd_evidence", false):
+		return "Follow the high pass east of Frost Hall. Look for tracks beyond the rescue camp."
+	if not flags.get("rimefall_mira_escort", false):
+		return "Bring the recording to Mira at the rescue camp."
+	if not flags.get("rimefall_vanguard_truce", false):
+		return "Speak to Thorne at the rescue camp to start the evacuation."
+	if not flags.get("ironhold_bell_diagnosed", false):
+		if not flags.get("winter_supplies_won", false):
+			return "Take the east path from the high pass to bring supplies to the shelter basin."
+		if not flags.get("winter_ice_team_won", false):
+			return "Meet Aline on the east side of the basin and guide the cart around the ice."
+		if not flags.get("winter_cold_run_won", false):
+			return "Ask Jorah to place the last shelter marker."
+		if not flags.get("winter_signal_watch_won", false):
+			return "Speak to Rell by the pond to confirm the route signal."
+		return "Take the ore road north of the rescue camp. Inspect the bell at Ironhold’s west workshop."
+	if not flags.get("iron_sigil", false):
+		return "Bring the test results to Kael at Ironhold’s Iron Hall."
+	if not flags.get("ironhold_arlo_cleared", false):
+		return "Enter the east depot and check the foundry’s west forge station."
+	if not flags.get("ironhold_quill_cleared", false):
+		return "Reach the east shutter and stop the Assembly patrol."
+	if not flags.get("ironhold_kin_rescued", false):
+		if not flags.get("ironhold_unit_cleared", false):
+			if not flags.get("ironhold_floor_escort_won", false):
+				return "Meet Floor Lead Bren in the west aisle of the foundry."
+			if not flags.get("ironhold_pressure_check_won", false):
+				return "Help Vela test the pressure cutoff in the east aisle."
+			if not flags.get("ironhold_signal_check_won", false):
+				return "Ask Kellan to open a live channel for the recorder."
+		return "Reach the central recorder and free the kin held there."
+	if not flags.get("hollowmoor_relay_live", false):
+		return "Follow Carillon’s signal through Ironhold’s north road and tune the relay at Hollowmoor."
+	if not flags.get("shade_sigil", false):
+		if not flags.get("moor_lamp_check", false):
+			return "Help Tess test the causeway lamps in Hollowmoor."
+		if not flags.get("moor_bank_check", false):
+			return "Take the relay readings to Reed on the east bank."
+		if not flags.get("moor_portable_check", false):
+			return "Help Lark position the portable relay."
+		if not flags.get("moor_watch_check", false):
+			return "Report to Harl, the Wardstone watch keeper."
+		return "Speak to Nyra in front of Hollowmoor’s hall."
+	if not flags.get("stillheart_wren_cleared", false):
+		return "Cross the eastern causeway to Stillheart Citadel and open the west vent gate."
+	if not flags.get("stillheart_evacuated", false):
+		if not flags.get("citadel_headcount", false):
+			return "Get the evacuation headcount from Orin."
+		if not flags.get("citadel_stairs_clear", false):
+			return "Help Tevi clear the stairs."
+		if not flags.get("citadel_west_ready", false):
+			return "Check the west group with Lee."
+		if not flags.get("citadel_door_ready", false):
+			return "Ask Merrit to check the outer doors."
+		if not flags.get("citadel_route_ready", false):
+			return "Send the evacuation route to Juno through Alen."
+		return "Tell Juno the vent gate is open so she can evacuate the Citadel."
+	if not flags.get("stillheart_restored", false):
+		return "Reach the Citadel dais and restore control to the local Wardstones."
+	if not flags.get("lantern_council_complete", false):
+		return "Climb the summit path west of Nyra’s hall. Challenge the Council seats in order."
+	if not flags.get("brookhollow_homecoming", false):
+		return "Return home from the Sanctum and speak to your parent in Brookhollow."
+	if not flags.get("wildkin_credits_seen", false):
+		return "Speak to your parent in Brookhollow to see the closing credits."
+	if not flags.get("postgame_nyxhal_bonded", false):
+		return "Return to the Stillheart Wardstone. Nyxhal is waiting."
+	if not flags.get("postgame_lumora_bonded", false):
+		return "Descend from Stillheart Citadel to the Heartspring to meet Lumora."
+	if not flags.get("postgame_aeonhart_bonded", false):
+		return "Complete the Kin Atlas to open the Vault of Origins east of the Heartspring."
+	return "Revisit the Council for weekly rematches or open the Journal for unfinished investigations."
 
 
 func _party() -> void:
@@ -225,7 +414,8 @@ func _party_move(index: int) -> void:
 
 
 func _party_detail(index: int) -> void:
-	var k: Kin = get_node("/root/Game").state.party.members[index]
+	var state: GameState = get_node("/root/Game").state
+	var k: Kin = state.party.members[index]
 	_page(k.display_name(), "Kin summary")
 	var card := _card(_body)
 	var art := TextureRect.new()
@@ -240,7 +430,30 @@ func _party_detail(index: int) -> void:
 	card.add_child(_label("Met at %s" % str(k.met_location).replace("_", " ").capitalize(), 18))
 	for move in k.moves:
 		card.add_child(_label("%s  •  %d uses" % [GameData.move(move["id"])["name"], move["uses"]], 19))
+	if Progression.can_evolve(k):
+		var target := str(GameData.species_data(k.species()["evolves_to"])["name"])
+		_button("Evolve into " + target, _confirm_evolution.bind(index, target), _body)
+	else:
+		var item := state.evolution_item(k)
+		if not item.is_empty():
+			var target := str(GameData.species_data(k.species()["evolves_to"])["name"])
+			_button("Use " + str(GameData.item(item)["name"]), _confirm_evolution.bind(index, target, item), _body)
 	_button("Back to Party", _party, _body, true)
+
+
+func _confirm_evolution(index: int, target: String, item: String = "") -> void:
+	var state: GameState = get_node("/root/Game").state
+	var kin: Kin = state.party.members[index]
+	var detail := "Evolution changes its form and stats while keeping its moves."
+	if not item.is_empty():
+		detail += " Uses one %s." % GameData.item(item)["name"]
+	_page("Evolve %s?" % kin.display_name(), detail)
+	_button("Evolve into " + target, func():
+		if state.evolve_party_member(index, item):
+			_notice_text = "%s joined the Kin Atlas." % target
+		_party_detail(index), _body, true)
+	_button("Keep current form", _party_detail.bind(index), _body)
+
 
 
 func _bag(pocket: String = "care", selected: String = "") -> void:
@@ -268,7 +481,8 @@ func _bag(pocket: String = "care", selected: String = "") -> void:
 		_button("%s  ×%d" % [GameData.item(id)["name"], bag.count(id)], _bag.bind(pocket, id), list, id == selected)
 	var detail := _card(columns)
 	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var icon_path := "res://assets/items/%s.png" % selected
+	var item: Dictionary = GameData.item(selected)
+	var icon_path := "res://assets/items/%s.png" % ("rod" if item["data"].has("rod") else selected)
 	if ResourceLoader.exists(icon_path):
 		var icon := TextureRect.new()
 		icon.texture = load(icon_path)
@@ -276,8 +490,8 @@ func _bag(pocket: String = "care", selected: String = "") -> void:
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		detail.add_child(icon)
-	detail.add_child(_label(GameData.item(selected)["name"], 25))
-	detail.add_child(_label(GameData.item(selected)["desc"], 19))
+	detail.add_child(_label(item["name"], 25))
+	detail.add_child(_label(item["desc"], 19))
 	if pocket == "care":
 		_button("Use on a kin", _item_targets.bind(selected, pocket), detail, true)
 	else:
@@ -347,8 +561,19 @@ static func apply_care_item(bag: Bag, id: String, kin: Kin, move_id: String = ""
 
 
 func _journal() -> void:
-	_page("Journal", "Mysteries and clues you have found")
-	for page in journal_lines(get_node("/root/Game").state.story["flags"]):
+	_page("Journal", "Investigations and practice matches")
+	var state: GameState = get_node("/root/Game").state
+	var progress := state.practice_progress()
+	var record := _card(_body)
+	record.add_child(_label("Optional matches", 24))
+	var bar := ProgressBar.new()
+	bar.max_value = progress.y
+	bar.value = progress.x
+	bar.show_percentage = false
+	bar.custom_minimum_size.y = 10
+	record.add_child(bar)
+	record.add_child(_label("%d of %d won" % [progress.x, progress.y], 19))
+	for page in journal_lines(state.story["flags"]):
 		var card := _card(_body)
 		for line in str(page).split("\n"):
 			card.add_child(_label(line, 21 if not line.begins_with("-") else 18))
@@ -357,6 +582,27 @@ func _journal() -> void:
 static func journal_lines(flags: Dictionary) -> Array:
 	GameData.load_all()
 	var pages: Array = []
+	if flags.get("voltara_auction_lead", false):
+		var ticket_note := "Take the ticket to the freight office for a clearance stamp."
+		if flags.get("voltara_clearance_won", false):
+			ticket_note = "Yara stamped the ticket. The east service door is open."
+		if flags.get("auction_broker_beaten", false) or flags.get("night_auction_closed", false):
+			ticket_note = "The ticket still opens the east service door."
+		pages.append("The Brass Ticket\n- Pip gave you a ticket to the Night Auction.\n- " + ticket_note)
+	if flags.get("read_brookhollow_notebook", false):
+		pages.append("The Quiet Brook\n- Glimmerfin call to one another at dusk. If the calls stop, look upstream along Fernway.")
+	if flags.get("bram_manifest_recovered", false):
+		var manifest_note := "Show Foreman Tamsin the details in Cinderpeak."
+		if flags.get("tamsin_read_manifest", false):
+			manifest_note = "Tamsin confirmed the shipment came from the lower mine."
+		pages.append("The Harbour Manifest\n- Bram's copy records an ore shipment from Cinderpeak.\n- " + manifest_note)
+	if flags.get("fernway_snare_freed", false):
+		var fernway_note := "Wynn in Mossgate can explain why the Glimmerfin's call returned."
+		if flags.get("wynn_heard_fernway_report", false):
+			fernway_note = "Wynn asked you to tell Oren at the greenhouse."
+		if flags.get("grove_sigil", false):
+			fernway_note = "The snare carried a Saltreach tag. Rowan can investigate it."
+		pages.append("The Fernway Snare\n- You and Sela freed a trapped Glimmerfin.\n- " + fernway_note)
 	for id in GameData.mysteries:
 		if not flags.get("mystery_%s_started" % id, false):
 			continue
@@ -370,7 +616,7 @@ static func journal_lines(flags: Dictionary) -> Array:
 			lines.append(str(m["hook"]))
 			lines.append("No clues yet.")
 		pages.append("\n".join(lines))
-	return pages if not pages.is_empty() else ["Your Journal is empty. Keep an eye out for mysteries."]
+	return pages if not pages.is_empty() else ["No investigations recorded yet."]
 
 
 func _save() -> void:
@@ -381,37 +627,35 @@ func _save() -> void:
 			continue
 		var slot: int = summary["slot"]
 		var card := _card(_body)
-		card.add_child(_label("Slot %d  •  %s" % [slot, summary.get("player_name", "Empty") if summary["ok"] else "Empty"], 25))
+		card.add_child(_label("Slot %d  •  %s" % [slot, summary.get("player_name", "Empty") if summary["ok"] else ("Unreadable" if summary["exists"] else "Empty")], 25))
 		if summary["ok"]:
 			var duration: int = summary["playtime_seconds"]
 			card.add_child(_label("%s   •   %d sigils   •   %d:%02d played" % [
 				str(summary["map_id"]).replace("_", " ").capitalize(), summary["sigils"],
 				duration / 3600, (duration / 60) % 60], 18))
-		_button("Save here", _save_to.bind(slot, summary["exists"]), card, true)
+		if summary["exists"]:
+			_button("Overwrite slot %d" % slot, _ask_overwrite.bind(slot, summary["ok"]), card, true)
+		else:
+			_button("Save here", _save_to.bind(slot), card, true)
 
 
-func _save_to(slot: int, exists: bool) -> void:
-	if exists and not await _confirm("Replace the save in slot %d?" % slot):
-		return
+func _ask_overwrite(slot: int, readable: bool) -> void:
+	var detail := "This replaces the journey in slot %d." if readable else "Slot %d contains an unreadable save."
+	_page("Overwrite save", detail % slot)
+	var card := _card(_body)
+	_button("Keep existing save", _save, card).grab_focus()
+	_button("Replace slot %d" % slot, _save_to.bind(slot), card, true)
+
+
+func _save_to(slot: int) -> void:
 	var game := get_node("/root/Game")
 	var reason: String = game.state.lock_reason
-	game.state.lock_reason = ""
+	if reason == "menu":
+		game.state.lock_reason = ""
 	var err: Error = game.save_slot(slot)
 	game.state.lock_reason = reason
 	_notice_text = "Saved to slot %d." % slot if err == OK else "Could not save: %s" % error_string(err)
 	_save()
-
-
-func _confirm(question: String) -> bool:
-	var dlg := ConfirmationDialog.new()
-	dlg.dialog_text = question
-	add_child(dlg)
-	dlg.popup_centered()
-	var accepted := [false]
-	dlg.confirmed.connect(func(): accepted[0] = true)
-	await dlg.visibility_changed
-	dlg.queue_free()
-	return accepted[0]
 
 
 func _options() -> void:

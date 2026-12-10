@@ -1,6 +1,13 @@
 extends "res://tests/test_case.gd"
 
 
+func test_rng_pick_uses_the_seeded_stream() -> void:
+	var rng := Rng.new(7)
+	rng.force([0.0, 0.99])
+	eq(rng.pick(["first", "last"]), "first", "a low roll picks the first entry")
+	eq(rng.pick(["first", "last"]), "last", "a high roll picks the last entry")
+
+
 func test_type_chart_cells() -> void:
 	eq(TypeChart.multiplier("Shade", "Spirit"), 2.0, "Shade->Spirit")
 	eq(TypeChart.multiplier("Ember", "Tide"), 0.5, "Ember->Tide")

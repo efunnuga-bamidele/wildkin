@@ -93,14 +93,70 @@ func test_mossgate_exits_lead_both_ways() -> void:
 		check(a["entries"].has(back[0]["to_entry"]), "%s has the arrival entry" % pair[0])
 
 
+func test_iris_practice_can_be_retried_and_rewards_once() -> void:
+	var runner := _runner([0], ["lost", "won"])
+	var script := _script("mossgate_greenhouse", "apprentice_iris")
+	var salves := runner.state.bag.count("salve")
+	runner.run(script)
+	check(not runner.flags().get("iris_practice_won", false), "a loss leaves the practice open")
+	eq(runner.state.bag.count("salve"), salves, "a loss grants no reward")
+	runner.picks = [0]
+	runner.run(script)
+	check(runner.flags().get("iris_practice_won", false), "a win completes the practice")
+	eq(runner.state.bag.count("salve"), salves + 1, "practice grants one salve")
+	runner.run(script)
+	eq(runner.battles.size(), 2, "a return visit after winning offers dialogue")
+	var walk_art := preload("res://scripts/overworld/directional_walk_art.gd")
+	check(walk_art.supports("iris"), "Iris has original walk and turnaround sheets")
+
+
+func test_fernway_snare_battle_and_report_connect_to_oren() -> void:
+	var runner := _runner([0, 0], ["lost", "won"])
+	var sela := _script("fernway_path_2", "acolyte_sela")
+	var coins: int = runner.state.player["coins"]
+	runner.run(sela)
+	check(not runner.flags().get("fernway_snare_freed", false), "a loss leaves the snare quest open")
+	eq(runner.state.player["coins"], coins, "the reward needs a win")
+	runner.run(sela)
+	check(runner.flags().get("fernway_snare_freed", false), "defeating Sela frees the Glimmerfin")
+	eq(runner.state.player["coins"], coins + 360, "Sela pays the battle reward once")
+	runner.run(sela)
+	eq(runner.battles.size(), 2, "talking again after victory does not start a rematch")
+	runner.run(_script("mossgate_town", "gardener_wynn"))
+	check(runner.flags().get("wynn_heard_fernway_report", false), "Wynn sends the report to Oren")
+	runner.picks = [1]
+	runner.flags()["grove_fern_won"] = true
+	runner.run(_script("mossgate_greenhouse", "warden_oren"))
+	check(runner.said.any(func(line): return "Wynn told me" in str(line)), "Oren reacts to the report")
+
+
+func test_nell_bridge_trial_is_optional_and_pays_once() -> void:
+	var runner := _runner([1, 0, 0], ["lost", "won"])
+	var script := _script("fernway_path_2", "bridge_keeper_nell")
+	var coins: int = runner.state.player["coins"]
+	var charms: int = runner.state.bag.count("bond_charm")
+	runner.run(script)
+	eq(runner.battles.size(), 0, "the player can walk on without battling")
+	runner.run(script)
+	eq(runner.state.player["coins"], coins, "no reward on a loss")
+	runner.run(script)
+	check(runner.flags().get("nell_bridge_trial_won", false), "victory completes the trial")
+	runner.run(script)
+	eq(runner.battles.size(), 2, "completed trial cannot be repeated")
+	eq(runner.state.player["coins"], coins + 180, "coins paid once")
+	eq(runner.state.bag.count("bond_charm"), charms + 1, "charm paid once")
+
+
 func test_oren_battle_records_him_beaten_and_awards_the_grove_sigil() -> void:
 	var lost := _runner([0], ["lost"])
+	lost.flags()["grove_fern_won"] = true
 	lost.run(_script("mossgate_greenhouse", "warden_oren"))
 	eq(lost.battles.size(), 1, "one battle")
 	check(not lost.beaten_keepers().has("warden_oren"), "a loss is not recorded")
 	check(not lost.state.story["flags"].has("grove_sigil"), "no sigil flag on a loss")
 	eq(lost.state.story["sigils"], [], "no Sigil awarded on a loss")
 	var r := _runner([0], ["won"])
+	r.flags()["grove_fern_won"] = true
 	r.run(_script("mossgate_greenhouse", "warden_oren"))
 	eq(r.battles.size(), 1, "one battle")
 	eq(r.battles[0]["keeper_name"], "Warden Oren Thale", "fights Oren")
@@ -108,6 +164,64 @@ func test_oren_battle_records_him_beaten_and_awards_the_grove_sigil() -> void:
 	check(r.beaten_keepers().has("warden_oren"), "Oren recorded beaten")
 	check(r.state.story["flags"].get("grove_sigil", false), "Grove Sigil flag")
 	eq(r.state.story["sigils"], ["grove"], "Grove Sigil awarded")
+	check(r.flags().get("oren_harbour_seal", false), "Oren gives the Saltreach lead after victory")
 	r.picks = [0]
 	r.run(_script("mossgate_greenhouse", "warden_oren"))
 	eq(r.battles.size(), 1, "no rematch once the Sigil is won")
+	r.state.player["map_id"] = "saltreach"
+	r.run(_script("saltreach", "rowan_ashby"))
+	check(r.flags().get("rowan_examined_seal", false), "Rowan follows up on the Mossgate lead")
+	check(r.flags().get("mystery_vanishing_glimmerfin_started", false), "Rowan opens the Saltreach investigation")
+
+
+func test_opening_story_bouts_unlock_oren_in_order() -> void:
+	var runner := _runner([], [])
+	runner.flags()["juno_battled"] = true
+	var orens_script := _script("mossgate_greenhouse", "warden_oren")
+	runner.run(orens_script)
+	eq(runner.battles.size(), 0, "Oren waits for the ward preparations")
+	runner.run(_script("fernway_path_1", "fernway_nim"))
+	runner.run(_script("fernway_path_2", "fernway_perrin"))
+	runner.run(_script("mossgate_town", "mossgate_sedge"))
+	eq(runner.battles.size(), 2, "Sedge waits for the snare rescue")
+	runner.run(_script("fernway_path_2", "acolyte_sela"))
+	runner.run(_script("mossgate_town", "mossgate_sedge"))
+	runner.run(_script("mossgate_town", "mossgate_toma"))
+	runner.run(_script("mossgate_greenhouse", "grove_fern"))
+	runner.run(orens_script)
+	eq(runner.battles.size(), 7, "seven bouts follow the Juno battle")
+	eq(runner.state.story["sigils"], ["grove"], "the opening can finish without taking a practice bout")
+
+
+func test_opening_trial_boards_offer_thirty_five_distinct_playable_bouts() -> void:
+	var boards: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/practice_trials.json"))
+	var locations := {
+		"courtyard": "brookhollow_town", "fernway_pond": "fernway_path_1",
+		"fernway_bridge": "fernway_path_2", "mossgate_yard": "mossgate_town",
+		"grove_practice": "mossgate_greenhouse",
+	}
+	var runner := _runner([], [])
+	var seen := {}
+	for board in locations:
+		var script := _script(locations[board], board)
+		var groups: Array = boards[board]["groups"]
+		var before := runner.battles.size()
+		runner.picks = [groups.size()]
+		runner.run(script)
+		eq(runner.battles.size(), before, "walking away does not fight")
+		for group in groups.size():
+			var trainers: Array = groups[group]["trainers"]
+			for index in trainers.size():
+				var trainer: Dictionary = trainers[index]
+				check(not seen.has(trainer["id"]), "trainer id %s is unique" % trainer["id"])
+				seen[trainer["id"]] = true
+				runner.picks = [group, index]
+				runner.run(script)
+				eq(runner.battles.back()["keeper_name"], "Keeper " + trainer["name"], "the selected bout starts")
+				for foe in trainer["party"]:
+					check(GameData.species.has(foe[0]), "the match uses an authored species")
+				var coins: int = runner.state.player["coins"]
+				runner.picks = [group, index]
+				runner.run(script)
+				eq(runner.state.player["coins"], coins, "the reward is paid only once")
+	eq(runner.battles.size(), 35, "every new opening bout can be played once")

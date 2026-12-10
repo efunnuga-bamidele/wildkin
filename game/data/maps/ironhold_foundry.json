@@ -1,0 +1,892 @@
+{
+	"name": "Assembly Foundry",
+	"image": "res://assets/areas/ironhold_foundry.png",
+	"scale": 1.5,
+	"indoors": true,
+	"lumen_lighting": true,
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			365,
+			1190,
+			345,
+			971,
+			387,
+			908,
+			419,
+			621,
+			420,
+			530,
+			391,
+			426,
+			347,
+			115,
+			359,
+			0,
+			460
+		],
+		[
+			0,
+			460,
+			48,
+			420,
+			38,
+			737,
+			77,
+			847,
+			264,
+			887,
+			619,
+			893,
+			650,
+			981,
+			650,
+			1024,
+			0,
+			1024
+		],
+		[
+			1536,
+			365,
+			1484,
+			437,
+			1510,
+			634,
+			1452,
+			830,
+			1354,
+			879,
+			920,
+			895,
+			884,
+			974,
+			884,
+			1024,
+			1536,
+			1024
+		]
+	],
+	"entries": {
+		"start": [
+			768,
+			953
+		],
+		"from_ironhold": [
+			768,
+			953
+		]
+	},
+	"exits": [],
+	"grass": [],
+	"encounters": {},
+	"npcs": [
+		{
+			"id": "ironhold_floor_escort",
+			"portrait": "",
+			"sprite": "rook",
+			"pos": [
+				431,
+				611
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"ironhold_floor_escort_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Bren: The floor is clear. Visit Vela by the pressure pipe."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"ironhold_quill_cleared"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The work here has to wait until the previous station is clear."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Floor Lead Bren: The shutter is up. Help me practise holding the passage while the last workers leave.",
+									"options": [
+										{
+											"label": "Begin",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Floor Lead Bren",
+													"party": [
+														[
+															"ironshell",
+															42
+														],
+														[
+															"rivethound",
+															41
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_mine",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "ironhold_floor_escort_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Bren: The floor is clear. Visit Vela by the pressure pipe."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The crew shares its supplies. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "ironhold_pressure_check",
+			"portrait": "",
+			"sprite": "rowan_runtime",
+			"pos": [
+				1094,
+				518
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"ironhold_pressure_check_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Vela: The cutoff works. Kellan can separate the borrowed call at the signal table."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"ironhold_floor_escort_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The work here has to wait until the previous station is clear."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Valve Keeper Vela: The pressure line is steady. Can your team take turns on the cutoff while mine watch the gauge?",
+									"options": [
+										{
+											"label": "Begin",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Valve Keeper Vela",
+													"party": [
+														[
+															"dynamoil",
+															42
+														],
+														[
+															"coilworm",
+															43
+														],
+														[
+															"gearsprout",
+															43
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_mine",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "ironhold_pressure_check_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Vela: The cutoff works. Kellan can separate the borrowed call at the signal table."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The crew shares its supplies. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "ironhold_signal_check",
+			"portrait": "",
+			"sprite": "tavi",
+			"pos": [
+				915,
+				622
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"ironhold_signal_check_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Kellan: The live channel is open. You can approach the recorder now."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"ironhold_pressure_check_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The work here has to wait until the previous station is clear."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Signal Keeper Kellan: Test the response timing with me. Then I can give you a live channel that Unit Seven cannot cut off.",
+									"options": [
+										{
+											"label": "Begin",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Signal Keeper Kellan",
+													"party": [
+														[
+															"bellwick",
+															43
+														],
+														[
+															"lanternix",
+															44
+														],
+														[
+															"staticat",
+															44
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_mine",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "ironhold_signal_check_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Kellan: The live channel is open. You can approach the recorder now."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The crew shares its supplies. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "iron_practice_tools",
+			"portrait": "",
+			"sprite": "shopkeeper",
+			"pos": [
+				302,
+				720
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "iron_practice_tools"
+				}
+			],
+			"requires": [
+				"starter"
+			],
+			"patrol": [
+				[
+					381,
+					738
+				]
+			]
+		},
+		{
+			"id": "iron_practice_gauges",
+			"portrait": "",
+			"sprite": "mira_fang",
+			"pos": [
+				1189,
+				666
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "iron_practice_gauges"
+				}
+			],
+			"requires": [
+				"starter"
+			],
+			"patrol": [
+				[
+					1261,
+					690
+				]
+			]
+		},
+		{
+			"id": "iron_practice_crew",
+			"portrait": "",
+			"sprite": "parent",
+			"pos": [
+				609,
+				766
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "iron_practice_crew"
+				}
+			],
+			"requires": [
+				"starter"
+			],
+			"patrol": [
+				[
+					584,
+					705
+				]
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "accord_cabinet",
+			"rect": [1430, 406, 42, 54],
+			"prompt": "Accord cabinet",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{"requires": ["foundry_accord_cabinet_open"], "steps": [{"do": "say", "text": "The Accord cabinet is empty."}]},
+						{"steps": [{
+							"do": "ironkey",
+							"open": [
+								{"do": "set_flag", "flag": "foundry_accord_cabinet_open"},
+								{"do": "say", "text": "The cabinet opens. An Accord shard sits inside, wrapped in cloth."},
+								{"do": "give_item", "item": "old_accord_shard", "save": true}
+							]
+						}]}
+					]
+				}
+			]
+		},
+		{
+			"id": "forge_station",
+			"rect": [
+				158,
+				294,
+				213,
+				87
+			],
+			"prompt": "Forge",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"ironhold_arlo_cleared"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Arlo is monitoring the pressure gauge. The sample room can be opened safely."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Arlo: Inspection is over. If you pull the plug, every sample we took in Rimefall will be lost.",
+									"options": [
+										{
+											"label": "Clear the station",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "assembly_tech",
+													"background": "bg_mine",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "ironhold_arlo_cleared"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Arlo cuts power to the sample-room lock. A warning chime sounds at the east shutter."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Your kin recover while the emergency valve vents. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Back away",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "service_shutter",
+			"rect": [
+				1185,
+				280,
+				224,
+				83
+			],
+			"prompt": "Shutter",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"ironhold_quill_cleared"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Quill parks the patrol drones and gives you room to reach the central recorder."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"ironhold_arlo_cleared"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The shutter won’t move under pressure. Check the west forge station."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Quill: Patrol override denied. The director ordered us to keep the chamber sealed.",
+									"options": [
+										{
+											"label": "Battle Quill",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "assembly_handler",
+													"background": "bg_mine",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "ironhold_quill_cleared"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Quill cancels the drones’ patrol commands. You can reach the keeper of the recorder now."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Your kin recover while the emergency valve vents. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Back away",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "recorder",
+			"rect": [
+				623,
+				336,
+				286,
+				99
+			],
+			"prompt": "Recorder",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"ironhold_kin_rescued"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The chamber is open. The signal you heard inside it points to the next relay."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"ironhold_quill_cleared"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The recorder is under guard. The release lever by the east shutter is still locked."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"ironhold_signal_check_won",
+								"ironhold_unit_cleared",
+								"ironhold_ansel_defeated"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Clear the floor with Bren, check Vela’s pressure cutoff, then ask Kellan to open a live channel."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"ironhold_unit_cleared"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Unit Seven: Stop. Source specimen is required to maintain the call.",
+									"options": [
+										{
+											"label": "Battle Unit Seven",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "unit_seven",
+													"background": "bg_mine",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "ironhold_unit_cleared"
+														},
+														{
+															"do": "say",
+															"text": [
+																"A lit switch releases the outer locks. Director Ansel Voss steps down from the control dais."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Your kin recover while the emergency valve vents. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Step back",
+											"steps": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"ironhold_ansel_defeated"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Ansel: Take the source away and the whole network will go quiet. Let my partner show you what we’ve built.",
+									"options": [
+										{
+											"label": "Battle Ansel",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "ansel_voss",
+													"background": "bg_mine",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "ironhold_ansel_defeated"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Ansel lowers the tuning fork. You can reach the chamber controls."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Your kin recover while the emergency valve vents. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Step back",
+											"steps": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "A living kin is calling between the recorder’s pulses. Which control will open the chamber safely?",
+									"options": [
+										{
+											"label": "Disconnect the loop, then open the chamber",
+											"steps": [
+												{
+													"do": "set_flag",
+													"flag": "ironhold_kin_rescued"
+												},
+												{
+													"do": "say",
+													"text": [
+														"A weary Carillon steps onto the warm floor. It calls once, waits, and calls again.",
+														"A relay beyond Ironhold answers in the pause. Kael marks the direction in your Journal."
+													]
+												}
+											]
+										},
+										{
+											"label": "Open it while the loop is running",
+											"steps": [
+												{
+													"do": "say",
+													"text": [
+														"The recorder locks the latch on every pulse. Disconnect it first."
+													]
+												}
+											]
+										},
+										{
+											"label": "Wait",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "depot_exit",
+			"rect": [
+				690,
+				986,
+				157,
+				38
+			],
+			"prompt": "Ironhold",
+			"script": [
+				{
+					"do": "choice",
+					"text": "Leave the foundry?",
+					"options": [
+						{
+							"label": "Go outside",
+							"steps": [
+								{
+									"do": "warp",
+									"map": "ironhold",
+									"entry": "from_foundry"
+								}
+							]
+						},
+						{
+							"label": "Stay here",
+							"steps": []
+						}
+					]
+				}
+			]
+		}
+	]
+}

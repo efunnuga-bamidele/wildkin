@@ -1,0 +1,1122 @@
+{
+	"name": "Cinderpeak Lower Mine",
+	"image": "res://assets/areas/cinderpeak_lower_mine.png",
+	"scale": 1.5,
+	"indoors": true,
+	"lumen_lighting": true,
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			495,
+			1468,
+			468,
+			1344,
+			443,
+			1207,
+			425,
+			1070,
+			420,
+			987,
+			388,
+			938,
+			380,
+			866,
+			352,
+			705,
+			355,
+			622,
+			380,
+			495,
+			394,
+			392,
+			429,
+			265,
+			458,
+			185,
+			502,
+			140,
+			606,
+			79,
+			651,
+			0,
+			669
+		],
+		[
+			0,
+			669,
+			38,
+			702,
+			147,
+			821,
+			235,
+			868,
+			350,
+			870,
+			449,
+			839,
+			502,
+			894,
+			586,
+			928,
+			644,
+			1024,
+			0,
+			1024
+		],
+		[
+			1536,
+			495,
+			1505,
+			588,
+			1516,
+			673,
+			1471,
+			728,
+			1430,
+			767,
+			1402,
+			808,
+			1260,
+			878,
+			1150,
+			866,
+			1017,
+			852,
+			950,
+			902,
+			904,
+			948,
+			874,
+			1024,
+			1536,
+			1024
+		]
+	],
+	"entries": {
+		"start": [
+			768,
+			953
+		],
+		"from_cinderpeak": [
+			768,
+			953
+		]
+	},
+	"exits": [],
+	"grass": [],
+	"encounters": {},
+	"npcs": [
+		{
+			"id": "cinder_shift_team",
+			"portrait": "",
+			"sprite": "mira_fang",
+			"pos": [
+				411,
+				751
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"cinder_shift_team_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Ada: The lane is safe for the cart. Its keeper is farther up the shaft."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"cinder_olen_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Work through the rescue steps in your Adventure guide first."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Shift Captain Ada: My crew has to move together. Practise holding the lane while my kin pass in pairs.",
+									"options": [
+										{
+											"label": "Begin the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Shift Captain Ada",
+													"party": [
+														[
+															"dustmole",
+															19
+														],
+														[
+															"pebbun",
+															20
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_mine",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "cinder_shift_team_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Ada: The lane is safe for the cart. Its keeper is farther up the shaft."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The rescue crew restores your kin. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Wait",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "cinder_cart_keeper",
+			"portrait": "",
+			"sprite": "lio_runtime",
+			"pos": [
+				438,
+				558
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"cinder_cart_keeper_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Ellis: The cart is clear. Check the visitor at the relay crate."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"cinder_shift_team_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Work through the rescue steps in your Adventure guide first."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Cart Keeper Ellis: The cart kin keep bolting at the brass hum. Let’s get them moving at a steady pace.",
+									"options": [
+										{
+											"label": "Begin the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Cart Keeper Ellis",
+													"party": [
+														[
+															"bouldrake",
+															20
+														],
+														[
+															"scrapling",
+															20
+														],
+														[
+															"gravelgrub",
+															19
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_mine",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "cinder_cart_keeper_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Ellis: The cart is clear. Check the visitor at the relay crate."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The rescue crew restores your kin. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Wait",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "cinder_relay_watch",
+			"portrait": "",
+			"sprite": "order_grunt",
+			"pos": [
+				608,
+				464
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"cinder_relay_watch_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Tal: The shipment log is in the crate. The ore was sent out as Wardstone equipment."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"cinder_cart_keeper_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Work through the rescue steps in your Adventure guide first."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Relay Watch Tal: Those crates belong to the Quiet Order. You can take the paperwork when your team gets past mine.",
+									"options": [
+										{
+											"label": "Begin the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Relay Watch Tal",
+													"party": [
+														[
+															"gloomrat",
+															20
+														],
+														[
+															"hexcat",
+															21
+														],
+														[
+															"runecub",
+															21
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_mine",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "cinder_relay_watch_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Tal: The shipment log is in the crate. The ore was sent out as Wardstone equipment."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The rescue crew restores your kin. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Wait",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "cinder_hoist_guard",
+			"portrait": "",
+			"sprite": "calder",
+			"pos": [
+				997,
+				512
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"cinder_hoist_guard_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Dea: The bell is free. Reroute it before you open the grate."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"cinder_relay_watch_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Work through the rescue steps in your Adventure guide first."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Hoist Keeper Dea: I can disconnect the interlock if you can show me your kin will keep away from the brake.",
+									"options": [
+										{
+											"label": "Begin the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Hoist Keeper Dea",
+													"party": [
+														[
+															"dynamoil",
+															21
+														],
+														[
+															"gravelgrub",
+															21
+														],
+														[
+															"kilnhound",
+															22
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_mine",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "cinder_hoist_guard_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Dea: The bell is free. Reroute it before you open the grate."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The rescue crew restores your kin. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Wait",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "cinder_grate_trial",
+			"portrait": "",
+			"sprite": "rhea",
+			"pos": [
+				767,
+				428
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"cinder_grate_trial_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Sil: The crew is through. I sealed the grate again to keep the dust down. Tell Lark the route is clear."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"cinder_bell_rerouted"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Work through the rescue steps in your Adventure guide first."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Grate Keeper Sil: The crew heard us. Hold the approach with me until I can pull the grate up.",
+									"options": [
+										{
+											"label": "Begin the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Grate Keeper Sil",
+													"party": [
+														[
+															"cragmaw",
+															22
+														],
+														[
+															"lanternix",
+															22
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_mine",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "cinder_grate_trial_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Sil: The crew is through. I sealed the grate again to keep the dust down. Tell Lark the route is clear."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The rescue crew restores your kin. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Wait",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "cinder_signal_crew",
+			"portrait": "",
+			"sprite": "parent",
+			"pos": [
+				927,
+				625
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"cinder_signal_crew_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Lark: Both shifts can hear the bell. Take the shipment log to Brann."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"cinder_grate_trial_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Work through the rescue steps in your Adventure guide first."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Rescue Chief Lark: The rescue crew is out. One last drill confirms the new bell can coordinate two working teams.",
+									"options": [
+										{
+											"label": "Begin the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Rescue Chief Lark",
+													"party": [
+														[
+															"rivethound",
+															22
+														],
+														[
+															"flickit",
+															23
+														],
+														[
+															"quarrion",
+															23
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_mine",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "cinder_signal_crew_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Lark: Both shifts can hear the bell. Take the shipment log to Brann."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The rescue crew restores your kin. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Wait",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "cinder_lamps",
+			"portrait": "",
+			"sprite": "rowan_runtime",
+			"pos": [
+				569,
+				688
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "cinder_lamps"
+				}
+			],
+			"requires": [
+				"starter"
+			]
+		},
+		{
+			"id": "cinder_carts",
+			"portrait": "",
+			"sprite": "rook",
+			"pos": [
+				746,
+				575
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "cinder_carts"
+				}
+			],
+			"requires": [
+				"starter"
+			]
+		},
+		{
+			"id": "cinder_rescue",
+			"portrait": "",
+			"sprite": "mira_fang",
+			"pos": [
+				1073,
+				735
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "cinder_rescue"
+				}
+			],
+			"requires": [
+				"starter"
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "safety_bell",
+			"rect": [
+				1059,
+				206,
+				124,
+				218
+			],
+			"prompt": "Safety bell",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"cinder_bell_rerouted"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The safety bell answers the upper shaft on its own copper line."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"cinder_hoist_guard_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The rig is still connected to the hoist interlock. Ask the hoist keeper first."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "The brass box is masking the old bell. Which line should carry the rescue call?",
+									"options": [
+										{
+											"label": "Route the bell through its own copper line",
+											"steps": [
+												{
+													"do": "set_flag",
+													"flag": "cinder_bell_rerouted"
+												},
+												{
+													"do": "say",
+													"text": [
+														"The old bell sounds. A tunnel crew answers from beyond the grate."
+													]
+												}
+											]
+										},
+										{
+											"label": "Turn up the brass box",
+											"steps": [
+												{
+													"do": "say",
+													"text": [
+														"The box drowns out the reply. Try the copper line."
+													]
+												}
+											]
+										},
+										{
+											"label": "Step back",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "mine_exit",
+			"rect": [
+				685,
+				985,
+				167,
+				39
+			],
+			"prompt": "Cinderpeak",
+			"script": [
+				{
+					"do": "choice",
+					"text": "Return to Cinderpeak?",
+					"options": [
+						{
+							"label": "Go upstairs",
+							"steps": [
+								{
+									"do": "warp",
+									"map": "cinderpeak",
+									"entry": "from_lower_mine"
+								}
+							]
+						},
+						{
+							"label": "Stay here",
+							"steps": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "field_tracks_stone",
+			"rect": [
+				351,
+				827,
+				105,
+				60
+			],
+			"prompt": "Ore seam",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"starter"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Kin have left a trail through the fine stone dust. Which tracks will you follow?",
+									"options": [
+										{
+											"label": "Follow the near tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "Kin have left a trail through the fine stone dust. Which tracks will you follow?",
+													"options": [
+														{
+															"label": "Pebbun",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "pebbun",
+																	"level": 16,
+																	"background": "bg_mine",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Pebbun chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Gravelgrub",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "gravelgrub",
+																	"level": 17,
+																	"background": "bg_mine",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Gravelgrub chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Dustmole",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "dustmole",
+																	"level": 18,
+																	"background": "bg_mine",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Dustmole chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Follow the far tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "Kin have left a trail through the fine stone dust. Which tracks will you follow?",
+													"options": [
+														{
+															"label": "Geodon",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "geodon",
+																	"level": 19,
+																	"background": "bg_mine",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Geodon chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Cragling",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "cragling",
+																	"level": 19,
+																	"background": "bg_mine",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Cragling chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Leave"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"You find signs of wild kin. Bring a partner before following their tracks."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"sunbeam": [
+		1180,
+		393,
+		280,
+		228
+	]
+}

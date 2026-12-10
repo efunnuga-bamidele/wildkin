@@ -1,0 +1,1303 @@
+{
+	"name": "Hollowmoor",
+	"image": "res://assets/areas/hollowmoor_town.png",
+	"scale": 1.5,
+	"indoors": false,
+	"nightsight_trail": [[1001, 798], [1075, 782], [1147, 765], [1215, 741], [1287, 718], [1355, 686]],
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			374,
+			1370,
+			365,
+			1245,
+			339,
+			1210,
+			304,
+			1050,
+			306,
+			993,
+			344,
+			917,
+			366,
+			629,
+			378,
+			440,
+			369,
+			365,
+			337,
+			201,
+			362,
+			107,
+			392,
+			0,
+			406
+		],
+		[
+			0,
+			406,
+			50,
+			424,
+			47,
+			612,
+			39,
+			689,
+			103,
+			759,
+			179,
+			797,
+			438,
+			844,
+			607,
+			844,
+			642,
+			936,
+			643,
+			1024,
+			0,
+			1024
+		],
+		[
+			1536,
+			374,
+			1437,
+			373,
+			1353,
+			448,
+			1398,
+			512,
+			1482,
+			561,
+			1471,
+			649,
+			1475,
+			713,
+			1397,
+			773,
+			1227,
+			812,
+			990,
+			847,
+			892,
+			853,
+			856,
+			932,
+			854,
+			1024,
+			1536,
+			1024
+		],
+		[
+			598,
+			814,
+			639,
+			814,
+			647,
+			907,
+			599,
+			916
+		],
+		[
+			850,
+			817,
+			899,
+			816,
+			904,
+			915,
+			851,
+			914
+		]
+	],
+	"entries": {
+		"start": [
+			768,
+			953
+		],
+		"from_ironhold": [
+			768,
+			953
+		],
+		"from_citadel": [
+			1110,
+			423
+		],
+		"from_sanctum": [
+			580,
+			506
+		]
+	},
+	"exits": [],
+	"grass": [],
+	"encounters": {},
+	"npcs": [
+		{
+			"id": "moor_nyra",
+			"portrait": "warden_nyra",
+			"sprite": "warden_nyra",
+			"pos": [
+				732,
+				446
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"shade_sigil"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "warden_nyra",
+									"text": [
+										"Nyra: Follow the eastern causeway. I’ll keep the relay receiving the whole time."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"hollowmoor_relay_live"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "warden_nyra",
+									"text": [
+										"Nyra: The causeway lamps are tied to the relay. Check the stone east of the square before we go farther."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"moor_watch_check"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Nyra: Ask Tess to start the causeway lamp checks. The watch has to be ready before I can leave the relay to them."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Nyra: Carillon opened a channel. I can keep it clear while you cross. Show me how your team works without the old signal.",
+									"options": [
+										{
+											"label": "Challenge Nyra",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "warden_nyra",
+													"background": "arena_nyra",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "shade_sigil"
+														},
+														{
+															"do": "award_sigil",
+															"id": "shade"
+														},
+														{
+															"do": "say",
+															"portrait": "warden_nyra",
+															"text": [
+																"You earned the Shade Sigil!",
+																"With a Shade kin beside you, Nightsight reveals old markings after dark.",
+																"Nyra: The eastern causeway is open. Juno went ahead to help people out of the Citadel."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Your kin recover while the emergency valve vents. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "moor_tegan",
+			"portrait": "",
+			"sprite": "parent",
+			"pos": [
+				276,
+				467
+			],
+			"facing": "right",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Tegan: Pip’s stone is under the cottage eaves. Please leave any flowers on the low wall."
+					]
+				},
+				{
+					"do": "trial_board",
+					"id": "finale_moor_tegan",
+					"requires": [
+						"starter"
+					]
+				}
+			]
+		},
+		{
+			"id": "moor_ellin",
+			"portrait": "",
+			"sprite": "rhea",
+			"pos": [
+				410,
+				551
+			],
+			"facing": "left",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Ellin: The water stays still when the wind changes. I come here to check my reflection."
+					]
+				},
+				{
+					"do": "trial_board",
+					"id": "finale_moor_ellin",
+					"requires": [
+						"starter"
+					]
+				}
+			],
+			"patrol": [
+				[
+					481,
+					594
+				]
+			]
+		},
+		{
+			"id": "moor_vail",
+			"portrait": "",
+			"sprite": "rowan_runtime",
+			"pos": [
+				289,
+				683
+			],
+			"facing": "right",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Vail: I paint maps of the moor when the fog lifts. They’re all unfinished."
+					]
+				},
+				{
+					"do": "trial_board",
+					"id": "finale_moor_vail",
+					"requires": [
+						"starter"
+					]
+				}
+			],
+			"patrol": [
+				[
+					358,
+					708
+				]
+			]
+		},
+		{
+			"id": "moor_lark",
+			"portrait": "",
+			"sprite": "lio_runtime",
+			"pos": [
+				585,
+				693
+			],
+			"facing": "up",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"moor_portable_check"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Lark: The portable relay is in position. Harl can run the final watch check."
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"moor_bank_check"
+							],
+							"unless": [
+								"shade_sigil"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Trail Keeper Lark: Practise covering my relay carrier as the rest of us move out of range.",
+									"options": [
+										{
+											"label": "Begin the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Trail Keeper Lark",
+													"party": [
+														[
+															"duskfang",
+															48
+														],
+														[
+															"breezel",
+															48
+														],
+														[
+															"floebeak",
+															49
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_moor",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "moor_portable_check"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Lark: The portable relay is in position. Harl can run the final watch check."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Your partners have recovered. We can try again when you are ready."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Lark: I heard a call from beyond the causeway once. It waited for an answer."
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"patrol": [
+				[
+					673,
+					713
+				]
+			]
+		},
+		{
+			"id": "moor_tess",
+			"portrait": "",
+			"sprite": "mira_fang",
+			"pos": [
+				992,
+				540
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"moor_lamp_check"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Tess: The lamps answer. Ask Reed to check the relay from the far bank."
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"hollowmoor_relay_live"
+							],
+							"unless": [
+								"shade_sigil"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Causeway Tender Tess: The live channel is open. Teach my lamp team how to answer while crossing a dark stretch.",
+									"options": [
+										{
+											"label": "Begin the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Causeway Tender Tess",
+													"party": [
+														[
+															"lanternix",
+															47
+														],
+														[
+															"veilmoth",
+															48
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_moor",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "moor_lamp_check"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Tess: The lamps answer. Ask Reed to check the relay from the far bank."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Your partners have recovered. We can try again when you are ready."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Tess: Keep to the lit stones on the causeway. Some of the old ones wobble."
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"patrol": [
+				[
+					1095,
+					566
+				]
+			]
+		},
+		{
+			"id": "moor_reed",
+			"portrait": "",
+			"sprite": "calder",
+			"pos": [
+				1205,
+				534
+			],
+			"facing": "left",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"moor_bank_check"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Reed: Each reply came back separately. Lark can take the portable relay down the causeway."
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"moor_lamp_check"
+							],
+							"unless": [
+								"shade_sigil"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Relay Steward Reed: Carillon’s call reaches this bank. Let us check whether three different calls make it back intact.",
+									"options": [
+										{
+											"label": "Begin the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Relay Steward Reed",
+													"party": [
+														[
+															"bellwick",
+															48
+														],
+														[
+															"gustrider",
+															47
+														],
+														[
+															"wispurr",
+															48
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_moor",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "moor_bank_check"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Reed: Each reply came back separately. Lark can take the portable relay down the causeway."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Your partners have recovered. We can try again when you are ready."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Reed: The relay repeats the same note until you turn the loop off."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "moor_iris",
+			"portrait": "",
+			"sprite": "lumi_runtime",
+			"pos": [
+				1196,
+				678
+			],
+			"facing": "left",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Nessa: My sister and I race to the lake after supper. She always gets there first."
+					]
+				},
+				{
+					"do": "trial_board",
+					"id": "finale_moor_iris",
+					"requires": [
+						"starter"
+					]
+				}
+			]
+		},
+		{
+			"id": "moor_harl",
+			"portrait": "",
+			"sprite": "warden_oren",
+			"pos": [
+				918,
+				754
+			],
+			"facing": "up",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"moor_watch_check"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Harl: The watch can keep the road open. Nyra is ready for your challenge."
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"moor_portable_check"
+							],
+							"unless": [
+								"shade_sigil"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Wardstone Keeper Harl: Nyra needs to know whether the watch can keep the road lit if the central relay drops again.",
+									"options": [
+										{
+											"label": "Begin the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Wardstone Keeper Harl",
+													"party": [
+														[
+															"rimewisp",
+															49
+														],
+														[
+															"glyphion",
+															49
+														],
+														[
+															"mossmantle",
+															50
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_moor",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "moor_watch_check"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Harl: The watch can keep the road open. Nyra is ready for your challenge."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Your partners have recovered. We can try again when you are ready."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "cases",
+									"cases": [
+										{
+											"requires": [
+												"stillheart_restored"
+											],
+											"steps": [
+												{
+													"do": "say",
+													"text": [
+														"Harl: Our Wardstone keeper answered at first light. I’ve been waiting years for that."
+													]
+												}
+											]
+										},
+										{
+											"steps": [
+												{
+													"do": "say",
+													"text": [
+														"Harl: I was born in a village with its own Wardstone."
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"patrol": [
+				[
+					1010,
+					731
+				]
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "moor_dusk_bench",
+			"rect": [680, 793, 54, 37],
+			"prompt": "Rest until dusk",
+			"script": [{"do": "wait_for_dusk", "requires": ["shade_sigil"]}, {"do": "say", "unless": ["shade_sigil"], "text": "A quiet bench looking out over the square."}]
+		},
+		{
+			"id": "moor_nightsight_cache",
+			"rect": [1332, 664, 49, 40],
+			"prompt": "Lantern keeper's cache",
+			"nightsight": true,
+			"script": [{
+				"do": "nightsight",
+				"discover": [{
+					"do": "cases",
+					"cases": [
+						{"requires": ["moor_nightsight_cache_opened"], "steps": [{"do": "say", "text": "The empty tin still holds the old keeper's engraved lantern mark."}]},
+						{"steps": [
+							{"do": "say", "text": "The marks lead to a tin of Dusk Charms beneath the stones."},
+							{"do": "set_flag", "flag": "moor_nightsight_cache_opened"},
+							{"do": "give_item", "item": "dusk_charm", "amount": 3, "save": true}
+						]}
+					]
+				}]
+			}]
+		},
+		{
+			"id": "pip_memorial",
+			"rect": [
+				213,
+				329,
+				132,
+				85
+			],
+			"prompt": "Memorial",
+			"script": [
+				{
+					"do": "start_mystery",
+					"mystery": "ashlows_letters"
+				},
+				{
+					"do": "add_clue",
+					"mystery": "ashlows_letters",
+					"clue": "ashlow_letter_grave"
+				},
+				{
+					"do": "say",
+					"text": [
+						"The keeper cottage tends a small grave. Its stone reads: Pip, who always found the way home."
+					]
+				}
+			]
+		},
+		{
+			"id": "moor_relay",
+			"rect": [
+				1240,
+				284,
+				115,
+				112
+			],
+			"prompt": "Relay",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"hollowmoor_relay_live"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Carillon’s answering call rings through an open relay channel."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The relay is broadcasting a recording over a faint live call. Carillon answered the pause after each cycle."
+									]
+								},
+								{
+									"do": "choice",
+									"text": "How do you give the live call room to come through?",
+									"options": [
+										{
+											"label": "Turn off the loop and keep the receiver on",
+											"steps": [
+												{
+													"do": "set_flag",
+													"flag": "hollowmoor_relay_live"
+												},
+												{
+													"do": "say",
+													"text": [
+														"A live answering call comes through. An indicator lights up above the path to the hall."
+													]
+												}
+											]
+										},
+										{
+											"label": "Switch everything off",
+											"steps": [
+												{
+													"do": "say",
+													"text": [
+														"The live call drops out with the recording. You switch the receiver back on."
+													]
+												}
+											]
+										},
+										{
+											"label": "Wait",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "citadel_causeway",
+			"rect": [
+				1032,
+				277,
+				154,
+				116
+			],
+			"prompt": "Citadel",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"shade_sigil"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Cross the causeway to Stillheart Citadel?",
+									"options": [
+										{
+											"label": "Cross",
+											"steps": [
+												{
+													"do": "warp",
+													"map": "stillheart_citadel",
+													"entry": "from_hollowmoor"
+												}
+											]
+										},
+										{
+											"label": "Stay here",
+											"steps": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The causeway lamps are dark. Speak to Nyra by the hall."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "ironhold_return",
+			"rect": [
+				691,
+				987,
+				155,
+				37
+			],
+			"prompt": "Ironhold",
+			"script": [
+				{
+					"do": "choice",
+					"text": "Follow the moor road back?",
+					"options": [
+						{
+							"label": "Return to Ironhold",
+							"steps": [
+								{
+									"do": "warp",
+									"map": "ironhold",
+									"entry": "from_hollowmoor"
+								}
+							]
+						},
+						{
+							"label": "Stay here",
+							"steps": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "summit_path",
+			"rect": [
+				526,
+				416,
+				110,
+				66
+			],
+			"prompt": "Summit",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"stillheart_restored"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Travel to the Lantern Council?",
+									"options": [
+										{
+											"label": "Climb to the Sanctum",
+											"steps": [
+												{
+													"do": "warp",
+													"map": "summit_sanctum",
+													"entry": "from_hollowmoor"
+												}
+											]
+										},
+										{
+											"label": "Stay here",
+											"steps": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The Council’s trail stays closed while the central Wardstone is broadcasting."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "field_tracks_shade",
+			"rect": [
+				409,
+				734,
+				105,
+				59
+			],
+			"prompt": "Heather trails",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"starter"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "The evening light catches trails in the heather. Which tracks will you follow?",
+									"options": [
+										{
+											"label": "Follow the near tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "The evening light catches trails in the heather. Which tracks will you follow?",
+													"options": [
+														{
+															"label": "Murkling",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "murkling",
+																	"level": 37,
+																	"background": "bg_moor",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Murkling chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Duskfang",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "duskfang",
+																	"level": 39,
+																	"background": "bg_moor",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Duskfang chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Gloomrat",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "gloomrat",
+																	"level": 36,
+																	"background": "bg_moor",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Gloomrat chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Follow the far tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "The evening light catches trails in the heather. Which tracks will you follow?",
+													"options": [
+														{
+															"label": "Wispurr",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "wispurr",
+																	"level": 37,
+																	"background": "bg_moor",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Wispurr chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Veilmoth",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "veilmoth",
+																	"level": 39,
+																	"background": "bg_moor",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Veilmoth chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Leave"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"You find signs of wild kin. Bring a partner before following their tracks."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

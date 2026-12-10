@@ -1,0 +1,1087 @@
+{
+	"name": "Galewatch Courier Ridge",
+	"image": "res://assets/areas/galewatch_courier_ridge.png",
+	"scale": 1.5,
+	"indoors": false,
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			237,
+			1498,
+			236,
+			1402,
+			257,
+			1284,
+			304,
+			1183,
+			286,
+			1100,
+			275,
+			1008,
+			257,
+			959,
+			242,
+			924,
+			257,
+			802,
+			262,
+			756,
+			237,
+			696,
+			255,
+			618,
+			286,
+			497,
+			275,
+			406,
+			285,
+			333,
+			291,
+			322,
+			323,
+			203,
+			306,
+			92,
+			342,
+			0,
+			388
+		],
+		[
+			0,
+			388,
+			89,
+			343,
+			166,
+			373,
+			132,
+			417,
+			94,
+			450,
+			53,
+			526,
+			49,
+			598,
+			140,
+			705,
+			176,
+			755,
+			291,
+			792,
+			431,
+			834,
+			530,
+			882,
+			602,
+			925,
+			678,
+			1024,
+			0,
+			1024
+		],
+		[
+			1536,
+			237,
+			1498,
+			236,
+			1402,
+			257,
+			1368,
+			320,
+			1440,
+			386,
+			1464,
+			448,
+			1492,
+			514,
+			1432,
+			586,
+			1382,
+			655,
+			1339,
+			710,
+			1290,
+			746,
+			1212,
+			797,
+			1077,
+			837,
+			1007,
+			880,
+			902,
+			902,
+			824,
+			945,
+			805,
+			1024,
+			1536,
+			1024
+		]
+	],
+	"entries": {
+		"start": [
+			768,
+			950
+		],
+		"from_galewatch": [
+			768,
+			950
+		]
+	},
+	"exits": [],
+	"grass": [],
+	"encounters": {},
+	"npcs": [
+		{
+			"id": "gale_lio_run",
+			"portrait": "",
+			"sprite": "lio_runtime",
+			"pos": [
+				480,
+				622
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"gale_lio_run_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Lio: Keep the torn side of the dispatch. Lumi has the second half."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"gale_porter_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Follow the courier’s preparations first. The Adventure guide has the next stop."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Courier Lio: I found a torn dispatch under the basket. Help me drill the handoff before I try the route again.",
+									"options": [
+										{
+											"label": "Take the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Courier Lio",
+													"party": [
+														[
+															"pipwind",
+															25
+														],
+														[
+															"ventail",
+															26
+														],
+														[
+															"bellwick",
+															26
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_cliffs",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "gale_lio_run_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Lio: Keep the torn side of the dispatch. Lumi has the second half."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The ridge medic helps your kin back onto their feet. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Wait",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "gale_lumi_run",
+			"portrait": "",
+			"sprite": "lumi_runtime",
+			"pos": [
+				1010,
+				630
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"gale_lumi_run_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Lumi: I watched the courier head to the west signal post with another copy."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"gale_lio_run_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Follow the courier’s preparations first. The Adventure guide has the next stop."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Courier Lumi: The date on the order is wrong. Take a team through the handoff and I’ll check which courier followed the forged route.",
+									"options": [
+										{
+											"label": "Take the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Courier Lumi",
+													"party": [
+														[
+															"breezel",
+															26
+														],
+														[
+															"zaplet",
+															26
+														],
+														[
+															"floebeak",
+															27
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_cliffs",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "gale_lumi_run_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Lumi: I watched the courier head to the west signal post with another copy."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The ridge medic helps your kin back onto their feet. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Wait",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "gale_interceptor",
+			"portrait": "",
+			"sprite": "order_grunt",
+			"pos": [
+				389,
+				361
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"gale_interceptor_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Arven: The stamp on the order came from a depot in Voltara. I only carried it."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"gale_lumi_run_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Follow the courier’s preparations first. The Adventure guide has the next stop."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "False Courier Arven: That copy is going straight into the relay. If you want it, come and take it.",
+									"options": [
+										{
+											"label": "Take the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "False Courier Arven",
+													"party": [
+														[
+															"wispurr",
+															26
+														],
+														[
+															"squallow",
+															27
+														],
+														[
+															"staticat",
+															27
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_cliffs",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "gale_interceptor_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Arven: The stamp on the order came from a depot in Voltara. I only carried it."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The ridge medic helps your kin back onto their feet. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Wait",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "gale_mast_test",
+			"portrait": "",
+			"sprite": "calder",
+			"pos": [
+				963,
+				368
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"gale_mast_test_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Sorrel: The relay carried every call we made. Take your results to the ridge watch."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"gale_mast_realigned"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Follow the courier’s preparations first. The Adventure guide has the next stop."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Mast Keeper Sorrel: The loop is quiet. Let’s test the live channel under the same conditions as the old line.",
+									"options": [
+										{
+											"label": "Take the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Mast Keeper Sorrel",
+													"party": [
+														[
+															"gustrider",
+															27
+														],
+														[
+															"ampbee",
+															27
+														],
+														[
+															"wishwisp",
+															27
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_cliffs",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "gale_mast_test_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Sorrel: The relay carried every call we made. Take your results to the ridge watch."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The ridge medic helps your kin back onto their feet. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Wait",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "gale_relay_watch",
+			"portrait": "",
+			"sprite": "rhea",
+			"pos": [
+				792,
+				519
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"gale_relay_watch_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Neri: The relay is ready. Take the forged dispatch to Ilka at the Watch House."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"gale_mast_test_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Follow the courier’s preparations first. The Adventure guide has the next stop."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Ridge Watch Neri: The watch wants one fast practice exchange before we send Ilka the repaired equipment.",
+									"options": [
+										{
+											"label": "Take the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Ridge Watch Neri",
+													"party": [
+														[
+															"zephyrion",
+															27
+														],
+														[
+															"skyfang",
+															28
+														],
+														[
+															"squallow",
+															28
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_cliffs",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "gale_relay_watch_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Neri: The relay is ready. Take the forged dispatch to Ilka at the Watch House."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The ridge medic helps your kin back onto their feet. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Wait",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "gale_wayfarers",
+			"portrait": "",
+			"sprite": "shopkeeper",
+			"pos": [
+				424,
+				490
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "gale_wayfarers"
+				}
+			],
+			"requires": [
+				"starter"
+			],
+			"patrol": [
+				[
+					374,
+					514
+				]
+			]
+		},
+		{
+			"id": "gale_windward",
+			"portrait": "",
+			"sprite": "mira_fang",
+			"pos": [
+				1133,
+				520
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "gale_windward"
+				}
+			],
+			"requires": [
+				"starter"
+			],
+			"patrol": [
+				[
+					1215,
+					550
+				]
+			]
+		},
+		{
+			"id": "gale_basket",
+			"portrait": "",
+			"sprite": "rowan_runtime",
+			"pos": [
+				630,
+				723
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "gale_basket"
+				}
+			],
+			"requires": [
+				"starter"
+			],
+			"patrol": [
+				[
+					557,
+					701
+				]
+			]
+		},
+		{
+			"id": "gale_flagline",
+			"portrait": "",
+			"sprite": "tavi",
+			"pos": [
+				895,
+				783
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "gale_flagline"
+				}
+			],
+			"requires": [
+				"starter"
+			],
+			"patrol": [
+				[
+					958,
+					740
+				]
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "relay_mast",
+			"rect": [
+				795,
+				229,
+				135,
+				76
+			],
+			"prompt": "Relay mast",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"gale_mast_realigned"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The mast is passing the live courier channel through to Galewatch."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"gale_interceptor_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Leave the mast alone until you recover the false dispatch."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "The false dispatch repeats on the old metal loop. How do you restore the signal?",
+									"options": [
+										{
+											"label": "Disconnect the loop, align to the courier pennant",
+											"steps": [
+												{
+													"do": "set_flag",
+													"flag": "gale_mast_realigned"
+												},
+												{
+													"do": "say",
+													"text": [
+														"A live call answers from the Watch House. The letters can travel safely now."
+													]
+												}
+											]
+										},
+										{
+											"label": "Reconnect the repeating loop",
+											"steps": [
+												{
+													"do": "say",
+													"text": [
+														"The false dispatch comes back. Disconnect it and check the pennant."
+													]
+												}
+											]
+										},
+										{
+											"label": "Step back",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "ridge_return",
+			"rect": [
+				683,
+				984,
+				168,
+				39
+			],
+			"prompt": "Galewatch",
+			"script": [
+				{
+					"do": "choice",
+					"text": "Walk back to Galewatch?",
+					"options": [
+						{
+							"label": "Return to town",
+							"steps": [
+								{
+									"do": "warp",
+									"map": "galewatch",
+									"entry": "from_ridge"
+								}
+							]
+						},
+						{
+							"label": "Stay here",
+							"steps": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "field_tracks_gale",
+			"rect": [
+				765,
+				654,
+				100,
+				52
+			],
+			"prompt": "Grass trails",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"starter"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "The grass bends around trails in the dust. Which tracks will you follow?",
+									"options": [
+										{
+											"label": "Follow the near tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "The grass bends around trails in the dust. Which tracks will you follow?",
+													"options": [
+														{
+															"label": "Ventail",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "ventail",
+																	"level": 22,
+																	"background": "bg_cliffs",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Ventail chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Fluffeather",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "fluffeather",
+																	"level": 22,
+																	"background": "bg_cliffs",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Fluffeather chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Breezel",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "breezel",
+																	"level": 23,
+																	"background": "bg_cliffs",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Breezel chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Follow the far tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "The grass bends around trails in the dust. Which tracks will you follow?",
+													"options": [
+														{
+															"label": "Pipwind",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "pipwind",
+																	"level": 22,
+																	"background": "bg_cliffs",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Pipwind chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Stormkite",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "stormkite",
+																	"level": 24,
+																	"background": "bg_cliffs",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Stormkite chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Leave"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"You find signs of wild kin. Bring a partner before following their tracks."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

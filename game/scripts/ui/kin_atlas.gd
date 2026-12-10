@@ -140,8 +140,10 @@ func _update_entry() -> void:
 	_art.texture = null
 	_flip.hide()
 	_title.text = "#%03d   %s" % [int(info["no"]), "???" if status == "Unseen" else info["name"]]
+	var locations := wild_locations(_species_id)
+	var encounter_hint := "\nWild encounters: " + " · ".join(locations) if not locations.is_empty() else ""
 	if status == "Unseen":
-		_detail.text = "Unseen"
+		_detail.text = "Unseen" + encounter_hint
 		return
 	var front := KinSprite.species_art_path(_species_id, false)
 	var back := KinSprite.species_art_path(_species_id, true)
@@ -151,3 +153,44 @@ func _update_entry() -> void:
 	if ResourceLoader.exists(path):
 		_art.texture = load(path)
 	_detail.text = "%s   ·   %s\nHabitat: %s\n%s" % [status, info["element"], info["habitat"], info["description"]]
+	_detail.text += encounter_hint
+
+
+## Use the same encounter tables as the overworld so the guide stays accurate.
+static func wild_locations(species_id: String) -> PackedStringArray:
+	var periods_by_location := {}
+	var field_locations := PackedStringArray()
+	for file in DirAccess.get_files_at("res://data/maps"):
+		if not file.ends_with(".json"):
+			continue
+		var map: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/maps/" + file))
+		if not map is Dictionary:
+			continue
+		var encounters: Dictionary = map.get("encounters", {})
+		var name: String = map.get("name", file.get_basename())
+		for sign in map.get("signs", []):
+			if str(sign.get("id", "")).begins_with("field_tracks_") and _has_wild_species(sign["script"], species_id):
+				field_locations.append("%s (%s)" % [name, sign["prompt"]])
+		for period in ["day", "night"]:
+			for encounter in encounters.get(period, []):
+				if encounter[0] == species_id and float(encounter[3]) > 0:
+					var periods: Dictionary = periods_by_location.get_or_add(name, {})
+					periods[period] = true
+					break
+	var locations := PackedStringArray()
+	for name in periods_by_location:
+		var periods: Dictionary = periods_by_location[name]
+		var timing := "day & night" if periods.size() == 2 else str(periods.keys()[0])
+		locations.append("%s (%s)" % [name, timing])
+	locations.append_array(field_locations)
+	return locations
+
+
+static func _has_wild_species(steps: Array, species_id: String) -> bool:
+	for step in steps:
+		if step.get("do") == "wild_battle" and step.get("species") == species_id:
+			return true
+		for branch in step.get("cases", []) + step.get("options", []):
+			if _has_wild_species(branch.get("steps", []), species_id):
+				return true
+	return false

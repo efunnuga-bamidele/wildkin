@@ -1,0 +1,685 @@
+{
+	"name": "Rimefall",
+	"image": "res://assets/areas/rimefall_town.png",
+	"scale": 1.5,
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			400,
+			1440,
+			400,
+			1430,
+			376,
+			1250,
+			376,
+			1221,
+			334,
+			1005,
+			335,
+			941,
+			380,
+			610,
+			380,
+			544,
+			335,
+			380,
+			325,
+			348,
+			393,
+			86,
+			398,
+			0,
+			467
+		],
+		[
+			0,
+			467,
+			86,
+			398,
+			50,
+			552,
+			38,
+			667,
+			169,
+			808,
+			248,
+			873,
+			620,
+			873,
+			620,
+			1006,
+			0,
+			1024
+		],
+		[
+			1536,
+			400,
+			1440,
+			400,
+			1460,
+			591,
+			1509,
+			670,
+			1380,
+			824,
+			1285,
+			878,
+			913,
+			878,
+			913,
+			1006,
+			1536,
+			1024
+		]
+	],
+	"entries": {
+		"start": [
+			760,
+			957
+		],
+		"from_voltara": [
+			760,
+			956
+		],
+		"from_high_pass": [
+			1121,
+			480
+		]
+	},
+	"exits": [],
+	"grass": [],
+	"encounters": {},
+	"npcs": [
+		{
+			"id": "rimefall_ines",
+			"portrait": "",
+			"sprite": "mira_fang",
+			"pos": [
+				297,
+				515
+			],
+			"facing": "right",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Ines: Tap snow off your boots before you go inside. We just dried the rugs."
+					]
+				}
+			]
+		},
+		{
+			"id": "rimefall_bex",
+			"portrait": "",
+			"sprite": "rook",
+			"pos": [
+				453,
+				541
+			],
+			"facing": "left",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Bex: I brought firewood from the lower sheds. Let me know which door needs it."
+					]
+				}
+			],
+			"patrol": [
+				[
+					545,
+					548
+				]
+			]
+		},
+		{
+			"id": "rimefall_mina",
+			"portrait": "",
+			"sprite": "parent",
+			"pos": [
+				280,
+				687
+			],
+			"facing": "right",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Mina: Our Floebeak came home with frost on its toes and somebody else’s mitten."
+					]
+				}
+			],
+			"patrol": [
+				[
+					372,
+					666
+				]
+			]
+		},
+		{
+			"id": "rimefall_ren",
+			"portrait": "",
+			"sprite": "tavi",
+			"pos": [
+				595,
+				698
+			],
+			"facing": "up",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Ren: There are two tracks for every one Floebeak hop. I’ve been counting."
+					]
+				}
+			]
+		},
+		{
+			"id": "rimefall_alda",
+			"portrait": "",
+			"sprite": "warden_oren",
+			"pos": [
+				925,
+				744
+			],
+			"facing": "left",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"rimefall_vanguard_truce"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Alda: The whole herd settled in without a sound. Then the little ones started snoring."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Alda: I’m saving a place by the hearth."
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"patrol": [
+				[
+					1040,
+					752
+				]
+			]
+		},
+		{
+			"id": "rimefall_perrin",
+			"portrait": "",
+			"sprite": "lio_runtime",
+			"pos": [
+				1266,
+				643
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Perrin: The north wind makes this square feel twice as wide."
+					]
+				}
+			],
+			"patrol": [
+				[
+					1270,
+					720
+				]
+			]
+		},
+		{
+			"id": "rimefall_mara",
+			"portrait": "",
+			"sprite": "rhea",
+			"pos": [
+				1029,
+				603
+			],
+			"facing": "up",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Mara: The hall keeps a spare blanket for every visitor."
+					]
+				}
+			]
+		},
+		{
+			"id": "rimefall_esme",
+			"portrait": "",
+			"sprite": "rowan_runtime",
+			"pos": [
+				813,
+				824
+			],
+			"facing": "left",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Esme: I run the tram. The morning train is always full of chimney sweeps."
+					]
+				}
+			]
+		},
+		{
+			"id": "winter_market",
+			"portrait": "",
+			"sprite": "calder",
+			"pos": [
+				486,
+				625
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "winter_market"
+				}
+			],
+			"requires": [
+				"starter"
+			],
+			"patrol": [
+				[
+					447,
+					663
+				]
+			]
+		},
+		{
+			"id": "winter_tram",
+			"portrait": "",
+			"sprite": "lio_runtime",
+			"pos": [
+				680,
+				785
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "winter_tram"
+				}
+			],
+			"requires": [
+				"starter"
+			],
+			"patrol": [
+				[
+					584,
+					783
+				]
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "west_shelter",
+			"rect": [
+				194,
+				269,
+				159,
+				124
+			],
+			"prompt": "Shelter",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"rimefall_vanguard_truce"
+							],
+							"steps": [
+								{
+									"do": "heal_party"
+								},
+								{
+									"do": "say",
+									"text": [
+										"The rescued herd is resting around the stove. The shelter keeper gives your kin hot broth."
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"rimefall_shelters_safe"
+							],
+							"steps": [
+								{
+									"do": "heal_party"
+								},
+								{
+									"do": "say",
+									"text": [
+										"The shelter keeper serves hot broth and tends to your kin."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Two shelters share a supply of firewood. The west shelter has hatchlings and its stove has gone cold. The east shelter has spare fuel to send back."
+									]
+								},
+								{
+									"do": "start_mystery",
+									"mystery": "frozen_choir"
+								},
+								{
+									"do": "choice",
+									"text": "Where should the next cart go?",
+									"options": [
+										{
+											"label": "Warm the hatchlings first",
+											"steps": [
+												{
+													"do": "set_flag",
+													"flag": "rimefall_shelters_safe"
+												},
+												{
+													"do": "add_clue",
+													"mystery": "frozen_choir",
+													"clue": "frozen_choir_robes"
+												},
+												{
+													"do": "say",
+													"text": [
+														"The keeper sends a cart east for the spare fuel. Soon both hearths are lit. A guest tells you about visitors in grey robes with lavender sashes."
+													]
+												}
+											]
+										},
+										{
+											"label": "Ask the east shelter first",
+											"steps": [
+												{
+													"do": "say",
+													"text": [
+														"The east shelter has fuel. Send the first cart to the hatchlings while there is enough time to relight the stove."
+													]
+												}
+											]
+										},
+										{
+											"label": "Decide later",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "frost_hall",
+			"rect": [
+				652,
+				264,
+				263,
+				123
+			],
+			"prompt": "Hall",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"frost_sigil"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Sigrun: The rescue trail is now open between the hall and the east hut. The Vanguard is camped up there. Search the east hut for clues before you go."
+									]
+								},
+								{
+									"do": "deduce",
+									"requires": [
+										"clue_frozen_choir_robes",
+										"clue_frozen_choir_chart",
+										"clue_frozen_choir_first"
+									],
+									"mystery": "frozen_choir",
+									"portrait": "warden_sigrun"
+								}
+							]
+						},
+						{
+							"unless": [
+								"rimefall_shelters_safe"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Sigrun: The west shelter has hatchlings and no heat. Speak to the keeper there first."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Sigrun: Both shelters are warm. Ready to challenge the Frost Hall?",
+									"options": [
+										{
+											"label": "Challenge Sigrun",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "warden_sigrun",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "frost_sigil"
+														},
+														{
+															"do": "award_sigil",
+															"id": "frost"
+														},
+														{
+															"do": "add_clue",
+															"mystery": "frozen_choir",
+															"clue": "frozen_choir_first"
+														},
+														{
+															"do": "say",
+															"text": [
+																"You earned the Frost Sigil!",
+																"With a Frost kin in your party, Frostbridge can freeze a path across still water.",
+																"Sigrun: Rimefall fell quiet months before the coast did. Someone was testing the relay here. Look for a chart in the east hut."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Sigrun: Recover by the hearth. I will be here when you are ready."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "east_hut",
+			"rect": [
+				1276,
+				287,
+				130,
+				116
+			],
+			"prompt": "Hut",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"rimefall_shelters_safe"
+							],
+							"steps": [
+								{
+									"do": "add_clue",
+									"mystery": "frozen_choir",
+									"clue": "frozen_choir_chart"
+								},
+								{
+									"do": "say",
+									"text": [
+										"Beneath a woodpile is a chart of Rimefall. Someone wrote Trial One over the village well."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The east hut has a stack of firewood ready for a relief cart."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "southbound_tram",
+			"rect": [
+				681,
+				987,
+				160,
+				35
+			],
+			"prompt": "Tram",
+			"script": [
+				{
+					"do": "choice",
+					"text": "Take the tram back to Voltara?",
+					"options": [
+						{
+							"label": "Ride south",
+							"steps": [
+								{
+									"do": "warp",
+									"map": "voltara",
+									"entry": "from_rimefall"
+								}
+							]
+						},
+						{
+							"label": "Stay here",
+							"steps": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "high_pass_gate",
+			"rect": [
+				1050,
+				391,
+				132,
+				75
+			],
+			"prompt": "High Pass",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"frost_sigil"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Sigrun has opened the high pass for the rescue crews. Follow the trail?",
+									"options": [
+										{
+											"label": "Climb the pass",
+											"steps": [
+												{
+													"do": "warp",
+													"map": "rimefall_high_pass",
+													"entry": "from_rimefall"
+												}
+											]
+										},
+										{
+											"label": "Stay in town",
+											"steps": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The rescue trail is closed until Sigrun clears it."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

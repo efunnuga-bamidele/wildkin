@@ -177,6 +177,30 @@ func test_award_sigil_adds_it_once_and_raises_the_level_cap() -> void:
 	g.free()
 
 
+func test_story_battle_xp_respects_the_current_sigil_cap() -> void:
+	var runner := _runner()
+	var kin := Kin.create("solarvane", 14, Rng.new(5))
+	runner.state.party.add(kin)
+	var keeper := {"do": "battle", "party": [["sproutle", 1]]}
+	var wild := {"do": "wild_battle", "species": "sproutle", "level": 1}
+	runner.run([keeper, wild, {"do": "award_sigil", "id": "grove"}, keeper, wild])
+	eq(runner.battles.map(func(config): return config["level_cap"]), [14, 14, 20, 20],
+		"both scripted battle types inherit the effective cap")
+	var xp := kin.xp
+	for index in [0, 2]:
+		var config: Dictionary = runner.battles[index]
+		var engine := BattleEngine.new()
+		engine.start(config["player_party"].members, config["enemy_party"].members, Rng.new(10), config)
+		var moves := AI.usable_moves(kin)
+		var move := AI.best_move(engine.battlers[0], engine.battlers[1], moves, "")
+		engine.submit_action({"type": "move", "index": move})
+		eq(engine.result, "won", "the real battle engine resolves the matchup")
+		if index == 0:
+			eq(kin.xp, xp, "victories above the current cap award no experience")
+		else:
+			check(kin.xp > xp, "the same matchup awards experience after the sigil")
+
+
 func test_warp_ends_the_script() -> void:
 	var r := _runner()
 	r.run([{"do": "warp", "map": "brookhollow_home", "entry": "door"}, {"do": "set_flag", "flag": "x"}])

@@ -171,6 +171,24 @@
 			1024,
 			1190,
 			1024
+		],
+		[
+			595,
+			261,
+			982,
+			198,
+			1015,
+			333,
+			930,
+			324,
+			867,
+			301,
+			755,
+			298,
+			650,
+			307,
+			603,
+			321
 		]
 	],
 	"foreground": [],
@@ -189,6 +207,10 @@
 		}
 	],
 	"entries": {
+		"from_voltara": [
+			920,
+			530
+		],
 		"start": [
 			690,
 			560
@@ -196,7 +218,12 @@
 		"from_cinderpeak": [
 			735,
 			955
-		]
+		],
+		"from_ridge": [
+			914,
+			399
+		],
+		"shrine": [761, 572]
 	},
 	"npcs": [
 		{
@@ -284,9 +311,214 @@
 					]
 				}
 			]
+		},
+		{
+			"id": "gale_porter",
+			"portrait": "",
+			"sprite": "mira_fang",
+			"pos": [
+				557,
+				716
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"gale_porter_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Eleri: The trail beside the Watch House leads up to the broken courier post."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"ember_sigil"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Follow the courier’s preparations first. The Adventure guide has the next stop."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"clue_ashlow_letter_partner"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Follow the courier’s preparations first. The Adventure guide has the next stop."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Post Runner Eleri: Lio and Lumi found that letter in a wrecked courier basket. Before you follow them to the ridge, show me you can hold formation in a crosswind.",
+									"options": [
+										{
+											"label": "Take the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Post Runner Eleri",
+													"party": [
+														[
+															"breezel",
+															25
+														],
+														[
+															"fluffeather",
+															25
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_cliffs",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "gale_porter_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Eleri: The trail beside the Watch House leads up to the broken courier post."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The ridge medic helps your kin back onto their feet. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Wait",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "gale_market",
+			"portrait": "",
+			"sprite": "parent",
+			"pos": [
+				540,
+				821
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "gale_market"
+				}
+			],
+			"requires": [
+				"starter"
+			]
+		},
+		{
+			"id": "gale_south",
+			"portrait": "",
+			"sprite": "rook",
+			"pos": [
+				786,
+				900
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "gale_south"
+				}
+			],
+			"requires": [
+				"starter"
+			]
 		}
 	],
 	"signs": [
+		{
+			"id": "voltara_tram",
+			"rect": [
+				901,
+				507,
+				45,
+				42
+			],
+			"prompt": "Tram",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"gale_sigil"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Board the tram to Voltara?",
+									"options": [
+										{
+											"label": "Ride to Voltara",
+											"steps": [
+												{
+													"do": "warp",
+													"map": "voltara",
+													"entry": "start"
+												}
+											]
+										},
+										{
+											"label": "Stay here"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The tram is waiting for Ilka's signal. Speak with her at the Watch House."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
 		{
 			"id": "letter_rack",
 			"rect": [
@@ -361,6 +593,21 @@
 					"cases": [
 						{
 							"unless": [
+								"gale_sigil",
+								"gale_relay_watch_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "warden_ilka",
+									"text": [
+										"Ilka: The ridge relay keeps accepting false orders. Help the couriers bring me a clean signal, then I can open the hall challenge."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
 								"gale_sigil"
 							],
 							"steps": [
@@ -393,7 +640,8 @@
 														{
 															"do": "say",
 															"text": [
-																"You received the Gale Sigil!"
+																	"You received the Gale Sigil!",
+																	"You can now Glide to visited Hearth Shrines from the Adventure page."
 															]
 														}
 													],
@@ -426,6 +674,61 @@
 									"portrait": "warden_ilka",
 									"text": [
 										"Fly true, Keeper. The Gale Sigil knows which way the wind blows."
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"prompt": "Watch House"
+		},
+		{
+			"id": "courier_ridge_path",
+			"rect": [
+				857,
+				354,
+				99,
+				81
+			],
+			"prompt": "Courier ridge",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"gale_porter_won"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Follow the courier trail up to the ridge?",
+									"options": [
+										{
+											"label": "Climb to the ridge",
+											"steps": [
+												{
+													"do": "warp",
+													"map": "galewatch_courier_ridge",
+													"entry": "from_galewatch"
+												}
+											]
+										},
+										{
+											"label": "Stay here",
+											"steps": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Eleri is checking the courier manifest before sending anyone up."
 									]
 								}
 							]

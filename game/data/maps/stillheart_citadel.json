@@ -1,0 +1,1310 @@
+{
+	"name": "Stillheart Citadel",
+	"image": "res://assets/areas/stillheart_citadel.png",
+	"scale": 1.5,
+	"indoors": true,
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			367,
+			1422,
+			357,
+			1202,
+			335,
+			1112,
+			371,
+			1029,
+			393,
+			958,
+			427,
+			607,
+			429,
+			534,
+			407,
+			458,
+			387,
+			390,
+			353,
+			123,
+			355,
+			0,
+			398
+		],
+		[
+			0,
+			398,
+			61,
+			424,
+			43,
+			715,
+			37,
+			772,
+			94,
+			914,
+			573,
+			920,
+			650,
+			973,
+			650,
+			1024,
+			0,
+			1024
+		],
+		[
+			1536,
+			367,
+			1475,
+			420,
+			1501,
+			729,
+			1497,
+			773,
+			1452,
+			918,
+			966,
+			924,
+			887,
+			975,
+			887,
+			1024,
+			1536,
+			1024
+		],
+		[
+			609,
+			896,
+			670,
+			888,
+			676,
+			1024,
+			605,
+			1024
+		],
+		[
+			864,
+			887,
+			927,
+			897,
+			930,
+			1024,
+			862,
+			1024
+		]
+	],
+	"entries": {
+		"start": [
+			768,
+			953
+		],
+		"from_hollowmoor": [
+			768,
+			953
+		],
+		"from_heartspring": [
+			1100,
+			797
+		]
+	},
+	"exits": [],
+	"grass": [],
+	"encounters": {},
+	"npcs": [
+		{
+			"id": "citadel_juno",
+			"portrait": "juno",
+			"sprite": "juno",
+			"pos": [
+				488,
+				573
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"stillheart_evacuated"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "juno",
+									"text": [
+										"Juno: The last group reached the bridge. The main Wardstone is on the dais."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"stillheart_wren_cleared"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "juno",
+									"text": [
+										"Juno: The side room is full of evacuees. Captain Wren is keeping the vent gate shut. Get her to open it and I’ll lead them out."
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"stillheart_wren_cleared"
+							],
+							"unless": [
+								"citadel_route_ready",
+								"stillheart_evacuated",
+								"stillheart_restored"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Juno: Get the headcount from Orin first. I can lead everyone out when Alen sends the route."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "juno",
+									"text": [
+										"Juno: The gate’s up. I’ll lead the first group out."
+									]
+								},
+								{
+									"do": "move_npc",
+									"npc": "citadel_juno",
+									"to": [
+										560,
+										675
+									]
+								},
+								{
+									"do": "set_flag",
+									"flag": "stillheart_evacuated"
+								},
+								{
+									"do": "say",
+									"portrait": "juno",
+									"text": [
+										"Juno: The exit’s clear. I’ll hold it while you reach the Wardstone."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "citadel_orin",
+			"portrait": "",
+			"sprite": "calder",
+			"pos": [
+				322,
+				525
+			],
+			"facing": "left",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"citadel_headcount"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Orin: Everyone is accounted for. Ask Tevi to clear the stairs."
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"stillheart_wren_cleared"
+							],
+							"unless": [
+								"stillheart_evacuated"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Evacuation Steward Orin: The gate is open. Run the first handoff with me while I count the families.",
+									"options": [
+										{
+											"label": "Begin the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Evacuation Steward Orin",
+													"party": [
+														[
+															"halolet",
+															51
+														],
+														[
+															"bellwick",
+															51
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_citadel",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "citadel_headcount"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Orin: Everyone is accounted for. Ask Tevi to clear the stairs."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Your partners have recovered. We can try again when you are ready."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Orin: We’re keeping everyone away from the dais until the vent gate is open."
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"do": "trial_board",
+					"id": "finale_citadel_orin",
+					"requires": [
+						"starter",
+						"stillheart_evacuated"
+					]
+				}
+			]
+		},
+		{
+			"id": "citadel_tevi",
+			"portrait": "",
+			"sprite": "mira_fang",
+			"pos": [
+				237,
+				658
+			],
+			"facing": "right",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"citadel_stairs_clear"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Tevi: The stairs are clear. Lee is taking water to the west group."
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"citadel_headcount"
+							],
+							"unless": [
+								"stillheart_evacuated"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Stair Watch Tevi: My partners need to keep the lower landing clear as the slower travellers come through.",
+									"options": [
+										{
+											"label": "Begin the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Stair Watch Tevi",
+													"party": [
+														[
+															"rimehorn",
+															51
+														],
+														[
+															"pipwind",
+															50
+														],
+														[
+															"ironshell",
+															52
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_citadel",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "citadel_stairs_clear"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Tevi: The stairs are clear. Lee is taking water to the west group."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Your partners have recovered. We can try again when you are ready."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Tevi: Juno sent me to check the exit stairs. Tell her there’s room for everyone."
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"do": "trial_board",
+					"id": "finale_citadel_tevi",
+					"requires": [
+						"starter",
+						"stillheart_evacuated"
+					]
+				}
+			],
+			"patrol": [
+				[
+					291,
+					718
+				]
+			]
+		},
+		{
+			"id": "citadel_lee",
+			"portrait": "",
+			"sprite": "lio_runtime",
+			"pos": [
+				634,
+				704
+			],
+			"facing": "up",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"citadel_west_ready"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Lee: The west group is ready. Get the door signal from Merrit."
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"citadel_stairs_clear"
+							],
+							"unless": [
+								"stillheart_evacuated"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Relief Keeper Lee: The water is on its way. Practise taking over when my lead kin has to stop and rest.",
+									"options": [
+										{
+											"label": "Begin the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Relief Keeper Lee",
+													"party": [
+														[
+															"glimmerfin",
+															51
+														],
+														[
+															"mirefrog",
+															52
+														],
+														[
+															"oakhusk",
+															52
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_citadel",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "citadel_west_ready"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Lee: The west group is ready. Get the door signal from Merrit."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Your partners have recovered. We can try again when you are ready."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Lee: I carried in water for the people waiting west of the dais."
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"do": "trial_board",
+					"id": "finale_citadel_lee",
+					"requires": [
+						"starter",
+						"stillheart_evacuated"
+					]
+				}
+			],
+			"patrol": [
+				[
+					744,
+					721
+				]
+			]
+		},
+		{
+			"id": "citadel_merrit",
+			"portrait": "",
+			"sprite": "rook",
+			"pos": [
+				1075,
+				631
+			],
+			"facing": "left",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"citadel_door_ready"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Merrit: The outer doors are ready. Alen can send the route to Juno."
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"citadel_west_ready"
+							],
+							"unless": [
+								"stillheart_evacuated"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Door Watch Merrit: The outer doors are heavy. Help me test our timing before the next group enters the passage.",
+									"options": [
+										{
+											"label": "Begin the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Door Watch Merrit",
+													"party": [
+														[
+															"geodon",
+															52
+														],
+														[
+															"cragmaw",
+															53
+														],
+														[
+															"lanternix",
+															52
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_citadel",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "citadel_door_ready"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Merrit: The outer doors are ready. Alen can send the route to Juno."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Your partners have recovered. We can try again when you are ready."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Merrit: The doors make a sound like a deep breath when they open."
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"patrol": [
+				[
+					1187,
+					648
+				]
+			]
+		},
+		{
+			"id": "citadel_alen",
+			"portrait": "",
+			"sprite": "rhea",
+			"pos": [
+				1255,
+				539
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"citadel_route_ready"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Alen: Juno has the route. Meet her by the west alcove."
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"citadel_door_ready"
+							],
+							"unless": [
+								"stillheart_evacuated"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Relay Scribe Alen: The notes are safe. Make sure the evacuation call stays clear when a second team answers.",
+									"options": [
+										{
+											"label": "Begin the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Relay Scribe Alen",
+													"party": [
+														[
+															"carillon",
+															53
+														],
+														[
+															"somnimoth",
+															53
+														],
+														[
+															"staticat",
+															53
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_citadel",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "citadel_route_ready"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Alen: Juno has the route. Meet her by the west alcove."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Your partners have recovered. We can try again when you are ready."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Alen: I’ve saved a copy of the relay notes in case the original gets lost."
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"patrol": [
+				[
+					1342,
+					562
+				]
+			]
+		},
+		{
+			"id": "citadel_wellie",
+			"portrait": "",
+			"sprite": "parent",
+			"pos": [
+				905,
+				760
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"stillheart_evacuated"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Wellie: Juno got everyone to the bridge. I came back for the empty cart."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Wellie: Everything we came in with fit in a cart. We can leave the rest."
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"do": "trial_board",
+					"id": "finale_citadel_wellie",
+					"requires": [
+						"starter",
+						"stillheart_evacuated"
+					]
+				}
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "vent_gate",
+			"rect": [
+				227,
+				318,
+				187,
+				108
+			],
+			"prompt": "Vent gate",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"stillheart_wren_cleared"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The vent gate is open. The families behind it can leave."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Wren: The people inside are safe so long as the Wardstone stays on. Why should I trust you with the gate?",
+									"options": [
+										{
+											"label": "Battle Wren",
+											"steps": [
+												{
+													"do": "battle",
+													"background": "bg_citadel",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "stillheart_wren_cleared"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Wren raises the vent gate. Juno can lead the evacuees outside."
+															]
+														},
+														{
+															"do": "give_coins",
+															"amount": 6360
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Your kin recover while the emergency valve vents. You can try again."
+															]
+														}
+													],
+													"keeper_name": "Order Captain Wren",
+													"portrait": "captain_wren",
+													"party": [
+														[
+															"glyphion",
+															52
+														],
+														[
+															"seraphion",
+															53
+														],
+														[
+															"somnimoth",
+															53
+														]
+													],
+													"ai_tier": 3
+												}
+											]
+										},
+										{
+											"label": "Step back",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "wardstone_dais",
+			"rect": [
+				655,
+				306,
+				225,
+				118
+			],
+			"prompt": "Wardstone",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"postgame_nyxhal_bonded"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"A familiar hush lingers at the dais. Nyxhal has already joined your journey."
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"stillheart_restored",
+								"wildkin_credits_seen"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Nyxhal answers the local Wardstone. It waits to see whether you will approach.",
+									"options": [
+										{
+											"label": "Approach Nyxhal",
+											"steps": [
+												{
+													"do": "wild_battle",
+													"species": "nyxhal",
+													"level": 65,
+													"background": "bg_citadel",
+													"bonded": [
+														{
+															"do": "set_flag",
+															"flag": "postgame_nyxhal_bonded"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Nyxhal answers your charm with a quiet note. It chooses to travel with you."
+															]
+														}
+													],
+													"otherwise": [
+														{
+															"do": "say",
+															"text": [
+																"Nyxhal returns to the Wardstone. You can call again when you are ready."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Leave it to rest"
+										}
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"stillheart_restored"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "ashlow",
+									"text": [
+										"Ashlow: I can hear the moor answering. The other Wardstones will listen to their own keepers now."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"stillheart_evacuated"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Do not change the Wardstone while people are still inside. Check with Juno at the west alcove."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"stillheart_ashlow_won"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Ashlow: When Pip died, every bell in town kept ringing as if nothing had happened. Here, even the smallest kin can rest.",
+									"options": [
+										{
+											"label": "Challenge Ashlow",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "ashlow",
+													"background": "bg_citadel",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "stillheart_ashlow_won"
+														},
+														{
+															"do": "say",
+															"portrait": "ashlow",
+															"text": [
+																"Ashlow lowers his hand. A deeper voice rises from inside the Wardstone."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Your kin recover while the emergency valve vents. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Step back",
+											"steps": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"stillheart_nyxhal_won"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Nyxhal watches from the base of the stone. Its call sets every glass in the room trembling.",
+									"options": [
+										{
+											"label": "Meet Nyxhal",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Wardstone Guardian Nyxhal",
+													"party": [
+														[
+															"nyxhal",
+															59
+														]
+													],
+													"ai_tier": 3,
+													"background": "bg_citadel",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "stillheart_nyxhal_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Nyxhal lowers its head. In the quiet that follows, you hear the local Wardstones again."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Nyxhal withdraws into the Wardstone. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Step back",
+											"steps": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "The central relay is still holding the local channels open. What do you do with it?",
+									"options": [
+										{
+											"label": "Disconnect the broadcast and return local control",
+											"steps": [
+												{
+													"do": "set_flag",
+													"flag": "stillheart_restored"
+												},
+												{
+													"do": "heal_party"
+												},
+												{
+													"do": "say",
+													"text": [
+														"Nyra answers from Hollowmoor. One by one, the Wardstone keepers acknowledge control of their own stones.",
+														"Juno waits at the bridge. The Lantern Council will hear what happened here."
+													]
+												}
+											]
+										},
+										{
+											"label": "Increase the broadcast to overpower the Hush",
+											"steps": [
+												{
+													"do": "say",
+													"text": [
+														"Every local call fades as the central carrier grows louder. You lower the feed."
+													]
+												}
+											]
+										},
+										{
+											"label": "Wait",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "relay_notes",
+			"rect": [
+				1137,
+				315,
+				166,
+				103
+			],
+			"prompt": "Notes",
+			"script": [
+				{
+					"do": "add_clue",
+					"mystery": "ashlows_letters",
+					"clue": "ashlow_letter_last"
+				},
+				{
+					"do": "say",
+					"text": [
+						"Ashlow’s last letter is folded behind the relay schematic. A handwritten note says local control is possible if the broadcast is disconnected first."
+					]
+				},
+				{
+					"do": "deduce",
+					"requires": [
+						"clue_ashlow_letter_grave",
+						"clue_ashlow_letter_partner",
+						"clue_ashlow_letter_last"
+					],
+					"mystery": "ashlows_letters"
+				}
+			]
+		},
+		{
+			"id": "citadel_exit",
+			"rect": [
+				690,
+				987,
+				155,
+				37
+			],
+			"prompt": "Hollowmoor",
+			"script": [
+				{
+					"do": "choice",
+					"text": "Return to Hollowmoor?",
+					"options": [
+						{
+							"label": "Cross back",
+							"steps": [
+								{
+									"do": "warp",
+									"map": "hollowmoor",
+									"entry": "from_citadel"
+								}
+							]
+						},
+						{
+							"label": "Stay here",
+							"steps": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "heartspring_path",
+			"rect": [
+				1080,
+				782,
+				112,
+				63
+			],
+			"prompt": "Heartspring",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"wildkin_credits_seen"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Follow the warm air down to the Heartspring?",
+									"options": [
+										{
+											"label": "Descend",
+											"steps": [
+												{
+													"do": "warp",
+													"map": "heartspring",
+													"entry": "from_citadel"
+												}
+											]
+										},
+										{
+											"label": "Stay here"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Warm air rises through the lower passage. It remains closed while the Citadel settles."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -102,7 +102,7 @@ func test_deduce_not_yet_leaves_without_answering() -> void:
 func test_journal_lists_started_mysteries_clues_and_solved_state() -> void:
 	var flags := {}
 	eq(PauseMenu.journal_lines(flags).size(), 1, "empty journal page")
-	check("empty" in PauseMenu.journal_lines(flags)[0], "says it is empty")
+	eq(PauseMenu.journal_lines(flags)[0], "No investigations recorded yet.", "explains the investigation list is empty")
 	flags["clue_ghost_lights_letters"] = true  # a clue of an unstarted mystery stays hidden
 	flags["mystery_%s_started" % GLIM] = true
 	var pages := PauseMenu.journal_lines(flags)

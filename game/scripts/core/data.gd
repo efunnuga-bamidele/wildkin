@@ -14,6 +14,7 @@ static var items: Dictionary = {}
 static var keepers: Dictionary = {}
 static var orgs: Dictionary = {}
 static var mysteries: Dictionary = {}
+static var practice_trials: Dictionary = {}
 static var _loaded := false
 
 
@@ -32,6 +33,7 @@ static func load_all() -> void:
 	keepers = _read("keepers.json")
 	orgs = _read("orgs.json")
 	mysteries = _read("mysteries.json")
+	practice_trials = _read("practice_trials.json")
 	_loaded = true
 
 
@@ -41,6 +43,10 @@ static func _read(file_name: String) -> Dictionary:
 	var parsed: Variant = JSON.parse_string(text)
 	assert(parsed is Dictionary, "GameData: could not parse " + path)
 	return parsed
+
+
+static func practice_win_flag(board: String, trainer_id: String) -> String:
+	return "trial_%s_%s_won" % [board, trainer_id]
 
 
 static func move(id: String) -> Dictionary:

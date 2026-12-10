@@ -1,0 +1,798 @@
+{
+	"name": "Saltreach Headland",
+	"image": "res://assets/areas/saltreach_headland.png",
+	"scale": 1.5,
+	"indoors": false,
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			255,
+			1260,
+			253,
+			1210,
+			224,
+			1121,
+			220,
+			1058,
+			252,
+			971,
+			272,
+			922,
+			294,
+			777,
+			294,
+			718,
+			332,
+			612,
+			375,
+			475,
+			370,
+			335,
+			433,
+			188,
+			478,
+			0,
+			503
+		],
+		[
+			0,
+			502,
+			188,
+			478,
+			264,
+			527,
+			168,
+			565,
+			119,
+			615,
+			265,
+			688,
+			393,
+			755,
+			440,
+			798,
+			556,
+			858,
+			585,
+			909,
+			577,
+			1024,
+			0,
+			1024
+		],
+		[
+			1536,
+			255,
+			1260,
+			253,
+			1210,
+			224,
+			1201,
+			287,
+			1131,
+			329,
+			1072,
+			379,
+			1077,
+			421,
+			1178,
+			470,
+			1283,
+			522,
+			1378,
+			569,
+			1439,
+			595,
+			1362,
+			638,
+			1221,
+			701,
+			1120,
+			730,
+			1021,
+			776,
+			950,
+			816,
+			914,
+			882,
+			871,
+			934,
+			870,
+			1024,
+			1536,
+			1024
+		]
+	],
+	"entries": {
+		"start": [
+			768,
+			950
+		],
+		"from_saltreach": [
+			768,
+			950
+		]
+	},
+	"exits": [],
+	"grass": [],
+	"encounters": {},
+	"npcs": [
+		{
+			"id": "salt_rope_landing",
+			"portrait": "",
+			"sprite": "lio_runtime",
+			"pos": [
+				482,
+				651
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"salt_rope_landing_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Leda: The line is anchored. Elian is watching the relay hut."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"salt_dock_check_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Check Rowan’s investigation before going farther. Your Adventure guide has directions."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Rescue Mate Leda: The surf can pull the small kin off their feet. Can you hold a line with mixed partners?",
+									"options": [
+										{
+											"label": "Accept the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Rescue Mate Leda",
+													"party": [
+														[
+															"puddlop",
+															14
+														],
+														[
+															"pebbun",
+															14
+														],
+														[
+															"glimmerfin",
+															14
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_sea",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "salt_rope_landing_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Leda: The line is anchored. Elian is watching the relay hut."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The watch medic restores your party. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "salt_false_lights",
+			"portrait": "",
+			"sprite": "rowan_runtime",
+			"pos": [
+				984,
+				369
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"salt_false_lights_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Elian: The second lamp never changed. Captain Wren’s been guarding it."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"salt_rope_landing_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Check Rowan’s investigation before going farther. Your Adventure guide has directions."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Signal Keeper Elian: Two false lamps drew the boats in. Spar with me so I can watch which one stays lit during a real call.",
+									"options": [
+										{
+											"label": "Accept the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Signal Keeper Elian",
+													"party": [
+														[
+															"lanternix",
+															15
+														],
+														[
+															"breezel",
+															15
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_sea",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "salt_false_lights_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Elian: The second lamp never changed. Captain Wren’s been guarding it."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The watch medic restores your party. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "salt_wren",
+			"portrait": "captain_wren",
+			"sprite": "order_grunt",
+			"pos": [
+				592,
+				441
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"salt_wren_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "captain_wren",
+									"text": [
+										"Wren: The lamp is off. See whether your own signal can bring them home."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"salt_false_lights_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The old watch lamp is still burning. Elian can tell which signals the harbour should answer."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Wren: The boats run safer without their kin calling to every shoal. Can you get them home any other way?",
+									"options": [
+										{
+											"label": "Challenge Captain Wren",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "captain_wren",
+													"background": "bg_sea",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "salt_wren_won"
+														},
+														{
+															"do": "say",
+															"portrait": "captain_wren",
+															"text": [
+																"Wren lowers the false signal and walks away from the lamp."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Your kin recover while the emergency valve vents. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "salt_signal_test",
+			"portrait": "",
+			"sprite": "rhea",
+			"pos": [
+				840,
+				330
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"salt_signal_test_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Dara: Three boats answered, all on their own. Take word back to Marisol."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"salt_wren_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Check Rowan’s investigation before going farther. Your Adventure guide has directions."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Lighthouse Keeper Dara: Use a call that leaves a pause. Keep your kin steady until the boats answer back.",
+									"options": [
+										{
+											"label": "Accept the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Lighthouse Keeper Dara",
+													"party": [
+														[
+															"coralance",
+															16
+														],
+														[
+															"flickit",
+															16
+														],
+														[
+															"wishwisp",
+															17
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_sea",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "salt_signal_test_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Dara: Three boats answered, all on their own. Take word back to Marisol."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The watch medic restores your party. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "salt_headland_top",
+			"portrait": "",
+			"sprite": "mira_fang",
+			"pos": [
+				438,
+				510
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "salt_headland_top"
+				}
+			],
+			"requires": [
+				"starter"
+			]
+		},
+		{
+			"id": "salt_headland_camp",
+			"portrait": "",
+			"sprite": "tavi",
+			"pos": [
+				793,
+				691
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "salt_headland_camp"
+				}
+			],
+			"requires": [
+				"starter"
+			]
+		},
+		{
+			"id": "salt_headland_watch",
+			"portrait": "",
+			"sprite": "calder",
+			"pos": [
+				1077,
+				594
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "salt_headland_watch"
+				}
+			],
+			"requires": [
+				"starter"
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "harbour_return",
+			"rect": [
+				688,
+				985,
+				153,
+				38
+			],
+			"prompt": "Harbour",
+			"script": [
+				{
+					"do": "choice",
+					"text": "Return to Saltreach?",
+					"options": [
+						{
+							"label": "Return to the harbour",
+							"steps": [
+								{
+									"do": "warp",
+									"map": "saltreach",
+									"entry": "from_headland"
+								}
+							]
+						},
+						{
+							"label": "Stay here",
+							"steps": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "field_tracks_tide",
+			"rect": [
+				606,
+				786,
+				105,
+				67
+			],
+			"prompt": "Tide pools",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"starter"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "The tide has left traces in the sand. Which tracks will you follow?",
+									"options": [
+										{
+											"label": "Follow the near tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "The tide has left traces in the sand. Which tracks will you follow?",
+													"options": [
+														{
+															"label": "Drizzlet",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "drizzlet",
+																	"level": 12,
+																	"background": "bg_sea",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Drizzlet chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Glimmerfin",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "glimmerfin",
+																	"level": 12,
+																	"background": "bg_sea",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Glimmerfin chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Shellby",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "shellby",
+																	"level": 13,
+																	"background": "bg_sea",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Shellby chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Follow the far tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "The tide has left traces in the sand. Which tracks will you follow?",
+													"options": [
+														{
+															"label": "Puddlop",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "puddlop",
+																	"level": 13,
+																	"background": "bg_sea",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Puddlop chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Leave"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"You find signs of wild kin. Bring a partner before following their tracks."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

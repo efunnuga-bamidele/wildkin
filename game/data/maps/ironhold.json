@@ -1,0 +1,874 @@
+{
+	"name": "Ironhold",
+	"image": "res://assets/areas/ironhold_town.png",
+	"scale": 1.5,
+	"indoors": false,
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			450,
+			1480,
+			449,
+			1372,
+			423,
+			1250,
+			442,
+			1040,
+			434,
+			909,
+			423,
+			627,
+			423,
+			538,
+			407,
+			437,
+			403,
+			290,
+			414,
+			178,
+			447,
+			45,
+			469,
+			0,
+			480
+		],
+		[
+			0,
+			480,
+			41,
+			491,
+			29,
+			628,
+			33,
+			699,
+			122,
+			779,
+			240,
+			840,
+			518,
+			872,
+			600,
+			958,
+			605,
+			1024,
+			0,
+			1024
+		],
+		[
+			1536,
+			450,
+			1490,
+			491,
+			1513,
+			633,
+			1470,
+			691,
+			1418,
+			755,
+			1270,
+			832,
+			1010,
+			874,
+			929,
+			949,
+			929,
+			1024,
+			1536,
+			1024
+		],
+		[
+			522,
+			871,
+			586,
+			871,
+			599,
+			974,
+			517,
+			976
+		],
+		[
+			953,
+			873,
+			1010,
+			871,
+			1012,
+			976,
+			947,
+			978
+		]
+	],
+	"entries": {
+		"start": [
+			768,
+			953
+		],
+		"from_pass": [
+			768,
+			953
+		],
+		"from_foundry": [
+			1325,
+			482
+		],
+		"from_hollowmoor": [
+			1030,
+			520
+		]
+	},
+	"exits": [],
+	"grass": [],
+	"encounters": {},
+	"npcs": [
+		{
+			"id": "iron_fen",
+			"portrait": "",
+			"sprite": "rook",
+			"pos": [
+				338,
+				506
+			],
+			"facing": "right",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Fen: Listen for the high bell. The low one means somebody wants lunch."
+					]
+				},
+				{
+					"do": "trial_board",
+					"id": "iron_practice_hooks",
+					"requires": [
+						"starter"
+					]
+				}
+			],
+			"patrol": [
+				[
+					400,
+					542
+				]
+			]
+		},
+		{
+			"id": "iron_orsa",
+			"portrait": "",
+			"sprite": "warden_oren",
+			"pos": [
+				474,
+				626
+			],
+			"facing": "up",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Orsa: I helped cast the clapper. It never used to ring at a fixed interval."
+					]
+				}
+			],
+			"patrol": [
+				[
+					517,
+					692
+				]
+			]
+		},
+		{
+			"id": "iron_celia",
+			"portrait": "",
+			"sprite": "parent",
+			"pos": [
+				249,
+				702
+			],
+			"facing": "right",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Celia: The foundry sells hand warmers to the Rimefall crews."
+					]
+				},
+				{
+					"do": "trial_board",
+					"id": "iron_practice_warmers",
+					"requires": [
+						"starter"
+					]
+				}
+			]
+		},
+		{
+			"id": "iron_torin",
+			"portrait": "",
+			"sprite": "lio_runtime",
+			"pos": [
+				547,
+				793
+			],
+			"facing": "right",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Torin: Want a piece of ore? The ones with square corners make the best doorstops."
+					]
+				},
+				{
+					"do": "trial_board",
+					"id": "iron_practice_ore",
+					"requires": [
+						"starter"
+					]
+				}
+			],
+			"patrol": [
+				[
+					444,
+					763
+				]
+			]
+		},
+		{
+			"id": "iron_bryn",
+			"portrait": "",
+			"sprite": "mira_fang",
+			"pos": [
+				955,
+				620
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Bryn: I keep the doors wide for kin carrying scrap. They know which bin is theirs."
+					]
+				}
+			],
+			"patrol": [
+				[
+					1086,
+					615
+				]
+			]
+		},
+		{
+			"id": "iron_dara",
+			"portrait": "",
+			"sprite": "rhea",
+			"pos": [
+				1262,
+				591
+			],
+			"facing": "left",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"ironhold_kin_rescued"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Dara: Carillon’s call changes every time. I’m learning to answer it."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Dara: I used to sing into that recorder to help with calibration."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "iron_moss",
+			"portrait": "",
+			"sprite": "shopkeeper",
+			"pos": [
+				1168,
+				756
+			],
+			"facing": "left",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Moss: The east depot’s been busier after closing than during shift."
+					]
+				},
+				{
+					"do": "trial_board",
+					"id": "iron_practice_yard",
+					"requires": [
+						"starter"
+					]
+				}
+			],
+			"patrol": [
+				[
+					1235,
+					732
+				]
+			]
+		},
+		{
+			"id": "iron_senna",
+			"portrait": "",
+			"sprite": "rowan_runtime",
+			"pos": [
+				865,
+				822
+			],
+			"facing": "up",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Senna: The council outpost paid for the street lamps. The foundry workers keep them repaired."
+					]
+				}
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "test_bell",
+			"rect": [
+				139,
+				373,
+				142,
+				77
+			],
+			"prompt": "Test bell",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"ironhold_bell_diagnosed"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The test bell sits in a padded cradle. Inside is a bottled recording connected to the foundry."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Kael’s note reads: A healthy call changes when a kin answers. We heard the same three notes at the exact same interval, even after the room was empty."
+									]
+								},
+								{
+									"do": "choice",
+									"text": "What should you test first?",
+									"options": [
+										{
+											"label": "Mute the bell and listen for a live answer",
+											"steps": [
+												{
+													"do": "set_flag",
+													"flag": "ironhold_bell_diagnosed"
+												},
+												{
+													"do": "say",
+													"text": [
+														"A thin reply comes from behind the factory doors after the bell stops. You take the test results to Kael."
+													]
+												}
+											]
+										},
+										{
+											"label": "Ring the bell louder",
+											"steps": [
+												{
+													"do": "say",
+													"text": [
+														"The bell only repeats its loop. Try listening after you mute it."
+													]
+												}
+											]
+										},
+										{
+											"label": "Leave it",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "iron_hall",
+			"rect": [
+				652,
+				344,
+				223,
+				91
+			],
+			"prompt": "Hall",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"iron_sigil"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "warden_kael",
+									"text": [
+										"Kael: The east depot has an emergency inspection door. Take the test results with you."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"ironhold_bell_diagnosed"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "warden_kael",
+									"text": [
+										"Kael: Thorne sent word about the recording. The bell at the west workshop sounds like a kin, but I’ve never heard it answer. See what it does when you stop the loop."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Kael: That reply is a living kin. Show me your team can get through the foundry’s guard detail and I’ll open the depot.",
+									"options": [
+										{
+											"label": "Challenge Kael",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "warden_kael",
+													"background": "arena_kael",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "iron_sigil"
+														},
+														{
+															"do": "award_sigil",
+															"id": "iron"
+														},
+														{
+															"do": "say",
+															"portrait": "warden_kael",
+															"text": [
+																"You earned the Iron Sigil!",
+																"It also grants Ironkey. Look for the Accord cabinet on the foundry's east wall.",
+																"Kael: Use the east inspection door. I’ll keep the street clear so you have a way out."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Your kin recover while the emergency valve vents. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Get ready",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "foundry_depot",
+			"rect": [
+				1220,
+				349,
+				235,
+				99
+			],
+			"prompt": "Foundry",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"iron_sigil"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Kael’s key opens the inspection door.",
+									"options": [
+										{
+											"label": "Enter the foundry",
+											"steps": [
+												{
+													"do": "warp",
+													"map": "ironhold_foundry",
+													"entry": "from_ironhold"
+												}
+											]
+										},
+										{
+											"label": "Stay outside",
+											"steps": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The inspection door is locked. Kael keeps the spare key in the Iron Hall."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "pass_return",
+			"rect": [
+				690,
+				985,
+				156,
+				37
+			],
+			"prompt": "High Pass",
+			"script": [
+				{
+					"do": "choice",
+					"text": "Return to the high pass?",
+					"options": [
+						{
+							"label": "Return to the pass",
+							"steps": [
+								{
+									"do": "warp",
+									"map": "rimefall_high_pass",
+									"entry": "from_ironhold"
+								}
+							]
+						},
+						{
+							"label": "Stay here",
+							"steps": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "hollowmoor_road",
+			"rect": [
+				975,
+				434,
+				115,
+				61
+			],
+			"prompt": "Hollowmoor",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"ironhold_kin_rescued"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Follow the answering relay to Hollowmoor?",
+									"options": [
+										{
+											"label": "Follow the relay",
+											"steps": [
+												{
+													"do": "warp",
+													"map": "hollowmoor",
+													"entry": "from_ironhold"
+												}
+											]
+										},
+										{
+											"label": "Stay here",
+											"steps": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The moor road is hard to follow in the fog. You need a working relay beacon."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "field_tracks_metal",
+			"rect": [
+				477,
+				666,
+				96,
+				50
+			],
+			"prompt": "Scrap trail",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"starter"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Tiny metal filings have collected along the track. Which trail will you follow?",
+									"options": [
+										{
+											"label": "Follow the near tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "Tiny metal filings have collected along the track. Which trail will you follow?",
+													"options": [
+														{
+															"label": "Boltpup",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "boltpup",
+																	"level": 34,
+																	"background": "bg_city",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Boltpup chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Tinkit",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "tinkit",
+																	"level": 34,
+																	"background": "bg_city",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Tinkit chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Ironshell",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "ironshell",
+																	"level": 36,
+																	"background": "bg_city",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Ironshell chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Follow the far tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "Tiny metal filings have collected along the track. Which trail will you follow?",
+													"options": [
+														{
+															"label": "Bellwick",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "bellwick",
+																	"level": 35,
+																	"background": "bg_city",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Bellwick chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Scrapling",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "scrapling",
+																	"level": 34,
+																	"background": "bg_city",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Scrapling chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Leave"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"You find signs of wild kin. Bring a partner before following their tracks."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

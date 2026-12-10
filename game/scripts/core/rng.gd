@@ -40,7 +40,7 @@ func chance(p: float) -> bool:
 
 
 func pick(arr: Array) -> Variant:
-	return arr[randi_range(0, arr.size() - 1)]
+	return arr[self.randi_range(0, arr.size() - 1)]
 
 
 ## Index chosen in proportion to the given non-negative weights.

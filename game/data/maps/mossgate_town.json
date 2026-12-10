@@ -4,63 +4,1118 @@
 	"scale": 1.5,
 	"music": "",
 	"blocked": [
-		[0,0, 620,0, 560,110, 470,110, 420,150, 380,200, 320,215, 300,260, 160,250, 120,210, 70,330, 70,600, 0,600],
-		[60,330, 80,280, 310,290, 320,340, 330,388, 60,388],
-		[440,110, 560,110, 560,250, 520,330, 485,375, 470,430, 430,428, 395,410, 350,385, 350,340, 390,290, 430,240],
-		[395,495, 450,502, 500,507, 535,515, 545,580, 560,640, 520,655, 480,620, 445,565, 415,525],
-		[560,110, 680,0, 1000,0, 1010,120, 1000,200, 1020,260, 1000,330, 920,350, 920,470, 860,490, 690,490, 620,470, 560,450, 510,420, 500,330],
-		[1000,0, 1536,0, 1536,340, 1480,300, 1400,300, 1390,320, 1060,320, 1040,280, 1000,260, 1000,200, 1010,120],
-		[1215,465, 1215,385, 1250,345, 1300,290, 1400,275, 1480,300, 1536,340, 1536,488, 1455,488, 1450,478, 1368,478, 1366,448, 1320,448, 1300,450, 1296,465],
-		[935,510, 1000,490, 1100,480, 1200,490, 1290,520, 1320,555, 1318,598, 1020,598, 935,585],
-		[60,470, 100,430, 200,410, 290,450, 300,500, 430,500, 435,570, 300,580, 220,615, 60,615],
-		[30,800, 70,740, 130,660, 260,650, 300,640, 370,660, 380,730, 445,740, 450,860, 440,905, 220,915, 30,890],
-		[0,650, 40,660, 50,740, 30,800, 30,890, 160,900, 170,1024, 0,1024],
-		[185,960, 220,945, 265,955, 270,995, 190,1000],
-		[560,770, 620,755, 700,760, 760,745, 800,760, 900,770, 960,820, 1030,870, 1030,920, 1000,950, 960,990, 900,1024, 520,1024, 470,980, 470,930, 520,880, 555,830],
-		[880,720, 930,690, 990,700, 1000,750, 970,800, 905,800],
-		[1030,690, 1060,670, 1095,680, 1098,710, 1035,712],
-		[1035,760, 1100,720, 1180,715, 1230,650, 1330,630, 1420,640, 1460,700, 1500,780, 1500,870, 1440,880, 1300,880, 1250,850, 1180,860, 1040,850],
-		[1430,560, 1470,500, 1536,490, 1536,1024, 1370,1024, 1360,950, 1400,890, 1500,875, 1505,780, 1460,700, 1440,640]
+		[
+			0,
+			0,
+			620,
+			0,
+			560,
+			110,
+			470,
+			110,
+			420,
+			150,
+			380,
+			200,
+			320,
+			215,
+			300,
+			260,
+			160,
+			250,
+			120,
+			210,
+			70,
+			330,
+			70,
+			600,
+			0,
+			600
+		],
+		[
+			60,
+			330,
+			80,
+			280,
+			310,
+			290,
+			320,
+			340,
+			330,
+			388,
+			60,
+			388
+		],
+		[
+			440,
+			110,
+			560,
+			110,
+			560,
+			250,
+			520,
+			330,
+			485,
+			375,
+			470,
+			430,
+			430,
+			428,
+			395,
+			410,
+			350,
+			385,
+			350,
+			340,
+			390,
+			290,
+			430,
+			240
+		],
+		[
+			395,
+			495,
+			450,
+			502,
+			500,
+			507,
+			535,
+			515,
+			545,
+			580,
+			560,
+			640,
+			520,
+			655,
+			480,
+			620,
+			445,
+			565,
+			415,
+			525
+		],
+		[
+			560,
+			110,
+			680,
+			0,
+			1000,
+			0,
+			1010,
+			120,
+			1000,
+			200,
+			1020,
+			260,
+			1000,
+			330,
+			920,
+			350,
+			920,
+			470,
+			860,
+			490,
+			690,
+			490,
+			620,
+			470,
+			560,
+			450,
+			510,
+			420,
+			500,
+			330
+		],
+		[
+			1000,
+			0,
+			1536,
+			0,
+			1536,
+			340,
+			1480,
+			300,
+			1400,
+			300,
+			1390,
+			320,
+			1060,
+			320,
+			1040,
+			280,
+			1000,
+			260,
+			1000,
+			200,
+			1010,
+			120
+		],
+		[
+			1215,
+			465,
+			1215,
+			385,
+			1250,
+			345,
+			1300,
+			290,
+			1400,
+			275,
+			1480,
+			300,
+			1536,
+			340,
+			1536,
+			488,
+			1455,
+			488,
+			1450,
+			478,
+			1368,
+			478,
+			1366,
+			448,
+			1320,
+			448,
+			1300,
+			450,
+			1296,
+			465
+		],
+		[
+			935,
+			510,
+			1000,
+			490,
+			1100,
+			480,
+			1200,
+			490,
+			1290,
+			520,
+			1320,
+			555,
+			1318,
+			598,
+			1020,
+			598,
+			935,
+			585
+		],
+		[
+			60,
+			470,
+			100,
+			430,
+			200,
+			410,
+			290,
+			450,
+			300,
+			500,
+			430,
+			500,
+			435,
+			570,
+			300,
+			580,
+			220,
+			615,
+			60,
+			615
+		],
+		[
+			30,
+			800,
+			70,
+			740,
+			130,
+			660,
+			260,
+			650,
+			300,
+			640,
+			370,
+			660,
+			380,
+			730,
+			445,
+			740,
+			450,
+			860,
+			440,
+			905,
+			220,
+			915,
+			30,
+			890
+		],
+		[
+			0,
+			650,
+			40,
+			660,
+			50,
+			740,
+			30,
+			800,
+			30,
+			890,
+			160,
+			900,
+			170,
+			1024,
+			0,
+			1024
+		],
+		[
+			185,
+			960,
+			220,
+			945,
+			265,
+			955,
+			270,
+			995,
+			190,
+			1000
+		],
+		[
+			560,
+			770,
+			620,
+			755,
+			700,
+			760,
+			760,
+			745,
+			800,
+			760,
+			900,
+			770,
+			960,
+			820,
+			1030,
+			870,
+			1030,
+			920,
+			1000,
+			950,
+			960,
+			990,
+			900,
+			1024,
+			520,
+			1024,
+			470,
+			980,
+			470,
+			930,
+			520,
+			880,
+			555,
+			830
+		],
+		[
+			880,
+			720,
+			930,
+			690,
+			990,
+			700,
+			1000,
+			750,
+			970,
+			800,
+			905,
+			800
+		],
+		[
+			1030,
+			690,
+			1060,
+			670,
+			1095,
+			680,
+			1098,
+			710,
+			1035,
+			712
+		],
+		[
+			1035,
+			760,
+			1100,
+			720,
+			1180,
+			715,
+			1230,
+			650,
+			1330,
+			630,
+			1420,
+			640,
+			1460,
+			700,
+			1500,
+			780,
+			1500,
+			870,
+			1440,
+			880,
+			1300,
+			880,
+			1250,
+			850,
+			1180,
+			860,
+			1040,
+			850
+		],
+		[
+			1430,
+			560,
+			1470,
+			500,
+			1536,
+			490,
+			1536,
+			1024,
+			1370,
+			1024,
+			1360,
+			950,
+			1400,
+			890,
+			1500,
+			875,
+			1505,
+			780,
+			1460,
+			700,
+			1440,
+			640
+		]
 	],
 	"foreground": [
-		{"baseline": 388, "shape": [60,388, 60,330, 120,225, 200,200, 250,230, 310,290, 320,340, 330,388]},
-		{"baseline": 615, "shape": [60,615, 60,470, 130,420, 220,405, 290,450, 300,500, 435,500, 435,570, 300,580, 220,615]},
-		{"baseline": 905, "shape": [30,890, 30,800, 70,720, 130,650, 280,640, 370,660, 440,740, 450,860, 440,905, 220,915]},
-		{"baseline": 448, "shape": [1215,465, 1215,385, 1250,330, 1300,275, 1400,262, 1480,290, 1536,330, 1536,488, 1450,488, 1370,480, 1366,448, 1320,448, 1300,465]},
-		{"baseline": 598, "shape": [930,600, 930,505, 975,465, 1140,395, 1190,400, 1265,465, 1310,520, 1320,600]},
-		{"baseline": 800, "shape": [865,700, 900,655, 990,655, 1015,720, 990,780, 880,780]},
-		{"baseline": 850, "shape": [1040,850, 1035,760, 1100,715, 1180,710, 1230,640, 1320,620, 1400,625, 1450,690, 1500,780, 1500,870, 1300,880, 1180,860]}
+		{
+			"baseline": 388,
+			"shape": [
+				60,
+				388,
+				60,
+				330,
+				120,
+				225,
+				200,
+				200,
+				250,
+				230,
+				310,
+				290,
+				320,
+				340,
+				330,
+				388
+			]
+		},
+		{
+			"baseline": 615,
+			"shape": [
+				60,
+				615,
+				60,
+				470,
+				130,
+				420,
+				220,
+				405,
+				290,
+				450,
+				300,
+				500,
+				435,
+				500,
+				435,
+				570,
+				300,
+				580,
+				220,
+				615
+			]
+		},
+		{
+			"baseline": 905,
+			"shape": [
+				30,
+				890,
+				30,
+				800,
+				70,
+				720,
+				130,
+				650,
+				280,
+				640,
+				370,
+				660,
+				440,
+				740,
+				450,
+				860,
+				440,
+				905,
+				220,
+				915
+			]
+		},
+		{
+			"baseline": 448,
+			"shape": [
+				1215,
+				465,
+				1215,
+				385,
+				1250,
+				330,
+				1300,
+				275,
+				1400,
+				262,
+				1480,
+				290,
+				1536,
+				330,
+				1536,
+				488,
+				1450,
+				488,
+				1370,
+				480,
+				1366,
+				448,
+				1320,
+				448,
+				1300,
+				465
+			]
+		},
+		{
+			"baseline": 598,
+			"shape": [
+				930,
+				600,
+				930,
+				505,
+				975,
+				465,
+				1140,
+				395,
+				1190,
+				400,
+				1265,
+				465,
+				1310,
+				520,
+				1320,
+				600
+			]
+		},
+		{
+			"baseline": 800,
+			"shape": [
+				865,
+				700,
+				900,
+				655,
+				990,
+				655,
+				1015,
+				720,
+				990,
+				780,
+				880,
+				780
+			]
+		},
+		{
+			"baseline": 850,
+			"shape": [
+				1040,
+				850,
+				1035,
+				760,
+				1100,
+				715,
+				1180,
+				710,
+				1230,
+				640,
+				1320,
+				620,
+				1400,
+				625,
+				1450,
+				690,
+				1500,
+				780,
+				1500,
+				870,
+				1300,
+				880,
+				1180,
+				860
+			]
+		}
 	],
 	"grass": [],
 	"exits": [
-		{"id": "south_road", "rect": [320,1000, 130,24], "to_map": "fernway_path_2", "to_entry": "north"},
-		{"id": "greenhouse_door", "rect": [1318,452, 48,16], "to_map": "mossgate_greenhouse", "to_entry": "door"}
+		{
+			"id": "south_road",
+			"rect": [
+				320,
+				1000,
+				130,
+				24
+			],
+			"to_map": "fernway_path_2",
+			"to_entry": "north"
+		},
+		{
+			"id": "greenhouse_door",
+			"rect": [
+				1318,
+				452,
+				48,
+				16
+			],
+			"to_map": "mossgate_greenhouse",
+			"to_entry": "door"
+		}
 	],
 	"entries": {
-		"start": [760,600],
-		"from_fernway": [385,960],
-		"from_greenhouse": [1342,500]
+		"start": [
+			760,
+			600
+		],
+		"from_fernway": [
+			385,
+			960
+		],
+		"from_greenhouse": [
+			1342,
+			500
+		],
+		"shrine": [770, 545]
 	},
 	"npcs": [
-		{"id": "brother_calder", "portrait": "calder", "pos": [620,570], "facing": "down", "script": [
-			{"do": "say", "portrait": "calder", "text": [
-				"Calder: Brother Calder, of the Quiet Order. Don't let the robes worry you.",
-				"Calder: The Wardstones are dimming, Keeper. We only want people to listen before it's too late.",
-				"Calder: Warden Oren tends his greenhouse to the east. Hear him out too. That's only fair."]}
-		]},
-		{"id": "gardener_wynn", "portrait": "wynn", "sprite": "shopkeeper", "pos": [1120,650], "facing": "up", "script": [
-			{"do": "cases", "cases": [
-				{"requires": ["grove_sigil"], "steps": [
-					{"do": "say", "portrait": "wynn", "text": ["Wynn: You beat Oren? The hedges by the market grew a hand's width overnight. They must approve."]}]},
-				{"steps": [
-					{"do": "say", "portrait": "wynn", "text": [
-						"Wynn: The Wardstone up in the great tree flickers at dusk now. Never used to.",
-						"Wynn: If you're after the Grove Sigil, Oren's greenhouse is past the market. Mind his hedges."]}]}
-			]}
-		]}
+		{
+			"id": "brother_calder",
+			"portrait": "calder",
+			"pos": [
+				620,
+				570
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "say",
+					"portrait": "calder",
+					"text": [
+						"Calder: Brother Calder, of the Quiet Order. Don't let the robes worry you.",
+						"Calder: The Wardstones are dimming, Keeper. We only want people to listen before it's too late.",
+						"Calder: Warden Oren tends his greenhouse to the east. Hear him out too. That's only fair."
+					]
+				}
+			]
+		},
+		{
+			"id": "gardener_wynn",
+			"portrait": "wynn",
+			"sprite": "shopkeeper",
+			"pos": [
+				1120,
+				650
+			],
+			"facing": "up",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"grove_sigil"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "wynn",
+									"text": [
+										"Wynn: You beat Oren? The hedges by the market grew a hand's width overnight. They must approve."
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"fernway_snare_freed"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "wynn",
+									"text": [
+										"Wynn: You heard it call again? Then a kin can recover as soon as we give it room.",
+										"Take that news to Oren. His greenhouse is past the market to the east.",
+										"Rest at the Hearth Shrine before his challenge. Gale and Ember moves work well against his Grove kin."
+									]
+								},
+								{
+									"do": "set_flag",
+									"flag": "wynn_heard_fernway_report"
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "wynn",
+									"text": [
+										"Wynn: The Wardstone up in the great tree flickers at dusk now. Never used to.",
+										"Wynn: If you're after the Grove Sigil, Oren's greenhouse is past the market. Mind his hedges."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "mossgate_sedge",
+			"portrait": "",
+			"sprite": "mira_fang",
+			"pos": [
+				788,
+				580
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"mossgate_sedge_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Sedge: The trough fell quiet when the ward pulsed. Tell the keeper by the market."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"fernway_perrin_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Follow the trail preparations first. The Adventure guide has directions."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"fernway_snare_freed"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Follow the trail preparations first. The Adventure guide has directions."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Gardener Sedge: The trough went silent with the ward. Spar with my kin while Wynn watches for the next pulse.",
+									"options": [
+										{
+											"label": "Begin",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Gardener Sedge",
+													"party": [
+														[
+															"petalpip",
+															8
+														],
+														[
+															"glimmerfin",
+															8
+														]
+													],
+													"ai_tier": 1,
+													"background": "bg_grass_day",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "mossgate_sedge_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Sedge: The trough fell quiet when the ward pulsed. Tell the keeper by the market."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The caretaker patches up your kin. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "mossgate_toma",
+			"portrait": "",
+			"sprite": "calder",
+			"pos": [
+				1000,
+				667
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"mossgate_toma_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Toma: The greenhouse signal is stable again. Check in with Fern at the entrance."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"mossgate_sedge_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Follow the trail preparations first. The Adventure guide has directions."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Ward Attendant Toma: Calder helped trace the pulse to a cracked ring. Test your team while I seat the replacement.",
+									"options": [
+										{
+											"label": "Begin",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Ward Attendant Toma",
+													"party": [
+														[
+															"acornling",
+															9
+														],
+														[
+															"wispurr",
+															9
+														]
+													],
+													"ai_tier": 1,
+													"background": "bg_grass_day",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "mossgate_toma_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Toma: The greenhouse signal is stable again. Check in with Fern at the entrance."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The caretaker patches up your kin. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "mossgate_yard",
+			"portrait": "",
+			"sprite": "shopkeeper",
+			"pos": [
+				879,
+				682
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "mossgate_yard"
+				}
+			],
+			"requires": [
+				"starter"
+			]
+		}
 	],
-	"signs": [],
+	"signs": [
+		{
+			"id": "field_tracks_grove",
+			"rect": [
+				453,
+				833,
+				92,
+				56
+			],
+			"prompt": "Green verge",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"starter"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "You can hear rustling beyond the path. Which tracks will you follow?",
+									"options": [
+										{
+											"label": "Follow the near tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "You can hear rustling beyond the path. Which tracks will you follow?",
+													"options": [
+														{
+															"label": "Sproutle",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "sproutle",
+																	"level": 7,
+																	"background": "bg_grass_day",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Sproutle chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Mossback",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "mossback",
+																	"level": 8,
+																	"background": "bg_grass_day",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Mossback chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Petalpip",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "petalpip",
+																	"level": 8,
+																	"background": "bg_grass_day",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Petalpip chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Follow the far tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "You can hear rustling beyond the path. Which tracks will you follow?",
+													"options": [
+														{
+															"label": "Acornling",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "acornling",
+																	"level": 8,
+																	"background": "bg_grass_day",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Acornling chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Leave"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"You find signs of wild kin. Bring a partner before following their tracks."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
 	"triggers": [],
-	"shrine": {"rect": [700,480, 140,30]},
+	"shrine": {
+		"rect": [
+			700,
+			480,
+			140,
+			30
+		]
+	},
 	"encounters": {}
 }

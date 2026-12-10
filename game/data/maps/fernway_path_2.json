@@ -4,60 +4,405 @@
 	"scale": 1.5,
 	"music": "",
 	"blocked": [
-		[0,0, 730,0, 720,80, 600,110, 450,100, 300,130, 260,220, 120,240, 0,330],
-		[860,0, 1536,0, 1536,190, 1300,110, 1200,90, 1040,110, 920,100, 860,90],
-		[1440,190, 1536,190, 1536,520, 1450,500, 1420,400],
-		[1400,700, 1536,680, 1536,900, 1420,900],
-		[200,190, 290,190, 360,260, 440,330, 470,420, 480,520, 470,590, 500,680, 560,760, 590,840, 620,890, 560,900, 520,840, 460,760, 410,680, 390,590, 390,520, 360,430, 300,330, 230,250],
-		[590,975, 770,975, 770,1024, 590,1024],
-		[70,330, 230,290, 340,350, 360,420, 330,470, 250,510, 90,500, 60,440],
-		[50,620, 130,570, 280,610, 310,690, 440,690, 440,740, 310,760, 230,780, 60,790, 40,700],
-		[510,500, 520,380, 620,350, 680,320, 760,300, 870,350, 920,440, 920,560, 900,600, 840,630, 700,630, 610,610, 550,580],
-		[1090,400, 1150,330, 1250,250, 1380,260, 1400,360, 1460,420, 1450,490, 1300,490, 1120,480],
-		[1240,600, 1300,540, 1400,490, 1480,520, 1500,560, 1500,680, 1380,690, 1250,650],
-		[900,700, 1000,640, 1100,600, 1250,620, 1340,700, 1390,770, 1340,820, 1100,820, 920,800],
-		[1230,920, 1330,880, 1440,900, 1460,1024, 1230,1024],
-		[0,900, 140,900, 360,940, 380,1024, 0,1024],
-		[1010,170, 1230,160, 1230,240, 1010,240],
-		[885,175, 935,175, 935,280, 885,280],
-		[900,920, 1100,900, 1150,1024, 900,1024],
+		[0, 0, 730, 0, 720, 80, 600, 110, 450, 100, 300, 130, 260, 220, 120, 240, 0, 330],
+		[860, 0, 1536, 0, 1536, 190, 1300, 110, 1200, 90, 1040, 110, 920, 100, 860, 90],
+		[1440, 190, 1536, 190, 1536, 520, 1450, 500, 1420, 400],
+		[1400, 700, 1536, 680, 1536, 900, 1420, 900],
+		[200, 190, 290, 190, 360, 260, 440, 330, 470, 420, 480, 520, 470, 590, 500, 680, 560, 760, 590, 840, 620, 890, 560, 900, 520, 840, 460, 760, 410, 680, 390, 590, 390, 520, 360, 430, 300, 330, 230, 250],
+		[590, 975, 770, 975, 770, 1024, 590, 1024],
+		[70, 330, 230, 290, 340, 350, 360, 420, 330, 470, 250, 510, 90, 500, 60, 440],
+		[50, 620, 130, 570, 280, 610, 310, 690, 440, 690, 440, 740, 310, 760, 230, 780, 60, 790, 40, 700],
+		[510, 500, 520, 380, 620, 350, 680, 320, 760, 300, 870, 350, 920, 440, 920, 560, 900, 600, 840, 630, 700, 630, 610, 610, 550, 580],
+		[1090, 400, 1150, 330, 1250, 250, 1380, 260, 1400, 360, 1460, 420, 1450, 490, 1300, 490, 1120, 480],
+		[1240, 600, 1300, 540, 1400, 490, 1480, 520, 1500, 560, 1500, 680, 1380, 690, 1250, 650],
+		[900, 700, 1000, 640, 1100, 600, 1250, 620, 1340, 700, 1390, 770, 1340, 820, 1100, 820, 920, 800],
+		[1230, 920, 1330, 880, 1440, 900, 1460, 1024, 1230, 1024],
+		[0, 900, 140, 900, 360, 940, 380, 1024, 0, 1024],
+		[1010, 170, 1230, 160, 1230, 240, 1010, 240],
+		[885, 175, 935, 175, 935, 280, 885, 280],
+		[900, 920, 1100, 900, 1150, 1024, 900, 1024],
 		[500, 900, 528, 895, 563, 895, 598, 888, 631, 878, 667, 872, 690, 872, 700, 880, 701, 894, 680, 894, 660, 893, 640, 893, 615, 899, 590, 908, 572, 914, 556, 922, 551, 936, 509, 940, 500, 930],
 		[579, 948, 621, 935, 640, 923, 665, 924, 700, 924, 736, 924, 740, 919, 778, 919, 780, 960, 775, 985, 751, 986, 730, 970, 699, 961, 662, 965, 629, 976, 621, 1000, 577, 1000, 574, 975],
-		[530,185, 535,110, 610,100, 630,160, 600,190]
+		[530, 185, 535, 110, 610, 100, 630, 160, 600, 190]
 	],
 	"foreground": [
-		{"baseline": 610, "shape": [510, 500, 520, 380, 620, 350, 680, 320, 760, 300, 870, 350, 920, 440, 920, 560, 900, 600, 840, 630, 700, 630, 610, 610, 550, 580]},
-		{"baseline": 480, "shape": [1090, 400, 1150, 330, 1250, 250, 1380, 260, 1400, 360, 1460, 420, 1450, 490, 1300, 490, 1120, 480]},
-		{"baseline": 810, "shape": [900, 700, 1000, 640, 1100, 600, 1250, 620, 1340, 700, 1390, 770, 1340, 820, 1100, 820, 920, 800]}
+		{
+			"baseline": 610,
+			"shape": [510, 500, 520, 380, 620, 350, 680, 320, 760, 300, 870, 350, 920, 440, 920, 560, 900, 600, 840, 630, 700, 630, 610, 610, 550, 580]
+		},
+		{
+			"baseline": 480,
+			"shape": [1090, 400, 1150, 330, 1250, 250, 1380, 260, 1400, 360, 1460, 420, 1450, 490, 1300, 490, 1120, 480]
+		},
+		{
+			"baseline": 810,
+			"shape": [900, 700, 1000, 640, 1100, 600, 1250, 620, 1340, 700, 1390, 770, 1340, 820, 1100, 820, 920, 800]
+		}
 	],
 	"grass": [
-		[330,140, 560,110, 700,120, 720,240, 640,330, 560,330, 470,290, 400,240],
-		[900,300, 1000,240, 1100,250, 1180,300, 1100,340, 960,380, 890,370],
-		[1240,130, 1400,150, 1420,260, 1300,250, 1240,240]
+		[330, 140, 560, 110, 700, 120, 720, 240, 640, 330, 560, 330, 470, 290, 400, 240],
+		[900, 300, 1000, 240, 1100, 250, 1180, 300, 1100, 340, 960, 380, 890, 370],
+		[1240, 130, 1400, 150, 1420, 260, 1300, 250, 1240, 240]
 	],
 	"exits": [
-		{"id": "north_path", "rect": [730,40, 130,30], "to_map": "mossgate_town", "to_entry": "from_fernway"},
-		{"id": "south_path", "rect": [780,1004, 110,20], "to_map": "fernway_path_1", "to_entry": "south"},
-		{"id": "west_path", "rect": [0,800, 20,90], "to_map": "saltreach", "to_entry": "from_fernway"}
+		{
+			"id": "north_path",
+			"rect": [730, 40, 130, 30],
+			"to_map": "mossgate_town",
+			"to_entry": "from_fernway"
+		},
+		{
+			"id": "south_path",
+			"label": "Fernway Path 1",
+			"rect": [460, 990, 110, 34],
+			"to_map": "fernway_path_1",
+			"to_entry": "south"
+		},
+		{
+			"id": "west_path",
+			"rect": [0, 800, 20, 90],
+			"to_map": "saltreach",
+			"to_entry": "from_fernway"
+		}
 	],
 	"entries": {
-		"north": [800,140],
-		"south": [835,960],
-		"west": [70,845]
+		"north": [800, 140],
+		"south": [514, 968],
+		"west": [70, 845],
+		"shrine": [765, 685]
 	},
-	"npcs": [],
-	"signs": [
-		{"rect": [870,170, 80,110], "text": "North: Mossgate. West: Saltreach. South: Fernway Path and Brookhollow."}
+	"npcs": [
+		{
+			"id": "bridge_keeper_nell",
+			"portrait": "",
+			"sprite": "rhea",
+			"pos": [842, 815],
+			"facing": "left",
+			"requires": ["starter"],
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": ["nell_bridge_trial_won"],
+							"steps": [
+								{
+									"do": "say",
+									"text": ["Nell: The Hearth Shrine is just north of the bridge. Give your team a rest before you climb to Mossgate."]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Nell: I'm practising against teams that switch. Want to try a bridge bout?",
+									"options": [
+										{
+											"label": "Battle Nell",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Bridge Keeper Nell",
+													"party": [
+														["pebbun", 6],
+														["pipwind", 7]
+													],
+													"ai_tier": 1,
+													"background": "bg_grass_day",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "nell_bridge_trial_won"
+														},
+														{
+															"do": "give_coins",
+															"amount": 180
+														},
+														{
+															"do": "give_item",
+															"item": "bond_charm"
+														},
+														{
+															"do": "say",
+															"text": ["Nell: Nicely done. Take a charm for the tall grass. Look for the Hearth Shrine before you head farther north."]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": ["Nell: Your kin have their breath back. Try saving your stronger attack until you see what comes out second."]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Keep walking"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "acolyte_sela",
+			"portrait": "order_grunt",
+			"pos": [845, 245],
+			"facing": "left",
+			"requires": ["starter"],
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": ["fernway_snare_freed"],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "order_grunt",
+									"text": ["I put the net away. If the Captain asks, tell her I never saw you."]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "order_grunt",
+									"text": ["I moved the snare off the brook yesterday. Someone set it again overnight.", "The Captain ordered me to watch it. If you're taking it down, show me you can handle what's beyond the bridge."]
+								},
+								{
+									"do": "choice",
+									"text": "Help clear the snare?",
+									"options": [
+										{
+											"label": "Challenge Sela",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "order_acolyte_mossgate",
+													"background": "bg_grass_day",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "fernway_snare_freed"
+														},
+														{
+															"do": "say",
+															"text": ["Sela cuts the last knot. A Glimmerfin slips back into the brook and calls from the reeds.", "One knot was tied around a brass tag from Saltreach. Wynn in Mossgate keeps a record of the kin that use this stream."]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"portrait": "order_grunt",
+															"text": ["I'll watch the brook while your kin rest. Come back when you're ready."]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Come back later"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "fernway_perrin",
+			"portrait": "",
+			"sprite": "lio_runtime",
+			"pos": [699, 709],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": ["fernway_perrin_won"],
+							"steps": [
+								{
+									"do": "say",
+									"text": ["Perrin: I can guide the herd now. Look for Sela near the upper shrine."]
+								}
+							]
+						},
+						{
+							"unless": ["fernway_nim_won"],
+							"steps": [
+								{
+									"do": "say",
+									"text": ["Follow the trail preparations first. The Adventure guide has directions."]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Bridge Tender Perrin: Fluffeather watches from the rail while Glimmerfin patrols below. Pick your lead with both in mind.",
+									"options": [
+										{
+											"label": "Begin",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Bridge Tender Perrin",
+													"party": [
+														["fluffeather", 5],
+														["glimmerfin", 4]
+													],
+													"ai_tier": 1,
+													"background": "bg_grass_day",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "fernway_perrin_won"
+														},
+														{
+															"do": "say",
+															"text": ["Perrin: I can guide the herd now. Take these Salves and rest your kin at the shrine before you speak to Sela.", "Her Shade kin are hard on Stone partners. A Pipwind from the grass here can help."]
+														},
+														{
+															"do": "give_item",
+															"item": "salve",
+															"amount": 2
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": ["The caretaker patches up your kin. You can try again."]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "fernway_bridge",
+			"portrait": "",
+			"sprite": "lio_runtime",
+			"pos": [1120, 863],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "fernway_bridge"
+				}
+			],
+			"requires": ["starter"]
+		}
 	],
-	"shrine": {"rect": [690,600, 150,50]},
+	"signs": [
+		{
+			"id": "fernway_fishing_bank",
+			"rect": [
+				787,
+				866,
+				38,
+				30
+			],
+			"prompt": "Fish at the brook",
+			"script": [
+				{
+					"do": "fish",
+					"catches": [
+						[
+							"glimmerfin",
+							5,
+							1
+						],
+						[
+							"puddlop",
+							6,
+							1
+						]
+					],
+					"background": "bg_grass_day"
+				}
+			]
+		},
+		{
+			"rect": [870, 170, 80, 110],
+			"text": "North: Mossgate. West: Saltreach. South: Fernway Path and Brookhollow."
+		},
+		{
+			"rect": [758, 212, 35, 26],
+			"prompt": "Inspect",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": ["fernway_snare_freed"],
+							"steps": [
+								{
+									"do": "say",
+									"text": ["Only a loose length of cord remains. You can hear a Glimmerfin from the brook."]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": ["A wet cord stretches from the path into the reeds. A Quiet Order acolyte is watching it."]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"shrine": {
+		"rect": [690, 600, 150, 50]
+	},
 	"encounters": {
 		"day": [
-			["glimmerfin", 2, 6, 20], ["pipwind", 2, 6, 20], ["acornling", 2, 6, 20], ["pebbun", 2, 6, 20],
+			["glimmerfin", 2, 6, 20],
+			["pipwind", 2, 6, 20],
+			["acornling", 2, 6, 20],
+			["pebbun", 2, 6, 20],
 			["emberpup", 3, 6, 4]
 		],
 		"night": [
-			["glimmerfin", 2, 6, 20], ["pipwind", 2, 6, 20], ["acornling", 2, 6, 20], ["pebbun", 2, 6, 20],
-			["emberpup", 3, 6, 4], ["gloomrat", 3, 6, 15]
+			["glimmerfin", 2, 6, 20],
+			["pipwind", 2, 6, 20],
+			["acornling", 2, 6, 20],
+			["pebbun", 2, 6, 20],
+			["emberpup", 3, 6, 4],
+			["gloomrat", 3, 6, 15]
 		]
 	}
 }

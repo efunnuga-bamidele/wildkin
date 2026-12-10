@@ -7,7 +7,7 @@
 ##
 ## Steps:
 ##   say       {text: String|Array, portrait}
-##   choice    {text, portrait, options: [{label, kin?, about?, flag?, value?, steps?}]}
+##   choice    {text, portrait, max_party_size?, options: [{label, kin?, about?, flag?, value?, steps?}]}
 ##             an option with "kin" (a species id) and "about" (one line) shows
 ##             that kin's art, name and type while it is focused
 ##   cases     {cases: [{requires?, unless?, steps}]}  runs the first case that passes
@@ -18,6 +18,14 @@
 ##   heal_party {}
 ##   battle    {keeper_name, portrait, party: [[species, level]], ai_tier, background,
 ##              won?: steps, lost?: steps}
+##   trial_board {id}                  offers the optional bouts at a local club
+##   wild_battle {species, level, background, bonded?: steps, otherwise?: steps}
+##   fish {catches, background}       casts with a rod and starts a wild encounter
+##   atlas_gate {exclude, open: steps} checks bonded species before running open
+##   weekly_rematch {id, party}         reopens seven in-game days after a win
+##   faction_rematches {challengers}   offers postgame battles with faction leaders
+##   echo_arena {bouts, rewards}       seven level-50 rounds and a prize exchange
+##   credits {}                        unlocks postgame after the credits return
 ##   keeper_battle {id, background?, won?: steps, lost?: steps}
 ##                 battles keepers.json[id]: intro, battle, and on a win the defeat
 ##                 line, the prize and an entry in story.beaten_keepers. Does
@@ -50,6 +58,7 @@ var host: Node = null    ## the overworld, for NPC and player steps; may be null
 var router: Node = null  ## the Router autoload; unused in auto mode
 var rng: Rng
 var auto := false
+var autosave_requested := false
 var picks: Array = []        ## auto: option index for each choice step, in order
 var nickname := ""           ## auto: the answer to nickname prompts
 var battle_result := "won"   ## auto: how battles end once battle_results runs out
@@ -91,6 +100,7 @@ func flags() -> Dictionary:
 
 func run(steps: Array) -> void:
 	_stopped = false
+	autosave_requested = false
 	await _run(steps)
 
 
@@ -108,6 +118,8 @@ func _step(s: Dictionary) -> void:
 			var text: Variant = s["text"]
 			await _say(text if text is Array else [text], s.get("portrait", ""))
 		"choice":
+			if state.party.members.size() > int(s.get("max_party_size", Party.MAX_PARTY)):
+				return
 			var opts: Array = s["options"].map(_option_view)
 			var idx := await _choose(str(s.get("text", "")), opts, s.get("portrait", ""))
 			var opt: Dictionary = s["options"][idx]
@@ -123,6 +135,7 @@ func _step(s: Dictionary) -> void:
 			flags()[s["flag"]] = _val(s.get("value", true))
 		"give_item":
 			await _give_item(str(s["item"]), int(s.get("amount", 1)))
+			autosave_requested = autosave_requested or bool(s.get("save", false))
 		"give_coins":
 			await _give_coins(int(s["amount"]))
 		"give_kin":
@@ -131,6 +144,56 @@ func _step(s: Dictionary) -> void:
 			state.party.heal_all()
 		"battle":
 			await _battle(s)
+		"credits":
+			if not auto and router:
+				await router.show_credits()
+			state.player["champion"] = true
+			flags()["wildkin_credits_seen"] = true
+			autosave_requested = true
+		"trial_board":
+			await _trial_board(str(s["id"]))
+		"wild_battle":
+			await _wild_battle(s)
+		"fish":
+			await _fish(s)
+		"frostbridge":
+			if not state.can_use_frostbridge():
+				await _say(["The pool is too deep to cross. Bring the Frost Sigil and a Frost kin."], "")
+			elif await _choose("Freeze a path over the pool?", ["Freeze the crossing", "Leave"], "") == 0:
+				flags()[s["flag"]] = true
+				autosave_requested = true
+				await _say(["Ice spreads across the pool. The crossing is solid."], "")
+		"ironkey":
+			if not state.story["sigils"].has("iron"):
+				await _say(["An Accord lock seals the cabinet. The Iron Sigil fits its keyway."], "")
+			elif await _choose("Open the Accord lock with Ironkey?", ["Open cabinet", "Leave"], "") == 0:
+				await _run(s["open"])
+		"wait_for_dusk":
+			var minutes := int(state.world["game_minutes"])
+			if Encounters.is_night(minutes):
+				await _say(["It is already dark enough to follow the old markings."], "")
+			elif await _choose("Rest here until dusk?", ["Wait until dusk", "Leave"], "") == 0:
+				state.world["game_minutes"] = minutes - posmod(minutes, 1440) + 20 * 60
+				autosave_requested = true
+		"nightsight":
+			if state.can_use_nightsight():
+				await _run(s["discover"])
+		"tidewalk":
+			var partner := state.tidewalk_partner()
+			if partner == null:
+				await _say(["You need the Tide Sigil and a Tide or Frost kin to cross here."], "")
+			elif await _choose("Ride with %s across the shallows?" % partner.display_name(), ["Cross", "Stay here"], "") == 0:
+				if host:
+					await host.ride_tidewalk(partner, s["route"])
+				autosave_requested = true
+		"atlas_gate":
+			await _atlas_gate(s)
+		"weekly_rematch":
+			await _weekly_rematch(s)
+		"faction_rematches":
+			await _faction_rematches(s)
+		"echo_arena":
+			await _echo_arena(s)
 		"keeper_battle":
 			var id := str(s["id"])
 			if not beaten_keepers().has(id):
@@ -190,6 +253,7 @@ func _give_kin(s: Dictionary) -> void:
 	entry["seen"] = maxi(1, int(entry["seen"]))
 	entry["bonded"] = true
 	state.atlas[species] = entry
+	autosave_requested = true
 	await _say(["%s joined your party!" % kin.display_name()], "")
 	if s.get("nickname", false):
 		var nick := nickname
@@ -217,6 +281,229 @@ func _battle(s: Dictionary) -> void:
 	var result := await _fight(str(s.get("keeper_name", "")), str(s.get("portrait", "")), s["party"],
 		int(s.get("ai_tier", 1)), str(s.get("background", DEFAULT_BACKGROUND)))
 	await _run(s.get("won" if result == "won" else "lost", []))
+
+
+func _trial_board(id: String) -> void:
+	GameData.load_all()
+	var board: Dictionary = GameData.practice_trials[id]
+	var groups: Array = board["groups"]
+	var group_names: Array = groups.map(func(group): return group["label"])
+	group_names.append("Leave")
+	var group_index := await _choose("%s: Who would you like to practise with?" % board["host"], group_names, "")
+	if group_index >= groups.size():
+		return
+
+	var trainers: Array = groups[group_index]["trainers"]
+	var names := []
+	for trainer in trainers:
+		var complete: bool = flags().get(GameData.practice_win_flag(id, trainer["id"]), false)
+		names.append(trainer["name"] + ("  ✓" if complete else ""))
+	names.append("Leave")
+	var index := await _choose("Choose an optional match.", names, "")
+	if index >= trainers.size():
+		return
+	var trainer: Dictionary = trainers[index]
+	var completion := GameData.practice_win_flag(id, trainer["id"])
+	if flags().get(completion, false):
+		await _say(["%s: Good match earlier. I’ll be cheering for you on the trail." % trainer["name"]], "")
+		return
+
+	await _say(["%s: %s" % [trainer["name"], trainer["intro"]]], "")
+	if await _fight("Keeper " + trainer["name"], "", trainer["party"], 1, board["background"]) == "won":
+		flags()[completion] = true
+		await _give_coins(30 * int(trainer["party"].back()[1]))
+		autosave_requested = true
+	else:
+		state.party.heal_all()
+		await _say(["The practice host treats your kin. Try again whenever you’re ready."], "")
+
+
+func _atlas_gate(step: Dictionary) -> void:
+	GameData.load_all()
+	var missing := 0
+	for species in GameData.species:
+		if species != step.get("exclude", "") and not state.atlas.get(species, {}).get("bonded", false):
+			missing += 1
+	if missing > 0:
+		await _say(["The Vault opens when the Atlas records a bond with every other kin. Remaining: %d." % missing], "")
+		return
+	await _run(step.get("open", []))
+
+
+func _faction_rematches(step: Dictionary) -> void:
+	var challengers: Array = step["challengers"]
+	var options: Array = []
+	for challenger in challengers:
+		options.append(str(GameData.keeper(str(challenger["id"]))["name"]))
+	options.append("Leave")
+	var pick := await _choose("Battle Hall  •  Which former rival would you like to face?",
+		options, str(step.get("portrait", "")))
+	if pick < challengers.size():
+		await _weekly_rematch(challengers[pick], "faction")
+
+
+func _weekly_rematch(step: Dictionary, group: String = "council") -> void:
+	var id := str(step["id"])
+	var timer_key := "%s_rematch_%s" % [group, id]
+	var timers: Dictionary = state.world.get_or_add("respawn_timers", {})
+	var now := int(state.world.get("game_minutes", 0))
+	if now < int(timers.get(timer_key, 0)):
+		var minutes_left := int(timers[timer_key]) - now
+		var days := ceili(float(minutes_left) / 1440.0)
+		await _say(["This rematch returns in %d in-game day(s)." % days], "")
+		return
+	var keeper := GameData.keeper(id)
+	var name := str(keeper["name"])
+	var portrait := str(keeper.get("portrait", ""))
+	if state.party.first_healthy_index() < 0 and not auto:
+		await _say(["Bring a healthy kin partner to enter the hall."], "")
+		return
+	var title := "Council" if group == "council" else "Battle Hall"
+	if await _choose("%s  •  Challenge %s to a rematch?" % [title, name], ["Rematch", "Later"], portrait) != 0:
+		return
+	if step.has("intro"):
+		await _say([str(step["intro"])], portrait)
+	var background := str(step.get("background", keeper.get("background", DEFAULT_BACKGROUND)))
+	var lock := state.lock_reason
+	var result := await _fight(name, portrait, step["party"], 3, background)
+	state.lock_reason = lock
+	if result == "won":
+		timers[timer_key] = int(state.world.get("game_minutes", 0)) + 7 * 1440
+		if step.has("defeat"):
+			await _say([str(step["defeat"])], portrait)
+		await _give_prize(step.get("prize", {"coins": 3000}))
+		autosave_requested = true
+	else:
+		state.party.heal_all()
+		await _say(["The hall tenders heal your team. You can try again."], "")
+
+
+func _echo_arena(step: Dictionary) -> void:
+	var portrait := str(step.get("portrait", ""))
+	var points := int(state.stats.get("echo_points", 0))
+	var best := int(state.stats.get("echo_best_streak", 0))
+	var menu := await _choose("Echo Arena  •  %d points  •  Best %d/7" % [points, best],
+		["Enter the seven-round challenge", "Exchange Echo Points", "Leave"], portrait)
+	if menu == 1:
+		await _echo_exchange(step["rewards"], points, portrait)
+	if menu != 0:
+		return
+	if state.party.members.is_empty():
+		await _say(["Bring a kin partner to enter the arena."], portrait)
+		return
+	await _say(["Your active party enters at level 50 with full health. Health and moves carry between rounds. The arena supplies its own items and there is no experience gain."], portrait)
+	var team := Party.new()
+	for member in state.party.members:
+		var echo := Kin.from_dict(member.to_dict())
+		echo.level = 50
+		echo.xp = Progression.xp_for_level(50, echo.species()["growth"])
+		echo.recalc()
+		echo.heal_full()
+		team.add(echo)
+	var supplies := Bag.new()
+	supplies.add("rich_salve", 3)
+	supplies.add("ether_drop", 2)
+	var lock := state.lock_reason
+	var bouts: Array = step["bouts"]
+	var wins := 0
+	for bout in bouts:
+		var name := str(bout["name"])
+		if await _choose("Round %d of %d  •  %s" % [wins + 1, bouts.size(), name],
+				["Battle", "End run and collect points"], portrait) != 0:
+			break
+		var result := await _fight(name, "", bout["party"], int(bout["ai_tier"]), "arena_dex",
+			team, supplies, 50)
+		state.lock_reason = lock
+		if result != "won":
+			break
+		wins += 1
+	var earned := wins + (5 if wins == bouts.size() else 0)
+	if earned > 0:
+		state.stats["echo_points"] = points + earned
+		state.stats["echo_best_streak"] = maxi(best, wins)
+		autosave_requested = true
+	await _say(["Run complete. %d of %d rounds won. You earned %d Echo Points." %
+		[wins, bouts.size(), earned]], portrait)
+
+
+func _echo_exchange(rewards: Array, points: int, portrait: String) -> void:
+	var labels: Array = []
+	for reward in rewards:
+		var item := GameData.item(str(reward["item"]))
+		labels.append("%s  •  %d points" % [item["name"], reward["cost"]])
+	labels.append("Back")
+	var pick := await _choose("Prize exchange  •  %d Echo Points" % points, labels, portrait)
+	if pick >= rewards.size():
+		return
+	var reward: Dictionary = rewards[pick]
+	var cost := int(reward["cost"])
+	if points < cost:
+		await _say(["Win more rounds to earn this prize."], portrait)
+		return
+	state.stats["echo_points"] = points - cost
+	await _give_item(str(reward["item"]), 1)
+	autosave_requested = true
+
+
+func _fish(step: Dictionary) -> void:
+	var rod := ""
+	for item in ["fine_rod", "good_rod", "old_rod"]:
+		if state.bag.count(item) > 0:
+			rod = item
+			break
+	if rod.is_empty():
+		await _say(["You need a rod to fish here. Ask Tobias in Brookhollow."], "")
+		return
+	var tier := int(GameData.item(rod)["data"]["rod"])
+	var catches: Array = step["catches"].filter(func(catch_data): return int(catch_data[2]) <= tier)
+	if catches.is_empty():
+		await _say(["The current is too strong for this rod. Try again with a better one."], "")
+		return
+	if state.party.first_healthy_index() < 0:
+		await _say(["Rest your kin before casting."], "")
+		return
+	if await _choose("Cast your %s?" % GameData.item(rod)["name"], ["Cast", "Leave"], "") != 0:
+		return
+	var bite: Array = rng.pick(catches)
+	await _say(["The float dips. A kin is on the line!"], "")
+	await _wild_battle({"species": bite[0], "level": bite[1], "background": step["background"],
+		"bonded": [{"do": "say", "text": "Your catch chose to travel with you."}]})
+
+
+func _wild_battle(step: Dictionary) -> void:
+	if state.party.members.is_empty():
+		return
+	if state.party.members.size() >= Party.MAX_PARTY and not state.party.boxes.any(func(box): return box.has(null)):
+		await _say(["Make room in your party or Kin Box before approaching."], "")
+		return
+	var species := str(step["species"])
+	var wild := Kin.create(species, int(step["level"]), rng)
+	var location := str(state.player.get("map_id", ""))
+	wild.met_location = location
+	var foes := Party.new()
+	foes.add(wild)
+	var seen := state.record_seen(species)
+	var config := {"kind": "wild", "ai_tier": 2, "player_party": state.party,
+		"enemy_party": foes, "background": str(step.get("background", DEFAULT_BACKGROUND)),
+		"bag": state.bag, "map_id": location, "seen_counts": {species: seen},
+		"level_cap": state.level_cap()}
+	var out := {}
+	if auto or router == null:
+		battles.append(config)
+		var result := battle_result if battle_results.is_empty() else str(battle_results.pop_front())
+		out = {"result": result, "bonded": wild if result == "bonded" else null}
+	else:
+		await router.start_battle(config, func(result: Dictionary): out.merge(result))
+	var bonded: Kin = out.get("bonded")
+	if bonded != null:
+		if state.record_bond(bonded, location) == "box":
+			await _say(["%s was sent to the Kin Box." % bonded.display_name()], "")
+		await _run(step.get("bonded", []))
+		autosave_requested = true
+	else:
+		if out.get("result") == "lost":
+			state.party.heal_all()
+		await _run(step.get("otherwise", []))
 
 
 ## One keepers.json battle with its lines and prize. True when it was won.
@@ -292,18 +579,21 @@ func _event_music(context: String) -> void:
 
 
 ## Starts a keeper battle with the real party and returns "won" or "lost".
-func _fight(keeper_name: String, portrait: String, party: Array, ai_tier: int, background: String) -> String:
+func _fight(keeper_name: String, portrait: String, party: Array, ai_tier: int, background: String,
+		field_team: Party = null, battle_bag: Bag = null, level_cap: int = 0) -> String:
 	var foes := Party.new()
 	for row in party:
 		var k := Kin.create(str(_val(row[0])), int(row[1]), rng)
 		k.original_keeper_id = keeper_name
 		foes.add(k)
 	var mine := Party.new()
-	mine.members = state.party.members
+	mine.members = state.party.members if field_team == null else field_team.members
 	var config := {"kind": "keeper", "ai_tier": ai_tier,
 		"keeper_name": keeper_name if keeper_name != "" else "The Keeper", "keeper_portrait": portrait,
 		"player_party": mine, "enemy_party": foes, "background": background,
-		"bag": state.bag, "map_id": state.player.get("map_id", "")}
+		"bag": state.bag if battle_bag == null else battle_bag,
+		"level_cap": level_cap if level_cap > 0 else state.level_cap(),
+		"map_id": state.player.get("map_id", "")}
 	var out := {"result": battle_result}
 	if auto or router == null:
 		battles.append(config)

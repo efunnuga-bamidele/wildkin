@@ -30,14 +30,14 @@ func save(slot: int, state: GameState) -> Error:
 		return ERR_PARAMETER_RANGE_ERROR
 	if not state.can_save():
 		return ERR_BUSY
-	state.meta["save_version"] = CURRENT_VERSION
-	state.meta["game_version"] = GameState.GAME_VERSION
-	state.meta["slot"] = slot
-	state.meta["updated_at"] = clock.call()
 	var d := state.to_dict()
+	d["meta"]["save_version"] = CURRENT_VERSION
+	d["meta"]["game_version"] = GameState.GAME_VERSION
+	d["meta"]["slot"] = slot
+	d["meta"]["updated_at"] = clock.call()
 	var err := _write(path_for(slot), d)
 	if err == OK:
-		state.meta["checksum"] = d["meta"]["checksum"]
+		state.meta.merge(d["meta"], true)
 	return err
 
 

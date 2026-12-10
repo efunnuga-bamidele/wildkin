@@ -1,0 +1,751 @@
+{
+	"name": "Voltara Freight Yard",
+	"image": "res://assets/areas/voltara_freight_yard.png",
+	"scale": 1.5,
+	"indoors": false,
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			389,
+			1422,
+			390,
+			1337,
+			356,
+			1191,
+			363,
+			1110,
+			340,
+			666,
+			341,
+			642,
+			357,
+			474,
+			350,
+			434,
+			374,
+			289,
+			374,
+			198,
+			394,
+			0,
+			397
+		],
+		[
+			0,
+			397,
+			196,
+			394,
+			184,
+			456,
+			201,
+			483,
+			174,
+			547,
+			148,
+			593,
+			104,
+			654,
+			43,
+			648,
+			75,
+			738,
+			143,
+			794,
+			142,
+			851,
+			464,
+			865,
+			545,
+			786,
+			568,
+			895,
+			564,
+			1024,
+			0,
+			1024
+		],
+		[
+			1536,
+			389,
+			1441,
+			389,
+			1360,
+			427,
+			1322,
+			481,
+			1360,
+			536,
+			1401,
+			597,
+			1457,
+			656,
+			1491,
+			665,
+			1463,
+			738,
+			1396,
+			787,
+			1395,
+			849,
+			1043,
+			856,
+			992,
+			782,
+			942,
+			894,
+			946,
+			1024,
+			1536,
+			1024
+		]
+	],
+	"entries": {
+		"start": [
+			769,
+			951
+		],
+		"from_voltara": [
+			769,
+			951
+		]
+	},
+	"exits": [],
+	"grass": [],
+	"encounters": {},
+	"npcs": [
+		{
+			"id": "voltara_inspector",
+			"portrait": "",
+			"sprite": "rook",
+			"pos": [
+				499,
+				670
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"voltara_inspector_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Selim: The manifest is out. Broker Calven signed for both copies. Find him by the west scales."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"voltara_auction_lead"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The freight office is still checking that shipment."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Freight Inspector Selim: That ticket’s on a disputed load. Help drill the inspection team before we open the carrier’s manifest.",
+									"options": [
+										{
+											"label": "Begin the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Freight Inspector Selim",
+													"party": [
+														[
+															"gearsprout",
+															29
+														],
+														[
+															"boltpup",
+															29
+														],
+														[
+															"ironshell",
+															29
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_city",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "voltara_inspector_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Selim: The manifest is out. Broker Calven signed for both copies. Find him by the west scales."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The depot medic helps your team recover. Return when ready."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Come back later",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "voltara_carrier",
+			"portrait": "",
+			"sprite": "rowan_runtime",
+			"pos": [
+				452,
+				450
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"voltara_carrier_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Calven: The auction house paid for an extra copy with a forged seal. Bring both slips to Yara at dispatch."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"voltara_inspector_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The freight office is still checking that shipment."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Freight Broker Calven: The second copy belongs to the auction and stays with me. If you want to compare them, come and earn it.",
+									"options": [
+										{
+											"label": "Begin the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Freight Broker Calven",
+													"party": [
+														[
+															"lanternix",
+															30
+														],
+														[
+															"staticat",
+															30
+														],
+														[
+															"hexcat",
+															31
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_city",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "voltara_carrier_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Calven: The auction house paid for an extra copy with a forged seal. Bring both slips to Yara at dispatch."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The depot medic helps your team recover. Return when ready."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Come back later",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "voltara_clearance",
+			"portrait": "",
+			"sprite": "mira_fang",
+			"pos": [
+				1190,
+				411
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"voltara_clearance_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Yara: The brass ticket has a clean stamp. The service door east of the Volt Hall will take it now."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"voltara_carrier_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The freight office is still checking that shipment."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Dispatch Keeper Yara: I can clear the ticket with these copies. While the seal cools, help my crew practise holding the exit clear.",
+									"options": [
+										{
+											"label": "Begin the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Dispatch Keeper Yara",
+													"party": [
+														[
+															"dynamoil",
+															31
+														],
+														[
+															"ampbee",
+															32
+														],
+														[
+															"rivethound",
+															32
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_city",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "voltara_clearance_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Yara: The brass ticket has a clean stamp. The service door east of the Volt Hall will take it now."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The depot medic helps your team recover. Return when ready."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Come back later",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "volt_loading",
+			"portrait": "",
+			"sprite": "lio_runtime",
+			"pos": [
+				628,
+				734
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "volt_loading"
+				}
+			],
+			"requires": [
+				"starter"
+			],
+			"patrol": [
+				[
+					698,
+					699
+				]
+			]
+		},
+		{
+			"id": "volt_signals",
+			"portrait": "",
+			"sprite": "tavi",
+			"pos": [
+				1051,
+				540
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "volt_signals"
+				}
+			],
+			"requires": [
+				"starter"
+			],
+			"patrol": [
+				[
+					1139,
+					545
+				]
+			]
+		},
+		{
+			"id": "volt_freight",
+			"portrait": "",
+			"sprite": "shopkeeper",
+			"pos": [
+				1031,
+				755
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "volt_freight"
+				}
+			],
+			"requires": [
+				"starter"
+			],
+			"patrol": [
+				[
+					1110,
+					723
+				]
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "freight_return",
+			"rect": [
+				685,
+				986,
+				164,
+				38
+			],
+			"prompt": "Voltara",
+			"script": [
+				{
+					"do": "choice",
+					"text": "Return to Voltara’s square?",
+					"options": [
+						{
+							"label": "Leave the freight yard",
+							"steps": [
+								{
+									"do": "warp",
+									"map": "voltara",
+									"entry": "from_freight"
+								}
+							]
+						},
+						{
+							"label": "Stay here",
+							"steps": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "field_tracks_volt",
+			"rect": [
+				362,
+				702,
+				106,
+				60
+			],
+			"prompt": "Cable tracks",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"starter"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "A few kin shelter near the warm cable covers. Which tracks will you follow?",
+									"options": [
+										{
+											"label": "Follow the near tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "A few kin shelter near the warm cable covers. Which tracks will you follow?",
+													"options": [
+														{
+															"label": "Zaplet",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "zaplet",
+																	"level": 27,
+																	"background": "bg_city",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Zaplet chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Buzzbit",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "buzzbit",
+																	"level": 27,
+																	"background": "bg_city",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Buzzbit chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Staticat",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "staticat",
+																	"level": 28,
+																	"background": "bg_city",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Staticat chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Follow the far tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "A few kin shelter near the warm cable covers. Which tracks will you follow?",
+													"options": [
+														{
+															"label": "Coilworm",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "coilworm",
+																	"level": 28,
+																	"background": "bg_city",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Coilworm chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Lumibug",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "lumibug",
+																	"level": 30,
+																	"background": "bg_city",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Lumibug chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Leave"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"You find signs of wild kin. Bring a partner before following their tracks."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

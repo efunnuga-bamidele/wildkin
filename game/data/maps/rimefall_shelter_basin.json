@@ -1,0 +1,981 @@
+{
+	"name": "Rimefall Shelter Basin",
+	"image": "res://assets/areas/rimefall_shelter_basin.png",
+	"scale": 1.5,
+	"indoors": false,
+	"frostbridge": {
+		"flag": "rimefall_pool_frozen",
+		"barrier": [716, 232, 818, 232, 818, 320, 716, 320],
+		"ice": [725, 234, 799, 234, 810, 260, 811, 299, 817, 324, 716, 325, 724, 292],
+		"seams": [[730, 251, 753, 264, 747, 287, 772, 306], [805, 269, 779, 279, 768, 297], [720, 319, 749, 310, 778, 319, 810, 305]]
+	},
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			365,
+			1440,
+			337,
+			1374,
+			297,
+			1241,
+			271,
+			1101,
+			267,
+			1035,
+			217,
+			974,
+			220,
+			937,
+			239,
+			921,
+			287,
+			869,
+			318,
+			818,
+			320,
+			818,
+			232,
+			716,
+			232,
+			716,
+			321,
+			658,
+			321,
+			594,
+			301,
+			559,
+			252,
+			503,
+			240,
+			458,
+			253,
+			329,
+			270,
+			179,
+			278,
+			93,
+			346,
+			0,
+			442
+		],
+		[
+			0,
+			442,
+			68,
+			449,
+			64,
+			554,
+			78,
+			673,
+			155,
+			758,
+			329,
+			836,
+			417,
+			878,
+			540,
+			870,
+			560,
+			840,
+			652,
+			833,
+			654,
+			970,
+			626,
+			1024,
+			0,
+			1024
+		],
+		[
+			1536,
+			365,
+			1465,
+			393,
+			1491,
+			454,
+			1445,
+			493,
+			1426,
+			568,
+			1381,
+			627,
+			1313,
+			690,
+			1180,
+			748,
+			1120,
+			832,
+			1016,
+			870,
+			925,
+			870,
+			913,
+			839,
+			818,
+			832,
+			820,
+			969,
+			860,
+			1024,
+			1536,
+			1024
+		]
+	],
+	"entries": {
+		"start": [
+			769,
+			953
+		],
+		"from_high_pass": [
+			769,
+			953
+		]
+	},
+	"exits": [],
+	"grass": [],
+	"encounters": {},
+	"npcs": [
+		{
+			"id": "winter_supplies",
+			"portrait": "",
+			"sprite": "rook",
+			"pos": [
+				463,
+				720
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"winter_supplies_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Sal: The supplies are sorted. Aline is clearing the east turn before the next cart."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"rimefall_vanguard_truce"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Check the earlier rescue stops first. The Adventure guide has directions."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Relief Porter Sal: Thorne got the first herd out. We still have to supply the overflow shelter. Show me your kin can move packages in pairs.",
+									"options": [
+										{
+											"label": "Begin",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Relief Porter Sal",
+													"party": [
+														[
+															"snowlet",
+															38
+														],
+														[
+															"timbertitan",
+															38
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_snow",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "winter_supplies_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Sal: The supplies are sorted. Aline is clearing the east turn before the next cart."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The shelter medic tends your kin. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "winter_ice_team",
+			"portrait": "",
+			"sprite": "mira_fang",
+			"pos": [
+				1022,
+				638
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"winter_ice_team_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Aline: We have a safe route around the edge. Jorah can set the last marker."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"winter_supplies_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Check the earlier rescue stops first. The Adventure guide has directions."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Ice Tender Aline: The cart can’t pass until the kin stay clear of the thin pond ice. Practise guiding them around the shelter with me.",
+									"options": [
+										{
+											"label": "Begin",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Ice Tender Aline",
+													"party": [
+														[
+															"crystoad",
+															39
+														],
+														[
+															"chillfin",
+															38
+														],
+														[
+															"floebeak",
+															39
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_snow",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "winter_ice_team_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Aline: We have a safe route around the edge. Jorah can set the last marker."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The shelter medic tends your kin. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "winter_cold_run",
+			"portrait": "",
+			"sprite": "rhea",
+			"pos": [
+				480,
+				478
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"winter_cold_run_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Jorah: The last marker is in. Meet Rell between the shelters and confirm the new signal."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"winter_ice_team_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Check the earlier rescue stops first. The Adventure guide has directions."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Vanguard Guide Jorah: The marker needs two handlers, one to lead and another to listen for a herd call. Test your lead before we place it.",
+									"options": [
+										{
+											"label": "Begin",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Vanguard Guide Jorah",
+													"party": [
+														[
+															"hailbear",
+															39
+														],
+														[
+															"duskfang",
+															39
+														],
+														[
+															"rimewisp",
+															40
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_snow",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "winter_cold_run_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Jorah: The last marker is in. Meet Rell between the shelters and confirm the new signal."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The shelter medic tends your kin. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "winter_signal_watch",
+			"portrait": "",
+			"sprite": "calder",
+			"pos": [
+				840,
+				402
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"winter_signal_watch_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Rell: Ironhold answered the call. The ore road out of the high pass is open."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"winter_cold_run_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Check the earlier rescue stops first. The Adventure guide has directions."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Signal Watch Rell: The herd has room to settle, and the watch can use the ore road again. Try the new call with your team before we send word ahead.",
+									"options": [
+										{
+											"label": "Begin",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Signal Watch Rell",
+													"party": [
+														[
+															"rimehorn",
+															40
+														],
+														[
+															"flurrina",
+															40
+														],
+														[
+															"snowlet",
+															39
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_snow",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "winter_signal_watch_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Rell: Ironhold answered the call. The ore road out of the high pass is open."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The shelter medic tends your kin. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "winter_sleds",
+			"portrait": "",
+			"sprite": "tavi",
+			"pos": [
+				704,
+				641
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "winter_sleds"
+				}
+			],
+			"requires": [
+				"starter"
+			],
+			"patrol": [
+				[
+					796,
+					643
+				]
+			]
+		},
+		{
+			"id": "winter_basin",
+			"portrait": "",
+			"sprite": "shopkeeper",
+			"pos": [
+				1067,
+				456
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "winter_basin"
+				}
+			],
+			"requires": [
+				"starter"
+			],
+			"patrol": [
+				[
+					1135,
+					480
+				]
+			]
+		},
+		{
+			"id": "winter_campfires",
+			"portrait": "",
+			"sprite": "parent",
+			"pos": [
+				855,
+				755
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "winter_campfires"
+				}
+			],
+			"requires": [
+				"starter"
+			],
+			"patrol": [
+				[
+					960,
+					766
+				]
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "thaw_crossing",
+			"rect": [730, 332, 74, 18],
+			"prompt": "Frostbridge",
+			"script": [
+				{"do": "frostbridge", "flag": "rimefall_pool_frozen", "unless": ["rimefall_pool_frozen"]},
+				{"do": "say", "text": "The ice holds. You can walk to the cache on the far bank.", "requires": ["rimefall_pool_frozen"]}
+			]
+		},
+		{
+			"id": "thaw_cache",
+			"rect": [741, 229, 52, 26],
+			"prompt": "Supply cache",
+			"script": [
+				{"do": "say", "text": "A supply tin is tucked beneath the rocks.", "requires": ["rimefall_pool_frozen"], "unless": ["rimefall_pool_cache_opened"]},
+				{"do": "give_item", "item": "starshard", "save": true, "requires": ["rimefall_pool_frozen"], "unless": ["rimefall_pool_cache_opened"]},
+				{"do": "set_flag", "flag": "rimefall_pool_cache_opened", "requires": ["rimefall_pool_frozen"]}
+			]
+		},
+		{
+			"id": "rimefall_fishing_pool",
+			"rect": [
+				849,
+				325,
+				48,
+				28
+			],
+			"prompt": "Fish at the thaw pool",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"unless": [
+								"rimefall_fishing_rod"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": "The shelter crew gives you a rod reinforced for the thaw pool."
+								},
+								{
+									"do": "set_flag",
+									"flag": "rimefall_fishing_rod"
+								},
+								{
+									"do": "give_item",
+									"item": "fine_rod",
+									"save": true
+								}
+							]
+						}
+					],
+					"requires": [
+						"frost_sigil"
+					]
+				},
+				{
+					"do": "fish",
+					"catches": [
+						[
+							"chillfin",
+							30,
+							3
+						],
+						[
+							"crystoad",
+							32,
+							3
+						],
+						[
+							"rimewisp",
+							33,
+							3
+						]
+					],
+					"background": "bg_snow"
+				}
+			]
+		},
+		{
+			"id": "basin_exit",
+			"rect": [
+				684,
+				986,
+				170,
+				38
+			],
+			"prompt": "High Pass",
+			"script": [
+				{
+					"do": "choice",
+					"text": "Return to the high pass?",
+					"options": [
+						{
+							"label": "Return to the pass",
+							"steps": [
+								{
+									"do": "warp",
+									"map": "rimefall_high_pass",
+									"entry": "from_shelter_basin"
+								}
+							]
+						},
+						{
+							"label": "Stay here",
+							"steps": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "field_tracks_frost",
+			"rect": [
+				633,
+				789,
+				100,
+				52
+			],
+			"prompt": "Snow tracks",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"starter"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Fresh prints curve round the ice. Which tracks will you follow?",
+									"options": [
+										{
+											"label": "Follow the near tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "Fresh prints curve round the ice. Which tracks will you follow?",
+													"options": [
+														{
+															"label": "Snowlet",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "snowlet",
+																	"level": 30,
+																	"background": "bg_snow",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Snowlet chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Frostpaw",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "frostpaw",
+																	"level": 31,
+																	"background": "bg_snow",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Frostpaw chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Chillfin",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "chillfin",
+																	"level": 32,
+																	"background": "bg_snow",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Chillfin chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Follow the far tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "Fresh prints curve round the ice. Which tracks will you follow?",
+													"options": [
+														{
+															"label": "Flurrina",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "flurrina",
+																	"level": 33,
+																	"background": "bg_snow",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Flurrina chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Crystoad",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "crystoad",
+																	"level": 33,
+																	"background": "bg_snow",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Crystoad chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Rimewisp",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "rimewisp",
+																	"level": 32,
+																	"background": "bg_snow",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Rimewisp chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Leave"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"You find signs of wild kin. Bring a partner before following their tracks."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

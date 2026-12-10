@@ -1,0 +1,240 @@
+{
+	"name": "Vault of Origins",
+	"image": "res://assets/areas/origins_vault.png",
+	"scale": 1.5,
+	"indoors": true,
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			462,
+			1429,
+			448,
+			1372,
+			296,
+			1298,
+			253,
+			1048,
+			264,
+			937,
+			272,
+			888,
+			293,
+			666,
+			293,
+			600,
+			266,
+			459,
+			262,
+			291,
+			258,
+			193,
+			278,
+			110,
+			434,
+			0,
+			465
+		],
+		[
+			0,
+			465,
+			112,
+			421,
+			93,
+			643,
+			117,
+			763,
+			169,
+			826,
+			229,
+			850,
+			297,
+			870,
+			442,
+			869,
+			538,
+			811,
+			633,
+			756,
+			695,
+			771,
+			694,
+			941,
+			660,
+			1024,
+			0,
+			1024
+		],
+		[
+			1536,
+			462,
+			1429,
+			432,
+			1460,
+			649,
+			1435,
+			761,
+			1378,
+			829,
+			1276,
+			863,
+			1119,
+			869,
+			1006,
+			842,
+			919,
+			776,
+			843,
+			762,
+			838,
+			935,
+			883,
+			1024,
+			1536,
+			1024
+		]
+	],
+	"entries": {
+		"start": [
+			768,
+			944
+		],
+		"from_heartspring": [
+			768,
+			944
+		]
+	},
+	"exits": [],
+	"grass": [],
+	"encounters": {},
+	"npcs": [],
+	"signs": [
+		{
+			"id": "aeonhart_altar",
+			"rect": [
+				666,
+				253,
+				205,
+				72
+			],
+			"prompt": "Aeonhart",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"postgame_aeonhart_bonded"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Aeonhart’s altar is quiet. It travels with you now."
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"wildkin_credits_seen"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "The names in your Atlas echo softly. Aeonhart steps out from the altar.",
+									"options": [
+										{
+											"label": "Approach Aeonhart",
+											"steps": [
+												{
+													"do": "wild_battle",
+													"species": "aeonhart",
+													"level": 85,
+													"background": "bg_ruins",
+													"bonded": [
+														{
+															"do": "set_flag",
+															"flag": "postgame_aeonhart_bonded"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Aeonhart has chosen to travel with you."
+															]
+														}
+													],
+													"otherwise": [
+														{
+															"do": "say",
+															"text": [
+																"Aeonhart retreats. You can return when you are ready."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Stay here"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The shrine lies quiet."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "vault_exit",
+			"rect": [
+				685,
+				980,
+				164,
+				44
+			],
+			"prompt": "Heartspring",
+			"script": [
+				{
+					"do": "choice",
+					"text": "Return to the Heartspring?",
+					"options": [
+						{
+							"label": "Return",
+							"steps": [
+								{
+									"do": "warp",
+									"map": "heartspring",
+									"entry": "from_vault"
+								}
+							]
+						},
+						{
+							"label": "Stay here"
+						}
+					]
+				}
+			]
+		}
+	],
+	"sunbeam": [
+		205,
+		193,
+		177,
+		366
+	]
+}

@@ -427,9 +427,97 @@
 		"from_cinderpeak": [
 			1205,
 			960
-		]
+		],
+		"from_headland": [
+			733,
+			386
+		],
+		"shrine": [685, 665]
 	},
 	"npcs": [
+		{
+			"id": "acolyte_bram",
+			"portrait": "order_grunt",
+			"pos": [
+				675,
+				695
+			],
+			"facing": "left",
+			"requires": [
+				"starter",
+				"mystery_vanishing_glimmerfin_solved"
+			],
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"bram_manifest_recovered"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "order_grunt",
+									"text": [
+										"Bram: I should have asked what was in those crates. Keep my name off the report."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"portrait": "order_grunt",
+									"text": "Bram: I kept a copy of the cargo manifest. Convince me I can trust you with it.",
+									"options": [
+										{
+											"label": "Challenge Bram",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "order_acolyte_saltreach",
+													"background": "bg_grass_day",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "bram_manifest_recovered"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Bram hands you the manifest. The same boat carried ore from the lower mine at Cinderpeak.",
+																"You copied the shipment details into your Journal."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"portrait": "order_grunt",
+															"text": [
+																"Bram: Come back when your kin are rested. The manifest will still be here."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Come back later"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
 		{
 			"id": "rowan_ashby",
 			"portrait": "rowan",
@@ -439,6 +527,27 @@
 			],
 			"facing": "down",
 			"script": [
+				{
+					"do": "say",
+					"portrait": "rowan",
+					"requires": [
+						"oren_harbour_seal"
+					],
+					"unless": [
+						"rowan_examined_seal"
+					],
+					"text": [
+						"Rowan: Oren sent this? That is our harbour seal, but the stamped number belongs to a boat that never came back.",
+						"Rowan: The Glimmerfin in Mossgate may have come from here. Show me exactly where you found the snare."
+					]
+				},
+				{
+					"do": "set_flag",
+					"requires": [
+						"oren_harbour_seal"
+					],
+					"flag": "rowan_examined_seal"
+				},
 				{
 					"do": "cases",
 					"cases": [
@@ -645,9 +754,240 @@
 					]
 				}
 			]
+		},
+		{
+			"id": "salt_dock_check",
+			"portrait": "",
+			"sprite": "mira_fang",
+			"pos": [
+				517,
+				580
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"salt_dock_check_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Iona: Follow the service path by the north watch to the lighthouse."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"bram_manifest_recovered"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Check Rowan’s investigation before going farther. Your Adventure guide has directions."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Watchkeeper Iona: That manifest lists a boat that never registered. Show me your team can get close enough to read its lights.",
+									"options": [
+										{
+											"label": "Accept the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Watchkeeper Iona",
+													"party": [
+														[
+															"shellby",
+															13
+														],
+														[
+															"pipwind",
+															13
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_sea",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "salt_dock_check_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Iona: Follow the service path by the north watch to the lighthouse."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The watch medic restores your party. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "salt_market",
+			"portrait": "",
+			"sprite": "parent",
+			"pos": [
+				593,
+				799
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "salt_market"
+				}
+			],
+			"requires": [
+				"starter"
+			]
+		},
+		{
+			"id": "salt_crew",
+			"portrait": "",
+			"sprite": "calder",
+			"pos": [
+				862,
+				561
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "salt_crew"
+				}
+			],
+			"requires": [
+				"starter"
+			]
+		},
+		{
+			"id": "salt_landing",
+			"portrait": "",
+			"sprite": "rook",
+			"pos": [
+				735,
+				927
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "salt_landing"
+				}
+			],
+			"requires": [
+				"starter"
+			]
 		}
 	],
 	"signs": [
+		{
+			"id": "tidewalk_pier",
+			"rect": [1038, 637, 38, 35],
+			"prompt": "Ride to the beach",
+			"script": [{"do": "tidewalk", "route": [[1080, 650], [1180, 630], [1270, 679], [1355, 758], [1340, 850]]}]
+		},
+		{
+			"id": "tidewalk_beach",
+			"rect": [1316, 833, 48, 34],
+			"prompt": "Ride to the pier",
+			"script": [{"do": "tidewalk", "route": [[1340, 850], [1355, 758], [1270, 679], [1180, 630], [1080, 650]]}]
+		},
+		{
+			"id": "saltreach_fishing_pier",
+			"rect": [
+				1170,
+				630,
+				38,
+				30
+			],
+			"prompt": "Fish at the pier",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"unless": [
+								"saltreach_fishing_rod"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": "A harbour keeper lends you a longer rod for the deep water."
+								},
+								{
+									"do": "set_flag",
+									"flag": "saltreach_fishing_rod"
+								},
+								{
+									"do": "give_item",
+									"item": "good_rod",
+									"save": true
+								}
+							]
+						}
+					],
+					"requires": [
+						"tide_sigil"
+					]
+				},
+				{
+					"do": "fish",
+					"catches": [
+						[
+							"shellby",
+							12,
+							1
+						],
+						[
+							"coralance",
+							16,
+							2
+						],
+						[
+							"rainvoke",
+							18,
+							2
+						]
+					],
+					"background": "bg_beach"
+				}
+			]
+		},
 		{
 			"rect": [
 				55,
@@ -731,6 +1071,21 @@
 					"cases": [
 						{
 							"unless": [
+								"tide_sigil",
+								"salt_signal_test_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "warden_marisol",
+									"text": [
+										"Marisol: The lighthouse needs a safe test signal before the tide changes. Bring the watch report here after that."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
 								"tide_sigil"
 							],
 							"steps": [
@@ -763,7 +1118,9 @@
 														{
 															"do": "say",
 															"text": [
-																"You received the Tide Sigil!"
+																"You received the Tide Sigil!",
+																"Use Tidewalk with a Tide or Frost kin to ride between the pier and the beach.",
+																"Marisol: Follow the south road to Cinderpeak. Ask Foreman Tamsin what her mine has been shipping to the harbour."
 															]
 														}
 													],
@@ -795,7 +1152,62 @@
 									"do": "say",
 									"portrait": "warden_marisol",
 									"text": [
-										"Keep that Sigil dry, Keeper. The sea always wants things back."
+										"Keep that Sigil dry, Keeper. If you're following the shipments, take the south road to Cinderpeak."
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"prompt": "Tide Hall"
+		},
+		{
+			"id": "headland_watch",
+			"rect": [
+				687,
+				388,
+				99,
+				67
+			],
+			"prompt": "Headland",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"salt_dock_check_won"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Follow the service path to the lighthouse?",
+									"options": [
+										{
+											"label": "Walk to the headland",
+											"steps": [
+												{
+													"do": "warp",
+													"map": "saltreach_headland",
+													"entry": "from_saltreach"
+												}
+											]
+										},
+										{
+											"label": "Stay here",
+											"steps": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Iona keeps the lighthouse path closed until the harbour check is complete."
 									]
 								}
 							]

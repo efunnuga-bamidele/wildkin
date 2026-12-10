@@ -1,0 +1,36 @@
+{
+	"name": "Brookhollow Workroom",
+	"image": "res://assets/areas/brookhollow_workroom_painted.png",
+	"scale": 6.0,
+	"character_scale": 1.85,
+	"fill_viewport": true,
+	"coordinate_size": [240,160],
+	"indoors": true,
+	"sunbeam": [27,72,70,26],
+	"blocked": [
+		[0,0, 240,0, 240,69, 167,69, 159,66, 84,66, 62,65, 19,71, 0,71],
+		[0,71, 16,71, 8,113, 3,160, 0,160],
+		[223,69, 240,69, 240,160, 237,160, 231,113],
+		[10,150, 104,150, 104,160, 10,160],
+		[136,150, 230,150, 230,160, 136,160],
+		[184,69, 202,69, 201,73, 186,73]
+	],
+	"exits": [
+		{"id": "workroom_door", "rect": [106,147,28,11], "to_map": "brookhollow_home", "to_entry": "from_workroom"}
+	],
+	"entries": {"door": [120, 132]},
+	"signs": [
+		{"rect": [86,65,68,8], "text": "A cabinet full of seed envelopes, sorted by the kin that scatter them."},
+		{"rect": [172,67,43,12], "prompt": "Read", "script": [
+			{"do": "say", "text": [
+				"The field journal falls open at a sketch of two Glimmerfin.",
+				"'At dusk they call to each other from either bank. When the calls stop, look upstream along Fernway.'"
+			]},
+			{"do": "say", "unless": ["read_brookhollow_notebook"], "text": ["You copied the entry into your Journal."]},
+			{"do": "set_flag", "flag": "read_brookhollow_notebook"}
+		]}
+	],
+	"npcs": [],
+	"grass": [],
+	"encounters": {}
+}

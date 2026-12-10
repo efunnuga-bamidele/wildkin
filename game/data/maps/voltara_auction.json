@@ -1,0 +1,400 @@
+{
+	"name": "The Night Auction",
+	"image": "res://assets/areas/voltara_auction.png",
+	"scale": 1.5,
+	"indoors": true,
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			435,
+			0,
+			435
+		],
+		[
+			0,
+			435,
+			143,
+			435,
+			23,
+			925,
+			22,
+			1024,
+			0,
+			1024
+		],
+		[
+			1400,
+			435,
+			1536,
+			435,
+			1536,
+			1024,
+			1515,
+			1024,
+			1507,
+			929
+		],
+		[
+			575,
+			915,
+			664,
+			910,
+			664,
+			1024,
+			575,
+			1024
+		],
+		[
+			870,
+			910,
+			959,
+			915,
+			959,
+			1024,
+			870,
+			1024
+		]
+	],
+	"entries": {
+		"service_door": [
+			768,
+			910
+		]
+	},
+	"exits": [],
+	"grass": [],
+	"encounters": {},
+	"npcs": [
+		{
+			"id": "auction_broker",
+			"portrait": "",
+			"sprite": "shopkeeper",
+			"pos": [
+				465,
+				728
+			],
+			"facing": "right",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"auction_broker_beaten"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Vance: The code key on that crate tells you how to read the ledger. Look as long as you want."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Vance: That ticket gets you in. It doesn't get you a look at our books.",
+									"options": [
+										{
+											"label": "Challenge Vance",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "gilded_broker",
+													"background": "arena_dex",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "auction_broker_beaten"
+														},
+														{
+															"do": "start_mystery",
+															"mystery": "auction_ledger"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Vance sets the crate key on the floor. Silas is waiting by the dais."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "auction_silas",
+			"portrait": "",
+			"sprite": "order_grunt",
+			"pos": [
+				1010,
+				625
+			],
+			"facing": "left",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"auction_silas_beaten"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Silas: That's the last page I have. Orla has the books up front."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"auction_broker_beaten"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Silas: Business with the auction goes through Vance. He's by the crates."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Silas: Everyone on that list paid for a seat. Get past me if you want to see who's coming.",
+									"options": [
+										{
+											"label": "Challenge Silas",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "silas_crane",
+													"background": "arena_dex",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "auction_silas_beaten"
+														},
+														{
+															"do": "add_clue",
+															"mystery": "auction_ledger",
+															"clue": "ledger_names"
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "volt_auction_club",
+			"portrait": "",
+			"sprite": "calder",
+			"pos": [
+				1119,
+				782
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "volt_auction_club"
+				}
+			],
+			"requires": [
+				"night_auction_closed"
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "auction_exit",
+			"rect": [
+				685,
+				938,
+				165,
+				75
+			],
+			"prompt": "Exit",
+			"script": [
+				{
+					"do": "choice",
+					"text": "Return to Voltara's square?",
+					"options": [
+						{
+							"label": "Go outside",
+							"steps": [
+								{
+									"do": "warp",
+									"map": "voltara",
+									"entry": "from_auction"
+								}
+							]
+						},
+						{
+							"label": "Stay here"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "auction_cipher",
+			"rect": [
+				290,
+				448,
+				140,
+				85
+			],
+			"prompt": "Inspect",
+			"script": [
+				{
+					"do": "add_clue",
+					"requires": [
+						"auction_broker_beaten"
+					],
+					"mystery": "auction_ledger",
+					"clue": "ledger_cipher"
+				},
+				{
+					"do": "say",
+					"unless": [
+						"auction_broker_beaten"
+					],
+					"text": [
+						"A locked crate sits against the wall."
+					]
+				}
+			]
+		},
+		{
+			"id": "auction_dais",
+			"rect": [
+				665,
+				425,
+				208,
+				100
+			],
+			"prompt": "Speak",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"night_auction_closed"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The auction floor is quiet. The records are waiting for Rowan in Voltara."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"auction_silas_beaten"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Orla: Speak with my clerk Silas before you approach the dais."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Orla: I can sell every seat in this room without raising my voice. Can you clear it with yours?",
+									"options": [
+										{
+											"label": "Challenge Orla",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "orla_fenwick",
+													"background": "arena_dex",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "night_auction_closed"
+														},
+														{
+															"do": "add_clue",
+															"mystery": "auction_ledger",
+															"clue": "ledger_night_auction"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The last bids fall silent as the attendants unfasten the kin pens.",
+																"Orla leaves a relay diagram on the dais. The circuit can run in reverse, but the surplus would spill into the nearest habitats.",
+																"The next shipment was marked for Rimefall. Tell Rowan what you found."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

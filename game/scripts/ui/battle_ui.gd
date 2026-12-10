@@ -94,7 +94,7 @@ func _ensure_built() -> void:
 
 ## config: player_party, enemy_party (Party), kind ("wild"|"keeper"), ai_tier,
 ## background, weather, keeper_name, keeper_portrait, bag, rng_seed, level_cap,
-## is_night, in_cave, seen_counts ({species_id: count}).
+## is_night, in_cave, share_xp, seen_counts ({species_id: count}).
 func setup(p_config: Dictionary) -> void:
 	_ensure_built()
 	config = p_config
@@ -107,6 +107,7 @@ func setup(p_config: Dictionary) -> void:
 		"weather": config.get("weather", ""), "is_night": config.get("is_night", false),
 		"in_cave": config.get("in_cave", false), "bag": bag,
 		"seen_count": int(seen.get(enemy.members[0].species_id, 0)),
+		"share_xp": bool(config.get("share_xp", true)),
 		"level_cap": int(config.get("level_cap", Progression.MAX_LEVEL))}
 	for k in player.members + enemy.members:
 		_shown[k] = _snapshot(k)

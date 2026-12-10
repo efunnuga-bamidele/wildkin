@@ -1,0 +1,727 @@
+{
+	"name": "Rimefall High Pass",
+	"image": "res://assets/areas/rimefall_high_pass.png",
+	"scale": 1.5,
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			235,
+			1384,
+			248,
+			1312,
+			192,
+			1178,
+			171,
+			1035,
+			164,
+			923,
+			158,
+			782,
+			158,
+			646,
+			176,
+			544,
+			189,
+			414,
+			235,
+			392,
+			257,
+			0,
+			338
+		],
+		[
+			0,
+			338,
+			295,
+			314,
+			350,
+			330,
+			302,
+			355,
+			264,
+			387,
+			245,
+			429,
+			271,
+			465,
+			316,
+			504,
+			360,
+			536,
+			426,
+			588,
+			375,
+			637,
+			309,
+			676,
+			251,
+			720,
+			300,
+			769,
+			378,
+			817,
+			438,
+			869,
+			521,
+			947,
+			623,
+			1024,
+			0,
+			1024
+		],
+		[
+			1536,
+			235,
+			1384,
+			248,
+			1318,
+			299,
+			1270,
+			329,
+			1190,
+			356,
+			1130,
+			405,
+			1040,
+			464,
+			1080,
+			494,
+			1185,
+			528,
+			1211,
+			604,
+			1133,
+			673,
+			1065,
+			728,
+			1001,
+			794,
+			980,
+			857,
+			894,
+			941,
+			844,
+			1024,
+			1536,
+			1024
+		],
+		[
+			0,
+			112,
+			135,
+			102,
+			262,
+			100,
+			319,
+			166,
+			352,
+			213,
+			367,
+			266,
+			306,
+			309,
+			117,
+			322,
+			41,
+			305,
+			0,
+			338
+		]
+	],
+	"entries": {
+		"start": [
+			768,
+			952
+		],
+		"from_rimefall": [
+			768,
+			952
+		],
+		"from_ironhold": [
+			766,
+			219
+		],
+		"from_shelter_basin": [
+			1032,
+			594
+		]
+	},
+	"exits": [],
+	"grass": [],
+	"encounters": {},
+	"npcs": [
+		{
+			"id": "pass_rook",
+			"portrait": "",
+			"sprite": "rook",
+			"pos": [
+				520,
+				695
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"rimefall_rook_bout"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Rook: The herd follows the creek when the wind is strong. Their trail is easy to lose in the drift."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Rook: We practise escorting tired kin in pairs. Care for a bout before you head up?",
+									"options": [
+										{
+											"label": "Practise with Rook",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "vanguard_raider",
+													"background": "bg_snow",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "rimefall_rook_bout"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Rook shows you where the winter herd crosses the creek."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The camp medic treats your kin. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Keep moving",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "pass_mira",
+			"portrait": "",
+			"sprite": "mira_fang",
+			"pos": [
+				364,
+				373
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"rimefall_mira_escort"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Mira: I’ve staked the shelter trail. Show Thorne the recording and we can bring the herd down together."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"rimefall_herd_evidence"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Mira: We found fresh prints east of the camp. If the town relay is hurting wild herds too, we need to hear it for ourselves."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Mira: I hear it. The pulse comes before the cries, every time. Spar with me so we know how your kin will hold up on the escort.",
+									"options": [
+										{
+											"label": "Practise the escort",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "mira_fang",
+													"background": "bg_snow",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "rimefall_mira_escort"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Mira marks a route below the ridge. Thorne has to give the signal to move."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The camp medic treats your kin. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Get ready",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "pass_thorne",
+			"portrait": "thorne_kessler",
+			"sprite": "thorne_kessler",
+			"pos": [
+				507,
+				353
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"rimefall_vanguard_truce"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "thorne_kessler",
+									"text": [
+										"Thorne: The herd is warm and accounted for. The relay carries an Ironhold foundry mark. Sal is organizing the overflow shelters east of here."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"rimefall_herd_evidence"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "thorne_kessler",
+									"text": [
+										"Thorne: The town has Keepers and a relay. This herd has neither. If it’s happening here too, bring me proof."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"rimefall_mira_escort"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "thorne_kessler",
+									"text": [
+										"Thorne: I’ll hear the recording with Mira. Let her check the trail before I move the herd."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Thorne: I heard the call. You take the rear while Mira leads. Show me your team can hold the line before we move.",
+									"options": [
+										{
+											"label": "Train with Thorne",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "thorne_kessler",
+													"background": "bg_snow",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "rimefall_vanguard_truce"
+														},
+														{
+															"do": "say",
+															"portrait": "thorne_kessler",
+															"text": [
+																"Thorne: That’s our signal. Give them room to choose their pace."
+															]
+														},
+														{
+															"do": "move_npc",
+															"npc": "pass_mira",
+															"to": [
+																419,
+																538
+															]
+														},
+														{
+															"do": "move_npc",
+															"npc": "pass_thorne",
+															"to": [
+																533,
+																505
+															]
+														},
+														{
+															"do": "say",
+															"text": [
+																"The herd follows Mira’s lanterns down to the shelters. Thorne shows you the foundry mark on the broken relay housing. First help Sal supply the overflow shelters east of the camp."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The camp medic treats your kin. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Wait",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "winter_pass",
+			"portrait": "",
+			"sprite": "rowan_runtime",
+			"pos": [
+				728,
+				697
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "winter_pass"
+				}
+			],
+			"requires": [
+				"starter"
+			],
+			"patrol": [
+				[
+					667,
+					680
+				]
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "winter_herd",
+			"rect": [
+				843,
+				265,
+				167,
+				93
+			],
+			"prompt": "Tracks",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"rimefall_herd_evidence"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The recorder holds the relay pulse and the herd’s alarm call. A trail of pawprints leads down to the shelter route."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Wild kin have huddled here against the wind. A pulse from the ridge makes them panic. Can you get close enough to record it?",
+									"options": [
+										{
+											"label": "Calm the herd",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Hushed winter herd",
+													"party": [
+														[
+															"frostpaw",
+															35
+														],
+														[
+															"hailbear",
+															36
+														]
+													],
+													"background": "bg_snow",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "rimefall_herd_evidence"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Your kin draw the herd away from the ridge. You record the next pulse and the same alarm call Sigrun heard in town.",
+																"Show the recording to Mira at the rescue camp."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The herd scatters to the lee of the ridge. The camp medic helps your kin recover. Try again when the herd settles."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Step back",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "rimefall_return",
+			"rect": [
+				678,
+				987,
+				172,
+				36
+			],
+			"prompt": "Rimefall",
+			"script": [
+				{
+					"do": "choice",
+					"text": "Go down to Rimefall?",
+					"options": [
+						{
+							"label": "Go down",
+							"steps": [
+								{
+									"do": "warp",
+									"map": "rimefall",
+									"entry": "from_high_pass"
+								}
+							]
+						},
+						{
+							"label": "Stay here",
+							"steps": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "ironhold_trail",
+			"rect": [
+				685,
+				160,
+				170,
+				67
+			],
+			"prompt": "Ironhold",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"rimefall_vanguard_truce"
+							],
+							"unless": [
+								"winter_signal_watch_won",
+								"ironhold_bell_diagnosed",
+								"iron_sigil"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Thorne asks you to finish the overflow shelter run before the tram crew opens the ore road. The basin trail leaves the pass to the east."
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"rimefall_vanguard_truce"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Follow the old ore road to Ironhold?",
+									"options": [
+										{
+											"label": "Continue to Ironhold",
+											"steps": [
+												{
+													"do": "warp",
+													"map": "ironhold",
+													"entry": "from_pass"
+												}
+											]
+										},
+										{
+											"label": "Stay here",
+											"steps": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"A warning rope blocks the ore road. The rescue teams need a clear trail while they bring the herd down."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "shelter_basin_trail",
+			"rect": [
+				1034,
+				543,
+				118,
+				87
+			],
+			"prompt": "Shelter basin",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"rimefall_vanguard_truce"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Follow the shelter crews to the basin?",
+									"options": [
+										{
+											"label": "Visit the basin",
+											"steps": [
+												{
+													"do": "warp",
+													"map": "rimefall_shelter_basin",
+													"entry": "from_high_pass"
+												}
+											]
+										},
+										{
+											"label": "Stay here",
+											"steps": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The overflow shelters are waiting for a safe route from the Vanguard."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

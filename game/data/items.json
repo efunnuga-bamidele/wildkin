@@ -189,8 +189,8 @@
   "name": "Old Accord Shard",
   "price": 0,
   "pocket": "evolve",
-  "data": {},
-  "desc": "An ancient fragment. Some kin react to it."
+  "data": {"evolves_species": "runecub"},
+  "desc": "Use from Runecub's party summary to evolve it into Glyphion early."
  },
  "starshard": {
   "name": "Starshard",
@@ -226,6 +226,20 @@
   "data": {
    "rod": 1
   },
-  "desc": "Fish for kin in water."
+  "desc": "Cast from marked banks for shallow-water kin."
+ },
+ "good_rod": {
+  "name": "Good Rod",
+  "price": 0,
+  "pocket": "key",
+  "data": {"rod": 2},
+  "desc": "A longer rod for the open water at Saltreach."
+ },
+ "fine_rod": {
+  "name": "Fine Rod",
+  "price": 0,
+  "pocket": "key",
+  "data": {"rod": 3},
+  "desc": "A reinforced rod that can fish in Rimefall's icy pools."
  }
 }

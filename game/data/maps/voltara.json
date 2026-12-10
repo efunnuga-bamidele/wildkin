@@ -1,0 +1,694 @@
+{
+	"name": "Voltara",
+	"image": "res://assets/areas/voltara_town.png",
+	"scale": 1.5,
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			430,
+			0,
+			430
+		],
+		[
+			0,
+			430,
+			110,
+			430,
+			52,
+			670,
+			85,
+			815,
+			185,
+			885,
+			250,
+			1024,
+			0,
+			1024
+		],
+		[
+			1415,
+			430,
+			1536,
+			430,
+			1536,
+			1024,
+			1270,
+			1024,
+			1325,
+			885,
+			1440,
+			770,
+			1440,
+			600
+		]
+	],
+	"entries": {
+		"start": [
+			210,
+			505
+		],
+		"from_auction": [
+			1210,
+			545
+		],
+		"from_rimefall": [
+			456,
+			809
+		],
+		"from_freight": [
+			565,
+			545
+		]
+	},
+	"exits": [],
+	"grass": [],
+	"encounters": {},
+	"npcs": [
+		{
+			"id": "echo_arena_host",
+			"portrait": "tavi",
+			"pos": [755, 615],
+			"facing": "down",
+			"requires": ["wildkin_credits_seen"],
+			"script": [
+				{
+					"do": "echo_arena",
+					"portrait": "tavi",
+					"bouts": [
+						{"name": "Fernway Chorus", "ai_tier": 1, "party": [["mossmantle", 50], ["timbertitan", 50], ["skyfang", 50]]},
+						{"name": "Harbour Lights", "ai_tier": 2, "party": [["coralance", 50], ["maelstrusk", 50], ["hailbear", 50]]},
+						{"name": "Furnace Shift", "ai_tier": 2, "party": [["kilnhound", 50], ["cragmaw", 50], ["prismadon", 50]]},
+						{"name": "Courier Circuit", "ai_tier": 2, "party": [["tempestral", 50], ["dynamoil", 50], ["thundrake", 50], ["zephyrion", 50]]},
+						{"name": "Midnight Relay", "ai_tier": 3, "party": [["hexcat", 50], ["duskfang", 50], ["nocturrine", 50], ["lanternix", 50]]},
+						{"name": "Foundry Quartet", "ai_tier": 3, "party": [["ironshell", 50], ["rivethound", 50], ["mechanis", 50], ["carillon", 50]]},
+						{"name": "Lantern Vanguard", "ai_tier": 3, "party": [["auralyn", 50], ["glaciarch", 50], ["glyphion", 50], ["solarvane", 50], ["seraphion", 50], ["umbraleth", 50]]}
+					],
+					"rewards": [
+						{"item": "full_salve", "cost": 3},
+						{"item": "swift_charm", "cost": 5},
+						{"item": "master_charm", "cost": 12}
+					]
+				}
+			]
+		},
+		{
+			"id": "faction_rematch_host",
+			"portrait": "lio",
+			"sprite": "lio_runtime",
+			"pos": [910, 680],
+			"facing": "down",
+			"requires": ["wildkin_credits_seen"],
+			"script": [
+				{
+					"do": "faction_rematches",
+					"portrait": "lio",
+					"challengers": [
+						{
+							"id": "orla_fenwick",
+							"party": [["pyrelume", 73], ["monolux", 73], ["bloomeye", 74], ["auralyn", 74], ["glyphion", 76]],
+							"intro": "The catalogue stays closed. This time the only thing on offer is a fair match.",
+							"defeat": "A fair result. I suppose I can get used to those.",
+							"prize": {"coins": 3500, "items": {"swift_charm": 1}}
+						},
+						{
+							"id": "thorne_kessler",
+							"party": [["timbertitan", 75], ["hailbear", 75], ["skyfang", 76], ["kilnhound", 76], ["duskfang", 78]],
+							"intro": "The herd is safe. My partners came because they wanted to see how far yours have come.",
+							"defeat": "They trusted you then, and I see why they still do.",
+							"prize": {"coins": 3500, "items": {"revive_leaf": 1}}
+						},
+						{
+							"id": "ansel_voss",
+							"party": [["ironshell", 77], ["rivethound", 77], ["carillon", 78], ["thundrake", 78], ["mechanis", 80]],
+							"intro": "Mechanis asked to return to the ring. I let it choose the rest of the team.",
+							"defeat": "You never needed me to decide what you were capable of, did you, Mechanis?",
+							"prize": {"coins": 3500, "items": {"ether_drop": 1}}
+						},
+						{
+							"id": "ashlow",
+							"party": [["seraphion", 80], ["monolux", 80], ["glaciarch", 81], ["scrapjaw", 81], ["nocturrine", 82], ["umbraleth", 83]],
+							"intro": "I spent years trying to give kin silence. Today, listen to what they ask of us.",
+							"defeat": "We heard each other all the way to the end. That is enough.",
+							"prize": {"coins": 3500, "items": {"dusk_charm": 1}}
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "auction_rowan",
+			"portrait": "rowan",
+			"pos": [
+				1000,
+				592
+			],
+			"facing": "down",
+			"requires": [
+				"night_auction_closed"
+			],
+			"script": [
+				{
+					"do": "say",
+					"unless": [
+						"rowan_has_auction_records"
+					],
+					"portrait": "rowan",
+					"text": [
+						"Rowan: I'll put the buyers' names in safe hands. Keep the relay diagram.",
+						"The shipments went north to Rimefall. Warn Warden Sigrun before the next storm."
+					]
+				},
+				{
+					"do": "set_flag",
+					"flag": "rowan_has_auction_records"
+				},
+				{
+					"do": "deduce",
+					"requires": [
+						"clue_ledger_cipher",
+						"clue_ledger_names",
+						"clue_ledger_night_auction"
+					],
+					"mystery": "auction_ledger",
+					"portrait": "rowan"
+				},
+				{
+					"do": "say",
+					"portrait": "rowan",
+					"text": [
+						"Rowan: If any pages are missing, the auction hall is still open to you."
+					]
+				}
+			]
+		},
+		{
+			"id": "auction_runner_pip",
+			"portrait": "",
+			"sprite": "tavi",
+			"pos": [
+				1090,
+				645
+			],
+			"facing": "left",
+			"requires": [
+				"volt_sigil"
+			],
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"voltara_auction_lead"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Pip: The brass ticket has the auction's back entrance stamped on it. Keep it out of the rain."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Pip: Keepers can't walk into the Night Auction. Beat my team, and I'll tell you how to get in.",
+									"options": [
+										{
+											"label": "Challenge Pip",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "gilded_runner",
+													"background": "arena_dex",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "voltara_auction_lead"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Pip slips you a brass ticket stamped with a gear and an address behind the depot.",
+																"You copied the address into your Journal."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Pip: Keep your ticket money. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Later"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "volt_square",
+			"portrait": "",
+			"sprite": "rhea",
+			"pos": [
+				580,
+				638
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "volt_square"
+				}
+			],
+			"requires": [
+				"starter"
+			]
+		},
+		{
+			"id": "volt_tram",
+			"portrait": "",
+			"sprite": "parent",
+			"pos": [
+				285,
+				646
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "volt_tram"
+				}
+			],
+			"requires": [
+				"starter"
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "northbound_tram",
+			"rect": [
+				389,
+				703,
+				128,
+				82
+			],
+			"prompt": "Tram",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"rowan_has_auction_records"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Take the northbound tram to Rimefall?",
+									"options": [
+										{
+											"label": "Ride north",
+											"steps": [
+												{
+													"do": "warp",
+													"map": "rimefall",
+													"entry": "from_voltara"
+												}
+											]
+										},
+										{
+											"label": "Stay here",
+											"steps": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The northbound tram is closed to passengers. Rowan can arrange an emergency passage."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "auction_service_door",
+			"rect": [
+				1130,
+				416,
+				190,
+				113
+			],
+			"prompt": "Door",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"voltara_auction_lead"
+							],
+							"unless": [
+								"voltara_clearance_won",
+								"auction_broker_beaten",
+								"night_auction_closed"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The ticket is valid but the door staff need the freight clearance stamp. Use the yard entrance west of the Volt Hall."
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"voltara_auction_lead"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "The brass ticket fits the slot. Enter the service door?",
+									"options": [
+										{
+											"label": "Enter",
+											"steps": [
+												{
+													"do": "warp",
+													"map": "voltara_auction",
+													"entry": "service_door"
+												}
+											]
+										},
+										{
+											"label": "Stay outside"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The locked service door has a brass slot shaped like a ticket."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "return_tram",
+			"rect": [
+				145,
+				395,
+				125,
+				82
+			],
+			"prompt": "Tram",
+			"script": [
+				{
+					"do": "choice",
+					"text": "Take the tram back to Galewatch?",
+					"options": [
+						{
+							"label": "Ride back",
+							"steps": [
+								{
+									"do": "warp",
+									"map": "galewatch",
+									"entry": "from_voltara"
+								}
+							]
+						},
+						{
+							"label": "Stay here"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "tram_relay",
+			"rect": [
+				310,
+				420,
+				200,
+				88
+			],
+			"prompt": "Relay",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"voltara_relay_live"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The relay hums. The clinic and the Volt Hall have power."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The relay card reads: ground the circuit first, then switch on the feed.",
+										"The clinic roof is dark. A second cable runs to the Volt Hall."
+									]
+								},
+								{
+									"do": "choice",
+									"text": "How do you restart the relay?",
+									"options": [
+										{
+											"label": "Ground first, then feed",
+											"steps": [
+												{
+													"do": "set_flag",
+													"flag": "voltara_relay_live"
+												},
+												{
+													"do": "say",
+													"text": [
+														"The clinic lamps come on. A bell sounds over the Volt Hall."
+													]
+												}
+											]
+										},
+										{
+											"label": "Switch on the feed first",
+											"steps": [
+												{
+													"do": "say",
+													"text": [
+														"A safety breaker snaps open. The relay card says to ground the circuit first."
+													]
+												}
+											]
+										},
+										{
+											"label": "Leave it alone"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "volt_hall",
+			"rect": [
+				630,
+				420,
+				245,
+				115
+			],
+			"prompt": "Hall",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"volt_sigil"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "warden_dex",
+									"text": [
+										"Dex: Look for Pip east of the square. He used to carry auction tickets for the Gilded Hand."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"voltara_relay_live"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "warden_dex",
+									"text": [
+										"Dex: The clinic needs the tram relay more than my Hall does. Reset the relay by the depot to the west before we battle."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"portrait": "warden_dex",
+									"text": "Dex: The clinic has light. Ready for the Volt Hall?",
+									"options": [
+										{
+											"label": "Challenge Dex",
+											"steps": [
+												{
+													"do": "keeper_battle",
+													"id": "warden_dex",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "volt_sigil"
+														},
+														{
+															"do": "award_sigil",
+															"id": "volt"
+														},
+														{
+															"do": "say",
+															"portrait": "warden_dex",
+															"text": [
+																"You earned the Volt Sigil!",
+																"Lumen will light the way in dark areas when a Volt kin travels in your party.",
+																"Dex: The Gilded Hand kept drawing power after the clinic went dark. If you want to find out why, Pip is east of the square."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"portrait": "warden_dex",
+															"text": [
+																"Dex: The clinic's open. Rest up and try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Not yet"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "freight_gate",
+			"rect": [
+				501,
+				416,
+				113,
+				107
+			],
+			"prompt": "Freight yard",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"voltara_auction_lead"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Follow the shipping stamp on Pip’s ticket?",
+									"options": [
+										{
+											"label": "Enter the freight yard",
+											"steps": [
+												{
+													"do": "warp",
+													"map": "voltara_freight_yard",
+													"entry": "from_voltara"
+												}
+											]
+										},
+										{
+											"label": "Stay here",
+											"steps": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"You need a depot ticket to pass the freight gate."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

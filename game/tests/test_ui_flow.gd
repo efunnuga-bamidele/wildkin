@@ -58,6 +58,24 @@ func _assert_free_to_move(ow: Node2D, tc: CanvasLayer, what: String) -> void:
 	check(TouchControls.enabled(tc.settings, false) and tc._context_allows(), what + ": controls shown")
 
 
+func test_second_map_request_cannot_replace_an_in_flight_destination() -> void:
+	var state := GameState.new_game("Ivy", Rng.new(1))
+	var ow := _arrive("fernway_path_2", "south", state)
+	var router := _tree.root.get_node("Router")
+	router._busy = true
+	router.pending_entry = "south"
+	state.lock_reason = "map_transition"
+	var before := state.player.duplicate(true)
+	var accepted: bool = await router.go_to_map("brookhollow_home", "start")
+	eq(accepted, false, "the second request is rejected")
+	eq(state.player, before, "the second request cannot change the map or save position")
+	eq(router.pending_entry, "south", "the original destination entry remains pending")
+	eq(_game.autosave(), ERR_BUSY, "a lifecycle save during travel waits for the destination")
+	router._busy = false
+	router.pending_entry = ""
+	_end(ow)
+
+
 func test_arriving_home_after_a_lost_battle_releases_the_stale_lock() -> void:
 	var s := GameState.new_game("Ivy", Rng.new(1))
 	# What a script that warped home mid-cutscene (Juno's lost branch) left behind.
@@ -80,6 +98,20 @@ func test_wild_battle_endings_that_stay_on_the_map_leave_controls_on() -> void:
 		eq(ow._after_wild_battle(out), false, "%s stays on the map" % out["result"])
 		_assert_free_to_move(ow, tc, out["result"])
 	tc.free()
+	_end(ow)
+
+
+func test_lumen_needs_the_volt_sigil_and_a_volt_kin_in_the_party() -> void:
+	var state := GameState.new_game("Ivy", Rng.new(1))
+	state.party.add(Kin.create("zaplet", 20, Rng.new(2)))
+	var ow := _arrive("cinderpeak_lower_mine", "start", state)
+	check(is_instance_valid(ow._lumen) and not ow._lumen.enabled, "the mine stays dim before the Volt Sigil")
+	state.story["sigils"].append("volt")
+	ow._refresh_lumen()
+	check(ow._lumen.enabled, "the Sigil activates a light carried by the player")
+	state.party.members.clear()
+	ow._refresh_lumen()
+	check(not ow._lumen.enabled, "removing the Volt partner extinguishes the light")
 	_end(ow)
 
 
@@ -185,3 +217,37 @@ func test_title_new_game_back_new_game_builds_a_live_name_field() -> void:
 	field.text_submitted.emit("Ivy")
 	check(not field.has_focus(), "Enter still closes the keyboard")
 	title.free()
+
+
+func test_manual_overwrite_has_an_explicit_replace_button_and_keeps_backup() -> void:
+	var old := GameState.new_game("Previous", Rng.new(1))
+	var ow := _arrive("brookhollow_home", "door", old)
+	eq(_game.save_slot(1), OK, "previous journey in slot 1")
+	var path: String = _game.saves.path_for(1)
+	var previous := FileAccess.get_file_as_string(path)
+	_game.state.player["name"] = "Current"
+	ow.player.position += Vector2(12, 0)
+	ow._remember_position(_game.state.player)
+	var saved_position: Vector2 = ow.player.position
+	_game.state.lock_reason = "menu"
+	var menu := preload("res://scripts/ui/pause_menu.gd").new()
+	ow.add_child(menu)
+	menu._save()
+	var slot_card: VBoxContainer = menu._body.get_child(0).get_child(0)
+	slot_card.get_child(slot_card.get_child_count() - 1).pressed.emit()
+	var confirmation: VBoxContainer = menu._body.get_child(0).get_child(0)
+	confirmation.get_child(0).pressed.emit()
+	eq(FileAccess.get_file_as_string(path), previous, "cancel preserves the existing save")
+	slot_card = menu._body.get_child(0).get_child(0)
+	slot_card.get_child(slot_card.get_child_count() - 1).pressed.emit()
+	confirmation = menu._body.get_child(0).get_child(0)
+	confirmation.get_child(1).pressed.emit()
+	var loaded: Dictionary = _game.saves.load(1)
+	eq(loaded["state"].player["name"], "Current", "explicit replacement writes the current journey")
+	eq(FileAccess.get_file_as_string(path + ".bak"), previous, "the prior file remains recoverable")
+	eq(_game.state.lock_reason, "menu", "the pause menu stays active")
+	ow.player.position = Vector2.ZERO
+	ow._restore_position(loaded["state"].player)
+	check(ow.player.position.distance_to(saved_position) <= ow.scale_f, "the replaced save restores the field position")
+	_game.saves.delete(1)
+	_end(ow)

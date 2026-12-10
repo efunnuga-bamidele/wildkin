@@ -31,8 +31,8 @@ func _blocked(m: Dictionary, p: Vector2) -> bool:
 
 
 ## The script of the NPC or sign with this id on the Cinderpeak map.
-func _script(id: String) -> Array:
-	var m := Overworld.load_map("cinderpeak")
+func _script(id: String, map_id: String = "cinderpeak") -> Array:
+	var m := Overworld.load_map(map_id)
 	for e in m.get("npcs", []) + m.get("signs", []):
 		if e.get("id", "") == id:
 			return e["script"]
@@ -66,8 +66,9 @@ func test_cinderpeak_map_loads_with_town_services() -> void:
 func test_cinderpeak_people_speak_with_their_portraits_and_keep_their_walk_art() -> void:
 	var ow: Node2D = load("res://scenes/overworld/overworld.tscn").instantiate()
 	ow.build("cinderpeak", "from_saltreach")
-	eq(ow.npcs.size(), PEOPLE.size(), "one entry per person")
-	for n in ow.npcs:
+	var named_crew: Array = ow.npcs.filter(func(n): return PEOPLE.has(n["data"]["id"]))
+	eq(named_crew.size(), PEOPLE.size(), "the original named crew is present")
+	for n in named_crew:
 		var id: String = n["data"]["id"]
 		var who: String = PEOPLE[id]
 		eq(n["data"]["portrait"], who, "%s has their own portrait" % id)
@@ -130,12 +131,14 @@ func test_silent_mine_mystery_is_solvable_in_cinderpeak() -> void:
 
 func test_forge_hall_runs_the_brann_battle_and_awards_the_sigil() -> void:
 	var lost := _runner([0], ["lost"])
+	lost.flags()["cinder_signal_crew_won"] = true
 	lost.run(_script("forge_hall"))
 	eq(lost.battles.size(), 1, "one battle")
 	check(not lost.beaten_keepers().has("warden_brann"), "a loss is not recorded")
 	check(not lost.state.story["flags"].has("ember_sigil"), "no sigil on a loss")
 	eq(lost.state.story["sigils"], [], "no Sigil awarded on a loss")
 	var r := _runner([0], ["won"])
+	r.flags()["cinder_signal_crew_won"] = true
 	r.run(_script("forge_hall"))
 	eq(r.battles.size(), 1, "one battle")
 	eq(r.battles[0]["keeper_name"], "Warden Brann Kettering", "fights Brann")
@@ -146,3 +149,51 @@ func test_forge_hall_runs_the_brann_battle_and_awards_the_sigil() -> void:
 	r.picks = [0]
 	r.run(_script("forge_hall"))
 	eq(r.battles.size(), 1, "no rematch once the Sigil is won")
+
+
+func test_cinderpeak_rescue_requires_the_relay_and_unlocks_brann() -> void:
+	var r := _runner()
+	r.flags()["mystery_silent_mine_solved"] = true
+	r.run(_script("cinder_olen"))
+	eq(r.battles.size(), 0, "the mine rescue requires the Tide Sigil")
+	r.flags()["tide_sigil"] = true
+	r.run(_script("cinder_olen"))
+	r.run(_script("lower_mine_hatch"))
+	eq(r.state.player["map_id"], "cinderpeak_lower_mine", "Olen opens the mine")
+	r.run(_script("safety_bell", "cinderpeak_lower_mine"))
+	check(not r.flags().get("cinder_bell_rerouted", false), "the bell needs the hoist interlock released")
+	for id in ["cinder_shift_team", "cinder_cart_keeper", "cinder_relay_watch", "cinder_hoist_guard"]:
+		r.run(_script(id, "cinderpeak_lower_mine"))
+	r.picks = [1, 0]
+	r.run(_script("safety_bell", "cinderpeak_lower_mine"))
+	check(not r.flags().get("cinder_bell_rerouted", false), "amplifying the box still masks the bell")
+	r.run(_script("safety_bell", "cinderpeak_lower_mine"))
+	check(r.flags().get("cinder_bell_rerouted", false), "the copper bypass restores the bell")
+	for id in ["cinder_grate_trial", "cinder_signal_crew", "mine_exit"]:
+		r.run(_script(id, "cinderpeak_lower_mine"))
+	eq(r.state.player["map_id"], "cinderpeak", "mine return leads back to town")
+	r.run(_script("forge_hall"))
+	eq(r.battles.size(), 8, "eight required bouts and no practice fights")
+	eq(r.state.story["sigils"], ["ember"], "the rescue opens Brann's Warden challenge")
+
+
+func test_cinderpeak_practice_hosts_offer_forty_four_distinct_bouts() -> void:
+	var r := _runner()
+	var boards: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/practice_trials.json"))
+	var names := {}
+	for id in boards:
+		if not id.begins_with("cinder_"):
+			continue
+		var mine: bool = id in ["cinder_lamps", "cinder_carts", "cinder_rescue"]
+		var script := _script(id, "cinderpeak_lower_mine" if mine else "cinderpeak")
+		var groups: Array = boards[id]["groups"]
+		for i in groups.size():
+			var trainers: Array = groups[i]["trainers"]
+			for j in trainers.size():
+				var name: String = trainers[j]["name"]
+				check(not names.has(name), "unique challenger " + name)
+				names[name] = true
+				r.picks = [i, j]
+				r.run(script)
+				eq(r.battles.back()["keeper_name"], "Keeper " + name, "selects the authored mining bout")
+	eq(r.battles.size(), 44, "44 optional Cinderpeak matches")

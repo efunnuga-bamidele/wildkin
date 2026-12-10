@@ -4,7 +4,7 @@ extends Node
 
 const LOOKS := ["player_a", "player_b", "player_c", "player_avatar"]
 ## Soft level cap by sigil count (design doc §11.4).
-const LEVEL_CAPS := [14, 20, 26, 32, 37, 42, 47, 52, 58, 70, 100]
+const LEVEL_CAPS := GameState.LEVEL_CAPS
 
 var state: GameState
 var saves := SaveSystem.new()
@@ -49,7 +49,7 @@ func portrait() -> String:
 
 
 func level_cap() -> int:
-	return LEVEL_CAPS[mini(state.story["sigils"].size(), LEVEL_CAPS.size() - 1)]
+	return state.level_cap()
 
 
 func _process(delta: float) -> void:

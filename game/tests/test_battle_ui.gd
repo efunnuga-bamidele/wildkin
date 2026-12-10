@@ -66,6 +66,25 @@ func test_wild_battle_plays_to_finished() -> void:
 	_close(ui)
 
 
+func test_shared_experience_setting_excludes_benched_kin() -> void:
+	var config := Demo.wild_config(3)
+	config["share_xp"] = false
+	var party: Party = config["player_party"]
+	var foe := Party.new()
+	foe.add(Kin.create("sproutle", 2, Rng.new(17)))
+	config["enemy_party"] = foe
+	var bench: Kin = party.members[1]
+	var bench_xp := bench.xp
+	var lead: Kin = party.members[0]
+	var lead_xp := lead.xp
+	var ui := _open(config)
+	_drive(ui, _fight)
+	eq(_result.get("result", ""), "won", "the lead wins the encounter")
+	check(lead.xp > lead_xp, "the participating kin earns experience")
+	eq(bench.xp, bench_xp, "the benched kin does not receive shared experience")
+	_close(ui)
+
+
 func test_fight_menu_shows_moves_and_back() -> void:
 	var ui := _open(Demo.wild_config(3))
 	while ui.state == "message":

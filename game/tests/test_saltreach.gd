@@ -19,8 +19,8 @@ func _blocked(m: Dictionary, p: Vector2) -> bool:
 
 
 ## The script of the NPC or sign with this id on the Saltreach map.
-func _script(id: String) -> Array:
-	var m := Overworld.load_map("saltreach")
+func _script(id: String, map_id: String = "saltreach") -> Array:
+	var m := Overworld.load_map(map_id)
 	for e in m.get("npcs", []) + m.get("signs", []):
 		if e.get("id", "") == id:
 			return e["script"]
@@ -121,12 +121,14 @@ func test_glimmerfin_mystery_is_solvable_in_saltreach() -> void:
 
 func test_tide_hall_runs_the_marisol_battle_and_awards_the_sigil() -> void:
 	var lost := _runner([0], ["lost"])
+	lost.flags()["salt_signal_test_won"] = true
 	lost.run(_script("tide_hall"))
 	eq(lost.battles.size(), 1, "one battle")
 	check(not lost.beaten_keepers().has("warden_marisol"), "a loss is not recorded")
 	check(not lost.state.story["flags"].has("tide_sigil"), "no sigil on a loss")
 	eq(lost.state.story["sigils"], [], "no Sigil awarded on a loss")
 	var r := _runner([0], ["won"])
+	r.flags()["salt_signal_test_won"] = true
 	r.run(_script("tide_hall"))
 	eq(r.battles.size(), 1, "one battle")
 	eq(r.battles[0]["keeper_name"], "Warden Marisol Vey", "fights Marisol")
@@ -137,3 +139,91 @@ func test_tide_hall_runs_the_marisol_battle_and_awards_the_sigil() -> void:
 	r.picks = [0]
 	r.run(_script("tide_hall"))
 	eq(r.battles.size(), 1, "no rematch once the Sigil is won")
+
+
+func test_bram_manifest_connects_saltreach_to_cinderpeak() -> void:
+	var runner := _runner([0, 0], ["lost", "won"])
+	runner.flags()["starter"] = "cindrel"
+	var salt := Overworld.load_map("saltreach")
+	var bram: Dictionary = salt["npcs"].filter(func(n): return n["id"] == "acolyte_bram")[0]
+	check(not StoryRunner.passes(runner.flags(), bram), "Bram waits until the Glimmerfin mystery is solved")
+	runner.flags()["mystery_vanishing_glimmerfin_solved"] = true
+	check(StoryRunner.passes(runner.flags(), bram), "solving the mystery reveals Bram")
+	runner.run(bram["script"])
+	check(not runner.flags().get("bram_manifest_recovered", false), "a loss leaves the manifest with Bram")
+	runner.run(bram["script"])
+	runner.run(bram["script"])
+	eq(runner.battles.size(), 2, "win ends the fight permanently")
+	check(runner.flags().get("bram_manifest_recovered", false), "victory recovers the manifest")
+	var mine := Overworld.load_map("cinderpeak")
+	var tamsin: Dictionary = mine["npcs"].filter(func(n): return n["id"] == "foreman_tamsin")[0]
+	runner.state.player["map_id"] = "cinderpeak"
+	runner.run(tamsin["script"])
+	check(runner.flags().get("tamsin_read_manifest", false), "Tamsin recognises the manifest")
+	check(runner.flags().get("mystery_silent_mine_started", false), "Tamsin still starts the mine mystery")
+
+
+func test_saltreach_story_restores_the_lighthouse_signal_before_marisol() -> void:
+	var r := _runner()
+	r.flags()["mystery_vanishing_glimmerfin_solved"] = true
+	r.run(_script("tide_hall"))
+	r.run(_script("headland_watch"))
+	eq(r.battles.size(), 0, "Marisol waits for the watch report")
+	eq(r.state.player["map_id"], "saltreach", "the service path remains closed")
+	r.run(_script("acolyte_bram"))
+	r.run(_script("salt_dock_check"))
+	r.run(_script("headland_watch"))
+	eq(r.state.player["map_id"], "saltreach_headland", "Iona opens the service path")
+	r.run(_script("salt_wren", "saltreach_headland"))
+	eq(r.battles.size(), 2, "Wren waits for the false-light investigation")
+	for id in ["salt_rope_landing", "salt_false_lights", "salt_wren", "salt_signal_test"]:
+		r.run(_script(id, "saltreach_headland"))
+	r.run(_script("harbour_return", "saltreach_headland"))
+	eq(r.state.player["map_id"], "saltreach", "return path leads back to town")
+	r.run(_script("tide_hall"))
+	eq(r.battles.size(), 7, "seven story bouts")
+	eq(r.state.story["sigils"], ["tide"], "the tide challenge can be completed without practice")
+
+
+func test_saltreach_practice_hosts_offer_forty_four_distinct_bouts() -> void:
+	var r := _runner()
+	var boards: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/practice_trials.json"))
+	var names := {}
+	for id in boards:
+		if not id.begins_with("salt_"):
+			continue
+		var map_id := "saltreach_headland" if id.begins_with("salt_headland_") else "saltreach"
+		var script := _script(id, map_id)
+		var groups: Array = boards[id]["groups"]
+		for i in groups.size():
+			var trainers: Array = groups[i]["trainers"]
+			for j in trainers.size():
+				var name: String = trainers[j]["name"]
+				check(not names.has(name), "unique challenger " + name)
+				names[name] = true
+				r.picks = [i, j]
+				r.run(script)
+				eq(r.battles.back()["keeper_name"], "Keeper " + name, "selects the authored team")
+	eq(r.battles.size(), 44, "44 optional Saltreach matches")
+
+
+func test_tidewalk_needs_the_sigil_and_has_reversible_landings() -> void:
+	var runner := _runner()
+	var crossing := _script("tidewalk_pier")
+	runner.state.party.members.clear()
+	runner.state.party.add(Kin.create("glimmerfin", 15, Rng.new(7)))
+	runner.run(crossing)
+	check(not runner.autosave_requested, "a Tide kin alone cannot cross")
+	runner.state.story["sigils"].append("tide")
+	runner.picks = [1]
+	runner.run(crossing)
+	check(not runner.autosave_requested, "declining leaves the player on shore")
+	runner.run(crossing)
+	check(runner.autosave_requested, "completing the ride requests a save")
+	var route: Array = crossing[0]["route"].duplicate()
+	route.reverse()
+	eq(_script("tidewalk_beach")[0]["route"], route, "the same water route can be ridden back")
+	var map := Overworld.load_map("saltreach")
+	var reach := preload("res://tests/reachability.gd").new(map)
+	for to in [route[0], route.back()]:
+		check(reach.standable(Vector2(to[0], to[1])), "the landing has room for the player's feet")

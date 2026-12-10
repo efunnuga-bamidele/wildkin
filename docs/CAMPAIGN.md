@@ -1,0 +1,32 @@
+# Wildkin campaign
+
+The Hush erases the calls kin use to recognise one another. The Quiet Order believes silence protects kin from coercion. Its early relief work makes that argument persuasive. Ashlow's mistake is building a network that cannot distinguish chosen rest from forced silence. The player learns to restore each Wardstone by listening to its local kin and earning cooperation from the people who tend it.
+
+The totals below are production targets. Every authored fight is counted once, including doubles. Random encounters, repeatable battles, and postgame are outside the totals. Existing fights count toward the targets.
+
+| Chapter | Required bouts | Optional bouts | Story beats and locations |
+| --- | ---: | ---: | --- |
+| 1. The Missing Chorus | 8 | 38 | Home, Brookhollow, Fernway, Mossgate. Choose a partner. Juno mistakes the silence for obedience. Follow a rescued Glimmerfin to Mossgate. Calder traces the Hush to the greenhouse. Oren awards the Grove Sigil after the player proves they can protect it. |
+| 2. The Tide Ledger | 7 | 44 | Saltreach and coastal trails. Rowan investigates boats arriving without their kin crews. Marisol helps unlock an old tide signal. The ledger reveals who bought the missing crews' tracking charms. |
+| 3. The Silent Mine | 8 | 44 | Cinderpeak and the lower mine. Brann shuts down the forge after a rescue crew goes missing. The player reroutes the safety bells and exposes ore shipments that supplied the Quiet Order's Wardstone experiments. |
+| 4. Letters in the Wind | 7 | 46 | Galewatch and the ridge. Lio and Lumi find Ashlow's unsent letters in a wrecked courier basket. Ilka restores the relay while the player intercepts couriers with falsified orders. |
+| 5. The Night Auction | 8 | 50 | Voltara and the auction district. Rowan identifies a buyer. Dex helps the player enter the auction. The Gilded Hand's records show that the network can be reversed, at a cost to nearby habitats. |
+| 6. Winter Chorus | 8 | 49 | Rimefall and the high passes. Sigrun and the player choose which shelters to protect first. A Vanguard leader agrees to evacuate kin after the player proves the Hush reaches untamed herds too. |
+| 7. Borrowed Voices | 8 | 49 | Ironhold and the foundry. Kael challenges the Assembly's claim that artificial calls can restore bonds. The player rescues a kin whose calls the Assembly recorded, then uses the freed signal to locate the network's source. |
+| 8. A Place to Rest | 13 | 56 | Hollowmoor and Stillheart Citadel. Nyra opens the way through the Wardstones. Juno buys time for the evacuation. The player faces Ashlow and Nyxhal, then gives each region control of its own Wardstone. |
+| 9. Lantern Council | 5 | 30 | Summit Sanctum. Four councillors and the Lantern Keeper test what the player learned about teamwork and adapting their party. The closing scene returns to Brookhollow as the kin calls come back. |
+| **Total** | **72** | **406** | **478 authored campaign battles** |
+
+## Chapter 1 script
+
+1. **Home.** The player's parent asks them to bring back the sound of one kin they recognise. At Maren's observatory, Cindrel, Drizzlet and Sproutle answer in different ways. The player's starter choice carries into Juno's team and later dialogue.
+2. **Brookhollow.** Tavi tests whether the player can handle a route fight. At the shrine, residents disagree on whether the silence is making kin calmer or frightened.
+3. **Fernway.** Juno challenges the player, then a scout frees a trapped Glimmerfin. The scout asks them to reconsider how often they ask a tired kin to fight. After the scout leaves, the player follows the brook toward Mossgate and encounters trainers practising along the path.
+4. **Mossgate.** Wynn asks the player to watch where the insects stop singing. Calder compares that boundary to the greenhouse's ward. The player brings the evidence to Oren. His apprentice Iris offers a voluntary practice bout to anyone who wants to learn how Grove teams recover between hits.
+5. **Greenhouse.** Oren battles the player for the Grove Sigil. Once the ward is stable, a Glimmerfin returns to the pool. A salt-stained cargo seal caught in its snare sends the player toward Rowan in Saltreach.
+
+The chapter script describes the intended sequence. Existing story flags and map events remain the source of truth for what's playable.
+
+## Asset direction
+
+Author original tile maps and sprites for a 240 × 160 reference canvas. Use small directional walk sheets with three poses per direction, hard pixel edges, short effects, and restrained idle animation. Build and test a single map, NPC, wild kin, and battle background at native size before extending the tileset to the remaining regions. Define story flags, rewards and travel links alongside each map so battles are playable from a fresh save.

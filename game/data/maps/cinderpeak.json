@@ -399,7 +399,12 @@
 		"from_galewatch": [
 			825,
 			350
-		]
+		],
+		"from_lower_mine": [
+			375,
+			332
+		],
+		"shrine": [703, 650]
 	},
 	"npcs": [
 		{
@@ -412,6 +417,27 @@
 			],
 			"facing": "down",
 			"script": [
+				{
+					"do": "say",
+					"portrait": "tamsin",
+					"requires": [
+						"bram_manifest_recovered"
+					],
+					"unless": [
+						"tamsin_read_manifest"
+					],
+					"text": [
+						"Tamsin: That's our lower mine stamp. The outgoing loads were meant to be plain ore.",
+						"Tamsin: Keep the manifest. If someone was moving kin on the same boat, I want to know who signed for the cargo."
+					]
+				},
+				{
+					"do": "set_flag",
+					"requires": [
+						"bram_manifest_recovered"
+					],
+					"flag": "tamsin_read_manifest"
+				},
 				{
 					"do": "cases",
 					"cases": [
@@ -467,7 +493,7 @@
 								{
 									"do": "say",
 									"text": [
-										"Tamsin: Hear that? The tunnels are singing again. Thank you, Keeper."
+										"Tamsin: Those boxes are drowning out the safety bells. Find Olen and see if he can open the lower hatch."
 									],
 									"portrait": "tamsin"
 								}
@@ -617,6 +643,177 @@
 					]
 				}
 			]
+		},
+		{
+			"id": "cinder_olen",
+			"portrait": "",
+			"sprite": "rook",
+			"pos": [
+				541,
+				611
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"cinder_olen_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Olen: Take the west path. The lower shaft hatch is just below the old tunnel mouth."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"tide_sigil"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Work through the rescue steps in your Adventure guide first."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
+								"mystery_silent_mine_solved"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Work through the rescue steps in your Adventure guide first."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Lamp Lead Olen: The bell rig might be a decoy. Show me your team can work by lamplight before I open the lower shaft.",
+									"options": [
+										{
+											"label": "Begin the match",
+											"steps": [
+												{
+													"do": "battle",
+													"keeper_name": "Lamp Lead Olen",
+													"party": [
+														[
+															"cragling",
+															19
+														],
+														[
+															"emberpup",
+															18
+														]
+													],
+													"ai_tier": 2,
+													"background": "bg_mine",
+													"won": [
+														{
+															"do": "set_flag",
+															"flag": "cinder_olen_won"
+														},
+														{
+															"do": "say",
+															"text": [
+																"Olen: Take the west path. The lower shaft hatch is just below the old tunnel mouth."
+															]
+														}
+													],
+													"lost": [
+														{
+															"do": "heal_party"
+														},
+														{
+															"do": "say",
+															"text": [
+																"The rescue crew restores your kin. You can try again."
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Wait",
+											"steps": []
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "cinder_smiths",
+			"portrait": "",
+			"sprite": "rhea",
+			"pos": [
+				908,
+				525
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "cinder_smiths"
+				}
+			],
+			"requires": [
+				"starter"
+			]
+		},
+		{
+			"id": "cinder_yard",
+			"portrait": "",
+			"sprite": "shopkeeper",
+			"pos": [
+				603,
+				771
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "cinder_yard"
+				}
+			],
+			"requires": [
+				"starter"
+			]
+		},
+		{
+			"id": "cinder_bridge",
+			"portrait": "",
+			"sprite": "tavi",
+			"pos": [
+				824,
+				699
+			],
+			"facing": "down",
+			"script": [
+				{
+					"do": "trial_board",
+					"id": "cinder_bridge"
+				}
+			],
+			"requires": [
+				"starter"
+			]
 		}
 	],
 	"signs": [
@@ -694,6 +891,21 @@
 					"cases": [
 						{
 							"unless": [
+								"ember_sigil",
+								"cinder_signal_crew_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "warden_brann",
+									"text": [
+										"Brann: I won’t reopen the forge while the lower crew is still cut off. Help Tamsin investigate, then check in with Olen."
+									]
+								}
+							]
+						},
+						{
+							"unless": [
 								"ember_sigil"
 							],
 							"steps": [
@@ -759,6 +971,267 @@
 									"portrait": "warden_brann",
 									"text": [
 										"Keep that Sigil warm, Keeper. The forge remembers who passed through it."
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"prompt": "Forge Hall"
+		},
+		{
+			"id": "lower_mine_hatch",
+			"rect": [
+				334,
+				285,
+				91,
+				75
+			],
+			"prompt": "Lower mine",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"cinder_olen_won"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Descend into the lower mine?",
+									"options": [
+										{
+											"label": "Descend",
+											"steps": [
+												{
+													"do": "warp",
+													"map": "cinderpeak_lower_mine",
+													"entry": "from_cinderpeak"
+												}
+											]
+										},
+										{
+											"label": "Stay here",
+											"steps": []
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Olen keeps the lower shaft hatch closed until the rescue party is ready."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "field_tracks_ember",
+			"rect": [
+				675,
+				791,
+				99,
+				58
+			],
+			"prompt": "Warm ledge",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"starter"
+							],
+							"steps": [
+								{
+									"do": "choice",
+									"text": "Warm air carries the scent of charcoal. Which tracks will you follow?",
+									"options": [
+										{
+											"label": "Follow the near tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "Warm air carries the scent of charcoal. Which tracks will you follow?",
+													"options": [
+														{
+															"label": "Cindrel",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "cindrel",
+																	"level": 16,
+																	"background": "bg_volcano",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Cindrel chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Emberpup",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "emberpup",
+																	"level": 16,
+																	"background": "bg_volcano",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Emberpup chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Cinderwasp",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "cinderwasp",
+																	"level": 18,
+																	"background": "bg_volcano",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Cinderwasp chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Follow the far tracks",
+											"steps": [
+												{
+													"do": "choice",
+													"text": "Warm air carries the scent of charcoal. Which tracks will you follow?",
+													"options": [
+														{
+															"label": "Flickit",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "flickit",
+																	"level": 18,
+																	"background": "bg_volcano",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Flickit chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Magmoth",
+															"steps": [
+																{
+																	"do": "wild_battle",
+																	"species": "magmoth",
+																	"level": 20,
+																	"background": "bg_volcano",
+																	"bonded": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"Magmoth chose to come with you."
+																			]
+																		}
+																	],
+																	"otherwise": [
+																		{
+																			"do": "say",
+																			"text": [
+																				"The trail goes quiet. You can look again later."
+																			]
+																		}
+																	]
+																}
+															]
+														},
+														{
+															"label": "Leave"
+														}
+													]
+												}
+											]
+										},
+										{
+											"label": "Leave"
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"You find signs of wild kin. Bring a partner before following their tracks."
 									]
 								}
 							]
