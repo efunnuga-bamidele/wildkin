@@ -224,5 +224,85 @@
 				"text": "Tell Ama in Saltreach."
 			}
 		]
+	},
+	"greenhouse_bees": {
+		"title": "Greenhouse Bees",
+		"region": "Mossgate",
+		"steps": [
+			{
+				"flag": "bees_found",
+				"text": "Find Juniper's three lost bees: in the greenhouse, in Mossgate and on the Fernway path."
+			},
+			{
+				"flag": "quest_greenhouse_bees_done",
+				"text": "Tell Juniper."
+			}
+		]
+	},
+	"marens_remedy": {
+		"title": "Maren's Remedy",
+		"region": "Brookhollow",
+		"steps": [
+			{
+				"flag": "quest_marens_remedy_done",
+				"text": "Bring two Rich Salves and a Revive Leaf to Maren's helper in Brookhollow."
+			}
+		]
+	},
+	"moor_bells": {
+		"title": "The Moor Bells",
+		"region": "Hollowmoor",
+		"steps": [
+			{
+				"flag": "fog_bells_rung",
+				"text": "Ring the three fog bells around Hollowmoor."
+			},
+			{
+				"flag": "quest_moor_bells_done",
+				"text": "Tell Tobiah."
+			}
+		]
+	},
+	"hot_springs": {
+		"title": "Hot Spring Survey",
+		"region": "Cinderpeak",
+		"steps": [
+			{
+				"flag": "vents_surveyed",
+				"text": "Read three steam vent gauges: two in Cinderpeak, one in the lower mine."
+			},
+			{
+				"flag": "quest_hot_springs_done",
+				"text": "Report to Odile."
+			}
+		]
+	},
+	"shell_collector": {
+		"title": "Shell Collector",
+		"region": "Saltreach",
+		"steps": [
+			{
+				"flag": "shells_found",
+				"text": "Find a spiral, a fan and a star shell on the meadow, the coast road and the headland."
+			},
+			{
+				"flag": "quest_shell_collector_done",
+				"text": "Give them to Pip in Saltreach."
+			}
+		]
+	},
+	"field_notes": {
+		"title": "Field Notes",
+		"region": "Brookhollow",
+		"steps": [
+			{
+				"flag": "field_notes_complete",
+				"text": "Show Ellis a Stone, a Volt and a Metal kin."
+			},
+			{
+				"flag": "quest_field_notes_done",
+				"text": "Collect Ellis's thanks."
+			}
+		]
 	}
 }

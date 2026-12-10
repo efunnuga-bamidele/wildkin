@@ -385,7 +385,8 @@
 					]
 				}
 			]
-		}
+		},
+		{"id": "lost_bee_3", "rect": [555, 595, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["lost_bee_3_found"], "steps": [{"do": "say", "text": ["Just flowers now."]}]}, {"requires": ["quest_greenhouse_bees_started"], "steps": [{"do": "say", "text": ["A drowsy greenhouse bee crawls onto your sleeve. You cup it gently."]}, {"do": "set_flag", "flag": "lost_bee_3_found"}, {"do": "cases", "cases": [{"requires": ["lost_bee_1_found", "lost_bee_2_found", "lost_bee_3_found"], "steps": [{"do": "set_flag", "flag": "bees_found"}, {"do": "say", "text": ["That's the last one!"]}]}]}]}, {"steps": [{"do": "say", "text": ["Nothing catches your eye here."]}]}]}], "prompt": "Look in the flowers"}
 	],
 	"shrine": {
 		"rect": [690, 600, 150, 50]

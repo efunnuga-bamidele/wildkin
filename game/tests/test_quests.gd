@@ -237,6 +237,10 @@ func test_collection_quests_finish_when_every_spot_is_found() -> void:
 		["ironhold", "apprentice_tamsin", "forge_apprentice", [["cinderpeak_lower_mine", "ore_vein_1"], ["cinderpeak_lower_mine", "ore_vein_2"], ["ironhold_foundry", "ore_vein_3"]]],
 		["mossgate_town", "lamplighter_osk", "lantern_lighter", [["thornwood_gate", "lantern_1"], ["thornwood_heart", "lantern_2"], ["willowmere_trail_a", "lantern_3"], ["willowmere_trail_b", "lantern_4"]]],
 		["galewatch", "kite_maker_bree", "kite_festival", [["galewatch_courier_ridge", "kite_point_1"], ["galewatch_courier_ridge", "kite_point_2"], ["galewatch", "kite_point_3"]]],
+		["mossgate_greenhouse", "keeper_juniper", "greenhouse_bees", [["mossgate_greenhouse", "lost_bee_1"], ["mossgate_town", "lost_bee_2"], ["fernway_path_2", "lost_bee_3"]]],
+		["hollowmoor", "bellringer_tobiah", "moor_bells", [["hollowmoor", "fog_bell_1"], ["hollowmoor", "fog_bell_2"], ["hollowmoor", "fog_bell_3"]]],
+		["cinderpeak", "surveyor_odile", "hot_springs", [["cinderpeak", "steam_vent_1"], ["cinderpeak", "steam_vent_2"], ["cinderpeak_lower_mine", "steam_vent_3"]]],
+		["saltreach", "collector_pip", "shell_collector", [["brinecoast_meadow", "spiral_shell"], ["brinecoast_road", "fan_shell"], ["saltreach_headland", "star_shell"]]],
 	]
 	for t in tours:
 		var r := _runner()
@@ -261,3 +265,23 @@ func test_spring_pilgrim_carries_the_shell_to_the_heartspring() -> void:
 	await _do(r, "saltreach", "pilgrim_ama")
 	check(_flag(r, "quest_spring_pilgrim_done"), "the shell reaches the spring")
 	eq(r.state.bag.count("good_rod"), 1, "Ama gives her husband's rod")
+
+
+func test_marens_remedy_and_field_notes() -> void:
+	var r := _runner()
+	await _do(r, "brookhollow_town", "maren_remedy")
+	r.state.bag.add("rich_salve", 2)
+	await _do(r, "brookhollow_town", "maren_remedy")
+	eq(r.state.bag.count("rich_salve"), 2, "salves come back while the leaf is missing")
+	r.state.bag.add("revive_leaf", 1)
+	await _do(r, "brookhollow_town", "maren_remedy")
+	check(_flag(r, "quest_marens_remedy_done"), "the remedy is brewed")
+	eq(r.state.bag.count("full_salve"), 3, "Maren gives three Full Salves")
+	await _do(r, "brookhollow_town", "naturalist_ellis")
+	for sp in ["pebbun", "zaplet"]:
+		r.state.party.add(Kin.create(sp, 20, Rng.new(1)))
+	await _do(r, "brookhollow_town", "naturalist_ellis")
+	check(not _flag(r, "quest_field_notes_done"), "two of three elements is not enough")
+	r.state.party.add(Kin.create("boltpup", 20, Rng.new(1)))
+	await _do(r, "brookhollow_town", "naturalist_ellis")
+	check(_flag(r, "quest_field_notes_done"), "Stone, Volt and Metal complete the notes")

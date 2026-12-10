@@ -391,7 +391,8 @@
 				140
 			],
 			"text": "Brinecoast Road. East: Saltreach Harbour. South: Brinecoast Meadow. North: Sunken Lighthouse (path closed)."
-		}
+		},
+		{"id": "fan_shell", "rect": [663, 463, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["fan_shell_found"], "steps": [{"do": "say", "text": ["Only sand and seaweed now."]}]}, {"requires": ["quest_shell_collector_started"], "steps": [{"do": "say", "text": ["You find a perfect shell and tuck it into your bag."]}, {"do": "set_flag", "flag": "fan_shell_found"}, {"do": "cases", "cases": [{"requires": ["spiral_shell_found", "fan_shell_found", "star_shell_found"], "steps": [{"do": "set_flag", "flag": "shells_found"}, {"do": "say", "text": ["That's the last one!"]}]}]}]}, {"steps": [{"do": "say", "text": ["Nothing catches your eye here."]}]}]}], "prompt": "Search the sand"}
 	],
 	"triggers": [
 		{
