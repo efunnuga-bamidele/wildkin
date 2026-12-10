@@ -203,3 +203,18 @@ func test_juno_offers_a_weekly_rematch_at_home_after_the_credits() -> void:
 	r.picks = [0]
 	await _do(r, "brookhollow_town", "juno_home")
 	eq(r.battles.size(), 1, "the rematch waits a week")
+
+
+func test_daily_visitor_changes_each_day_and_gifts_once_a_day() -> void:
+	var r := _runner()
+	r.today = 700
+	var said := r.said.size()
+	await _do(r, "brookhollow_town", "daily_visitor")
+	var first := str(r.said[said])
+	await _do(r, "brookhollow_town", "daily_visitor")
+	check(r.said.any(func(l): return "Come back tomorrow" in str(l)), "a second visit the same day gives nothing")
+	r.today = 701
+	said = r.said.size()
+	await _do(r, "brookhollow_town", "daily_visitor")
+	check(str(r.said[said]) != first, "a new day brings a different visitor")
+	eq(int(r.state.world["daily_visitor_day"]), 701, "the gift day is recorded")

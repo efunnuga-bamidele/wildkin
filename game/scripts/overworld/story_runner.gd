@@ -51,6 +51,9 @@
 ##                 removes the items and runs have, or runs lack if there are too few
 ##   party_check {element, yes?: steps, no?: steps}  a party kin of that element?
 ##   visited   {maps, yes?: steps, no?: steps}       has the player been to every map?
+##   daily_visitor {visitors: [{name, lines, gift: {item, amount}}]}
+##                 today's visitor (by the real-time day) says hello and gives
+##                 their gift once per day
 ##
 ## In auto mode (tests) nothing waits on UI: choices come from `picks`,
 ## battles end with `battle_results` in order (then `battle_result`), and
@@ -162,6 +165,8 @@ func _step(s: Dictionary) -> void:
 				await _run(s.get("have", []))
 			else:
 				await _run(s.get("lack", []))
+		"daily_visitor":
+			await _daily_visitor(s)
 		"visited":
 			var ok := state.has_visited(s["maps"])
 			await _run(s.get("yes", []) if ok else s.get("no", []))
@@ -376,6 +381,24 @@ func _faction_rematches(step: Dictionary) -> void:
 		options, str(step.get("portrait", "")))
 	if pick < challengers.size():
 		await _weekly_rematch(challengers[pick], "faction")
+
+
+## The real-time day number, for the daily visitor. Tests set it.
+var today := -1
+
+
+func _daily_visitor(step: Dictionary) -> void:
+	var day := today if today >= 0 else int(Time.get_unix_time_from_system() / 86400.0)
+	var visitors: Array = step["visitors"]
+	var v: Dictionary = visitors[posmod(day, visitors.size())]
+	await _say(v["lines"], str(v.get("portrait", "")))
+	if int(state.world.get("daily_visitor_day", -1)) == day:
+		await _say(["%s: Come back tomorrow, someone else will be passing through." % v["name"]], "")
+		return
+	state.world["daily_visitor_day"] = day
+	var gift: Dictionary = v["gift"]
+	await _give_item(str(gift["item"]), int(gift.get("amount", 1)))
+	autosave_requested = true
 
 
 func _weekly_rematch(step: Dictionary, group: String = "council") -> void:
