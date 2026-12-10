@@ -52,6 +52,7 @@
 ##   party_check {element, yes?: steps, no?: steps}  a party kin of that element?
 ##   visited   {maps, yes?: steps, no?: steps}       has the player been to every map?
 ##   arcade    {}                       opens the Voltara Arcade (nothing in auto mode)
+##   contest   {}                       a Kin Contest: pick a quality, rank and kin
 ##   daily_visitor {visitors: [{name, lines, gift: {item, amount}}]}
 ##                 today's visitor (by the real-time day) says hello and gives
 ##                 their gift once per day
@@ -172,6 +173,8 @@ func _step(s: Dictionary) -> void:
 			autosave_requested = true
 		"daily_visitor":
 			await _daily_visitor(s)
+		"contest":
+			await _contest()
 		"visited":
 			var ok := state.has_visited(s["maps"])
 			await _run(s.get("yes", []) if ok else s.get("no", []))
@@ -386,6 +389,38 @@ func _faction_rematches(step: Dictionary) -> void:
 		options, str(step.get("portrait", "")))
 	if pick < challengers.size():
 		await _weekly_rematch(challengers[pick], "faction")
+
+
+func _contest() -> void:
+	var cats: Array = Contest.CATEGORIES.keys()
+	var c := await _choose("Which quality will you show?", cats.map(func(k): return Contest.CATEGORIES[k]) + ["Leave"], "")
+	if c >= cats.size():
+		return
+	var ranks := Contest.open_ranks(flags())
+	var r := await _choose("Which rank?", ranks.map(func(k): return Contest.RANKS[k][0]), "")
+	var rank: String = ranks[r]
+	var names: Array = state.party.members.map(func(k): return "%s  Lv %d" % [k.display_name(), k.level])
+	var k := await _choose("Who will compete?", names, "")
+	var kin: Kin = state.party.members[k]
+	var category: String = cats[c]
+	var rows := Contest.judge(kin, category, rank, rng)
+	var lines := ["The judges score the %s %s contest:" % [Contest.RANKS[rank][0], Contest.CATEGORIES[category]]]
+	for i in rows.size():
+		lines.append("%d. %s  (%d)" % [i + 1, rows[i][0], rows[i][1]])
+	await _say(["\n".join(lines)], "")
+	if not rows[0][2]:
+		await _say(["Not this time. Training raises a kin's qualities. Try again!"], "")
+		return
+	var flag := "contest_%s_%s" % [category, rank]
+	var first: bool = not flags().get(flag, false)
+	flags()[flag] = true
+	if Contest.all_won(flags(), "great"):
+		flags()["contest_great_all"] = true
+	autosave_requested = true
+	await _say(["%s wins the %s contest!" % [kin.display_name(), Contest.CATEGORIES[category]]], "")
+	if first:
+		var prize: Array = Contest.RANKS[rank]
+		await _give_prize({"coins": int(prize[3]), "items": {str(prize[4]): 1}})
 
 
 ## The real-time day number, for the daily visitor. Tests set it.

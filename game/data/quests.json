@@ -140,5 +140,19 @@
 				"text": "Show the arcade host your three wins."
 			}
 		]
+	},
+	"contest_star": {
+		"title": "Contest Star",
+		"region": "Voltara",
+		"steps": [
+			{
+				"flag": "contest_great_all",
+				"text": "Win a Great Rank Kin Contest in Charm, Grace, Might and Wit."
+			},
+			{
+				"flag": "quest_contest_star_done",
+				"text": "Show Host Marlo your four Great Rank wins."
+			}
+		]
 	}
 }
