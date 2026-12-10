@@ -788,7 +788,8 @@
 			"requires": [
 				"starter"
 			]
-		}
+		},
+		{"id": "captain_rusk", "portrait": "captain_rusk", "sprite": "order_grunt", "pos": [768, 860], "facing": "down", "script": [{"do": "choice", "portrait": "captain_rusk", "text": "Order Captain Rusk blocks the stairs: \"Hand over that shipment log.\"", "options": [{"label": "Battle", "steps": [{"do": "keeper_battle", "id": "captain_rusk", "background": "bg_mine", "won": [{"do": "set_flag", "flag": "rusk_mine_won"}, {"do": "say", "text": ["Rusk stalks off into the dark. The way up to Brann is clear."]}], "lost": [{"do": "heal_party"}, {"do": "say", "text": ["Your kin pull back and recover. The captain isn't going anywhere."]}]}]}, {"label": "Not yet", "steps": []}]}], "requires": ["cinder_signal_crew_won"], "unless": ["rusk_mine_won"]}
 	],
 	"signs": [
 		{

@@ -60,11 +60,11 @@ func test_fresh_campaign_connects_every_story_battle_to_credits() -> void:
 	_follow(runner, """
 		foreman_tamsin miner_odo smith_lad mine_tunnel foreman_tamsin:silent_mine
 		cinder_olen lower_mine_hatch cinder_shift_team cinder_cart_keeper cinder_relay_watch
-		cinder_hoist_guard safety_bell cinder_grate_trial cinder_signal_crew mine_exit forge_hall >galewatch
+		cinder_hoist_guard safety_bell cinder_grate_trial cinder_signal_crew captain_rusk mine_exit forge_hall >galewatch
 		post_clerk letter_rack gale_porter courier_ridge_path juno_ridge_battle gale_lio_run gale_lumi_run gale_interceptor
 		relay_mast gale_mast_test gale_relay_watch ridge_return gale_hall voltara_tram
 	""")
-	eq(runner.battles.size(), 33, "the Ember and Gale Sigils unlock Voltara")
+	eq(runner.battles.size(), 34, "the Ember and Gale Sigils unlock Voltara")
 	var saves := SaveSystem.new("user://campaign-test-%d" % Time.get_ticks_usec())
 	eq(saves.autosave(runner.state), OK, "mid-campaign progress saves")
 	var loaded := saves.load(SaveSystem.AUTOSAVE)
@@ -79,12 +79,12 @@ func test_fresh_campaign_connects_every_story_battle_to_credits() -> void:
 		auction_service_door auction_broker auction_cipher auction_silas auction_dais auction_exit
 		auction_rowan:auction_ledger northbound_tram west_shelter frost_hall high_pass_gate juno_pass_battle
 		winter_herd pass_mira pass_thorne shelter_basin_trail winter_supplies
-		winter_ice_team winter_cold_run winter_signal_watch basin_exit ironhold_trail
+		winter_ice_team winter_cold_run winter_signal_watch captain_holt basin_exit ironhold_trail
 	""")
-	eq(runner.battles.size(), 51, "the Volt and Frost chapters precede Ironhold")
+	eq(runner.battles.size(), 53, "the Volt and Frost chapters precede Ironhold")
 	_follow(runner, """
 		test_bell iron_hall foundry_depot juno_foundry_reveal forge_station service_shutter
-		ironhold_floor_escort ironhold_pressure_check ironhold_signal_check
+		ironhold_floor_escort ironhold_pressure_check ironhold_signal_check captain_holt_foundry
 		recorder recorder recorder depot_exit hollowmoor_road moor_relay
 		moor_tess moor_reed moor_lark moor_harl moor_nyra citadel_causeway
 		vent_gate citadel_orin citadel_tevi citadel_lee citadel_merrit citadel_alen citadel_juno
@@ -92,7 +92,7 @@ func test_fresh_campaign_connects_every_story_battle_to_credits() -> void:
 	""")
 	eq(runner.state.level_cap(), 70, "restoring Stillheart unlocks the Council cap")
 	_follow(runner, "corwin isolde pell rhea_goldmantle maren sanctum_exit parent")
-	eq(runner.battles.size(), 77, "all required bouts reach the credits without practice")
+	eq(runner.battles.size(), 80, "all required bouts reach the credits without practice")
 	eq(runner.state.story["sigils"], ["grove", "tide", "ember", "gale", "volt", "frost", "iron", "shade"], "all eight sigils in order")
 	eq(runner.state.player["map_id"], "brookhollow_home", "the credits return home")
 	check(runner.flags().get("wildkin_credits_seen", false), "the credits unlock the postgame")

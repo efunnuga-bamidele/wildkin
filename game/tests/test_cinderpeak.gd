@@ -131,14 +131,14 @@ func test_silent_mine_mystery_is_solvable_in_cinderpeak() -> void:
 
 func test_forge_hall_runs_the_brann_battle_and_awards_the_sigil() -> void:
 	var lost := _runner([0], ["lost"])
-	lost.flags()["cinder_signal_crew_won"] = true
+	lost.flags()["rusk_mine_won"] = true
 	lost.run(_script("forge_hall"))
 	eq(lost.battles.size(), 1, "one battle")
 	check(not lost.beaten_keepers().has("warden_brann"), "a loss is not recorded")
 	check(not lost.state.story["flags"].has("ember_sigil"), "no sigil on a loss")
 	eq(lost.state.story["sigils"], [], "no Sigil awarded on a loss")
 	var r := _runner([0], ["won"])
-	r.flags()["cinder_signal_crew_won"] = true
+	r.flags()["rusk_mine_won"] = true
 	r.run(_script("forge_hall"))
 	eq(r.battles.size(), 1, "one battle")
 	eq(r.battles[0]["keeper_name"], "Warden Brann Kettering", "fights Brann")
@@ -169,11 +169,11 @@ func test_cinderpeak_rescue_requires_the_relay_and_unlocks_brann() -> void:
 	check(not r.flags().get("cinder_bell_rerouted", false), "amplifying the box still masks the bell")
 	r.run(_script("safety_bell", "cinderpeak_lower_mine"))
 	check(r.flags().get("cinder_bell_rerouted", false), "the copper bypass restores the bell")
-	for id in ["cinder_grate_trial", "cinder_signal_crew", "mine_exit"]:
+	for id in ["cinder_grate_trial", "cinder_signal_crew", "captain_rusk", "mine_exit"]:
 		r.run(_script(id, "cinderpeak_lower_mine"))
 	eq(r.state.player["map_id"], "cinderpeak", "mine return leads back to town")
 	r.run(_script("forge_hall"))
-	eq(r.battles.size(), 8, "eight required bouts and no practice fights")
+	eq(r.battles.size(), 9, "nine required bouts, Captain Rusk included, and no practice fights")
 	eq(r.state.story["sigils"], ["ember"], "the rescue opens Brann's Warden challenge")
 
 

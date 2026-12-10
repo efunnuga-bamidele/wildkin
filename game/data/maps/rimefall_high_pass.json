@@ -640,7 +640,7 @@
 								"rimefall_vanguard_truce"
 							],
 							"unless": [
-								"winter_signal_watch_won",
+								"holt_basin_won",
 								"ironhold_bell_diagnosed",
 								"iron_sigil"
 							],

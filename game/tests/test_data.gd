@@ -53,7 +53,7 @@ func test_keepers_use_real_species_and_items() -> void:
 		[[["puddlop", 5], ["pebbun", 6]], 1, 240, 3], "tavi")
 
 
-func test_each_org_has_a_boss_an_admin_and_two_grunts() -> void:
+func test_each_org_has_a_boss_admins_and_two_grunts() -> void:
 	GameData.load_all()
 	eq(GameData.orgs.size(), 4, "four organisations")
 	for o in GameData.orgs:
@@ -61,4 +61,8 @@ func test_each_org_has_a_boss_an_admin_and_two_grunts() -> void:
 		eq(GameData.keeper(org["boss"]).get("org", ""), o, o + " boss belongs to it")
 		var members: Array = GameData.keepers.values().filter(func(k): return k.get("org", "") == o)
 		eq(members.filter(func(k): return k["class"] in org["grunt_classes"]).size(), 2, o + " two grunts")
-		eq(members.filter(func(k): return k["name"] in org["admins"]).size(), 1, o + " one admin")
+		# The Order's three captains (GAME_DESIGN.md) are all fought; the other orgs field one admin.
+		var admin_names := {}
+		for k in members.filter(func(k): return k["name"] in org["admins"]):
+			admin_names[k["name"]] = true
+		eq(admin_names.size(), 3 if o == "quiet_order" else 1, o + " admins fought")

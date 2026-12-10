@@ -265,6 +265,9 @@ func test_ironhold_diagnosis_warden_and_foundry_rescue() -> void:
 	runner.flags()["rimefall_vanguard_truce"] = true
 	runner.flags()["winter_signal_watch_won"] = true
 	runner.run(_script("rimefall_high_pass", "ironhold_trail"))
+	eq(runner.state.player["map_id"], "rimefall_high_pass", "Captain Holt still holds the ore road")
+	runner.flags()["holt_basin_won"] = true
+	runner.run(_script("rimefall_high_pass", "ironhold_trail"))
 	eq(runner.state.player["map_id"], "ironhold", "ore road reaches Ironhold")
 	runner.run(_script("ironhold", "iron_hall"))
 	eq(runner.battles.size(), 0, "Kael waits for the bell diagnosis")
@@ -285,7 +288,7 @@ func test_ironhold_diagnosis_warden_and_foundry_rescue() -> void:
 	runner.run(_script("ironhold_foundry", "service_shutter"))
 	runner.run(_script("ironhold_foundry", "recorder"))
 	eq(runner.battles.size(), 4, "the recorder waits for the floor and signal crew")
-	for id in ["ironhold_floor_escort", "ironhold_pressure_check", "ironhold_signal_check"]:
+	for id in ["ironhold_floor_escort", "ironhold_pressure_check", "ironhold_signal_check", "captain_holt_foundry"]:
 		runner.run(_script("ironhold_foundry", id))
 	runner.run(_script("ironhold_foundry", "recorder"))
 	runner.run(_script("ironhold_foundry", "recorder"))
@@ -295,7 +298,7 @@ func test_ironhold_diagnosis_warden_and_foundry_rescue() -> void:
 	runner.run(_script("ironhold_foundry", "recorder"))
 	check(runner.flags().get("ironhold_kin_rescued", false), "disconnecting the recorder frees the kin")
 	runner.run(_script("ironhold_foundry", "recorder"))
-	eq(runner.battles.size(), 9, "eight story victories and one failed attempt")
+	eq(runner.battles.size(), 10, "nine story victories, Captain Holt included, and one failed attempt")
 	runner.run(_script("ironhold_foundry", "depot_exit"))
 	eq(runner.state.player["map_id"], "ironhold", "the depot exit leads outdoors")
 
@@ -454,12 +457,12 @@ func test_rimefall_chapter_finishes_the_overflow_shelter_run() -> void:
 	eq(runner.state.player["map_id"], "rimefall_shelter_basin", "the truce opens the basin")
 	runner.run(_script("rimefall_shelter_basin", "winter_signal_watch"))
 	eq(runner.battles.size(), 4, "the watch waits until the supplies and markers are in place")
-	for id in ["winter_supplies", "winter_ice_team", "winter_cold_run", "winter_signal_watch", "basin_exit"]:
+	for id in ["winter_supplies", "winter_ice_team", "winter_cold_run", "winter_signal_watch", "captain_holt", "basin_exit"]:
 		runner.run(_script("rimefall_shelter_basin", id))
 	eq(runner.state.player["map_id"], "rimefall_high_pass", "the basin trail returns to the high pass")
 	runner.run(_script("rimefall_high_pass", "ironhold_trail"))
 	eq(runner.state.player["map_id"], "ironhold", "the new signal opens Ironhold")
-	eq(runner.battles.size(), 8, "eight story battles and no practice bouts")
+	eq(runner.battles.size(), 9, "nine story battles, Captain Holt included, and no practice bouts")
 
 
 func test_rimefall_practice_hosts_offer_forty_nine_optional_bouts() -> void:

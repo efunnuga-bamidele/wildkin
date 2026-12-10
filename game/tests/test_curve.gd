@@ -7,7 +7,7 @@ extends "res://tests/test_case.gd"
 
 func test_no_required_battle_exceeds_the_level_cap() -> void:
 	var rows := CurveSim.curve()
-	eq(rows.size(), 77, "the curve covers every required battle")
+	eq(rows.size(), 80, "the curve covers every required battle")
 	for r in rows:
 		check(r["top"] <= r["cap"], "#%d %s: level %d is over the cap %d" % [r["n"], r["who"], r["top"], r["cap"]])
 

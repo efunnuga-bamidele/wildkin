@@ -894,7 +894,7 @@
 						{
 							"unless": [
 								"ember_sigil",
-								"cinder_signal_crew_won"
+								"rusk_mine_won"
 							],
 							"steps": [
 								{

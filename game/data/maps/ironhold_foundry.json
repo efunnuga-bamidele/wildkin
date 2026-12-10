@@ -491,7 +491,8 @@
 					]
 				}
 			]
-		}
+		},
+		{"id": "captain_holt_foundry", "portrait": "captain_holt", "sprite": "order_grunt", "pos": [760, 500], "facing": "down", "script": [{"do": "choice", "portrait": "captain_holt", "text": "Captain Holt waits in front of the recorder: \"One more round, Keeper.\"", "options": [{"label": "Battle", "steps": [{"do": "keeper_battle", "id": "captain_holt_foundry", "background": "bg_mine", "won": [{"do": "set_flag", "flag": "holt_foundry_won"}, {"do": "say", "text": ["Holt lowers his gauntlet. The recorder is yours to open."]}], "lost": [{"do": "heal_party"}, {"do": "say", "text": ["Your kin pull back and recover. The captain isn't going anywhere."]}]}]}, {"label": "Not yet", "steps": []}]}], "requires": ["ironhold_signal_check_won"], "unless": ["holt_foundry_won"]}
 	],
 	"signs": [
 		{
@@ -765,6 +766,7 @@
 								}
 							]
 						},
+						{"unless": ["holt_foundry_won", "ironhold_unit_cleared", "ironhold_ansel_defeated"], "steps": [{"do": "say", "portrait": "captain_holt", "text": ["Captain Holt stands between you and the recorder. He won't move until you face him."]}]},
 						{
 							"unless": [
 								"ironhold_unit_cleared"
