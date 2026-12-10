@@ -126,5 +126,19 @@
 				"text": "Report to Engineer Pell-Ann at the tram stop."
 			}
 		]
+	},
+	"arcade_champion": {
+		"title": "Arcade Champion",
+		"region": "Voltara",
+		"steps": [
+			{
+				"flag": "arcade_all_won",
+				"text": "Win Kin Match, Spark Sprint and Stack the Stones at the Voltara Arcade."
+			},
+			{
+				"flag": "quest_arcade_champion_done",
+				"text": "Show the arcade host your three wins."
+			}
+		]
 	}
 }

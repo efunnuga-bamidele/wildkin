@@ -51,6 +51,7 @@
 ##                 removes the items and runs have, or runs lack if there are too few
 ##   party_check {element, yes?: steps, no?: steps}  a party kin of that element?
 ##   visited   {maps, yes?: steps, no?: steps}       has the player been to every map?
+##   arcade    {}                       opens the Voltara Arcade (nothing in auto mode)
 ##   daily_visitor {visitors: [{name, lines, gift: {item, amount}}]}
 ##                 today's visitor (by the real-time day) says hello and gives
 ##                 their gift once per day
@@ -165,6 +166,10 @@ func _step(s: Dictionary) -> void:
 				await _run(s.get("have", []))
 			else:
 				await _run(s.get("lack", []))
+		"arcade":
+			if not auto and router:
+				await router.open_arcade()
+			autosave_requested = true
 		"daily_visitor":
 			await _daily_visitor(s)
 		"visited":

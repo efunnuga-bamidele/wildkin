@@ -101,6 +101,13 @@ func show_credits() -> void:
 	credits.queue_free()
 
 
+func open_arcade() -> void:
+	var arcade := preload("res://scripts/ui/arcade_screen.gd").new()
+	get_tree().root.add_child(arcade)
+	await arcade.finished
+	arcade.queue_free()
+
+
 ## Runs a battle overlay and hands its result to on_done.
 func start_battle(config: Dictionary, on_done: Callable) -> void:
 	var party: Party = config["player_party"]
