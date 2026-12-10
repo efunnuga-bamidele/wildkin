@@ -8,31 +8,15 @@ Wildkin is an **original** creature-collecting RPG: explore, bond with ("catch")
 - Art prompts: `docs/ART_PROMPTS.md`.
 - `docs/DESIGN.md` is the old MVP spec, kept for reference only.
 
-## 1. Where things stand (7 Dec 2026)
+## 1. Where things stand (10 Dec 2026)
 
-**Branch `dev`** is the integration branch and has everything. `main` is older. There is no git remote; nothing is pushed.
+**`docs/BUILD_PHASES.md` is the live progress log** and `docs/CAMPAIGN.md` the chapter plan; read both. `PROJECT_STATE.md` has the short status.
 
-92 automated tests pass.
+The whole campaign is built: chapters 1–9 from the prologue to the Lantern Council and credits (72 required and 406 optional battles), 26 maps, field skills (Glide, Lumen, Frostbridge, Tidewalk, Nightsight), fishing, the Echo Arena, Council and faction rematches, and Nyxhal, Lumora and Aeonhart. Most of it was written by ChatGPT/Codex and left uncommitted; it was saved as-is on branch `feat/campaign-to-credits`, which now holds all current work. `dev` is behind it.
 
-Playable now, on desktop and on the Android phone:
-- **Title screen:** new game (name and one of 3 looks), continue, load, options.
-- **Maps:** the home, Brookhollow town, and Fernway Path parts 1 and 2. These are painted maps with collision.
-- **Prologue story:**
-  - the parent's intro
-  - Elder Maren offers 3 starters (Cindrel, Drizzlet, Sproutle)
-  - the rival Juno takes the counter-starter
-  - Juno battles you on Fernway Path
-  - a Quiet Order scout appears
-- **Wild encounters:** tall grass on the Fernway maps triggers wild battles.
-- **Battles:**
-  - full battle engine: 10 elements, statuses, AI tiers 0–2
-  - bonding with charm shakes, XP, level-up and learning moves
-- **Results:** bonded kin join the party, or go to the Kin Box when the party is full. Losing sends you home healed, minus 10% of your coins.
-- **Pause menu:** party, bag, save to slots 1–3, options.
-- **Saving:** 3 slots plus an autosave, atomic writes with a `.bak` backup, checksums and version migrations. Autosave runs on map change and when Android pauses the app.
-- **Touch controls:** joystick, A and B buttons, and a menu button.
+251 automated tests pass, including a scripted route through all 72 main battles and an opening-balance gate (`tests/test_balance.gd`).
 
-**Art:** 262 of 305 ChatGPT images are made. 43 creature images are missing (12 front, 31 back). Missing kin draw as a placeholder silhouette tinted with their element colour, and swap to the real art automatically once it's imported.
+Still open: a full Android playthrough, balance past the first Sigil, remaining postgame activities, and release work (see §7).
 
 ## 2. Tools (all inside the project folder; `tools/` is gitignored)
 
@@ -143,21 +127,11 @@ tools/                     Godot, JDK, Android SDK (gitignored)
 
 ## 7. Next tasks, in priority order
 
-1. **Phone playtest of the prologue:** new game, then the parent, Maren's starter, Juno's battle, the scout, and a wild battle with bonding. Fix whatever breaks. Check the touch controls at the phone's aspect ratio (2712×1220).
-2. **Art:** when the ChatGPT limit resets (8 Dec, 8:24 PM London), import the 43 missing creature images and commit. A faint square halo shows behind some cutouts (e.g. Pipwind's wings), so tighten the edge cleanup in `import_art.gd`.
-3. **Prologue tests:** add a scripted test of the full run (new game → Maren → Drizzlet → Juno gets Sproutle → the Fernway trigger builds Juno's keeper battle → flags, coins and items after a win). Also test that the town exit is blocked until you have a starter. Use the auto mode in `test_story.gd` `_overworld()`.
-4. **Missing pieces of shipped screens:**
-   - The Kin Atlas screen (the `got_atlas` flag already exists).
-   - Party management: reorder, view a summary, use items outside battle.
-   - The Kin Box UI at the Hearth Shrine.
-   - Evolution: a scene with the option to cancel. The engine already reports `evolve_ready`.
-   - The learn-move prompt outside battle.
-   - Read the `battle_animations` setting in `battle_ui`.
-5. **Audio:** set up audio buses (Music, SFX) so the volume sliders work. Then add CC0 or original music and sound effects, logged in `docs/ASSET_LOG.md`.
-6. **Walking sprites:** players and NPCs are round portrait badges for now. Proper 4-direction walk sprites would be a big visual upgrade.
-7. **Region 1 (GDD §5.1):** Willowmere Trail, Mossgate town, Thornwood Maze (sap-channel puzzle, boss Ferris), and Warden Oren for the Verdant Sigil and Vineclear. The `mossgate_*`, `willowmere_*` and `thornwood_*` images are in `art/source/areas` (only `willowmere_trail_2` and `mossgate_greenhouse` so far; the others still need generating).
-8. **Systems not built yet:** trait effects (data only so far), training points, AI tiers 3–4, shops (the Trade Post), Hearth Shrine relearning moves, the day/night visual tint, and weather in the overworld.
-9. **Release:** a release keystore and signed release APK, plus a Windows export if wanted.
+1. **Android playthrough of the opening** (new game to the Grove Sigil) by touch, then of later chapters. Start the app with `adb shell monkey -p com.dele.wildkin -c android.intent.category.LAUNCHER 1`; drive the stick with `adb shell "input motionevent DOWN 220 998; input motionevent MOVE <x> <y>; sleep <s>; input motionevent UP <x> <y>"` and press A at (2546, 980). A new game overwrites the phone's autosave, so don't start one there without asking.
+2. **Balance past Mossgate.** `game/tools/opening_sim.gd` models the opening; extend its route to later chapters and add gates to `tests/test_balance.gd`. Print a report with `"$G" --headless --path game -s tools/balance_sim.gd -- 80 2 smart`.
+3. **Remaining postgame and side content** listed as open in `docs/BUILD_PHASES.md` (Wardstone trio hunts, contests, kite festival and the like).
+4. **Art direction question:** `docs/CAMPAIGN.md` asks for 240×160 pixel art, but the game uses painted maps. Confirm with Dele before any pixel work.
+5. **Release:** a release keystore, a signed release APK, and save checks from older builds.
 
 ## 8. Known issues
 
