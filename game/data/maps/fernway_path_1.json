@@ -212,9 +212,9 @@
 					"keeper_name": "Juno",
 					"portrait": "juno",
 					"party": [
-						["$juno_starter", 5]
+						["$juno_starter", 4]
 					],
-					"ai_tier": 1,
+					"ai_tier": 0,
 					"background": "bg_grass_day",
 					"won": [
 						{

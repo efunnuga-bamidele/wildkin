@@ -66,6 +66,7 @@ var battle_results: Array = []  ## auto: how each battle ends, in order
 var said: Array = []         ## auto: [portrait, line] for every line shown
 var offered: Array = []      ## auto: the options of every choice shown
 var battles: Array = []      ## auto: every battle config started
+var battle_hook := Callable()  ## auto: if set, plays each battle config and returns its result
 var _stopped := false
 
 
@@ -597,7 +598,9 @@ func _fight(keeper_name: String, portrait: String, party: Array, ai_tier: int, b
 	var out := {"result": battle_result}
 	if auto or router == null:
 		battles.append(config)
-		if not battle_results.is_empty():
+		if battle_hook.is_valid():
+			out["result"] = str(battle_hook.call(config))
+		elif not battle_results.is_empty():
 			out["result"] = str(battle_results.pop_front())
 	else:
 		await router.start_battle(config, func(r: Dictionary): out["result"] = r.get("result", "lost"))

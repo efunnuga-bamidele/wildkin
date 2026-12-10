@@ -6,7 +6,7 @@
 		"defeat": "Ha! Washed clean off my own bridge. You've earned your crossing."},
 
 	"warden_oren": {"id": "warden_oren", "name": "Oren Thale", "class": "Warden", "portrait": "warden_oren",
-		"background": "arena_oren", "party": [["acornling", 11], ["petalpip", 12], ["mossmantle", 14]], "ai_tier": 3,
+		"background": "arena_oren", "party": [["acornling", 11], ["petalpip", 11], ["mossmantle", 12]], "ai_tier": 3,
 		"prize": {"coins": 1680, "items": {"rich_salve": 2}},
 		"intro": "Every hedge in this hall grew from a seed someone cared for. Show me what you've grown.",
 		"defeat": "Deep roots, young Keeper. The Grove Sigil is yours."},
