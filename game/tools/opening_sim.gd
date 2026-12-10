@@ -18,7 +18,10 @@ const STARTERS := ["cindrel", "drizzlet", "sproutle"]
 const ROUTE := """
 	parent farewell >brookhollow_town elder_maren:%d >fernway_path_1
 	juno_battle order_scout fernway_nim >fernway_path_2 fernway_perrin acolyte_sela
-	>mossgate_town gardener_wynn mossgate_sedge mossgate_toma >mossgate_greenhouse grove_fern warden_oren
+	>willowmere_trail_a >willowmere_trail_b
+	>mossgate_town gardener_wynn mossgate_sedge mossgate_toma >mossgate_greenhouse grove_fern
+	>willowmere_trail_b >thornwood_gate thornwood_lever_west thornwood_lever_east thornwood_bloom_gate
+	scout_ferris >thornwood_heart scout_ferris >mossgate_greenhouse warden_oren
 """
 const WILD_TABLE := [["glimmerfin", 2, 6], ["pipwind", 2, 6], ["acornling", 2, 6], ["pebbun", 2, 6]]
 

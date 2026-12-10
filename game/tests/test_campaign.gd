@@ -36,22 +36,26 @@ func _follow(runner: StoryRunner, route: String) -> void:
 			runner.run(site.get("script", []))
 
 
-func test_fresh_campaign_connects_all_seventy_two_story_battles_to_credits() -> void:
+func test_fresh_campaign_connects_every_story_battle_to_credits() -> void:
 	var runner := StoryRunner.new(GameState.new_game("Ivy", Rng.new(42)))
 	runner.auto = true
 	_follow(runner, """
 		parent farewell >brookhollow_town elder_maren:1 >fernway_path_1
 		juno_battle order_scout fernway_nim >fernway_path_2 fernway_perrin acolyte_sela
-		>mossgate_town gardener_wynn mossgate_sedge mossgate_toma >mossgate_greenhouse grove_fern warden_oren
-		>mossgate_town >fernway_path_2 >saltreach
+		>willowmere_trail_a >willowmere_trail_b
+		>mossgate_town gardener_wynn mossgate_sedge mossgate_toma >mossgate_greenhouse grove_fern
+		>mossgate_town >willowmere_trail_b >thornwood_gate
+		thornwood_lever_west thornwood_lever_north thornwood_lever_north thornwood_lever_east thornwood_bloom_gate
+		scout_ferris >thornwood_gate >willowmere_trail_b >mossgate_town >mossgate_greenhouse warden_oren
+		>mossgate_town >willowmere_trail_b >willowmere_trail_a >fernway_path_2 >saltreach
 	""")
-	eq(runner.battles.size(), 8, "Brookhollow and Mossgate require eight bouts")
+	eq(runner.battles.size(), 9, "Brookhollow, Mossgate and Thornwood require nine bouts")
 	_follow(runner, """
 		rowan_ashby net_mender pier_watch pier_steps rowan_ashby:vanishing_glimmerfin
 		acolyte_bram salt_dock_check headland_watch
 		salt_rope_landing salt_false_lights salt_wren salt_signal_test harbour_return tide_hall >cinderpeak
 	""")
-	eq(runner.battles.size(), 15, "the Tide Sigil follows the Saltreach investigation")
+	eq(runner.battles.size(), 16, "the Tide Sigil follows the Saltreach investigation")
 	_follow(runner, """
 		foreman_tamsin miner_odo smith_lad mine_tunnel foreman_tamsin:silent_mine
 		cinder_olen lower_mine_hatch cinder_shift_team cinder_cart_keeper cinder_relay_watch
@@ -59,7 +63,7 @@ func test_fresh_campaign_connects_all_seventy_two_story_battles_to_credits() -> 
 		post_clerk letter_rack gale_porter courier_ridge_path gale_lio_run gale_lumi_run gale_interceptor
 		relay_mast gale_mast_test gale_relay_watch ridge_return gale_hall voltara_tram
 	""")
-	eq(runner.battles.size(), 30, "the Ember and Gale Sigils unlock Voltara")
+	eq(runner.battles.size(), 31, "the Ember and Gale Sigils unlock Voltara")
 	var saves := SaveSystem.new("user://campaign-test-%d" % Time.get_ticks_usec())
 	eq(saves.autosave(runner.state), OK, "mid-campaign progress saves")
 	var loaded := saves.load(SaveSystem.AUTOSAVE)
@@ -76,7 +80,7 @@ func test_fresh_campaign_connects_all_seventy_two_story_battles_to_credits() -> 
 		winter_herd pass_mira pass_thorne shelter_basin_trail winter_supplies
 		winter_ice_team winter_cold_run winter_signal_watch basin_exit ironhold_trail
 	""")
-	eq(runner.battles.size(), 46, "the Volt and Frost chapters precede Ironhold")
+	eq(runner.battles.size(), 47, "the Volt and Frost chapters precede Ironhold")
 	_follow(runner, """
 		test_bell iron_hall foundry_depot forge_station service_shutter
 		ironhold_floor_escort ironhold_pressure_check ironhold_signal_check
@@ -87,7 +91,7 @@ func test_fresh_campaign_connects_all_seventy_two_story_battles_to_credits() -> 
 	""")
 	eq(runner.state.level_cap(), 70, "restoring Stillheart unlocks the Council cap")
 	_follow(runner, "corwin isolde pell rhea_goldmantle maren sanctum_exit parent")
-	eq(runner.battles.size(), 72, "all required bouts reach the credits without practice")
+	eq(runner.battles.size(), 73, "all required bouts reach the credits without practice")
 	eq(runner.state.story["sigils"], ["grove", "tide", "ember", "gale", "volt", "frost", "iron", "shade"], "all eight sigils in order")
 	eq(runner.state.player["map_id"], "brookhollow_home", "the credits return home")
 	check(runner.flags().get("wildkin_credits_seen", false), "the credits unlock the postgame")
@@ -98,7 +102,7 @@ func test_fresh_campaign_connects_all_seventy_two_story_battles_to_credits() -> 
 func test_optional_match_log_counts_every_authored_win_once() -> void:
 	var runner := StoryRunner.new(GameState.new_game("Ivy", Rng.new(44)))
 	runner.auto = true
-	eq(runner.state.practice_progress(), Vector2i(0, 406), "a fresh log lists all 406 optional matches")
+	eq(runner.state.practice_progress(), Vector2i(0, 408), "a fresh log lists all 408 optional matches")
 	runner.flags().merge({"starter": "cindrel", "night_auction_closed": true, "stillheart_evacuated": true})
 	var hosts := {}
 	for file in DirAccess.get_files_at("res://data/maps"):
@@ -129,9 +133,10 @@ func test_optional_match_log_counts_every_authored_win_once() -> void:
 	eq(hosts.size(), GameData.practice_trials.size(), "every practice board has an in-game host")
 	eq(runner.battles.size(), 402, "all hosted practice bouts count")
 	for site in [["brookhollow_town", "tavi"], ["fernway_path_2", "bridge_keeper_nell"],
-			["mossgate_greenhouse", "apprentice_iris"], ["rimefall_high_pass", "pass_rook"]]:
+			["mossgate_greenhouse", "apprentice_iris"], ["rimefall_high_pass", "pass_rook"],
+			["willowmere_trail_a", "willowmere_hiker_bram"], ["willowmere_trail_a", "willowmere_scholar_ines"]]:
 		runner.state.player["map_id"] = site[0]
 		_follow(runner, site[1])
-	eq(runner.battles.size(), 406, "four standalone bouts complete the log")
+	eq(runner.battles.size(), 408, "six standalone bouts complete the log")
 	var reloaded := GameState.from_dict(runner.state.to_dict())
-	eq(reloaded.practice_progress(), Vector2i(406, 406), "the complete log survives a save round trip")
+	eq(reloaded.practice_progress(), Vector2i(408, 408), "the complete log survives a save round trip")

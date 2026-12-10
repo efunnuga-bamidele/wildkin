@@ -1,0 +1,220 @@
+{
+	"name": "Heart of Thornwood",
+	"image": "res://assets/areas/thornwood_heart.png",
+	"scale": 1.5,
+	"music": "",
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			205,
+			0,
+			205
+		],
+		[
+			0,
+			205,
+			660,
+			205,
+			660,
+			340,
+			690,
+			360,
+			690,
+			640,
+			0,
+			640
+		],
+		[
+			880,
+			205,
+			1536,
+			205,
+			1536,
+			640,
+			860,
+			640,
+			860,
+			360,
+			900,
+			340
+		],
+		[
+			0,
+			640,
+			100,
+			640,
+			100,
+			760,
+			0,
+			760
+		],
+		[
+			1430,
+			640,
+			1536,
+			640,
+			1536,
+			760,
+			1430,
+			760
+		],
+		[
+			0,
+			760,
+			680,
+			760,
+			680,
+			864,
+			0,
+			864
+		],
+		[
+			860,
+			760,
+			1536,
+			760,
+			1536,
+			864,
+			860,
+			864
+		]
+	],
+	"foreground": [],
+	"grass": [],
+	"exits": [
+		{
+			"id": "south_path",
+			"label": "Thornwood Maze",
+			"rect": [
+				690,
+				840,
+				160,
+				24
+			],
+			"to_map": "thornwood_gate",
+			"to_entry": "north"
+		}
+	],
+	"entries": {
+		"south": [
+			770,
+			800
+		]
+	},
+	"npcs": [
+		{
+			"id": "scout_ferris",
+			"portrait": "",
+			"sprite": "order_grunt",
+			"pos": [
+				780,
+				285
+			],
+			"facing": "down",
+			"requires": [
+				"starter"
+			],
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"thornwood_cleared"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Ferris: The sap's running to Oren's greenhouse again. I keep wondering if the Order got this one wrong."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Ferris: You opened the bloom gate? Then you've seen what the sap does. It carries every call in this forest straight to the Wardstone.",
+										"Ferris: Shut it off, and the kin here stop straining to be heard. Brother Calder calls that rest. I'm not letting you undo it."
+									]
+								},
+								{
+									"do": "battle",
+									"keeper_name": "Order Scout Ferris",
+									"party": [
+										[
+											"gloomrat",
+											11
+										],
+										[
+											"murkling",
+											11
+										],
+										[
+											"wispurr",
+											12
+										]
+									],
+									"ai_tier": 2,
+									"background": "bg_grass_day",
+									"won": [
+										{
+											"do": "say",
+											"text": [
+												"Ferris: Your kin fought like they wanted to be heard. Not like they wanted rest.",
+												"Ferris: Take this. The Order gave it to me to keep the channel sealed. I'd rather it helped something grow."
+											]
+										},
+										{
+											"do": "give_item",
+											"item": "glowseed",
+											"amount": 3
+										},
+										{
+											"do": "give_item",
+											"item": "rich_salve",
+											"amount": 2
+										},
+										{
+											"do": "set_flag",
+											"flag": "thornwood_cleared"
+										},
+										{
+											"do": "say",
+											"text": [
+												"Ferris: Go tell Oren his ward has sap again. I need to think about who I'm following."
+											]
+										}
+									],
+									"lost": [
+										{
+											"do": "say",
+											"text": [
+												"Ferris: Go home and let them rest. That's all the Order wants."
+											]
+										},
+										{
+											"do": "heal_party"
+										},
+										{
+											"do": "warp",
+											"map": "willowmere_trail_b",
+											"entry": "east"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"signs": []
+}

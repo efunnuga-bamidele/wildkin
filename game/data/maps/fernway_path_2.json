@@ -47,9 +47,10 @@
 	"exits": [
 		{
 			"id": "north_path",
+			"label": "Willowmere Trail",
 			"rect": [730, 40, 130, 30],
-			"to_map": "mossgate_town",
-			"to_entry": "from_fernway"
+			"to_map": "willowmere_trail_a",
+			"to_entry": "south"
 		},
 		{
 			"id": "south_path",

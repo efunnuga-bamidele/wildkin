@@ -1,0 +1,654 @@
+{
+	"name": "Thornwood Maze",
+	"image": "res://assets/areas/thornwood_gate.png",
+	"scale": 1.5,
+	"music": "",
+	"blocked": [
+		[
+			0,
+			0,
+			945,
+			0,
+			945,
+			20,
+			560,
+			20,
+			560,
+			40,
+			430,
+			40,
+			420,
+			60,
+			0,
+			60
+		],
+		[
+			1055,
+			0,
+			1536,
+			0,
+			1536,
+			20,
+			1055,
+			20
+		],
+		[
+			0,
+			60,
+			110,
+			60,
+			100,
+			150,
+			60,
+			220,
+			90,
+			340,
+			120,
+			470,
+			30,
+			520,
+			30,
+			864,
+			0,
+			864
+		],
+		[
+			30,
+			520,
+			300,
+			590,
+			300,
+			660,
+			30,
+			600
+		],
+		[
+			120,
+			590,
+			210,
+			590,
+			210,
+			740,
+			120,
+			740
+		],
+		[
+			280,
+			580,
+			420,
+			580,
+			440,
+			700,
+			280,
+			700
+		],
+		[
+			330,
+			130,
+			470,
+			130,
+			480,
+			300,
+			460,
+			380,
+			360,
+			380,
+			330,
+			280
+		],
+		[
+			550,
+			90,
+			650,
+			90,
+			720,
+			130,
+			720,
+			210,
+			550,
+			210
+		],
+		[
+			740,
+			120,
+			900,
+			120,
+			905,
+			290,
+			760,
+			290,
+			740,
+			240
+		],
+		[
+			560,
+			285,
+			720,
+			285,
+			720,
+			375,
+			570,
+			375
+		],
+		[
+			840,
+			340,
+			1000,
+			340,
+			1000,
+			480,
+			860,
+			470
+		],
+		[
+			950,
+			160,
+			1260,
+			160,
+			1260,
+			300,
+			960,
+			300
+		],
+		[
+			1030,
+			300,
+			1230,
+			300,
+			1230,
+			470,
+			1030,
+			470
+		],
+		[
+			1060,
+			80,
+			1300,
+			80,
+			1300,
+			160,
+			1060,
+			160
+		],
+		[
+			1380,
+			20,
+			1536,
+			20,
+			1536,
+			864,
+			1380,
+			864
+		],
+		[
+			1300,
+			560,
+			1380,
+			560,
+			1380,
+			864,
+			1300,
+			864
+		],
+		[
+			720,
+			640,
+			980,
+			650,
+			1050,
+			700,
+			1300,
+			710,
+			1300,
+			864,
+			720,
+			864
+		],
+		[
+			440,
+			490,
+			520,
+			490,
+			520,
+			700,
+			440,
+			700
+		],
+		[
+			640,
+			520,
+			720,
+			520,
+			720,
+			700,
+			640,
+			700
+		],
+		[
+			460,
+			340,
+			545,
+			340,
+			545,
+			440,
+			460,
+			440
+		],
+		[
+			1040,
+			520,
+			1150,
+			520,
+			1150,
+			600,
+			1040,
+			600
+		],
+		[
+			1160,
+			420,
+			1200,
+			420,
+			1200,
+			610,
+			1160,
+			610
+		],
+		[
+			1330,
+			420,
+			1370,
+			420,
+			1370,
+			610,
+			1330,
+			610
+		],
+		[
+			180,
+			300,
+			215,
+			300,
+			215,
+			450,
+			180,
+			450
+		],
+		[
+			300,
+			300,
+			340,
+			300,
+			340,
+			450,
+			300,
+			450
+		],
+		[
+			700,
+			700,
+			790,
+			700,
+			790,
+			800,
+			700,
+			800
+		],
+		[
+			30,
+			740,
+			140,
+			740,
+			140,
+			864,
+			30,
+			864
+		]
+	],
+	"foreground": [],
+	"grass": [],
+	"exits": [
+		{
+			"id": "south_path",
+			"label": "Willowmere Glade",
+			"rect": [
+				470,
+				840,
+				220,
+				24
+			],
+			"to_map": "willowmere_trail_b",
+			"to_entry": "east"
+		},
+		{
+			"id": "bloom_arch",
+			"label": "Heart of Thornwood",
+			"rect": [
+				955,
+				0,
+				90,
+				22
+			],
+			"to_map": "thornwood_heart",
+			"to_entry": "south"
+		}
+	],
+	"entries": {
+		"south": [
+			580,
+			800
+		],
+		"north": [
+			1000,
+			110
+		]
+	},
+	"npcs": [
+		{
+			"id": "thornwood_ferris_lookout",
+			"portrait": "",
+			"sprite": "order_grunt",
+			"pos": [
+				820,
+				520
+			],
+			"facing": "down",
+			"requires": [
+				"starter"
+			],
+			"unless": [
+				"thornwood_bloomed"
+			],
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Order Acolyte: Scout Ferris says nobody gets to the heart of the maze. The sap stays shut off, for the kin's own good."
+					]
+				}
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "thornwood_plaque",
+			"rect": [
+				700,
+				700,
+				90,
+				100
+			],
+			"text": "The Thornwood bloom gate opens when sap runs from the west wheel to the east wheel. A north wheel left open floods the channel; a south wheel left open drains it."
+		},
+		{
+			"id": "thornwood_lever_west",
+			"rect": [
+				460,
+				350,
+				85,
+				90
+			],
+			"prompt": "Turn the west root wheel",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"thornwood_lever_west"
+							],
+							"steps": [
+								{
+									"do": "set_flag",
+									"flag": "thornwood_lever_west",
+									"value": false
+								},
+								{
+									"do": "say",
+									"text": [
+										"You ease the west wheel back. The channel by the bridge runs dry."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "set_flag",
+									"flag": "thornwood_lever_west"
+								},
+								{
+									"do": "say",
+									"text": [
+										"You heave the west wheel. Golden sap surges into the old channel toward the bridge."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "thornwood_lever_north",
+			"rect": [
+				640,
+				150,
+				80,
+				70
+			],
+			"prompt": "Turn the north root wheel",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"thornwood_lever_north"
+							],
+							"steps": [
+								{
+									"do": "set_flag",
+									"flag": "thornwood_lever_north",
+									"value": false
+								},
+								{
+									"do": "say",
+									"text": [
+										"You close the north wheel. The overflow stops."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "set_flag",
+									"flag": "thornwood_lever_north"
+								},
+								{
+									"do": "say",
+									"text": [
+										"The north wheel groans open. Sap spills over the channel's edge and pools uselessly."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "thornwood_lever_east",
+			"rect": [
+				935,
+				250,
+				70,
+				100
+			],
+			"prompt": "Turn the east root wheel",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"thornwood_lever_east"
+							],
+							"steps": [
+								{
+									"do": "set_flag",
+									"flag": "thornwood_lever_east",
+									"value": false
+								},
+								{
+									"do": "say",
+									"text": [
+										"You turn the east wheel back. The line toward the bloom gate dims."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "set_flag",
+									"flag": "thornwood_lever_east"
+								},
+								{
+									"do": "say",
+									"text": [
+										"The east wheel turns. A thin line of sap climbs toward the bloom gate."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "thornwood_lever_south",
+			"rect": [
+				895,
+				470,
+				80,
+				90
+			],
+			"prompt": "Turn the south root wheel",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"thornwood_lever_south"
+							],
+							"steps": [
+								{
+									"do": "set_flag",
+									"flag": "thornwood_lever_south",
+									"value": false
+								},
+								{
+									"do": "say",
+									"text": [
+										"You close the south wheel. The drain stops."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "set_flag",
+									"flag": "thornwood_lever_south"
+								},
+								{
+									"do": "say",
+									"text": [
+										"The south wheel opens a drain. Sap trickles away under the hedges."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"triggers": [
+		{
+			"id": "thornwood_bloom_gate",
+			"rect": [
+				945,
+				45,
+				110,
+				50
+			],
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"thornwood_bloomed"
+							],
+							"steps": [
+								{
+									"do": "warp",
+									"map": "thornwood_heart",
+									"entry": "south"
+								}
+							]
+						},
+						{
+							"requires": [
+								"thornwood_lever_west",
+								"thornwood_lever_east"
+							],
+							"unless": [
+								"thornwood_lever_north",
+								"thornwood_lever_south"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Sap floods the arch. Thorny vines uncurl and blossoms open across the gate."
+									]
+								},
+								{
+									"do": "set_flag",
+									"flag": "thornwood_bloomed"
+								},
+								{
+									"do": "warp",
+									"map": "thornwood_heart",
+									"entry": "south"
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"The bloom gate's thorns stay knotted shut. The sap isn't reaching it."
+									]
+								},
+								{
+									"do": "push_player",
+									"by": [
+										0,
+										40
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

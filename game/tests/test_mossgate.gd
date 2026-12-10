@@ -82,7 +82,7 @@ func test_mossgate_people_entries_and_exits_are_outside_blocked() -> void:
 
 
 func test_mossgate_exits_lead_both_ways() -> void:
-	for pair in [["mossgate_town", "mossgate_greenhouse"], ["mossgate_town", "fernway_path_2"]]:
+	for pair in [["mossgate_town", "mossgate_greenhouse"], ["mossgate_town", "willowmere_trail_b"]]:
 		var a := Overworld.load_map(pair[0])
 		var b := Overworld.load_map(pair[1])
 		var out: Array = a["exits"].filter(func(e): return e["to_map"] == pair[1])
@@ -126,6 +126,7 @@ func test_fernway_snare_battle_and_report_connect_to_oren() -> void:
 	check(runner.flags().get("wynn_heard_fernway_report", false), "Wynn sends the report to Oren")
 	runner.picks = [1]
 	runner.flags()["grove_fern_won"] = true
+	runner.flags()["thornwood_cleared"] = true
 	runner.run(_script("mossgate_greenhouse", "warden_oren"))
 	check(runner.said.any(func(line): return "Wynn told me" in str(line)), "Oren reacts to the report")
 
@@ -150,6 +151,7 @@ func test_nell_bridge_trial_is_optional_and_pays_once() -> void:
 func test_oren_battle_records_him_beaten_and_awards_the_grove_sigil() -> void:
 	var lost := _runner([0], ["lost"])
 	lost.flags()["grove_fern_won"] = true
+	lost.flags()["thornwood_cleared"] = true
 	lost.run(_script("mossgate_greenhouse", "warden_oren"))
 	eq(lost.battles.size(), 1, "one battle")
 	check(not lost.beaten_keepers().has("warden_oren"), "a loss is not recorded")
@@ -157,6 +159,7 @@ func test_oren_battle_records_him_beaten_and_awards_the_grove_sigil() -> void:
 	eq(lost.state.story["sigils"], [], "no Sigil awarded on a loss")
 	var r := _runner([0], ["won"])
 	r.flags()["grove_fern_won"] = true
+	r.flags()["thornwood_cleared"] = true
 	r.run(_script("mossgate_greenhouse", "warden_oren"))
 	eq(r.battles.size(), 1, "one battle")
 	eq(r.battles[0]["keeper_name"], "Warden Oren Thale", "fights Oren")
@@ -189,7 +192,11 @@ func test_opening_story_bouts_unlock_oren_in_order() -> void:
 	runner.run(_script("mossgate_town", "mossgate_toma"))
 	runner.run(_script("mossgate_greenhouse", "grove_fern"))
 	runner.run(orens_script)
-	eq(runner.battles.size(), 7, "seven bouts follow the Juno battle")
+	eq(runner.battles.size(), 6, "Oren waits until the Thornwood sap runs again")
+	runner.run(_script("thornwood_heart", "scout_ferris"))
+	check(runner.flags().get("thornwood_cleared", false), "beating Ferris reopens the sap channel")
+	runner.run(orens_script)
+	eq(runner.battles.size(), 8, "eight bouts follow the Juno battle")
 	eq(runner.state.story["sigils"], ["grove"], "the opening can finish without taking a practice bout")
 
 
@@ -225,3 +232,41 @@ func test_opening_trial_boards_offer_thirty_five_distinct_playable_bouts() -> vo
 				runner.run(script)
 				eq(runner.state.player["coins"], coins, "the reward is paid only once")
 	eq(runner.battles.size(), 35, "every new opening bout can be played once")
+
+
+func _site(map_id: String, id: String) -> Array:
+	var m := Overworld.load_map(map_id)
+	for s in m.get("signs", []) + m.get("triggers", []):
+		if s.get("id", "") == id:
+			return s["script"]
+	check(false, "%s has no %s" % [map_id, id])
+	return []
+
+
+func test_thornwood_bloom_gate_opens_only_for_west_and_east_wheels() -> void:
+	var runner := _runner()
+	runner.state.player["map_id"] = "thornwood_gate"
+	var gate := _site("thornwood_gate", "thornwood_bloom_gate")
+	runner.run(gate)
+	check(not runner.flags().get("thornwood_bloomed", false), "the gate starts shut")
+	for wheel in ["thornwood_lever_west", "thornwood_lever_east", "thornwood_lever_north"]:
+		runner.run(_site("thornwood_gate", wheel))
+	runner.state.player["map_id"] = "thornwood_gate"
+	runner.run(gate)
+	check(not runner.flags().get("thornwood_bloomed", false), "an open north wheel floods the channel")
+	runner.run(_site("thornwood_gate", "thornwood_lever_north"))
+	runner.run(_site("thornwood_gate", "thornwood_lever_south"))
+	runner.run(gate)
+	check(not runner.flags().get("thornwood_bloomed", false), "an open south wheel drains it")
+	runner.run(_site("thornwood_gate", "thornwood_lever_south"))
+	runner.run(gate)
+	check(runner.flags().get("thornwood_bloomed", false), "west and east alone open the gate")
+	eq(runner.state.player["map_id"], "thornwood_heart", "the gate leads to the heart of the maze")
+
+
+func test_losing_to_ferris_sends_the_player_back_to_the_glade() -> void:
+	var runner := _runner([], ["lost"])
+	runner.state.player["map_id"] = "thornwood_heart"
+	runner.run(_script("thornwood_heart", "scout_ferris"))
+	check(not runner.flags().get("thornwood_cleared", false), "a loss does not clear the maze")
+	eq(runner.state.player["map_id"], "willowmere_trail_b", "the player wakes in the glade")

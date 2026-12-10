@@ -1,0 +1,485 @@
+{
+	"name": "Willowmere Trail",
+	"image": "res://assets/areas/willowmere_trail_a.png",
+	"scale": 1.5,
+	"music": "",
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			300,
+			1490,
+			300,
+			1420,
+			240,
+			1410,
+			150,
+			1300,
+			150,
+			1280,
+			190,
+			1240,
+			205,
+			1190,
+			240,
+			1120,
+			290,
+			1040,
+			300,
+			960,
+			300,
+			900,
+			320,
+			840,
+			330,
+			760,
+			340,
+			680,
+			340,
+			600,
+			330,
+			560,
+			350,
+			480,
+			370,
+			400,
+			380,
+			330,
+			390,
+			280,
+			450,
+			260,
+			560,
+			0,
+			560
+		],
+		[
+			0,
+			560,
+			270,
+			560,
+			270,
+			700,
+			0,
+			700
+		],
+		[
+			300,
+			420,
+			470,
+			380,
+			600,
+			440,
+			630,
+			540,
+			560,
+			550,
+			420,
+			500,
+			330,
+			490
+		],
+		[
+			655,
+			420,
+			725,
+			420,
+			725,
+			500,
+			655,
+			500
+		],
+		[
+			1300,
+			240,
+			1536,
+			240,
+			1536,
+			420,
+			1260,
+			420,
+			1220,
+			330
+		],
+		[
+			1000,
+			450,
+			1150,
+			440,
+			1300,
+			470,
+			1536,
+			470,
+			1536,
+			600,
+			1300,
+			560,
+			1150,
+			540,
+			1000,
+			520
+		],
+		[
+			1210,
+			560,
+			1536,
+			560,
+			1536,
+			864,
+			1200,
+			864
+		],
+		[
+			840,
+			690,
+			1100,
+			570,
+			1210,
+			590,
+			1210,
+			640,
+			960,
+			800,
+			840,
+			800
+		]
+	],
+	"foreground": [],
+	"grass": [
+		[
+			300,
+			550,
+			470,
+			540,
+			480,
+			620,
+			300,
+			640
+		],
+		[
+			600,
+			730,
+			830,
+			700,
+			900,
+			800,
+			940,
+			864,
+			600,
+			864
+		],
+		[
+			820,
+			470,
+			1000,
+			525,
+			1150,
+			545,
+			1200,
+			560,
+			1100,
+			600,
+			900,
+			620,
+			820,
+			560
+		]
+	],
+	"exits": [
+		{
+			"id": "south_path",
+			"label": "Fernway Path 2",
+			"rect": [
+				40,
+				830,
+				260,
+				34
+			],
+			"to_map": "fernway_path_2",
+			"to_entry": "north"
+		},
+		{
+			"id": "north_path",
+			"label": "Willowmere Glade",
+			"rect": [
+				1300,
+				150,
+				110,
+				40
+			],
+			"to_map": "willowmere_trail_b",
+			"to_entry": "south"
+		}
+	],
+	"entries": {
+		"south": [
+			170,
+			790
+		],
+		"north": [
+			1260,
+			260
+		]
+	},
+	"npcs": [
+		{
+			"id": "willowmere_hiker_bram",
+			"portrait": "",
+			"sprite": "tavi",
+			"pos": [
+				760,
+				560
+			],
+			"facing": "left",
+			"requires": [
+				"starter"
+			],
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"willowmere_bram_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Bram: Mind the mushrooms. The red ones make Petalpip sneeze."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Bram: These willows have shaded this trail for a hundred years. Let's see if your team has roots too!"
+									]
+								},
+								{
+									"do": "battle",
+									"keeper_name": "Hiker Bram",
+									"party": [
+										[
+											"acornling",
+											7
+										],
+										[
+											"pebbun",
+											7
+										]
+									],
+									"ai_tier": 1,
+									"background": "bg_grass_day",
+									"won": [
+										{
+											"do": "set_flag",
+											"flag": "willowmere_bram_won"
+										},
+										{
+											"do": "give_coins",
+											"amount": 280
+										},
+										{
+											"do": "say",
+											"text": [
+												"Bram: Well walked! Mossgate's just past the glade."
+											]
+										}
+									],
+									"lost": [
+										{
+											"do": "say",
+											"text": [
+												"Rest up at a Hearth Shrine and come back any time."
+											]
+										},
+										{
+											"do": "heal_party"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "willowmere_scholar_ines",
+			"portrait": "",
+			"sprite": "rook",
+			"pos": [
+				1180,
+				330
+			],
+			"facing": "down",
+			"requires": [
+				"starter"
+			],
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"willowmere_ines_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Ines: Listen near the water. The Lumibug still hum there."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Ines: I'm recording how the Hush changes kin calls along this stream. A battle makes a good sample!"
+									]
+								},
+								{
+									"do": "battle",
+									"keeper_name": "Scholar Ines",
+									"party": [
+										[
+											"lumibug",
+											8
+										],
+										[
+											"breezel",
+											8
+										]
+									],
+									"ai_tier": 1,
+									"background": "bg_grass_day",
+									"won": [
+										{
+											"do": "set_flag",
+											"flag": "willowmere_ines_won"
+										},
+										{
+											"do": "give_coins",
+											"amount": 320
+										},
+										{
+											"do": "say",
+											"text": [
+												"Ines: Their calls were loud and clear. That's a good sign."
+											]
+										}
+									],
+									"lost": [
+										{
+											"do": "say",
+											"text": [
+												"Rest up at a Hearth Shrine and come back any time."
+											]
+										},
+										{
+											"do": "heal_party"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "willowmere_sign",
+			"rect": [
+				660,
+				440,
+				60,
+				60
+			],
+			"text": "Willowmere Trail. North: Willowmere Glade and Mossgate. South: Fernway Path."
+		}
+	],
+	"encounters": {
+		"day": [
+			[
+				"acornling",
+				5,
+				8,
+				20
+			],
+			[
+				"petalpip",
+				5,
+				8,
+				18
+			],
+			[
+				"mossback",
+				6,
+				9,
+				12
+			],
+			[
+				"lumibug",
+				5,
+				8,
+				14
+			],
+			[
+				"breezel",
+				6,
+				9,
+				14
+			]
+		],
+		"night": [
+			[
+				"acornling",
+				5,
+				8,
+				15
+			],
+			[
+				"petalpip",
+				5,
+				8,
+				12
+			],
+			[
+				"mossback",
+				6,
+				9,
+				12
+			],
+			[
+				"lumibug",
+				5,
+				8,
+				18
+			],
+			[
+				"breezel",
+				6,
+				9,
+				10
+			],
+			[
+				"flickit",
+				6,
+				9,
+				15
+			]
+		]
+	}
+}

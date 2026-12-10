@@ -572,13 +572,14 @@
 	"exits": [
 		{
 			"id": "south_road",
+			"label": "Willowmere Glade",
 			"rect": [
 				320,
 				1000,
 				130,
 				24
 			],
-			"to_map": "fernway_path_2",
+			"to_map": "willowmere_trail_b",
 			"to_entry": "north"
 		},
 		{

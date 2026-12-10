@@ -132,6 +132,16 @@
 							]
 						},
 						{
+							"unless": ["grove_sigil", "thornwood_cleared"],
+							"steps": [
+								{
+									"do": "say",
+									"portrait": "warden_oren",
+									"text": ["Oren: Fern says the ward held. But my greenhouse drinks sap that runs through Thornwood Maze, and the channel has gone dry.", "Oren: Someone has shut the root wheels. The maze is east of Willowmere Glade. Open the bloom gate, then come back and we'll battle."]
+								}
+							]
+						},
+						{
 							"unless": ["grove_sigil"],
 							"steps": [
 								{

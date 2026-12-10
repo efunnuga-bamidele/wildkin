@@ -225,7 +225,9 @@ func test_exits_are_reachable_and_routes_go_both_ways() -> void:
 					func(x): return x["to_map"] == id)
 				check(not back.is_empty(), "%s has a way back to %s" % [e["to_map"], id])
 	for link in [["brookhollow_town", "fernway_path_1"], ["fernway_path_1", "fernway_path_2"],
-			["brookhollow_town", "brookhollow_home"], ["fernway_path_2", "mossgate_town"]]:
+			["brookhollow_town", "brookhollow_home"], ["fernway_path_2", "willowmere_trail_a"],
+			["willowmere_trail_a", "willowmere_trail_b"], ["willowmere_trail_b", "mossgate_town"],
+			["willowmere_trail_b", "thornwood_gate"], ["thornwood_gate", "thornwood_heart"]]:
 		check(Overworld.load_map(link[0])["exits"].any(func(x): return x["to_map"] == link[1]),
 			"%s links to %s" % link)
 
