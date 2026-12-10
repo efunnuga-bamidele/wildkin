@@ -175,6 +175,19 @@
 			],
 			"to_map": "thornwood_gate",
 			"to_entry": "from_canopy"
+		},
+		{
+			"id": "greenhouse_door",
+			"label": "Greenhouse",
+			"arrow": "↑",
+			"rect": [
+				395,
+				500,
+				70,
+				20
+			],
+			"to_map": "canopy_greenhouse",
+			"to_entry": "door"
 		}
 	],
 	"entries": {
@@ -185,6 +198,10 @@
 		"shrine": [
 			765,
 			690
+		],
+		"from_greenhouse": [
+			430,
+			545
 		]
 	},
 	"shrine": {
@@ -308,24 +325,6 @@
 		}
 	],
 	"signs": [
-		{
-			"id": "canopy_greenhouse",
-			"rect": [
-				380,
-				500,
-				100,
-				30
-			],
-			"prompt": "Look",
-			"script": [
-				{
-					"do": "say",
-					"text": [
-						"Rows of seedlings under glass. A label reads: For Mossgate, with care."
-					]
-				}
-			]
-		},
 		{
 			"id": "canopy_acorn_cache",
 			"rect": [

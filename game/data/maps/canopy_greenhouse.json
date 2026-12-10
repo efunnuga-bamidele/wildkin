@@ -1,0 +1,193 @@
+{
+	"name": "Canopy Greenhouse",
+	"image": "res://assets/areas/canopy_greenhouse.png",
+	"scale": 1.5,
+	"music": "",
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			260,
+			0,
+			260
+		],
+		[
+			560,
+			200,
+			960,
+			200,
+			960,
+			300,
+			560,
+			300
+		],
+		[
+			0,
+			260,
+			340,
+			260,
+			340,
+			560,
+			130,
+			620,
+			130,
+			864,
+			0,
+			864
+		],
+		[
+			230,
+			600,
+			285,
+			600,
+			285,
+			760,
+			230,
+			760
+		],
+		[
+			330,
+			720,
+			460,
+			720,
+			460,
+			864,
+			330,
+			864
+		],
+		[
+			470,
+			700,
+			1135,
+			700,
+			1135,
+			864,
+			470,
+			864
+		],
+		[
+			1140,
+			280,
+			1536,
+			280,
+			1536,
+			640,
+			1140,
+			640
+		],
+		[
+			1250,
+			640,
+			1536,
+			640,
+			1536,
+			864,
+			1150,
+			864,
+			1150,
+			730,
+			1250,
+			730
+		]
+	],
+	"foreground": [],
+	"grass": [],
+	"exits": [
+		{
+			"id": "front_arch",
+			"rect": [
+				140,
+				844,
+				180,
+				20
+			],
+			"to_map": "canopy_hollow",
+			"to_entry": "from_greenhouse"
+		}
+	],
+	"entries": {
+		"door": [
+			200,
+			800
+		]
+	},
+	"npcs": [
+		{
+			"id": "canopy_seedkeeper_bryony",
+			"portrait": "",
+			"sprite": "rhea",
+			"pos": [
+				1000,
+				560
+			],
+			"facing": "left",
+			"requires": [
+				"starter"
+			],
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"unless": [
+								"bryony_glowseed_given"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Bryony: Mind the seedlings! Oh, a visitor. We don't get many up the ladder.",
+										"Bryony: Here, take a Glowseed. They sprout in Mossgate soil, but they're grown here first."
+									]
+								},
+								{
+									"do": "give_item",
+									"item": "glowseed",
+									"amount": 1
+								},
+								{
+									"do": "set_flag",
+									"flag": "bryony_glowseed_given"
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Bryony: Sproutle kin sleep in the warm beds at night. Tread softly."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "canopy_sundial",
+			"rect": [
+				700,
+				420,
+				120,
+				60
+			],
+			"prompt": "Look",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"A stone circle marks the noon light. Someone has scratched the Hearth's eight elements around its edge."
+					]
+				}
+			]
+		}
+	],
+	"encounters": {}
+}

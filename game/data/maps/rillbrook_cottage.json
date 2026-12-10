@@ -1,0 +1,218 @@
+{
+	"name": "Ivo's House",
+	"image": "res://assets/areas/rillbrook_cottage.png",
+	"scale": 1.5,
+	"music": "",
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			410,
+			0,
+			410
+		],
+		[
+			0,
+			410,
+			560,
+			410,
+			560,
+			450,
+			330,
+			470,
+			0,
+			470
+		],
+		[
+			0,
+			470,
+			300,
+			470,
+			300,
+			864,
+			0,
+			864
+		],
+		[
+			440,
+			430,
+			690,
+			430,
+			690,
+			570,
+			440,
+			570
+		],
+		[
+			540,
+			680,
+			700,
+			680,
+			700,
+			864,
+			540,
+			864
+		],
+		[
+			430,
+			790,
+			1536,
+			790,
+			1536,
+			864,
+			430,
+			864
+		],
+		[
+			700,
+			620,
+			980,
+			620,
+			980,
+			790,
+			700,
+			790
+		],
+		[
+			1080,
+			400,
+			1536,
+			400,
+			1536,
+			864,
+			1080,
+			864
+		],
+		[
+			980,
+			690,
+			1080,
+			690,
+			1080,
+			790,
+			980,
+			790
+		],
+		[
+			920,
+			510,
+			1050,
+			510,
+			1050,
+			640,
+			920,
+			640
+		],
+		[
+			990,
+			410,
+			1080,
+			410,
+			1080,
+			480,
+			990,
+			480
+		]
+	],
+	"foreground": [],
+	"grass": [],
+	"exits": [
+		{
+			"id": "front_door",
+			"rect": [
+				320,
+				770,
+				110,
+				20
+			],
+			"to_map": "rillbrook",
+			"to_entry": "from_cottage"
+		}
+	],
+	"entries": {
+		"door": [
+			370,
+			720
+		]
+	},
+	"npcs": [
+		{
+			"id": "rill_stargazer_ivo",
+			"portrait": "",
+			"sprite": "lio_runtime",
+			"pos": [
+				800,
+				500
+			],
+			"facing": "down",
+			"requires": [
+				"starter"
+			],
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"unless": [
+								"ivo_starshard_given"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Ivo: Come in, come in. Mind the telescope cable.",
+										"Ivo: My telescope's on the roof. Clear nights I can see the Galewatch kites from here.",
+										"Ivo: This fell in my garden last spring. Glowing, warm as toast. I think you'll find a better use for it."
+									]
+								},
+								{
+									"do": "give_item",
+									"item": "starshard",
+									"amount": 1
+								},
+								{
+									"do": "set_flag",
+									"flag": "ivo_starshard_given"
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Ivo: Vela in Rimefall and I swap star charts by courier. Hers are neater, don't tell her I said so."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "ivo_star_charts",
+			"rect": [
+				760,
+				412,
+				100,
+				30
+			],
+			"prompt": "Read",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Star charts cover the wall. One constellation is circled in red and labelled 'the Hearth'. It has eight stars."
+					]
+				}
+			]
+		}
+	],
+	"encounters": {}
+}

@@ -235,6 +235,19 @@
 			],
 			"to_map": "brinecoast_meadow",
 			"to_entry": "from_rillbrook"
+		},
+		{
+			"id": "stargazer_door",
+			"label": "Ivo's house",
+			"arrow": "↑",
+			"rect": [
+				1040,
+				418,
+				60,
+				20
+			],
+			"to_map": "rillbrook_cottage",
+			"to_entry": "door"
 		}
 	],
 	"entries": {
@@ -245,6 +258,10 @@
 		"shrine": [
 			600,
 			590
+		],
+		"from_cottage": [
+			1060,
+			470
 		]
 	},
 	"shrine": {
@@ -296,28 +313,6 @@
 					"text": [
 						"Dot: The oven's our Hearth Shrine too. Warm bread, warm kin, warm feet.",
 						"Dot: Rest as long as you like."
-					]
-				}
-			]
-		},
-		{
-			"id": "rill_stargazer_ivo",
-			"portrait": "",
-			"sprite": "lio_runtime",
-			"pos": [
-				1034,
-				454
-			],
-			"facing": "down",
-			"requires": [
-				"starter"
-			],
-			"script": [
-				{
-					"do": "say",
-					"text": [
-						"Ivo: My telescope's on the roof. Clear nights I can see the Galewatch kites from here.",
-						"Ivo: Vela in Rimefall and I swap star charts by courier."
 					]
 				}
 			]
