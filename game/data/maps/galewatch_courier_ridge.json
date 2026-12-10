@@ -1107,7 +1107,8 @@
 					]
 				}
 			]
-		}
+		},
+		{"id": "ridge_old_coin", "rect": [535, 535, 50, 50], "script": [{"do": "cases", "cases": [{"unless": ["ridge_old_coin_taken"], "steps": [{"do": "say", "text": ["Half-buried by the path is an Old Coin, stamped with a kite."]}, {"do": "give_item", "item": "old_coin"}, {"do": "set_flag", "flag": "ridge_old_coin_taken"}]}, {"steps": [{"do": "say", "text": ["There's nothing else here."]}]}]}], "prompt": "Dig here"}
 	],
 	"triggers": [
 		{

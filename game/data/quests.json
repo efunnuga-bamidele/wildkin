@@ -88,5 +88,43 @@
 				"text": "Walk the Brinecoast routes, Saltreach and its headland, then see Quill again."
 			}
 		]
+	},
+	"branns_masterwork": {
+		"title": "Brann's Masterwork",
+		"region": "Cinderpeak",
+		"steps": [
+			{
+				"flag": "quest_branns_masterwork_done",
+				"text": "Bring Smith Garrow in Cinderpeak a Pearl (Saltreach headland), an Old Coin (Galewatch ridge) and a Starshard (Rimefall high pass)."
+			}
+		]
+	},
+	"ilkas_letters": {
+		"title": "Ilka's Letters",
+		"region": "Galewatch to Hollowmoor",
+		"steps": [
+			{
+				"flag": "ilkas_letters_delivered",
+				"text": "Carry the bundle of old letters from Galewatch to Maud Ashlow in Hollowmoor."
+			},
+			{
+				"flag": "quest_ilkas_letters_done",
+				"text": "Tell Postmaster Wynne in Galewatch the letters arrived."
+			}
+		]
+	},
+	"tram_trouble": {
+		"title": "Tram Trouble",
+		"region": "Voltara",
+		"steps": [
+			{
+				"flag": "tram_nodes_fixed",
+				"text": "Reset the 5 tripped power nodes around Voltara's square and freight yard."
+			},
+			{
+				"flag": "quest_tram_trouble_done",
+				"text": "Report to Engineer Pell-Ann at the tram stop."
+			}
+		]
 	}
 }

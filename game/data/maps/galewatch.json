@@ -463,7 +463,8 @@
 			"requires": [
 				"starter"
 			]
-		}
+		},
+		{"id": "postmaster_wynne", "portrait": "", "sprite": "shopkeeper", "pos": [820, 532], "facing": "down", "script": [{"do": "cases", "cases": [{"requires": ["quest_ilkas_letters_done"], "steps": [{"do": "say", "text": ["Wynne: Ilka read Maud's reply twice. I think it helped her."]}]}, {"requires": ["ilkas_letters_delivered"], "steps": [{"do": "say", "text": ["Wynne: Maud got them? Ilka asked me to give you this, for your trouble."]}, {"do": "give_item", "item": "focus_tonic", "amount": 3}, {"do": "give_coins", "amount": 4000}, {"do": "complete_quest", "quest": "ilkas_letters"}]}, {"requires": ["quest_ilkas_letters_started"], "steps": [{"do": "say", "text": ["Wynne: Maud Ashlow lives in Hollowmoor. The letters have waited ten years; they can wait for the road."]}]}, {"steps": [{"do": "say", "text": ["Wynne: Warden Ilka found these in the wreck of an old courier basket. Letters from Ashlow to his sister.", "Wynne: Nobody else will take them to Hollowmoor. Would you?"]}, {"do": "start_quest", "quest": "ilkas_letters"}]}]}], "requires": ["starter"]}
 	],
 	"signs": [
 		{

@@ -156,3 +156,32 @@ func test_visited_maps_are_remembered_and_saved() -> void:
 	check(not st.has_visited(["fernway_path_1", "saltreach"]), "an unvisited map is not")
 	var back := GameState.from_dict(st.to_dict())
 	check(back.has_visited(["fernway_path_1"]), "visits survive a save round trip")
+
+
+func test_branns_masterwork_keeps_items_until_all_three_are_brought() -> void:
+	var r := _runner()
+	await _do(r, "cinderpeak", "smith_garrow")
+	await _do(r, "saltreach_headland", "headland_pearl")
+	await _do(r, "galewatch_courier_ridge", "ridge_old_coin")
+	await _do(r, "cinderpeak", "smith_garrow")
+	eq([r.state.bag.count("pearl"), r.state.bag.count("old_coin")], [1, 1], "a short hand-in returns everything")
+	await _do(r, "rimefall_high_pass", "pass_starshard")
+	await _do(r, "cinderpeak", "smith_garrow")
+	check(_flag(r, "quest_branns_masterwork_done"), "all three complete the masterwork")
+	eq(r.state.bag.count("master_charm"), 1, "Garrow gives a Master Charm")
+
+
+func test_ilkas_letters_and_tram_trouble() -> void:
+	var r := _runner()
+	await _do(r, "galewatch", "postmaster_wynne")
+	await _do(r, "hollowmoor", "maud_ashlow")
+	await _do(r, "galewatch", "postmaster_wynne")
+	check(_flag(r, "quest_ilkas_letters_done"), "delivering the letters completes Ilka's Letters")
+	await _do(r, "voltara", "engineer_pellann")
+	for n in [["voltara", "tram_node_1"], ["voltara", "tram_node_2"], ["voltara", "tram_node_3"],
+			["voltara_freight_yard", "tram_node_4"]]:
+		await _do(r, n[0], n[1])
+	check(not _flag(r, "tram_nodes_fixed"), "four of five nodes is not enough")
+	await _do(r, "voltara_freight_yard", "tram_node_5")
+	await _do(r, "voltara", "engineer_pellann")
+	check(_flag(r, "quest_tram_trouble_done"), "five nodes complete Tram Trouble")

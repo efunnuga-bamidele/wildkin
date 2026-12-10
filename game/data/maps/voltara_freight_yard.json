@@ -771,7 +771,9 @@
 					]
 				}
 			]
-		}
+		},
+		{"id": "tram_node_4", "rect": [575, 575, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["tram_node_4_fixed"], "steps": [{"do": "say", "text": ["The node hums steadily."]}]}, {"requires": ["quest_tram_trouble_started"], "steps": [{"do": "say", "text": ["You throw the reset lever. With a crackle, the node lights up blue."]}, {"do": "set_flag", "flag": "tram_node_4_fixed"}, {"do": "cases", "cases": [{"requires": ["tram_node_1_fixed", "tram_node_2_fixed", "tram_node_3_fixed", "tram_node_4_fixed", "tram_node_5_fixed"], "steps": [{"do": "set_flag", "flag": "tram_nodes_fixed"}, {"do": "say", "text": ["Somewhere across the city, a tram bell rings."]}]}]}]}, {"steps": [{"do": "say", "text": ["A power node. Its lamp is dark and a red tag reads TRIPPED."]}]}]}], "prompt": "Check the node"},
+		{"id": "tram_node_5", "rect": [975, 595, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["tram_node_5_fixed"], "steps": [{"do": "say", "text": ["The node hums steadily."]}]}, {"requires": ["quest_tram_trouble_started"], "steps": [{"do": "say", "text": ["You throw the reset lever. With a crackle, the node lights up blue."]}, {"do": "set_flag", "flag": "tram_node_5_fixed"}, {"do": "cases", "cases": [{"requires": ["tram_node_1_fixed", "tram_node_2_fixed", "tram_node_3_fixed", "tram_node_4_fixed", "tram_node_5_fixed"], "steps": [{"do": "set_flag", "flag": "tram_nodes_fixed"}, {"do": "say", "text": ["Somewhere across the city, a tram bell rings."]}]}]}]}, {"steps": [{"do": "say", "text": ["A power node. Its lamp is dark and a red tag reads TRIPPED."]}]}]}], "prompt": "Check the node"}
 	],
 	"triggers": [
 		{

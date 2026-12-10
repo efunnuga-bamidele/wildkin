@@ -814,7 +814,8 @@
 			"requires": [
 				"starter"
 			]
-		}
+		},
+		{"id": "smith_garrow", "portrait": "", "sprite": "rowan_runtime", "pos": [700, 520], "facing": "down", "script": [{"do": "cases", "cases": [{"requires": ["quest_branns_masterwork_done"], "steps": [{"do": "say", "text": ["Garrow: Brann says my charm is better than his. Don't tell him I told you."]}]}, {"requires": ["quest_branns_masterwork_started"], "steps": [{"do": "take_item", "item": "pearl", "amount": 1, "lack": [{"do": "say", "text": ["Garrow: A Pearl from the Saltreach headland first."]}], "have": [{"do": "take_item", "item": "old_coin", "amount": 1, "lack": [{"do": "give_item", "item": "pearl"}, {"do": "say", "text": ["Garrow: I still need an Old Coin. The couriers drop them on the Galewatch ridge."]}], "have": [{"do": "take_item", "item": "starshard", "amount": 1, "lack": [{"do": "give_item", "item": "pearl"}, {"do": "give_item", "item": "old_coin"}, {"do": "say", "text": ["Garrow: Last, a Starshard. They fall on Rimefall's high pass."]}], "have": [{"do": "say", "text": ["Garrow: Pearl for polish, coin for weight, starshard for the spark...", "He works through the night. At dawn he hands you a gleaming charm."]}, {"do": "give_item", "item": "master_charm"}, {"do": "complete_quest", "quest": "branns_masterwork"}]}]}]}]}, {"steps": [{"do": "say", "text": ["Garrow: I'm Brann's apprentice. He says I'm ready for a masterwork, a charm that never misses.", "Garrow: I need a Pearl, an Old Coin and a Starshard. Bring all three and it's yours."]}, {"do": "start_quest", "quest": "branns_masterwork"}]}]}], "requires": ["starter"]}
 	],
 	"signs": [
 		{

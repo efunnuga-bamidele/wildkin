@@ -747,7 +747,8 @@
 					]
 				}
 			]
-		}
+		},
+		{"id": "pass_starshard", "rect": [575, 575, 50, 50], "script": [{"do": "cases", "cases": [{"unless": ["pass_starshard_taken"], "steps": [{"do": "say", "text": ["A Starshard glitters in the snow."]}, {"do": "give_item", "item": "starshard"}, {"do": "set_flag", "flag": "pass_starshard_taken"}]}, {"steps": [{"do": "say", "text": ["There's nothing else here."]}]}]}], "prompt": "Look in the snow"}
 	],
 	"triggers": [
 		{
