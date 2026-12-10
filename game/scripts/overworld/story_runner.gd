@@ -45,6 +45,11 @@
 ##   hide_npc  {npc}
 ##   push_player {by: [dx, dy]}          source pixels
 ##   warp      {map, entry}              ends the script (the map is replaced)
+##   start_quest {quest}                 quests.json[quest]; sets quest_<id>_started and announces it once
+##   complete_quest {quest}              sets quest_<id>_done and announces it once
+##   take_item {item, amount?, have?: steps, lack?: steps}
+##                 removes the items and runs have, or runs lack if there are too few
+##   party_check {element, yes?: steps, no?: steps}  a party kin of that element?
 ##
 ## In auto mode (tests) nothing waits on UI: choices come from `picks`,
 ## battles end with `battle_results` in order (then `battle_result`), and
@@ -134,6 +139,32 @@ func _step(s: Dictionary) -> void:
 					break
 		"set_flag":
 			flags()[s["flag"]] = _val(s.get("value", true))
+		"start_quest":
+			var started := "quest_%s_started" % s["quest"]
+			if not flags().get(started, false):
+				flags()[started] = true
+				autosave_requested = true
+				await _say(["New side quest: %s." % GameData.quest(str(s["quest"]))["title"]], "")
+		"complete_quest":
+			var done := "quest_%s_done" % s["quest"]
+			if not flags().get(done, false):
+				flags()["quest_%s_started" % s["quest"]] = true
+				flags()[done] = true
+				autosave_requested = true
+				await _say(["Side quest complete: %s." % GameData.quest(str(s["quest"]))["title"]], "")
+		"take_item":
+			var item := str(s["item"])
+			var amount := int(s.get("amount", 1))
+			if state.bag.count(item) >= amount:
+				state.bag.remove(item, amount)
+				autosave_requested = true
+				await _run(s.get("have", []))
+			else:
+				await _run(s.get("lack", []))
+		"party_check":
+			var element := str(s["element"])
+			var found := state.party.members.any(func(k): return GameData.species_data(k.species_id)["element"] == element)
+			await _run(s.get("yes", []) if found else s.get("no", []))
 		"give_item":
 			await _give_item(str(s["item"]), int(s.get("amount", 1)))
 			autosave_requested = autosave_requested or bool(s.get("save", false))

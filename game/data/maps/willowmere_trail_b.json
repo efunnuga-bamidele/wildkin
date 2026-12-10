@@ -339,7 +339,8 @@
 				70
 			],
 			"text": "Thornwood Maze. Keep to the paths, and never pull a root lever you can't see the end of."
-		}
+		},
+		{"id": "glade_glowseed", "rect": [1023, 377, 50, 50], "script": [{"do": "cases", "cases": [{"unless": ["glade_glowseed_taken"], "steps": [{"do": "say", "text": ["A seed glows softly in the moss."]}, {"do": "give_item", "item": "glowseed"}, {"do": "set_flag", "flag": "glade_glowseed_taken"}]}, {"steps": [{"do": "say", "text": ["Only moss now."]}]}]}], "prompt": "Look in the moss"}
 	],
 	"encounters": {
 		"day": [

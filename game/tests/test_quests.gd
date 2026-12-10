@@ -1,0 +1,133 @@
+extends "res://tests/test_case.gd"
+
+const Overworld := preload("res://scripts/overworld/overworld.gd")
+const StoryRunner := preload("res://scripts/overworld/story_runner.gd")
+const PauseMenu := preload("res://scripts/ui/pause_menu.gd")
+
+
+func _runner() -> StoryRunner:
+	var r := StoryRunner.new(GameState.new_game("Ivy", Rng.new(5)), Rng.new(7))
+	r.auto = true
+	r.state.story["flags"]["starter"] = "sproutle"
+	r.state.party.add(Kin.create("sproutle", 10, Rng.new(1)))
+	return r
+
+
+## Runs the script of the npc, sign or trigger with this id on the map.
+func _do(r: StoryRunner, map_id: String, id: String) -> void:
+	var m := Overworld.load_map(map_id)
+	for s in m.get("npcs", []) + m.get("signs", []) + m.get("triggers", []):
+		if s.get("id", "") == id:
+			r.state.player["map_id"] = map_id
+			await r.run(s["script"])
+			return
+	check(false, "%s has no %s" % [map_id, id])
+
+
+func _flag(r: StoryRunner, f: String) -> bool:
+	return r.state.story["flags"].get(f, false)
+
+
+func test_every_quest_step_has_text_and_a_flag() -> void:
+	GameData.load_all()
+	check(GameData.quests.size() >= 6, "at least six side quests")
+	for id in GameData.quests:
+		var q: Dictionary = GameData.quests[id]
+		check(str(q.get("title", "")) != "" and str(q.get("region", "")) != "", "%s has a title and region" % id)
+		check(not q["steps"].is_empty(), "%s has steps" % id)
+		eq(str(q["steps"].back()["flag"]), "quest_%s_done" % id, "%s ends on its done flag" % id)
+
+
+func test_lost_pup_gives_the_emberpup_once() -> void:
+	var r := _runner()
+	await _do(r, "fernway_path_1", "fernway_rustling_bush")
+	check(not _flag(r, "lost_pup_found"), "the bush hides nothing before the quest starts")
+	await _do(r, "brookhollow_town", "neighbour_hazel")
+	check(_flag(r, "quest_lost_pup_started"), "Hazel starts the quest")
+	await _do(r, "fernway_path_1", "fernway_rustling_bush")
+	await _do(r, "brookhollow_town", "neighbour_hazel")
+	check(_flag(r, "quest_lost_pup_done"), "returning completes it")
+	eq(r.state.party.members.back().species_id, "emberpup", "the pup joins the party")
+	var size := r.state.party.members.size()
+	await _do(r, "brookhollow_town", "neighbour_hazel")
+	eq(r.state.party.members.size(), size, "the pup is given only once")
+
+
+func test_seeds_for_the_hush_needs_five_glowseeds() -> void:
+	var r := _runner()
+	await _do(r, "mossgate_town", "old_bryony")
+	r.state.bag.add("glowseed", 3)
+	await _do(r, "mossgate_town", "old_bryony")
+	check(not _flag(r, "quest_seeds_for_the_hush_done"), "three seeds are not enough")
+	eq(r.state.bag.count("glowseed"), 3, "a failed hand-in keeps the seeds")
+	await _do(r, "willowmere_trail_a", "willowmere_glowseed")
+	await _do(r, "willowmere_trail_a", "willowmere_glowseed")
+	await _do(r, "willowmere_trail_b", "glade_glowseed")
+	eq(r.state.bag.count("glowseed"), 5, "each hidden seed is picked up once")
+	var charms := r.state.bag.count("learning_charm")
+	await _do(r, "mossgate_town", "old_bryony")
+	check(_flag(r, "quest_seeds_for_the_hush_done"), "five seeds complete it")
+	eq(r.state.bag.count("glowseed"), 0, "the seeds are handed over")
+	eq(r.state.bag.count("learning_charm"), charms + 1, "Bryony gives a Learning Charm")
+
+
+func test_harbour_choir_needs_all_four_singers() -> void:
+	var r := _runner()
+	await _do(r, "saltreach", "choirmaster_dell")
+	var frogs := [["saltreach", "choir_frog_pier"], ["saltreach", "choir_frog_market"],
+		["saltreach_headland", "choir_frog_headland"], ["brinecoast_meadow", "choir_frog_pond"]]
+	for f in frogs.slice(0, 3):
+		await _do(r, f[0], f[1])
+	check(not _flag(r, "choir_frogs_found"), "three singers are not the whole choir")
+	await _do(r, frogs[3][0], frogs[3][1])
+	check(_flag(r, "choir_frogs_found"), "the fourth singer completes the search")
+	await _do(r, "saltreach", "choirmaster_dell")
+	check(_flag(r, "quest_harbour_choir_done"), "Dell completes the quest")
+	eq(r.state.party.members.back().species_id, "mirefrog", "a Mirefrog joins")
+
+
+func test_warm_voices_needs_a_kin_of_each_element() -> void:
+	var r := _runner()
+	await _do(r, "rimefall", "sister_halvard")
+	await _do(r, "rimefall", "warm_snowlet")
+	check(not _flag(r, "warm_snowlet_woken"), "a Grove party cannot wake the Snowlet")
+	for pair in [["chillfin", "warm_snowlet"], ["buzzbit", "warm_ampbee"], ["halolet", "warm_halolet"]]:
+		r.state.party.add(Kin.create(pair[0], 30, Rng.new(2)))
+		await _do(r, "rimefall", pair[1])
+		check(_flag(r, pair[1] + "_woken"), "%s answers its own element" % pair[1])
+	check(_flag(r, "warm_voices_all_woken"), "all three are awake")
+	await _do(r, "rimefall", "sister_halvard")
+	check(_flag(r, "quest_warm_voices_done"), "Halvard completes the quest")
+
+
+func test_moor_stories_and_junos_journal_complete_after_every_part() -> void:
+	var r := _runner()
+	await _do(r, "hollowmoor", "old_fenwick")
+	for id in ["moor_stone_north", "moor_stone_west", "moor_stone_east", "moor_stone_south"]:
+		await _do(r, "hollowmoor", id)
+	await _do(r, "hollowmoor", "old_fenwick")
+	check(_flag(r, "quest_moor_stories_done"), "four stones complete Moor Stories")
+	await _do(r, "galewatch", "juno_page_galewatch")
+	check(not _flag(r, "juno_page_galewatch_found"), "the pages appear only after Juno rejoins")
+	r.state.story["flags"]["juno_rejoined"] = true
+	var pages := [["galewatch", "juno_page_galewatch"], ["voltara", "juno_page_voltara"],
+		["rimefall", "juno_page_rimefall"], ["ironhold", "juno_page_ironhold"]]
+	for p in pages:
+		check(not _flag(r, "quest_junos_journal_done"), "not done before %s" % p[1])
+		await _do(r, p[0], p[1])
+	check(_flag(r, "quest_junos_journal_done"), "the fourth page completes the journal")
+
+
+func test_journal_lists_started_and_finished_quests() -> void:
+	var flags := {}
+	var lines := PauseMenu.quest_lines(flags)
+	eq(lines.size(), 1, "no quest pages before any start")
+	check(str(lines[0]).begins_with("0 of"), "the summary counts done quests")
+	flags["quest_lost_pup_started"] = true
+	lines = PauseMenu.quest_lines(flags)
+	check("Search the bushes" in str(lines[1]), "an active quest shows its next step")
+	flags["lost_pup_found"] = true
+	flags["quest_lost_pup_done"] = true
+	lines = PauseMenu.quest_lines(flags)
+	check(str(lines[0]).begins_with("1 of"), "one quest done")
+	check("Done" in str(lines[1]), "a finished quest says so")

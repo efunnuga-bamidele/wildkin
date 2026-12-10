@@ -328,7 +328,8 @@
 		{
 			"rect": [90, 440, 160, 80],
 			"text": "Fernway Trading Stall. Back after the harvest!"
-		}
+		},
+		{"id": "fernway_rustling_bush", "rect": [515, 455, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["quest_lost_pup_started"], "unless": ["lost_pup_found"], "steps": [{"do": "say", "text": ["The bush rustles... and a small Emberpup tumbles out, tail wagging.", "He sniffs your hand and trots after you."]}, {"do": "set_flag", "flag": "lost_pup_found"}]}, {"steps": [{"do": "say", "text": ["The bushes sway in the breeze."]}]}]}], "prompt": "Search the bush"}
 	],
 	"encounters": {
 		"day": [

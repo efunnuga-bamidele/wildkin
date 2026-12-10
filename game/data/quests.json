@@ -1,0 +1,78 @@
+{
+	"lost_pup": {
+		"title": "Lost Pup",
+		"region": "Brookhollow",
+		"steps": [
+			{
+				"flag": "lost_pup_found",
+				"text": "Hazel's Emberpup ran off toward Fernway Path. Search the bushes there."
+			},
+			{
+				"flag": "quest_lost_pup_done",
+				"text": "Tell Hazel in Brookhollow that you found her pup."
+			}
+		]
+	},
+	"seeds_for_the_hush": {
+		"title": "Seeds for the Hush",
+		"region": "Mossgate",
+		"steps": [
+			{
+				"flag": "quest_seeds_for_the_hush_done",
+				"text": "Bring Old Bryony in Mossgate 5 Glowseeds. Look along Willowmere and in Thornwood."
+			}
+		]
+	},
+	"harbour_choir": {
+		"title": "Harbour Choir",
+		"region": "Saltreach",
+		"steps": [
+			{
+				"flag": "choir_frogs_found",
+				"text": "Find the 4 Mirefrog still singing around Saltreach, the headland and Brinecoast Meadow."
+			},
+			{
+				"flag": "quest_harbour_choir_done",
+				"text": "Tell Choirmaster Dell in Saltreach where the singers are."
+			}
+		]
+	},
+	"warm_voices": {
+		"title": "Warm Voices",
+		"region": "Rimefall",
+		"steps": [
+			{
+				"flag": "warm_voices_all_woken",
+				"text": "Wake the 3 hushed kin in Rimefall by bringing a kin of the element each one answers to."
+			},
+			{
+				"flag": "quest_warm_voices_done",
+				"text": "Tell Sister Halvard in Rimefall that the kin are singing again."
+			}
+		]
+	},
+	"moor_stories": {
+		"title": "Moor Stories",
+		"region": "Hollowmoor",
+		"steps": [
+			{
+				"flag": "moor_stories_heard",
+				"text": "Listen at the 4 standing stones around Hollowmoor."
+			},
+			{
+				"flag": "quest_moor_stories_done",
+				"text": "Tell Old Fenwick in Hollowmoor what the stones said."
+			}
+		]
+	},
+	"junos_journal": {
+		"title": "Juno's Journal",
+		"region": "Saltreach",
+		"steps": [
+			{
+				"flag": "quest_junos_journal_done",
+				"text": "Juno's journal pages blew away in Galewatch, Voltara, Rimefall and Ironhold. Find all 4."
+			}
+		]
+	}
+}

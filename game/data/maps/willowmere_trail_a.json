@@ -408,7 +408,8 @@
 				60
 			],
 			"text": "Willowmere Trail. North: Willowmere Glade and Mossgate. South: Fernway Path."
-		}
+		},
+		{"id": "willowmere_glowseed", "rect": [535, 615, 50, 50], "script": [{"do": "cases", "cases": [{"unless": ["willowmere_glowseed_taken"], "steps": [{"do": "say", "text": ["A seed glows softly in the moss."]}, {"do": "give_item", "item": "glowseed"}, {"do": "set_flag", "flag": "willowmere_glowseed_taken"}]}, {"steps": [{"do": "say", "text": ["Only moss now."]}]}]}], "prompt": "Look in the moss"}
 	],
 	"encounters": {
 		"day": [

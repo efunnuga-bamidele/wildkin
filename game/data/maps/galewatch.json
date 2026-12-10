@@ -736,7 +736,8 @@
 					]
 				}
 			]
-		}
+		},
+		{"id": "juno_page_galewatch", "rect": [709, 613, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["juno_rejoined"], "unless": ["juno_page_galewatch_found"], "steps": [{"do": "say", "text": ["A torn page in Juno's handwriting is wedged here.", "\"Day one in the Order coat. Calder smiles too much. I don't trust anyone who's always calm.\""]}, {"do": "set_flag", "flag": "juno_page_galewatch_found"}, {"do": "start_quest", "quest": "junos_journal"}, {"do": "cases", "cases": [{"requires": ["juno_page_galewatch_found", "juno_page_voltara_found", "juno_page_rimefall_found", "juno_page_ironhold_found"], "steps": [{"do": "say", "text": ["That's every page. Juno will be glad to have them back... and maybe a little embarrassed."]}, {"do": "give_item", "item": "master_charm"}, {"do": "give_kin", "species": "wishwisp", "level": 45, "nickname": true}, {"do": "complete_quest", "quest": "junos_journal"}]}]}]}, {"steps": [{"do": "say", "text": ["Scuffed footprints. Someone stood here for a long time."]}]}]}], "prompt": "Look closer"}
 	],
 	"triggers": [],
 	"shrine": {

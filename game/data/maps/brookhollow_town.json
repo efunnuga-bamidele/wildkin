@@ -524,7 +524,8 @@
 					]
 				}
 			]
-		}
+		},
+		{"id": "neighbour_hazel", "portrait": "", "sprite": "shopkeeper", "pos": [1114, 828], "facing": "down", "script": [{"do": "cases", "cases": [{"requires": ["quest_lost_pup_done"], "steps": [{"do": "say", "text": ["Hazel: Look at the two of you! That pup never listened to me like that."]}]}, {"requires": ["lost_pup_found"], "steps": [{"do": "say", "text": ["Hazel: You found him? Oh, thank goodness.", "Hazel: ...He won't leave your side, will he? Then he's yours. Look after him."]}, {"do": "give_kin", "species": "emberpup", "level": 6, "nickname": true}, {"do": "complete_quest", "quest": "lost_pup"}]}, {"requires": ["quest_lost_pup_started"], "steps": [{"do": "say", "text": ["Hazel: He loves the bushes along Fernway Path. Please hurry!"]}]}, {"steps": [{"do": "say", "text": ["Hazel: Have you seen a little Emberpup? He bolted toward Fernway Path when the kin went quiet.", "Hazel: He's never been out alone. Could you look for him?"]}, {"do": "start_quest", "quest": "lost_pup"}]}]}], "requires": ["starter"]}
 	],
 	"signs": [
 		{

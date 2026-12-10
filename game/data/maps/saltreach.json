@@ -912,7 +912,8 @@
 			"requires": [
 				"starter"
 			]
-		}
+		},
+		{"id": "choirmaster_dell", "portrait": "", "sprite": "calder", "pos": [814, 470], "facing": "down", "script": [{"do": "cases", "cases": [{"requires": ["quest_harbour_choir_done"], "steps": [{"do": "say", "text": ["Dell: The harbour sings in four parts again. Thank you."]}]}, {"requires": ["choir_frogs_found"], "steps": [{"do": "say", "text": ["Dell: All four still singing? Then the choir can be rebuilt around them!", "Dell: One of my Mirefrog has taken a shine to you. Take her along."]}, {"do": "give_kin", "species": "mirefrog", "level": 15, "nickname": true}, {"do": "give_item", "item": "tide_charm", "amount": 3}, {"do": "complete_quest", "quest": "harbour_choir"}]}, {"requires": ["quest_harbour_choir_started"], "steps": [{"do": "say", "text": ["Dell: Four singers: by the pier, near the market, up on the headland and at the meadow pond."]}]}, {"steps": [{"do": "say", "text": ["Dell: Saltreach's Mirefrog choir sang every evening. Since the Hush, I can't find a single voice.", "Dell: If any still sing, they'll be near water. Will you listen for them?"]}, {"do": "start_quest", "quest": "harbour_choir"}]}]}], "requires": ["starter"]}
 	],
 	"signs": [
 		{
@@ -1215,7 +1216,9 @@
 					]
 				}
 			]
-		}
+		},
+		{"id": "choir_frog_pier", "rect": [1025, 625, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["quest_harbour_choir_started"], "unless": ["choir_frog_pier_heard"], "steps": [{"do": "say", "text": ["A Mirefrog sits half-hidden here, croaking a low, steady song."]}, {"do": "set_flag", "flag": "choir_frog_pier_heard"}, {"do": "cases", "cases": [{"requires": ["choir_frog_pier_heard", "choir_frog_market_heard", "choir_frog_headland_heard", "choir_frog_pond_heard"], "steps": [{"do": "set_flag", "flag": "choir_frogs_found"}, {"do": "say", "text": ["That's all four singers. Choirmaster Dell will want to hear."]}]}]}]}, {"steps": [{"do": "say", "text": ["A soft croak comes from somewhere nearby."]}]}]}], "prompt": "Listen"},
+		{"id": "choir_frog_market", "rect": [783, 583, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["quest_harbour_choir_started"], "unless": ["choir_frog_market_heard"], "steps": [{"do": "say", "text": ["A Mirefrog sits half-hidden here, croaking a low, steady song."]}, {"do": "set_flag", "flag": "choir_frog_market_heard"}, {"do": "cases", "cases": [{"requires": ["choir_frog_pier_heard", "choir_frog_market_heard", "choir_frog_headland_heard", "choir_frog_pond_heard"], "steps": [{"do": "set_flag", "flag": "choir_frogs_found"}, {"do": "say", "text": ["That's all four singers. Choirmaster Dell will want to hear."]}]}]}]}, {"steps": [{"do": "say", "text": ["A soft croak comes from somewhere nearby."]}]}]}], "prompt": "Listen"}
 	],
 	"triggers": [],
 	"shrine": {

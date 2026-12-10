@@ -14,6 +14,7 @@ static var items: Dictionary = {}
 static var keepers: Dictionary = {}
 static var orgs: Dictionary = {}
 static var mysteries: Dictionary = {}
+static var quests: Dictionary = {}
 static var practice_trials: Dictionary = {}
 static var _loaded := false
 
@@ -33,6 +34,7 @@ static func load_all() -> void:
 	keepers = _read("keepers.json")
 	orgs = _read("orgs.json")
 	mysteries = _read("mysteries.json")
+	quests = _read("quests.json")
 	practice_trials = _read("practice_trials.json")
 	_loaded = true
 
@@ -77,6 +79,11 @@ static func keeper(id: String) -> Dictionary:
 static func org(id: String) -> Dictionary:
 	load_all()
 	return orgs[id]
+
+
+static func quest(id: String) -> Dictionary:
+	load_all()
+	return quests[id]
 
 
 static func mystery(id: String) -> Dictionary:

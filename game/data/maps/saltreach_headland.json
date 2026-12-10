@@ -793,6 +793,7 @@
 					]
 				}
 			]
-		}
+		},
+		{"id": "choir_frog_headland", "rect": [625, 535, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["quest_harbour_choir_started"], "unless": ["choir_frog_headland_heard"], "steps": [{"do": "say", "text": ["A Mirefrog sits half-hidden here, croaking a low, steady song."]}, {"do": "set_flag", "flag": "choir_frog_headland_heard"}, {"do": "cases", "cases": [{"requires": ["choir_frog_pier_heard", "choir_frog_market_heard", "choir_frog_headland_heard", "choir_frog_pond_heard"], "steps": [{"do": "set_flag", "flag": "choir_frogs_found"}, {"do": "say", "text": ["That's all four singers. Choirmaster Dell will want to hear."]}]}]}]}, {"steps": [{"do": "say", "text": ["A soft croak comes from somewhere nearby."]}]}]}], "prompt": "Listen"}
 	]
 }
