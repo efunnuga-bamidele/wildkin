@@ -185,3 +185,21 @@ func test_ilkas_letters_and_tram_trouble() -> void:
 	await _do(r, "voltara_freight_yard", "tram_node_5")
 	await _do(r, "voltara", "engineer_pellann")
 	check(_flag(r, "quest_tram_trouble_done"), "five nodes complete Tram Trouble")
+
+
+func test_juno_offers_a_weekly_rematch_at_home_after_the_credits() -> void:
+	var m := Overworld.load_map("brookhollow_town")
+	var juno: Dictionary = m["npcs"].filter(func(n): return n["id"] == "juno_home")[0]
+	var r := _runner()
+	check(not StoryRunner.passes(r.state.story["flags"], juno), "Juno is away until the credits")
+	r.state.story["flags"]["wildkin_credits_seen"] = true
+	r.state.story["flags"]["juno_starter"] = "drizzlet"
+	check(StoryRunner.passes(r.state.story["flags"], juno), "Juno is home after the credits")
+	r.picks = [0]
+	r.battle_results = ["won"]
+	await _do(r, "brookhollow_town", "juno_home")
+	eq(r.battles.size(), 1, "the rematch starts")
+	eq(r.battles[0]["enemy_party"].members.back().species_id, "maelstrusk", "she brings her final starter form")
+	r.picks = [0]
+	await _do(r, "brookhollow_town", "juno_home")
+	eq(r.battles.size(), 1, "the rematch waits a week")

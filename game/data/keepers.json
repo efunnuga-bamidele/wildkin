@@ -46,6 +46,7 @@
 		"intro": "Light makes the shadows. Let's see which one you cast.",
 		"defeat": "You found the bridge in the dark. The Shade Sigil, and the way to the Citadel, are yours."},
 
+	"juno": {"id": "juno", "name": "Juno Ashby", "class": "Rival", "portrait": "juno", "background": "bg_grass_day", "party": [["tempestral", 70], ["nocturrine", 70], ["prismadon", 70], ["maelstrusk", 72]], "ai_tier": 3, "prize": {"coins": 8000, "items": {}}, "intro": "Juno: Champion or not, I still owe you a proper beating.", "defeat": "Juno: Same time next week. I mean it."},
 	"corwin": {"id": "corwin", "name": "Corwin Ashgrave", "class": "Councillor", "portrait": "councillor_corwin",
 		"background": "bg_volcano", "party": [["solarvane", 63], ["cragmaw", 62], ["kilnhound", 62], ["prismadon", 64]], "ai_tier": 3,
 		"prize": {"coins": 7680, "items": {}},
