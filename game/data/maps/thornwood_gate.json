@@ -331,7 +331,8 @@
 			],
 			"to_map": "thornwood_heart",
 			"to_entry": "south"
-		}
+		},
+		{"id": "canopy_ladder", "label": "Canopy Hollow", "arrow": "↑", "rect": [280, 740, 40, 40], "to_map": "canopy_hollow", "to_entry": "from_thornwood"}
 	],
 	"entries": {
 		"south": [
@@ -341,7 +342,8 @@
 		"north": [
 			1000,
 			110
-		]
+		],
+		"from_canopy": [300, 820]
 	},
 	"npcs": [
 		{

@@ -1,0 +1,380 @@
+{
+	"name": "Canopy Hollow",
+	"image": "res://assets/areas/canopy_hollow.png",
+	"scale": 1.5,
+	"music": "",
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			330,
+			0,
+			330
+		],
+		[
+			0,
+			330,
+			95,
+			330,
+			130,
+			520,
+			0,
+			560
+		],
+		[
+			90,
+			330,
+			330,
+			330,
+			320,
+			480,
+			260,
+			560,
+			120,
+			560
+		],
+		[
+			320,
+			340,
+			525,
+			340,
+			525,
+			500,
+			320,
+			500
+		],
+		[
+			560,
+			330,
+			800,
+			330,
+			780,
+			470,
+			700,
+			540,
+			560,
+			520
+		],
+		[
+			690,
+			440,
+			845,
+			440,
+			845,
+			640,
+			690,
+			640
+		],
+		[
+			0,
+			560,
+			120,
+			560,
+			80,
+			520,
+			400,
+			520,
+			400,
+			770,
+			0,
+			790
+		],
+		[
+			390,
+			625,
+			525,
+			625,
+			525,
+			755,
+			390,
+			755
+		],
+		[
+			0,
+			780,
+			470,
+			780,
+			470,
+			864,
+			0,
+			864
+		],
+		[
+			830,
+			690,
+			1150,
+			690,
+			1150,
+			864,
+			830,
+			864
+		],
+		[
+			1060,
+			345,
+			1275,
+			345,
+			1275,
+			505,
+			1060,
+			505
+		],
+		[
+			1090,
+			525,
+			1205,
+			525,
+			1205,
+			585,
+			1090,
+			585
+		],
+		[
+			1270,
+			330,
+			1536,
+			330,
+			1536,
+			600,
+			1460,
+			610,
+			1400,
+			665,
+			1285,
+			665,
+			1255,
+			560
+		],
+		[
+			1150,
+			800,
+			1300,
+			760,
+			1536,
+			690,
+			1536,
+			864,
+			1150,
+			864
+		]
+	],
+	"foreground": [],
+	"grass": [],
+	"exits": [
+		{
+			"id": "ladder_down",
+			"label": "Thornwood Gate",
+			"rect": [
+				520,
+				844,
+				230,
+				20
+			],
+			"to_map": "thornwood_gate",
+			"to_entry": "from_canopy"
+		}
+	],
+	"entries": {
+		"from_thornwood": [
+			635,
+			800
+		],
+		"shrine": [
+			765,
+			690
+		]
+	},
+	"shrine": {
+		"rect": [
+			700,
+			640,
+			130,
+			40
+		]
+	},
+	"npcs": [
+		{
+			"id": "canopy_elder_bramwell",
+			"portrait": "",
+			"sprite": "parent",
+			"pos": [
+				600,
+				600
+			],
+			"facing": "down",
+			"requires": [
+				"starter"
+			],
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Bramwell: Welcome to Canopy Hollow. Our grandparents built up here when the forest floor flooded.",
+						"Bramwell: The kin taught us which branches would hold. We still ask them before we build."
+					]
+				}
+			]
+		},
+		{
+			"id": "canopy_gardener_lune",
+			"portrait": "",
+			"sprite": "rhea",
+			"pos": [
+				470,
+				560
+			],
+			"facing": "down",
+			"requires": [
+				"starter"
+			],
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Lune: The greenhouse keeps seedlings warm for Mossgate. Oren sends his apprentices to learn from it.",
+						"Lune: Thornwood's thorns only grew wild when the Hush reached the roots. They're calmer now."
+					]
+				}
+			]
+		},
+		{
+			"id": "canopy_rope_maker_fitz",
+			"portrait": "",
+			"sprite": "rowan_runtime",
+			"pos": [
+				950,
+				560
+			],
+			"facing": "left",
+			"requires": [
+				"starter"
+			],
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Fitz: Every bridge up here is my rope. I check each one at dawn.",
+						"Fitz: Gale kin help me carry the coils. They like the height."
+					]
+				}
+			]
+		},
+		{
+			"id": "canopy_child_wren",
+			"portrait": "",
+			"sprite": "tavi",
+			"pos": [
+				1150,
+				640
+			],
+			"facing": "down",
+			"requires": [
+				"starter"
+			],
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Pell: I climbed to the very top yesterday! You can see Saltreach's lighthouse from there.",
+						"Pell: Mum says I'm not allowed to do that again."
+					]
+				}
+			]
+		},
+		{
+			"id": "canopy_trader_sorrel",
+			"portrait": "",
+			"sprite": "shopkeeper",
+			"pos": [
+				498,
+				784
+			],
+			"facing": "right",
+			"requires": [
+				"starter"
+			],
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Sorrel: Fruit, nuts, rope, lanterns. Nothing fancy, but it all comes from the trees.",
+						"Sorrel: Brookhollow's Trade Post sells charms. Up here we trade stories."
+					]
+				}
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "canopy_greenhouse",
+			"rect": [
+				380,
+				500,
+				100,
+				30
+			],
+			"prompt": "Look",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Rows of seedlings under glass. A label reads: For Mossgate, with care."
+					]
+				}
+			]
+		},
+		{
+			"id": "canopy_acorn_cache",
+			"rect": [
+				1210,
+				610,
+				60,
+				50
+			],
+			"prompt": "Check the crates",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"unless": [
+								"canopy_cache_taken"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Behind the crates is a pouch tied with a ribbon: Revive Leaves, and a note that says 'for whoever needs them'."
+									]
+								},
+								{
+									"do": "give_item",
+									"item": "revive_leaf",
+									"amount": 2
+								},
+								{
+									"do": "set_flag",
+									"flag": "canopy_cache_taken"
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Just empty crates now."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"encounters": {}
+}
