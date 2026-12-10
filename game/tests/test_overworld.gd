@@ -701,3 +701,12 @@ func test_walking_down_beside_the_door_canopy_leaves_the_house() -> void:
 	check(f.position.x <= door.position.x and f.end.x >= door.end.x, "the farewell spans the whole door exit")
 	check(f.position.y < door.position.y, "the farewell starts above the door exit")
 	ow.free()
+
+
+func test_workroom_exit_sits_at_the_arch_and_points_up() -> void:
+	var ow: Node2D = load("res://scenes/overworld/overworld.tscn").instantiate()
+	ow.build("brookhollow_home", "start")
+	var labels := ow.get_children().filter(func(c): return c is Label).map(func(c): return c.text)
+	check(labels.has("Workroom ↑"), "the Workroom marker points up into the arch: %s" % [labels])
+	check(_exit_rect(ow, "workroom").position.y < 345, "the exit is at the back wall, not mid-floor")
+	ow.free()

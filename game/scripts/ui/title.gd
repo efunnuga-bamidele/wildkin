@@ -9,6 +9,8 @@ var _col := VBoxContainer.new()
 var _logo := TextureRect.new()
 var _name_edit: LineEdit  ## made fresh by each New Game: Back frees it with the menu
 var _look := "player_a"
+## Looks whose portrait is a full figure, with the head-and-shoulders region.
+const FULL_BODY_LOOKS := {"player_avatar": Rect2(116, 8, 280, 280)}
 
 
 func _ready() -> void:
@@ -108,7 +110,8 @@ func _label(text: String, size: int = 24) -> Label:
 func _place(top: bool) -> void:
 	_logo.visible = not top
 	_col.size = Vector2.ZERO  # shrink to the new contents
-	_col.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP if top else Control.PRESET_CENTER,
+	# The menu sits left of the hero in the title art so it never hides them.
+	_col.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT if top else Control.PRESET_CENTER_LEFT,
 		Control.PRESET_MODE_MINSIZE, 32)
 	_col.grow_vertical = Control.GROW_DIRECTION_END if top else Control.GROW_DIRECTION_BOTH
 
@@ -175,8 +178,9 @@ func _new_game() -> void:
 		b.toggle_mode = true
 		b.button_group = group
 		b.button_pressed = look == _look
-		b.icon = load("res://assets/portraits/%s.png" % look)
+		b.icon = look_icon(look)
 		b.expand_icon = true
+		_style_look_button(b)
 		b.custom_minimum_size = Vector2(120, 120)
 		b.toggled.connect(func(on): if on: _look = look)
 		row.add_child(b)
@@ -187,6 +191,34 @@ func _new_game() -> void:
 		_go())
 	_button("Back", _main)
 	_name_edit.grab_focus.call_deferred()
+
+
+## The look's portrait, cropped to head and shoulders when the art is full-body.
+static func look_icon(look: String) -> Texture2D:
+	var tex: Texture2D = load("res://assets/portraits/%s.png" % look)
+	if look not in FULL_BODY_LOOKS:
+		return tex
+	var bust := AtlasTexture.new()
+	bust.atlas = tex
+	bust.region = FULL_BODY_LOOKS[look]
+	return bust
+
+
+## A gold frame marks the chosen look; the others stay plain.
+static func _style_look_button(b: Button) -> void:
+	var plain := StyleBoxFlat.new()
+	plain.bg_color = Color(0.1, 0.12, 0.1, 0.55)
+	plain.set_corner_radius_all(12)
+	plain.set_border_width_all(3)
+	plain.border_color = Color(1, 1, 1, 0.25)
+	var chosen := plain.duplicate() as StyleBoxFlat
+	chosen.bg_color = Color(0.98, 0.83, 0.35, 0.35)
+	chosen.set_border_width_all(7)
+	chosen.border_color = Color(1.0, 0.82, 0.2)
+	for state in ["normal", "hover", "focus"]:
+		b.add_theme_stylebox_override(state, plain)
+	for state in ["pressed", "hover_pressed"]:
+		b.add_theme_stylebox_override(state, chosen)
 
 
 func _on_name_submitted(_text: String) -> void:

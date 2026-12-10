@@ -122,7 +122,7 @@ func build(id: String, entry_id: String, portrait: String = "player_a") -> void:
 	for exit in map.get("exits", []):
 		if exit.has("label"):
 			var marker := Label.new()
-			marker.text = str(exit["label"]) + " ↓"
+			marker.text = "%s %s" % [exit["label"], exit.get("arrow", "↓")]
 			marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			marker.add_theme_font_size_override("font_size", 20)
 			marker.add_theme_color_override("font_outline_color", Color("#291f23"))

@@ -23,12 +23,13 @@
 	"grass": [],
 	"exits": [
 		{"id": "front_door", "rect": [660,596, 250,110], "to_map": "brookhollow_town", "to_entry": "from_home"},
-		{"id": "workroom", "label": "Workroom", "rect": [915, 392, 52, 32], "to_map": "brookhollow_workroom", "to_entry": "door"}
+		{"id": "workroom", "label": "Workroom", "arrow": "↑",
+			"rect": [935, 334, 80, 28], "to_map": "brookhollow_workroom", "to_entry": "door"}
 	],
 	"entries": {
 		"start": [900,520],
 		"door": [770,560],
-		"from_workroom": [945,450]
+		"from_workroom": [975, 410]
 	},
 	"npcs": [
 		{"id": "parent", "portrait": "parent", "pos": [820,460], "facing": "down", "script": [
