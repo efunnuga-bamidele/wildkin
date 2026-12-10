@@ -22,11 +22,11 @@
 	],
 	"grass": [],
 	"exits": [
-		{"id": "front_door", "rect": [690,612, 160,48], "to_map": "brookhollow_town", "to_entry": "from_home"},
+		{"id": "front_door", "rect": [660,596, 250,110], "to_map": "brookhollow_town", "to_entry": "from_home"},
 		{"id": "workroom", "label": "Workroom", "rect": [915, 392, 52, 32], "to_map": "brookhollow_workroom", "to_entry": "door"}
 	],
 	"entries": {
-		"start": [1000,400],
+		"start": [900,520],
 		"door": [770,560],
 		"from_workroom": [945,450]
 	},
@@ -51,7 +51,7 @@
 						"Maren's observatory is the domed house up the hill, past the shrine."]}]}]}]}
 	],
 	"triggers": [
-		{"id": "farewell", "rect": [670,590, 200,75], "unless": ["got_salves"], "script": [
+		{"id": "farewell", "rect": [660,570, 250,90], "unless": ["got_salves"], "script": [
 			{"do": "cases", "cases": [
 				{"unless": ["parent_intro"], "steps": [
 					{"do": "say", "portrait": "parent", "text": [

@@ -250,11 +250,14 @@ func _walk(ow: Node2D, start_src: Vector2, action: String, seconds: float) -> Ar
 	ow.player.position = start_src * ow.scale_f
 	var path: Array = []
 	var dt := 1.0 / Engine.physics_ticks_per_second
-	Input.action_press(action)
+	var actions := action.split("+")
+	for a in actions:
+		Input.action_press(a)
 	for i in int(seconds / dt):
 		ow._physics_process(dt)
 		path.append(ow.player.position / ow.scale_f)
-	Input.action_release(action)
+	for a in actions:
+		Input.action_release(a)
 	return path
 
 
@@ -649,4 +652,50 @@ func test_resident_patrol_walks_pauses_near_player_and_stops_at_wall() -> void:
 	for i in 360:
 		ow._update_resident_patrols(1.0 / 60.0, false)
 		check(not _blocked_at(ow.map, body.position / ow.scale_f), "the resident stays out of the building")
+	ow.free()
+
+
+func _home() -> Node2D:
+	GameNode.ensure_input()
+	var ow: Node2D = load("res://scenes/overworld/overworld.tscn").instantiate()
+	ow.build("brookhollow_home", "start")
+	(Engine.get_main_loop() as SceneTree).root.add_child(ow)
+	return ow
+
+
+func _exit_rect(ow: Node2D, id: String) -> Rect2:
+	for e in ow.map["exits"]:
+		if e["id"] == id:
+			var r: Array = e["rect"]
+			return Rect2(r[0], r[1], r[2], r[3])
+	return Rect2()
+
+
+func test_new_game_start_is_not_beside_the_workroom_exit() -> void:
+	# On the phone, the first step down or left from the start warped into the
+	# Workroom before the player had met their parent.
+	var ow := _home()
+	var workroom := _exit_rect(ow, "workroom")
+	var start: Array = ow.map["entries"]["start"]
+	for action in ["move_down", "move_left", "move_down+move_left"]:
+		for p in _walk(ow, Vector2(start[0], start[1]), action, 0.4):
+			if workroom.has_point(p):
+				check(false, "a short %s from the start enters the Workroom exit at %s" % [action, p])
+				break
+	ow.free()
+
+
+func test_walking_down_beside_the_door_canopy_leaves_the_house() -> void:
+	# On the phone, holding down just right of the door slid the player along the
+	# canopy's slope and never reached the front door exit.
+	var ow := _home()
+	var door := _exit_rect(ow, "front_door")
+	for x in [700.0, 770.0, 840.0, 880.0]:
+		var path := _walk(ow, Vector2(x, 560), "move_down", 2.0)
+		check(path.any(func(p): return door.has_point(p)), "walking down from x=%d reaches the front door" % x)
+	# The parent's farewell (Salves, first-time intro) must fire before any way out.
+	var farewell: Array = ow.map["triggers"].filter(func(t): return t["id"] == "farewell")[0]["rect"]
+	var f := Rect2(farewell[0], farewell[1], farewell[2], farewell[3])
+	check(f.position.x <= door.position.x and f.end.x >= door.end.x, "the farewell spans the whole door exit")
+	check(f.position.y < door.position.y, "the farewell starts above the door exit")
 	ow.free()
