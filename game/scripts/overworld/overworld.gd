@@ -130,6 +130,10 @@ func build(id: String, entry_id: String, portrait: String = "player_a") -> void:
 			var opening := _rect(exit["rect"])
 			marker.position = Vector2(opening.get_center().x, opening.position.y) * scale_f
 			marker.position -= Vector2(marker.get_minimum_size().x * 0.5, 30)
+			# Keep markers for exits on the map's edge fully on the map.
+			marker.position.x = clampf(marker.position.x, 8.0,
+				maxf(8.0, map_size.x - marker.get_minimum_size().x - 8.0))
+			marker.position.y = maxf(marker.position.y, 8.0)
 			add_child(marker)
 	for foreground in map.get("foreground", []):
 		_add_foreground(bg.texture, foreground, art_scale)

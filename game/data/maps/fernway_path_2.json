@@ -61,9 +61,10 @@
 		},
 		{
 			"id": "west_path",
+			"label": "Brinecoast Meadow",
 			"rect": [0, 800, 20, 90],
-			"to_map": "saltreach",
-			"to_entry": "from_fernway"
+			"to_map": "brinecoast_meadow",
+			"to_entry": "east"
 		}
 	],
 	"entries": {

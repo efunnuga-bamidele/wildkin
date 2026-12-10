@@ -226,7 +226,7 @@
 	},
 	"npcs": [
 		{
-			"id": "willowmere_hiker_bram",
+			"id": "willowmere_hiker_tobin",
 			"portrait": "",
 			"sprite": "tavi",
 			"pos": [
@@ -243,13 +243,13 @@
 					"cases": [
 						{
 							"requires": [
-								"willowmere_bram_won"
+								"willowmere_tobin_won"
 							],
 							"steps": [
 								{
 									"do": "say",
 									"text": [
-										"Bram: Mind the mushrooms. The red ones make Petalpip sneeze."
+										"Tobin: Mind the mushrooms. The red ones make Petalpip sneeze."
 									]
 								}
 							]
@@ -259,12 +259,12 @@
 								{
 									"do": "say",
 									"text": [
-										"Bram: These willows have shaded this trail for a hundred years. Let's see if your team has roots too!"
+										"Tobin: These willows have shaded this trail for a hundred years. Let's see if your team has roots too!"
 									]
 								},
 								{
 									"do": "battle",
-									"keeper_name": "Hiker Bram",
+									"keeper_name": "Hiker Tobin",
 									"party": [
 										[
 											"acornling",
@@ -280,7 +280,7 @@
 									"won": [
 										{
 											"do": "set_flag",
-											"flag": "willowmere_bram_won"
+											"flag": "willowmere_tobin_won"
 										},
 										{
 											"do": "give_coins",
@@ -289,7 +289,7 @@
 										{
 											"do": "say",
 											"text": [
-												"Bram: Well walked! Mossgate's just past the glade."
+												"Tobin: Well walked! Mossgate's just past the glade."
 											]
 										}
 									],

@@ -1,0 +1,733 @@
+{
+	"name": "Brinecoast Road",
+	"image": "res://assets/areas/brinecoast_road.png",
+	"scale": 1.5,
+	"music": "",
+	"blocked": [
+		[
+			0,
+			0,
+			780,
+			0,
+			780,
+			180,
+			690,
+			190,
+			640,
+			280,
+			560,
+			260,
+			500,
+			200,
+			450,
+			160,
+			290,
+			130,
+			130,
+			160,
+			0,
+			170
+		],
+		[
+			780,
+			0,
+			880,
+			0,
+			880,
+			190,
+			780,
+			190
+		],
+		[
+			880,
+			0,
+			1536,
+			0,
+			1536,
+			320,
+			1370,
+			340,
+			1300,
+			380,
+			1150,
+			380,
+			1100,
+			330,
+			980,
+			300,
+			940,
+			250,
+			880,
+			200
+		],
+		[
+			125,
+			230,
+			260,
+			250,
+			260,
+			300,
+			125,
+			280
+		],
+		[
+			900,
+			320,
+			990,
+			320,
+			990,
+			460,
+			900,
+			460
+		],
+		[
+			600,
+			260,
+			690,
+			260,
+			690,
+			360,
+			600,
+			360
+		],
+		[
+			0,
+			170,
+			125,
+			170,
+			125,
+			280,
+			260,
+			300,
+			330,
+			330,
+			300,
+			410,
+			490,
+			370,
+			495,
+			450,
+			300,
+			470,
+			0,
+			500
+		],
+		[
+			0,
+			480,
+			230,
+			470,
+			230,
+			620,
+			120,
+			700,
+			0,
+			700
+		],
+		[
+			170,
+			660,
+			300,
+			660,
+			300,
+			740,
+			180,
+			740
+		],
+		[
+			150,
+			864,
+			410,
+			665,
+			420,
+			730,
+			250,
+			864
+		],
+		[
+			0,
+			700,
+			120,
+			700,
+			150,
+			864,
+			0,
+			864
+		],
+		[
+			1330,
+			470,
+			1450,
+			440,
+			1536,
+			450,
+			1536,
+			864,
+			1330,
+			864,
+			1310,
+			620
+		],
+		[
+			1140,
+			700,
+			1330,
+			700,
+			1330,
+			864,
+			1140,
+			864
+		],
+		[
+			860,
+			780,
+			1100,
+			770,
+			1110,
+			864,
+			860,
+			864
+		],
+		[
+			600,
+			520,
+			700,
+			520,
+			700,
+			580,
+			600,
+			580
+		]
+	],
+	"foreground": [],
+	"grass": [
+		[
+			240,
+			480,
+			560,
+			470,
+			600,
+			520,
+			560,
+			700,
+			330,
+			650,
+			260,
+			560
+		],
+		[
+			900,
+			620,
+			1300,
+			560,
+			1320,
+			700,
+			1100,
+			760,
+			900,
+			720
+		]
+	],
+	"exits": [
+		{
+			"id": "south_path",
+			"label": "Brinecoast Meadow",
+			"rect": [
+				420,
+				844,
+				300,
+				20
+			],
+			"to_map": "brinecoast_meadow",
+			"to_entry": "north"
+		},
+		{
+			"id": "east_path",
+			"label": "Saltreach",
+			"rect": [
+				1516,
+				385,
+				20,
+				60
+			],
+			"to_map": "saltreach",
+			"to_entry": "from_fernway"
+		}
+	],
+	"entries": {
+		"south": [
+			560,
+			810
+		],
+		"east": [
+			1470,
+			415
+		]
+	},
+	"npcs": [
+		{
+			"id": "juno_road",
+			"portrait": "juno",
+			"sprite": "juno",
+			"pos": [
+				760,
+				480
+			],
+			"facing": "down",
+			"requires": [
+				"starter"
+			],
+			"unless": [
+				"juno_road_won"
+			],
+			"script": [
+				{
+					"do": "say",
+					"portrait": "juno",
+					"text": [
+						"Saltreach is just east. Beat me first!"
+					]
+				}
+			]
+		},
+		{
+			"id": "brinecoast_hiker_wells",
+			"portrait": "",
+			"sprite": "rowan_runtime",
+			"pos": [
+				300,
+				250
+			],
+			"facing": "down",
+			"requires": [
+				"starter"
+			],
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"brinecoast_wells_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Wells: The stairs are steep. Mind your step."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Wells: From up here you can almost smell the sea. Care for a climb-top battle?"
+									]
+								},
+								{
+									"do": "battle",
+									"keeper_name": "Hiker Wells",
+									"party": [
+										[
+											"pebbun",
+											13
+										],
+										[
+											"pipwind",
+											13
+										],
+										[
+											"buzzbit",
+											13
+										]
+									],
+									"ai_tier": 1,
+									"background": "bg_forest",
+									"won": [
+										{
+											"do": "set_flag",
+											"flag": "brinecoast_wells_won"
+										},
+										{
+											"do": "give_coins",
+											"amount": 520
+										},
+										{
+											"do": "say",
+											"text": [
+												"Wells: Well fought. Marisol's hall is right by the harbour."
+											]
+										}
+									],
+									"lost": [
+										{
+											"do": "say",
+											"text": [
+												"Rest up at a Hearth Shrine and come back any time."
+											]
+										},
+										{
+											"do": "heal_party"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "brinecoast_road_sign",
+			"rect": [
+				900,
+				320,
+				90,
+				140
+			],
+			"text": "Brinecoast Road. East: Saltreach Harbour. South: Brinecoast Meadow. North: Sunken Lighthouse (path closed)."
+		}
+	],
+	"triggers": [
+		{
+			"id": "juno_road_battle",
+			"rect": [
+				230,
+				540,
+				1100,
+				70
+			],
+			"requires": [
+				"starter"
+			],
+			"unless": [
+				"juno_road_won"
+			],
+			"script": [
+				{
+					"do": "say",
+					"portrait": "juno",
+					"text": [
+						"Took you long enough! I heard you cleared Thornwood. Let's see if it made you any tougher."
+					]
+				},
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"juno_starter=drizzlet"
+							],
+							"steps": [
+								{
+									"do": "battle",
+									"keeper_name": "Juno",
+									"portrait": "juno",
+									"party": [
+										[
+											"pipwind",
+											12
+										],
+										[
+											"pebbun",
+											12
+										],
+										[
+											"drizzlet",
+											14
+										]
+									],
+									"ai_tier": 1,
+									"background": "bg_forest",
+									"won": [
+										{
+											"do": "say",
+											"portrait": "juno",
+											"text": [
+												"...You've gotten good. Really good.",
+												"Aunt Rowan says Saltreach's kin went silent overnight. The Wardens keep saying it's under control.",
+												"If it was, why do I keep finding empty nests? Come on, she'll want to see you too."
+											]
+										},
+										{
+											"do": "give_coins",
+											"amount": 600
+										},
+										{
+											"do": "set_flag",
+											"flag": "juno_road_won"
+										},
+										{
+											"do": "move_npc",
+											"npc": "juno_road",
+											"to": [
+												1500,
+												430
+											]
+										},
+										{
+											"do": "hide_npc",
+											"npc": "juno_road"
+										}
+									],
+									"lost": [
+										{
+											"do": "say",
+											"portrait": "juno",
+											"text": [
+												"Ha! Still a step behind.",
+												"Go patch your kin up. I'll be right here."
+											]
+										},
+										{
+											"do": "heal_party"
+										},
+										{
+											"do": "push_player",
+											"by": [
+												0,
+												70
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"requires": [
+								"juno_starter=sproutle"
+							],
+							"steps": [
+								{
+									"do": "battle",
+									"keeper_name": "Juno",
+									"portrait": "juno",
+									"party": [
+										[
+											"pipwind",
+											12
+										],
+										[
+											"glimmerfin",
+											12
+										],
+										[
+											"sproutle",
+											14
+										]
+									],
+									"ai_tier": 1,
+									"background": "bg_forest",
+									"won": [
+										{
+											"do": "say",
+											"portrait": "juno",
+											"text": [
+												"...You've gotten good. Really good.",
+												"Aunt Rowan says Saltreach's kin went silent overnight. The Wardens keep saying it's under control.",
+												"If it was, why do I keep finding empty nests? Come on, she'll want to see you too."
+											]
+										},
+										{
+											"do": "give_coins",
+											"amount": 600
+										},
+										{
+											"do": "set_flag",
+											"flag": "juno_road_won"
+										},
+										{
+											"do": "move_npc",
+											"npc": "juno_road",
+											"to": [
+												1500,
+												430
+											]
+										},
+										{
+											"do": "hide_npc",
+											"npc": "juno_road"
+										}
+									],
+									"lost": [
+										{
+											"do": "say",
+											"portrait": "juno",
+											"text": [
+												"Ha! Still a step behind.",
+												"Go patch your kin up. I'll be right here."
+											]
+										},
+										{
+											"do": "heal_party"
+										},
+										{
+											"do": "push_player",
+											"by": [
+												0,
+												70
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "battle",
+									"keeper_name": "Juno",
+									"portrait": "juno",
+									"party": [
+										[
+											"pipwind",
+											12
+										],
+										[
+											"pebbun",
+											12
+										],
+										[
+											"cindrel",
+											14
+										]
+									],
+									"ai_tier": 1,
+									"background": "bg_forest",
+									"won": [
+										{
+											"do": "say",
+											"portrait": "juno",
+											"text": [
+												"...You've gotten good. Really good.",
+												"Aunt Rowan says Saltreach's kin went silent overnight. The Wardens keep saying it's under control.",
+												"If it was, why do I keep finding empty nests? Come on, she'll want to see you too."
+											]
+										},
+										{
+											"do": "give_coins",
+											"amount": 600
+										},
+										{
+											"do": "set_flag",
+											"flag": "juno_road_won"
+										},
+										{
+											"do": "move_npc",
+											"npc": "juno_road",
+											"to": [
+												1500,
+												430
+											]
+										},
+										{
+											"do": "hide_npc",
+											"npc": "juno_road"
+										}
+									],
+									"lost": [
+										{
+											"do": "say",
+											"portrait": "juno",
+											"text": [
+												"Ha! Still a step behind.",
+												"Go patch your kin up. I'll be right here."
+											]
+										},
+										{
+											"do": "heal_party"
+										},
+										{
+											"do": "push_player",
+											"by": [
+												0,
+												70
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"encounters": {
+		"day": [
+			[
+				"pipwind",
+				11,
+				14,
+				18
+			],
+			[
+				"glimmerfin",
+				11,
+				14,
+				14
+			],
+			[
+				"buzzbit",
+				11,
+				14,
+				16
+			],
+			[
+				"shellby",
+				12,
+				15,
+				14
+			],
+			[
+				"puddlop",
+				11,
+				14,
+				12
+			],
+			[
+				"chillfin",
+				13,
+				15,
+				4
+			]
+		],
+		"night": [
+			[
+				"glimmerfin",
+				11,
+				14,
+				16
+			],
+			[
+				"buzzbit",
+				11,
+				14,
+				16
+			],
+			[
+				"shellby",
+				12,
+				15,
+				14
+			],
+			[
+				"chillfin",
+				13,
+				15,
+				6
+			],
+			[
+				"flickit",
+				11,
+				14,
+				10
+			]
+		]
+	}
+}

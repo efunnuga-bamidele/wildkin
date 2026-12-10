@@ -118,7 +118,8 @@ func practice_progress() -> Vector2i:
 	var flags: Dictionary = story["flags"]
 	var progress := Vector2i.ZERO
 	for flag in ["beat_tavi", "nell_bridge_trial_won", "iris_practice_won", "rimefall_rook_bout",
-			"willowmere_bram_won", "willowmere_ines_won"]:
+			"willowmere_tobin_won", "willowmere_ines_won", "brinecoast_pim_won", "brinecoast_hale_won",
+			"brinecoast_wells_won"]:
 		progress += Vector2i(int(bool(flags.get(flag, false))), 1)
 	for board in GameData.practice_trials:
 		for group in GameData.practice_trials[board]["groups"]:

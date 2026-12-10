@@ -1,0 +1,577 @@
+{
+	"name": "Brinecoast Meadow",
+	"image": "res://assets/areas/brinecoast_meadow.png",
+	"scale": 1.5,
+	"music": "",
+	"blocked": [
+		[
+			0,
+			0,
+			690,
+			0,
+			690,
+			60,
+			540,
+			90,
+			520,
+			130,
+			360,
+			150,
+			300,
+			180,
+			240,
+			150,
+			100,
+			190,
+			0,
+			200
+		],
+		[
+			395,
+			180,
+			480,
+			180,
+			480,
+			290,
+			395,
+			290
+		],
+		[
+			0,
+			200,
+			250,
+			180,
+			330,
+			260,
+			280,
+			300,
+			200,
+			300,
+			100,
+			280,
+			0,
+			300
+		],
+		[
+			100,
+			380,
+			190,
+			380,
+			190,
+			500,
+			100,
+			500
+		],
+		[
+			0,
+			300,
+			60,
+			300,
+			60,
+			560,
+			0,
+			560
+		],
+		[
+			0,
+			580,
+			440,
+			560,
+			440,
+			640,
+			0,
+			650
+		],
+		[
+			445,
+			515,
+			500,
+			515,
+			500,
+			580,
+			445,
+			580
+		],
+		[
+			240,
+			740,
+			560,
+			640,
+			590,
+			660,
+			590,
+			700,
+			260,
+			780
+		],
+		[
+			0,
+			640,
+			20,
+			640,
+			20,
+			760,
+			0,
+			760
+		],
+		[
+			0,
+			760,
+			180,
+			740,
+			260,
+			800,
+			250,
+			864,
+			0,
+			864
+		],
+		[
+			250,
+			800,
+			460,
+			780,
+			480,
+			864,
+			250,
+			864
+		],
+		[
+			900,
+			864,
+			1270,
+			690,
+			1300,
+			720,
+			960,
+			864
+		],
+		[
+			1250,
+			590,
+			1430,
+			470,
+			1536,
+			470,
+			1536,
+			864,
+			1250,
+			864,
+			1225,
+			680
+		],
+		[
+			1320,
+			160,
+			1536,
+			140,
+			1536,
+			395,
+			1440,
+			395,
+			1340,
+			330
+		],
+		[
+			860,
+			0,
+			1536,
+			0,
+			1536,
+			140,
+			1350,
+			160,
+			1150,
+			130,
+			1120,
+			60,
+			860,
+			90
+		],
+		[
+			920,
+			420,
+			980,
+			350,
+			1100,
+			340,
+			1250,
+			330,
+			1380,
+			380,
+			1360,
+			440,
+			1290,
+			510,
+			1200,
+			550,
+			1080,
+			540,
+			960,
+			480
+		]
+	],
+	"foreground": [],
+	"grass": [
+		[
+			500,
+			120,
+			810,
+			120,
+			820,
+			220,
+			700,
+			250,
+			520,
+			250
+		],
+		[
+			880,
+			120,
+			1130,
+			110,
+			1200,
+			250,
+			900,
+			280
+		],
+		[
+			550,
+			380,
+			880,
+			320,
+			880,
+			520,
+			700,
+			560,
+			590,
+			500
+		],
+		[
+			200,
+			380,
+			420,
+			370,
+			430,
+			550,
+			200,
+			555
+		],
+		[
+			620,
+			600,
+			1220,
+			570,
+			1230,
+			690,
+			900,
+			840,
+			600,
+			840
+		]
+	],
+	"exits": [
+		{
+			"id": "east_path",
+			"label": "Fernway Path 2",
+			"rect": [
+				1516,
+				395,
+				20,
+				60
+			],
+			"to_map": "fernway_path_2",
+			"to_entry": "west"
+		},
+		{
+			"id": "north_path",
+			"label": "Brinecoast Road",
+			"rect": [
+				700,
+				0,
+				100,
+				22
+			],
+			"to_map": "brinecoast_road",
+			"to_entry": "south"
+		}
+	],
+	"entries": {
+		"east": [
+			1470,
+			425
+		],
+		"north": [
+			750,
+			70
+		]
+	},
+	"npcs": [
+		{
+			"id": "brinecoast_angler_pim",
+			"portrait": "",
+			"sprite": "tavi",
+			"pos": [
+				90,
+				700
+			],
+			"facing": "right",
+			"requires": [
+				"starter"
+			],
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"brinecoast_pim_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Pim: Lily pads mean Puddlop. Trust me."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Pim: The pond's quiet today. Fish aren't biting, so let's battle instead!"
+									]
+								},
+								{
+									"do": "battle",
+									"keeper_name": "Angler Pim",
+									"party": [
+										[
+											"puddlop",
+											11
+										],
+										[
+											"shellby",
+											12
+										]
+									],
+									"ai_tier": 1,
+									"background": "bg_grass_day",
+									"won": [
+										{
+											"do": "set_flag",
+											"flag": "brinecoast_pim_won"
+										},
+										{
+											"do": "give_coins",
+											"amount": 420
+										},
+										{
+											"do": "say",
+											"text": [
+												"Pim: You reel them in fast. Saltreach is up the road, north."
+											]
+										}
+									],
+									"lost": [
+										{
+											"do": "say",
+											"text": [
+												"Rest up at a Hearth Shrine and come back any time."
+											]
+										},
+										{
+											"do": "heal_party"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "brinecoast_ranger_hale",
+			"portrait": "",
+			"sprite": "rook",
+			"pos": [
+				860,
+				300
+			],
+			"facing": "down",
+			"requires": [
+				"starter"
+			],
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"requires": [
+								"brinecoast_hale_won"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Hale: Tall grass hides more than you think."
+									]
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Hale: I patrol this meadow for the Wardens. Show me you can handle what lives here."
+									]
+								},
+								{
+									"do": "battle",
+									"keeper_name": "Ranger Hale",
+									"party": [
+										[
+											"pipwind",
+											11
+										],
+										[
+											"buzzbit",
+											12
+										],
+										[
+											"glimmerfin",
+											11
+										]
+									],
+									"ai_tier": 1,
+									"background": "bg_grass_day",
+									"won": [
+										{
+											"do": "set_flag",
+											"flag": "brinecoast_hale_won"
+										},
+										{
+											"do": "give_coins",
+											"amount": 460
+										},
+										{
+											"do": "say",
+											"text": [
+												"Hale: Good. The road north gets windy near the cliffs."
+											]
+										}
+									],
+									"lost": [
+										{
+											"do": "say",
+											"text": [
+												"Rest up at a Hearth Shrine and come back any time."
+											]
+										},
+										{
+											"do": "heal_party"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "brinecoast_meadow_sign",
+			"rect": [
+				445,
+				515,
+				55,
+				65
+			],
+			"text": "Brinecoast Meadow. North: Brinecoast Road to Saltreach. East: Fernway Path."
+		}
+	],
+	"encounters": {
+		"day": [
+			[
+				"puddlop",
+				10,
+				13,
+				18
+			],
+			[
+				"glimmerfin",
+				10,
+				13,
+				16
+			],
+			[
+				"pipwind",
+				10,
+				13,
+				18
+			],
+			[
+				"buzzbit",
+				10,
+				13,
+				14
+			],
+			[
+				"shellby",
+				11,
+				14,
+				12
+			],
+			[
+				"chillfin",
+				12,
+				14,
+				3
+			]
+		],
+		"night": [
+			[
+				"puddlop",
+				10,
+				13,
+				16
+			],
+			[
+				"glimmerfin",
+				10,
+				13,
+				18
+			],
+			[
+				"buzzbit",
+				10,
+				13,
+				16
+			],
+			[
+				"shellby",
+				11,
+				14,
+				12
+			],
+			[
+				"chillfin",
+				12,
+				14,
+				5
+			],
+			[
+				"flickit",
+				10,
+				13,
+				10
+			]
+		]
+	}
+}

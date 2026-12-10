@@ -396,8 +396,8 @@
 				20,
 				70
 			],
-			"to_map": "fernway_path_2",
-			"to_entry": "west"
+			"to_map": "brinecoast_road",
+			"to_entry": "east"
 		},
 		{
 			"id": "cinder_road",

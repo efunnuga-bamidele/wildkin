@@ -7,7 +7,7 @@ The totals below are production targets. Every authored fight is counted once, i
 | Chapter | Required bouts | Optional bouts | Story beats and locations |
 | --- | ---: | ---: | --- |
 | 1. The Missing Chorus | 9 | 40 | Home, Brookhollow, Fernway, Willowmere Trail, Mossgate, Thornwood Maze. Choose a partner. Juno mistakes the silence for obedience. Follow a rescued Glimmerfin to Mossgate. Calder traces the Hush to the greenhouse. Order Scout Ferris has shut the sap wheels in Thornwood Maze; the player solves the wheel puzzle and beats Ferris to restore the greenhouse. Oren awards the Grove Sigil after the player proves they can protect it. |
-| 2. The Tide Ledger | 7 | 44 | Saltreach and coastal trails. Rowan investigates boats arriving without their kin crews. Marisol helps unlock an old tide signal. The ledger reveals who bought the missing crews' tracking charms. |
+| 2. The Tide Ledger | 8 | 47 | Brinecoast Meadow and Brinecoast Road, where Juno battles the player a second time, then Saltreach and coastal trails. Rowan investigates boats arriving without their kin crews. Marisol helps unlock an old tide signal. The ledger reveals who bought the missing crews' tracking charms. |
 | 3. The Silent Mine | 8 | 44 | Cinderpeak and the lower mine. Brann shuts down the forge after a rescue crew goes missing. The player reroutes the safety bells and exposes ore shipments that supplied the Quiet Order's Wardstone experiments. |
 | 4. Letters in the Wind | 7 | 46 | Galewatch and the ridge. Lio and Lumi find Ashlow's unsent letters in a wrecked courier basket. Ilka restores the relay while the player intercepts couriers with falsified orders. |
 | 5. The Night Auction | 8 | 50 | Voltara and the auction district. Rowan identifies a buyer. Dex helps the player enter the auction. The Gilded Hand's records show that the network can be reversed, at a cost to nearby habitats. |
@@ -15,7 +15,7 @@ The totals below are production targets. Every authored fight is counted once, i
 | 7. Borrowed Voices | 8 | 49 | Ironhold and the foundry. Kael challenges the Assembly's claim that artificial calls can restore bonds. The player rescues a kin whose calls the Assembly recorded, then uses the freed signal to locate the network's source. |
 | 8. A Place to Rest | 13 | 56 | Hollowmoor and Stillheart Citadel. Nyra opens the way through the Wardstones. Juno buys time for the evacuation. The player faces Ashlow and Nyxhal, then gives each region control of its own Wardstone. |
 | 9. Lantern Council | 5 | 30 | Summit Sanctum. Four councillors and the Lantern Keeper test what the player learned about teamwork and adapting their party. The closing scene returns to Brookhollow as the kin calls come back. |
-| **Total** | **73** | **408** | **481 authored campaign battles** |
+| **Total** | **74** | **411** | **485 authored campaign battles** |
 
 ## Chapter 1 script
 

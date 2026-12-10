@@ -81,19 +81,19 @@ func test_saltreach_exits_sit_on_the_painted_roads() -> void:
 			check(r[0] > size.x * 0.66 and r[1] + r[3] >= size.y, "the Cinder road leaves at the bottom right")
 
 
-func test_saltreach_and_fernway_warp_both_ways() -> void:
+func test_saltreach_and_brinecoast_road_warp_both_ways() -> void:
 	var town := Overworld.load_map("saltreach")
-	var route := Overworld.load_map("fernway_path_2")
-	var out: Array = town["exits"].filter(func(e): return e["to_map"] == "fernway_path_2")
+	var route := Overworld.load_map("brinecoast_road")
+	var out: Array = town["exits"].filter(func(e): return e["to_map"] == "brinecoast_road")
 	var back: Array = route["exits"].filter(func(e): return e["to_map"] == "saltreach")
-	eq(out.size(), 1, "saltreach exits to Fernway Path")
-	eq(back.size(), 1, "Fernway Path exits to saltreach")
-	check(route["entries"].has(out[0]["to_entry"]), "fernway has the arrival entry")
+	eq(out.size(), 1, "saltreach exits to Brinecoast Road")
+	eq(back.size(), 1, "Brinecoast Road exits to saltreach")
+	check(route["entries"].has(out[0]["to_entry"]), "the road has the arrival entry")
 	check(town["entries"].has(back[0]["to_entry"]), "saltreach has the arrival entry")
 	var r: Array = back[0]["rect"]
-	check(not _blocked(route, Vector2(r[0] + r[2] * 0.5, r[1] + r[3] * 0.5)), "fernway west exit is walkable")
+	check(not _blocked(route, Vector2(r[0] + r[2] * 0.5, r[1] + r[3] * 0.5)), "the road east exit is walkable")
 	var e: Array = route["entries"][out[0]["to_entry"]]
-	check(not _blocked(route, Vector2(e[0], e[1])), "fernway west entry is walkable")
+	check(not _blocked(route, Vector2(e[0], e[1])), "the road east entry is walkable")
 
 
 func test_glimmerfin_mystery_is_solvable_in_saltreach() -> void:
@@ -227,3 +227,20 @@ func test_tidewalk_needs_the_sigil_and_has_reversible_landings() -> void:
 	var reach := preload("res://tests/reachability.gd").new(map)
 	for to in [route[0], route.back()]:
 		check(reach.standable(Vector2(to[0], to[1])), "the landing has room for the player's feet")
+
+
+func test_juno_road_battle_uses_her_starter_and_can_be_retried() -> void:
+	var trigger: Dictionary = Overworld.load_map("brinecoast_road")["triggers"].filter(
+		func(t): return t["id"] == "juno_road_battle")[0]
+	var r := preload("res://scripts/overworld/story_runner.gd").new(GameState.new_game("Ivy", Rng.new(3)), Rng.new(4))
+	r.auto = true
+	r.battle_results = ["lost", "won"]
+	r.state.player["map_id"] = "brinecoast_road"
+	r.state.story["flags"]["starter"] = "cindrel"
+	r.state.story["flags"]["juno_starter"] = "drizzlet"
+	r.run(trigger["script"])
+	check(not r.state.story["flags"].get("juno_road_won", false), "a loss leaves Juno waiting")
+	eq(r.battles[0]["enemy_party"].members.back().species_id, "drizzlet", "Juno leads with her own starter's line")
+	r.run(trigger["script"])
+	check(r.state.story["flags"].get("juno_road_won", false), "beating Juno clears the road")
+	eq(r.battles.size(), 2, "the retry is a second battle")

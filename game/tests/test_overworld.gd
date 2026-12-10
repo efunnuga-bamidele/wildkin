@@ -227,7 +227,8 @@ func test_exits_are_reachable_and_routes_go_both_ways() -> void:
 	for link in [["brookhollow_town", "fernway_path_1"], ["fernway_path_1", "fernway_path_2"],
 			["brookhollow_town", "brookhollow_home"], ["fernway_path_2", "willowmere_trail_a"],
 			["willowmere_trail_a", "willowmere_trail_b"], ["willowmere_trail_b", "mossgate_town"],
-			["willowmere_trail_b", "thornwood_gate"], ["thornwood_gate", "thornwood_heart"]]:
+			["willowmere_trail_b", "thornwood_gate"], ["thornwood_gate", "thornwood_heart"],
+			["fernway_path_2", "brinecoast_meadow"], ["brinecoast_meadow", "brinecoast_road"], ["brinecoast_road", "saltreach"]]:
 		check(Overworld.load_map(link[0])["exits"].any(func(x): return x["to_map"] == link[1]),
 			"%s links to %s" % link)
 
@@ -710,3 +711,15 @@ func test_workroom_exit_sits_at_the_arch_and_points_up() -> void:
 	check(labels.has("Workroom ↑"), "the Workroom marker points up into the arch: %s" % [labels])
 	check(_exit_rect(ow, "workroom").position.y < 345, "the exit is at the back wall, not mid-floor")
 	ow.free()
+
+
+func test_exit_markers_stay_on_the_map() -> void:
+	for id in ["brinecoast_meadow", "brinecoast_road", "fernway_path_2", "thornwood_gate"]:
+		var ow: Node2D = load("res://scenes/overworld/overworld.tscn").instantiate()
+		ow.build(id, "")
+		for c in ow.get_children():
+			if c is Label:
+				check(c.position.x >= 0 and c.position.x + c.get_minimum_size().x <= ow.map_size.x,
+					"%s marker '%s' fits across the map" % [id, c.text])
+				check(c.position.y >= 0, "%s marker '%s' is below the top edge" % [id, c.text])
+		ow.free()
