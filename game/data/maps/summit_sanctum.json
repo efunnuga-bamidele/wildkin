@@ -343,7 +343,8 @@
 					797
 				]
 			]
-		}
+		},
+		{"id": "circle_steward", "portrait": "", "sprite": "calder", "pos": [880, 600], "facing": "down", "script": [{"do": "cases", "cases": [{"unless": ["circle_won"], "steps": [{"do": "say", "text": ["Steward Halloran: Champion. The Circle meets here: Thorne, Ashlow, Juno and Maren, back to back.", "Steward Halloran: No healing between battles. Items are fine. Win all four and the Sanctum bells ring for you."]}]}, {"steps": [{"do": "say", "text": ["Steward Halloran: The Circle remembers you. Each time you win, they come back stronger."]}]}]}, {"do": "circle", "ids": ["circle_thorne", "circle_ashlow", "circle_juno", "circle_maren"], "prize": {"coins": 20000, "items": {"master_charm": 1, "learning_charm": 2}}}], "requires": ["wildkin_credits_seen"]}
 	],
 	"signs": [
 		{

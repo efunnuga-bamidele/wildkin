@@ -690,7 +690,8 @@ func _roll_encounter() -> void:
 	var pick := Encounters.pick(map.get("encounters", {}), night, game.rng)
 	if pick.is_empty():
 		return
-	var wild := Kin.create(pick[0], pick[1], game.rng)
+	var wild := Kin.create(pick[0], Encounters.postgame_level(pick[1], game.state.story["flags"]), game.rng)
+	Encounters.apply_lens(wild, game.state.bag, game.rng)
 	wild.met_location = map_id
 	var seen_count: int = game.state.record_seen(wild.species_id)
 	var mine := Party.new()

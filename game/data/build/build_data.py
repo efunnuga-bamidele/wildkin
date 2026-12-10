@@ -235,11 +235,14 @@ ITEMS = [
     ("repel_incense", "Repel Incense", 400, "field", {"repel_steps": 200}, "Weaker wild kin keep away for 200 steps."),
     ("escape_rope", "Escape Rope", 500, "field", {"escape": True}, "Leave a stage instantly."),
     ("glowseed", "Glowseed", 0, "key", {}, "A seed that glows warmly. Hushed kin like it."),
-    ("old_accord_shard", "Old Accord Shard", 0, "evolve", {}, "An ancient fragment. Some kin react to it."),
+    ("old_accord_shard", "Old Accord Shard", 0, "evolve", {"evolves_species": "runecub"}, "Use from Runecub's party summary to evolve it into Glyphion early."),
     ("starshard", "Starshard", 0, "treasure", {"sell": 2500}, "A glittering shard. Sells well."),
     ("pearl", "Pearl", 0, "treasure", {"sell": 700}, "A shiny pearl. Sells well."),
     ("old_coin", "Old Coin", 0, "treasure", {"sell": 1500}, "An old coin with a kin emblem."),
-    ("old_rod", "Old Rod", 0, "key", {"rod": 1}, "Fish for kin in water."),
+    ("old_rod", "Old Rod", 0, "key", {"rod": 1}, "Cast from marked banks for shallow-water kin."),
+    ("good_rod", "Good Rod", 0, "key", {"rod": 2}, "A longer rod for the open water at Saltreach."),
+    ("fine_rod", "Fine Rod", 0, "key", {"rod": 3}, "A reinforced rod that can fish in Rimefall's icy pools."),
+    ("gleaming_lens", "Gleaming Lens", 0, "key", {"gleam_rolls": 3}, "Triples the chance of meeting a gleaming kin."),
 ]
 
 

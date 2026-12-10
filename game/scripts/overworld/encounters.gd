@@ -20,3 +20,25 @@ static func pick(table: Dictionary, night: bool, rng: Rng) -> Array:
 		return []
 	var row: Array = rows[rng.weighted_index(rows.map(func(r): return float(r[3])))]
 	return [str(row[0]), rng.randi_range(int(row[1]), int(row[2]))]
+
+
+const POSTGAME_BOOST := 15
+const MAX_LEVEL := 100
+
+
+## After the credits every wild kin is POSTGAME_BOOST levels stronger.
+static func postgame_level(level: int, flags: Dictionary) -> int:
+	if flags.get("wildkin_credits_seen", false):
+		return mini(MAX_LEVEL, level + POSTGAME_BOOST)
+	return level
+
+
+## The Gleaming Lens rolls the gleaming chance again (three rolls in all).
+static func apply_lens(wild: Kin, bag: Bag, rng: Rng) -> void:
+	if wild.gleaming or bag.count("gleaming_lens") <= 0:
+		return
+	var rolls := int(GameData.items["gleaming_lens"]["data"].get("gleam_rolls", 3))
+	for i in rolls - 1:
+		if rng.randi_range(1, Kin.GLEAM_ODDS) == 1:
+			wild.gleaming = true
+			return

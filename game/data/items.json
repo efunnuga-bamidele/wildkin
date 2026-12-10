@@ -189,7 +189,9 @@
   "name": "Old Accord Shard",
   "price": 0,
   "pocket": "evolve",
-  "data": {"evolves_species": "runecub"},
+  "data": {
+   "evolves_species": "runecub"
+  },
   "desc": "Use from Runecub's party summary to evolve it into Glyphion early."
  },
  "starshard": {
@@ -232,14 +234,27 @@
   "name": "Good Rod",
   "price": 0,
   "pocket": "key",
-  "data": {"rod": 2},
+  "data": {
+   "rod": 2
+  },
   "desc": "A longer rod for the open water at Saltreach."
  },
  "fine_rod": {
   "name": "Fine Rod",
   "price": 0,
   "pocket": "key",
-  "data": {"rod": 3},
+  "data": {
+   "rod": 3
+  },
   "desc": "A reinforced rod that can fish in Rimefall's icy pools."
+ },
+ "gleaming_lens": {
+  "name": "Gleaming Lens",
+  "price": 0,
+  "pocket": "key",
+  "data": {
+   "gleam_rolls": 3
+  },
+  "desc": "Triples the chance of meeting a gleaming kin."
  }
 }

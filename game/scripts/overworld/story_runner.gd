@@ -53,6 +53,9 @@
 ##   visited   {maps, yes?: steps, no?: steps}       has the player been to every map?
 ##   arcade    {}                       opens the Voltara Arcade (nothing in auto mode)
 ##   contest   {}                       a Kin Contest: pick a quality, rank and kin
+##   circle    {ids, prize}             the postgame Circle: the keepers back to back
+##                                      with no healing, weekly, 5 levels higher
+##                                      per clear up to 90
 ##   daily_visitor {visitors: [{name, lines, gift: {item, amount}}]}
 ##                 today's visitor (by the real-time day) says hello and gives
 ##                 their gift once per day
@@ -252,6 +255,8 @@ func _step(s: Dictionary) -> void:
 			var sigils: Array = state.story["sigils"]
 			if not sigils.has(str(s["id"])):
 				sigils.append(str(s["id"]))
+		"circle":
+			await _circle(s)
 		"council_run":
 			var all_won := true
 			for id in s["ids"]:
@@ -423,6 +428,55 @@ func _contest() -> void:
 		await _give_prize({"coins": int(prize[3]), "items": {str(prize[4]): 1}})
 
 
+const CIRCLE_MAX_LEVEL := 90
+
+
+## Levels the Circle adds after `clears` wins: 5 per clear, until the strongest
+## kin reaches CIRCLE_MAX_LEVEL.
+static func circle_bonus(clears: int, top_level: int) -> int:
+	return clampi(clears * 5, 0, maxi(0, CIRCLE_MAX_LEVEL - top_level))
+
+
+func _circle(step: Dictionary) -> void:
+	var timers: Dictionary = state.world.get_or_add("respawn_timers", {})
+	var now := int(state.world.get("game_minutes", 0))
+	if now < int(timers.get("circle", 0)):
+		var days := ceili(float(int(timers["circle"]) - now) / 1440.0)
+		await _say(["The Circle gathers again in %d in-game day(s)." % days], "")
+		return
+	if state.party.first_healthy_index() < 0:
+		await _say(["Bring a healthy party. The Circle allows no healing between battles."], "")
+		return
+	var clears := int(state.world.get("circle_clears", 0))
+	var ids: Array = step["ids"]
+	var top := 0
+	for id in ids:
+		for row in GameData.keeper(str(id))["party"]:
+			top = maxi(top, int(row[1]))
+	var bonus := circle_bonus(clears, top)
+	var title := "The Circle" + ("" if clears == 0 else "  •  Round %d (+%d levels)" % [clears + 1, bonus])
+	if await _choose("%s  •  Four battles, no healing between. Items are allowed. Begin?" % title, ["Begin", "Later"], "") != 0:
+		return
+	var lock := state.lock_reason
+	for id in ids:
+		var k := GameData.keeper(str(id))
+		var portrait := str(k.get("portrait", ""))
+		await _say([str(k["intro"])], portrait)
+		var party: Array = k["party"].map(func(row): return [row[0], mini(CIRCLE_MAX_LEVEL, int(row[1]) + bonus)])
+		if await _fight("%s %s" % [k["class"], k["name"]], portrait, party, int(k["ai_tier"]), str(k["background"])) != "won":
+			state.lock_reason = lock
+			await _say(["The Circle ends here this time. Rest, and come back when you're ready."], "")
+			return
+		await _say([str(k["defeat"])], portrait)
+	state.lock_reason = lock
+	state.world["circle_clears"] = clears + 1
+	timers["circle"] = int(state.world.get("game_minutes", 0)) + 7 * 1440
+	flags()["circle_won"] = true
+	await _say(["You stand alone in the Circle. The Sanctum bells ring out across Aldermere."], "")
+	await _give_prize(step.get("prize", {}))
+	autosave_requested = true
+
+
 ## The real-time day number, for the daily visitor. Tests set it.
 var today := -1
 
@@ -565,7 +619,7 @@ func _fish(step: Dictionary) -> void:
 		return
 	var bite: Array = rng.pick(catches)
 	await _say(["The float dips. A kin is on the line!"], "")
-	await _wild_battle({"species": bite[0], "level": bite[1], "background": step["background"],
+	await _wild_battle({"species": bite[0], "level": Encounters.postgame_level(int(bite[1]), flags()), "background": step["background"],
 		"bonded": [{"do": "say", "text": "Your catch chose to travel with you."}]})
 
 
@@ -577,6 +631,7 @@ func _wild_battle(step: Dictionary) -> void:
 		return
 	var species := str(step["species"])
 	var wild := Kin.create(species, int(step["level"]), rng)
+	Encounters.apply_lens(wild, state.bag, rng)
 	var location := str(state.player.get("map_id", ""))
 	wild.met_location = location
 	var foes := Party.new()

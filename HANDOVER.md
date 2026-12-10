@@ -14,7 +14,7 @@ Wildkin is an **original** creature-collecting RPG: explore, bond with ("catch")
 
 The whole campaign is built: chapters 1–9 from the prologue to the Lantern Council and credits (77 required and 411 optional battles), 32 maps, field skills (Glide, Lumen, Frostbridge, Tidewalk, Nightsight), fishing, the Echo Arena, Council and faction rematches, and Nyxhal, Lumora and Aeonhart. Most of it was written by ChatGPT/Codex and left uncommitted; it was saved as-is on branch `feat/campaign-to-credits`, which now holds all current work. `dev` is behind it.
 
-283 automated tests pass, including a scripted route through all 77 main battles and an opening-balance gate (`tests/test_balance.gd`).
+289 automated tests pass, including a scripted route through all 77 main battles and an opening-balance gate (`tests/test_balance.gd`).
 
 Still open: a full Android playthrough, balance past the first Sigil, remaining postgame activities, and release work (see §7).
 
@@ -129,7 +129,7 @@ tools/                     Godot, JDK, Android SDK (gitignored)
 
 1. **Android playthrough of the opening** (new game to the Grove Sigil) by touch, then of later chapters. Start the app with `adb shell monkey -p com.dele.wildkin -c android.intent.category.LAUNCHER 1`; drive the stick with `adb shell "input motionevent DOWN 220 998; input motionevent MOVE <x> <y>; sleep <s>; input motionevent UP <x> <y>"` and press A at (2546, 980). A new game overwrites the phone's autosave, so don't start one there without asking.
 2. **Balance past Mossgate.** `game/tools/opening_sim.gd` models the opening; extend its route to later chapters and add gates to `tests/test_balance.gd`. Print a report with `"$G" --headless --path game -s tools/balance_sim.gd -- 80 2 smart`.
-3. **Remaining postgame content** listed as open in `docs/BUILD_PHASES.md` (Wardstone trio hunts and the like). Side content is in: 30 side quests (`game/data/quests.json`, shown in the Journal), the Voltara Arcade (`scripts/core/arcade.gd`, `scripts/ui/arcade_screen.gd`), Kin Contests (`scripts/core/contest.gd`), a daily visitor in Brookhollow and Juno's weekly postgame rematch.
+3. **Remaining postgame content** listed as open in `docs/BUILD_PHASES.md` (Wardstone trio hunts and the like). Side content is in: 30 side quests (`game/data/quests.json`, shown in the Journal), the Voltara Arcade (`scripts/core/arcade.gd`, `scripts/ui/arcade_screen.gd`), Kin Contests (`scripts/core/contest.gd`), a daily visitor in Brookhollow and Juno's weekly postgame rematch. Postgame also has the Circle at Summit Sanctum (four battles, no healing, weekly, +5 levels per clear up to 90), wild kin +15 levels after the credits, and the Gleaming Lens from Orla in Voltara.
 4. **Art direction question:** `docs/CAMPAIGN.md` asks for 240×160 pixel art, but the game uses painted maps. Confirm with Dele before any pixel work.
 5. **Release:** a release keystore, a signed release APK, and save checks from older builds.
 
