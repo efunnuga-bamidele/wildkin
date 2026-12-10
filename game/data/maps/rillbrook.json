@@ -1,0 +1,439 @@
+{
+	"name": "Rillbrook",
+	"image": "res://assets/areas/rillbrook.png",
+	"scale": 1.5,
+	"music": "",
+	"blocked": [
+		[
+			0,
+			0,
+			1536,
+			0,
+			1536,
+			150,
+			0,
+			150
+		],
+		[
+			0,
+			150,
+			170,
+			150,
+			170,
+			420,
+			0,
+			440
+		],
+		[
+			150,
+			190,
+			440,
+			190,
+			440,
+			410,
+			170,
+			410
+		],
+		[
+			440,
+			130,
+			670,
+			130,
+			670,
+			320,
+			440,
+			320
+		],
+		[
+			620,
+			150,
+			790,
+			150,
+			790,
+			240,
+			620,
+			240
+		],
+		[
+			700,
+			230,
+			770,
+			230,
+			770,
+			300,
+			700,
+			300
+		],
+		[
+			780,
+			140,
+			900,
+			140,
+			880,
+			220,
+			830,
+			280,
+			900,
+			380,
+			880,
+			425,
+			800,
+			410,
+			760,
+			360,
+			770,
+			280,
+			820,
+			200
+		],
+		[
+			930,
+			480,
+			1040,
+			480,
+			1060,
+			560,
+			1050,
+			640,
+			960,
+			680,
+			880,
+			700,
+			790,
+			720,
+			760,
+			700,
+			840,
+			650,
+			920,
+			600,
+			960,
+			560
+		],
+		[
+			560,
+			800,
+			800,
+			720,
+			860,
+			760,
+			760,
+			830,
+			700,
+			864,
+			470,
+			864,
+			500,
+			830
+		],
+		[
+			500,
+			340,
+			700,
+			340,
+			700,
+			540,
+			500,
+			540
+		],
+		[
+			50,
+			440,
+			410,
+			440,
+			410,
+			700,
+			50,
+			700
+		],
+		[
+			0,
+			700,
+			500,
+			720,
+			500,
+			864,
+			0,
+			864
+		],
+		[
+			395,
+			570,
+			475,
+			570,
+			475,
+			640,
+			395,
+			640
+		],
+		[
+			880,
+			230,
+			1460,
+			230,
+			1460,
+			430,
+			1100,
+			430,
+			1000,
+			390,
+			880,
+			390
+		],
+		[
+			1400,
+			380,
+			1536,
+			380,
+			1536,
+			660,
+			1430,
+			660
+		],
+		[
+			1100,
+			450,
+			1450,
+			450,
+			1450,
+			760,
+			1100,
+			760
+		],
+		[
+			900,
+			650,
+			1010,
+			650,
+			1010,
+			780,
+			900,
+			780
+		],
+		[
+			1100,
+			770,
+			1536,
+			700,
+			1536,
+			864,
+			1100,
+			864
+		]
+	],
+	"foreground": [],
+	"grass": [],
+	"exits": [
+		{
+			"id": "meadow_path",
+			"label": "Brinecoast Meadow",
+			"rect": [
+				990,
+				844,
+				110,
+				20
+			],
+			"to_map": "brinecoast_meadow",
+			"to_entry": "from_rillbrook"
+		}
+	],
+	"entries": {
+		"from_meadow": [
+			1050,
+			790
+		],
+		"shrine": [
+			600,
+			590
+		]
+	},
+	"shrine": {
+		"rect": [
+			540,
+			540,
+			120,
+			40
+		]
+	},
+	"npcs": [
+		{
+			"id": "rill_miller_hask",
+			"portrait": "",
+			"sprite": "calder",
+			"pos": [
+				438,
+				542
+			],
+			"facing": "down",
+			"requires": [
+				"starter"
+			],
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Hask: Rillbrook's wheel used to grind for half the coast. Then Saltreach built a steam mill.",
+						"Hask: The kin still bring us their grain, though. Glimmerfin carry it upstream in their mouths."
+					]
+				}
+			]
+		},
+		{
+			"id": "rill_baker_dot",
+			"portrait": "",
+			"sprite": "parent",
+			"pos": [
+				740,
+				560
+			],
+			"facing": "down",
+			"requires": [
+				"starter"
+			],
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Dot: The oven's our Hearth Shrine too. Warm bread, warm kin, warm feet.",
+						"Dot: Rest as long as you like."
+					]
+				}
+			]
+		},
+		{
+			"id": "rill_stargazer_ivo",
+			"portrait": "",
+			"sprite": "lio_runtime",
+			"pos": [
+				1034,
+				454
+			],
+			"facing": "down",
+			"requires": [
+				"starter"
+			],
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Ivo: My telescope's on the roof. Clear nights I can see the Galewatch kites from here.",
+						"Ivo: Vela in Rimefall and I swap star charts by courier."
+					]
+				}
+			]
+		},
+		{
+			"id": "rill_child_moss",
+			"portrait": "",
+			"sprite": "tavi",
+			"pos": [
+				820,
+				480
+			],
+			"facing": "down",
+			"requires": [
+				"starter"
+			],
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Moss: I'm counting the stepping stones in the stream. There are forty-one. Or forty-two if you count the wobbly one."
+					]
+				}
+			]
+		},
+		{
+			"id": "rill_angler_reed",
+			"portrait": "",
+			"sprite": "rook",
+			"pos": [
+				812,
+				818
+			],
+			"facing": "down",
+			"requires": [
+				"starter"
+			],
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"Reed: The stream runs all the way to the sea at Saltreach.",
+						"Reed: When the Hush came the fish stopped jumping. They jump again now. I count every one."
+					]
+				}
+			]
+		}
+	],
+	"signs": [
+		{
+			"id": "rill_waterwheel_note",
+			"rect": [
+				860,
+				600,
+				60,
+				50
+			],
+			"prompt": "Look",
+			"script": [
+				{
+					"do": "say",
+					"text": [
+						"The little waterfall chatters over smooth stones. A Glimmerfin watches you from the pool."
+					]
+				}
+			]
+		},
+		{
+			"id": "rill_garden_cache",
+			"rect": [
+				1050,
+				800,
+				40,
+				40
+			],
+			"prompt": "Check the garden",
+			"script": [
+				{
+					"do": "cases",
+					"cases": [
+						{
+							"unless": [
+								"rill_cache_taken"
+							],
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"A basket by the cabbages holds a gift for travellers: three Rich Salves."
+									]
+								},
+								{
+									"do": "give_item",
+									"item": "rich_salve",
+									"amount": 3
+								},
+								{
+									"do": "set_flag",
+									"flag": "rill_cache_taken"
+								}
+							]
+						},
+						{
+							"steps": [
+								{
+									"do": "say",
+									"text": [
+										"Only cabbages now."
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"encounters": {}
+}

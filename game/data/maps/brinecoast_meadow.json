@@ -106,16 +106,6 @@
 		],
 		[
 			0,
-			640,
-			20,
-			640,
-			20,
-			760,
-			0,
-			760
-		],
-		[
-			0,
 			760,
 			180,
 			740,
@@ -294,7 +284,8 @@
 			],
 			"to_map": "brinecoast_road",
 			"to_entry": "south"
-		}
+		},
+		{"id": "west_path", "label": "Rillbrook", "arrow": "←", "rect": [0, 655, 20, 85], "to_map": "rillbrook", "to_entry": "from_meadow"}
 	],
 	"entries": {
 		"east": [
@@ -304,7 +295,8 @@
 		"north": [
 			750,
 			70
-		]
+		],
+		"from_rillbrook": [50, 680]
 	},
 	"npcs": [
 		{
@@ -312,7 +304,7 @@
 			"portrait": "",
 			"sprite": "tavi",
 			"pos": [
-				90,
+				330,
 				700
 			],
 			"facing": "right",
