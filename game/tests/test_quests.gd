@@ -130,7 +130,10 @@ func test_journal_lists_started_and_finished_quests() -> void:
 	flags["quest_lost_pup_done"] = true
 	lines = PauseMenu.quest_lines(flags)
 	check(str(lines[0]).begins_with("1 of"), "one quest done")
-	check("Done" in str(lines[1]), "a finished quest says so")
+	check("Done" in str(lines[1]) and "Lost Pup" in str(lines[1]), "a finished quest is listed as done")
+	flags["quest_moor_bells_started"] = true
+	lines = PauseMenu.quest_lines(flags)
+	check("In progress" in str(lines[1]) and "Done" in str(lines[2]), "quests in progress come before the done list")
 
 
 func test_mapmaker_pays_once_per_region_walked() -> void:
@@ -241,6 +244,11 @@ func test_collection_quests_finish_when_every_spot_is_found() -> void:
 		["hollowmoor", "bellringer_tobiah", "moor_bells", [["hollowmoor", "fog_bell_1"], ["hollowmoor", "fog_bell_2"], ["hollowmoor", "fog_bell_3"]]],
 		["cinderpeak", "surveyor_odile", "hot_springs", [["cinderpeak", "steam_vent_1"], ["cinderpeak", "steam_vent_2"], ["cinderpeak_lower_mine", "steam_vent_3"]]],
 		["saltreach", "collector_pip", "shell_collector", [["brinecoast_meadow", "spiral_shell"], ["brinecoast_road", "fan_shell"], ["saltreach_headland", "star_shell"]]],
+		["voltara_auction", "auctioneer_marisol", "lost_lots", [["voltara_auction", "lost_lot_1"], ["voltara", "lost_lot_2"], ["voltara_freight_yard", "lost_lot_3"]]],
+		["rimefall_shelter_basin", "quartermaster_bryn", "warm_blankets", [["rimefall_shelter_basin", "shelter_tent_1"], ["rimefall_shelter_basin", "shelter_tent_2"], ["rimefall_shelter_basin", "shelter_tent_3"]]],
+		["galewatch", "courier_finch", "courier_rush", [["mossgate_town", "parcel_mossgate"], ["saltreach", "parcel_saltreach"], ["cinderpeak", "parcel_cinderpeak"]]],
+		["rimefall", "astronomer_vela", "stargazer", [["rimefall_high_pass", "star_point_1"], ["galewatch_courier_ridge", "star_point_2"], ["cinderpeak", "star_point_3"]]],
+		["brookhollow_town", "assistant_cole", "rheas_notes", [["brookhollow_home", "rhea_note_1"], ["brookhollow_town", "rhea_note_2"], ["fernway_path_1", "rhea_note_3"]]],
 	]
 	for t in tours:
 		var r := _runner()
@@ -285,3 +293,25 @@ func test_marens_remedy_and_field_notes() -> void:
 	r.state.party.add(Kin.create("boltpup", 20, Rng.new(1)))
 	await _do(r, "brookhollow_town", "naturalist_ellis")
 	check(_flag(r, "quest_field_notes_done"), "Stone, Volt and Metal complete the notes")
+
+
+func test_starter_survey_and_night_watch() -> void:
+	var r := _runner()
+	await _do(r, "fernway_path_1", "researcher_odo")
+	await _do(r, "fernway_path_1", "researcher_odo")
+	check(_flag(r, "starter_survey_saw_grove") and not _flag(r, "quest_starter_survey_done"), "one line is not a survey")
+	r.state.party.add(Kin.create("cindrel", 10, Rng.new(1)))
+	r.state.party.add(Kin.create("drizzlet", 10, Rng.new(1)))
+	await _do(r, "fernway_path_1", "researcher_odo")
+	check(_flag(r, "quest_starter_survey_done"), "all three lines finish the survey")
+	await _do(r, "hollowmoor", "child_nell")
+	await _do(r, "hollowmoor", "child_nell")
+	check(not _flag(r, "quest_night_watch_done"), "Nell waits for a Shade kin")
+	r.state.party.add(Kin.create("murkling", 20, Rng.new(1)))
+	await _do(r, "hollowmoor", "child_nell")
+	check(_flag(r, "quest_night_watch_done"), "a Shade kin calms Nell")
+
+
+func test_there_are_thirty_side_quests() -> void:
+	GameData.load_all()
+	check(GameData.quests.size() >= 30, "the design asks for thirty side quests")

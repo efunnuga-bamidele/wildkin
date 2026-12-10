@@ -243,7 +243,8 @@
 			"requires": [
 				"night_auction_closed"
 			]
-		}
+		},
+		{"id": "auctioneer_marisol", "portrait": "", "sprite": "rhea", "pos": [700, 750], "facing": "down", "script": [{"do": "cases", "cases": [{"requires": ["quest_lost_lots_done"], "steps": [{"do": "say", "text": ["Marisol: The teapot went for a fortune. Who knew?"]}]}, {"requires": ["lost_lots_found"], "steps": [{"do": "say", "text": ["Marisol: All three! The sale goes ahead. Here's a finder's fee."]}, {"do": "give_coins", "amount": 6000}, {"do": "give_item", "item": "great_charm", "amount": 3}, {"do": "complete_quest", "quest": "lost_lots"}]}, {"requires": ["quest_lost_lots_started"], "steps": [{"do": "say", "text": ["Marisol: One lot in the hall, one in the square, one in the freight yard."]}]}, {"steps": [{"do": "say", "text": ["Marisol: Three lots went missing before tonight's sale! A clock, a kite and a very old teapot.", "Marisol: One's somewhere in this hall, one in the square, one in the freight yard. Please?"]}, {"do": "start_quest", "quest": "lost_lots"}]}]}], "requires": ["starter"]}
 	],
 	"signs": [
 		{
@@ -395,6 +396,7 @@
 					]
 				}
 			]
-		}
+		},
+		{"id": "lost_lot_1", "rect": [675, 575, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["lost_lot_1_found"], "steps": [{"do": "say", "text": ["Just an empty corner now."]}]}, {"requires": ["quest_lost_lots_started"], "steps": [{"do": "say", "text": ["Tucked out of sight is a crate with an auction tag. Lot found!"]}, {"do": "set_flag", "flag": "lost_lot_1_found"}, {"do": "cases", "cases": [{"requires": ["lost_lot_1_found", "lost_lot_2_found", "lost_lot_3_found"], "steps": [{"do": "set_flag", "flag": "lost_lots_found"}, {"do": "say", "text": ["That's the last one!"]}]}]}]}, {"steps": [{"do": "say", "text": ["Nothing catches your eye here."]}]}]}], "prompt": "Check behind the crates"}
 	]
 }

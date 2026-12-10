@@ -629,7 +629,8 @@
 					766
 				]
 			]
-		}
+		},
+		{"id": "quartermaster_bryn", "portrait": "", "sprite": "calder", "pos": [600, 800], "facing": "down", "script": [{"do": "cases", "cases": [{"requires": ["quest_warm_blankets_done"], "steps": [{"do": "say", "text": ["Bryn: Quiet night in the basin. Just how I like it."]}]}, {"requires": ["blankets_delivered"], "steps": [{"do": "say", "text": ["Bryn: Everyone's warm tonight. Thank you, Keeper."]}, {"do": "give_item", "item": "full_salve", "amount": 2}, {"do": "give_coins", "amount": 4000}, {"do": "complete_quest", "quest": "warm_blankets"}]}, {"requires": ["quest_warm_blankets_started"], "steps": [{"do": "say", "text": ["Bryn: Three tents around the basin. They're the ones with no smoke."]}]}, {"steps": [{"do": "say", "text": ["Bryn: The cold snap caught three families without blankets.", "Bryn: Take these to the three tents around the basin?"]}, {"do": "start_quest", "quest": "warm_blankets"}]}]}], "requires": ["starter"]}
 	],
 	"signs": [
 		{
@@ -976,6 +977,9 @@
 					]
 				}
 			]
-		}
+		},
+		{"id": "shelter_tent_1", "rect": [575, 525, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["shelter_tent_1_found"], "steps": [{"do": "say", "text": ["The tent glows warm from inside."]}]}, {"requires": ["quest_warm_blankets_started"], "steps": [{"do": "say", "text": ["You hand a thick blanket through the tent flap. A grateful voice says thanks."]}, {"do": "set_flag", "flag": "shelter_tent_1_found"}, {"do": "cases", "cases": [{"requires": ["shelter_tent_1_found", "shelter_tent_2_found", "shelter_tent_3_found"], "steps": [{"do": "set_flag", "flag": "blankets_delivered"}, {"do": "say", "text": ["That's the last one!"]}]}]}]}, {"steps": [{"do": "say", "text": ["Nothing catches your eye here."]}]}]}], "prompt": "Offer a blanket"},
+		{"id": "shelter_tent_2", "rect": [875, 525, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["shelter_tent_2_found"], "steps": [{"do": "say", "text": ["The tent glows warm from inside."]}]}, {"requires": ["quest_warm_blankets_started"], "steps": [{"do": "say", "text": ["You hand a thick blanket through the tent flap. A grateful voice says thanks."]}, {"do": "set_flag", "flag": "shelter_tent_2_found"}, {"do": "cases", "cases": [{"requires": ["shelter_tent_1_found", "shelter_tent_2_found", "shelter_tent_3_found"], "steps": [{"do": "set_flag", "flag": "blankets_delivered"}, {"do": "say", "text": ["That's the last one!"]}]}]}]}, {"steps": [{"do": "say", "text": ["Nothing catches your eye here."]}]}]}], "prompt": "Offer a blanket"},
+		{"id": "shelter_tent_3", "rect": [675, 795, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["shelter_tent_3_found"], "steps": [{"do": "say", "text": ["The tent glows warm from inside."]}]}, {"requires": ["quest_warm_blankets_started"], "steps": [{"do": "say", "text": ["You hand a thick blanket through the tent flap. A grateful voice says thanks."]}, {"do": "set_flag", "flag": "shelter_tent_3_found"}, {"do": "cases", "cases": [{"requires": ["shelter_tent_1_found", "shelter_tent_2_found", "shelter_tent_3_found"], "steps": [{"do": "set_flag", "flag": "blankets_delivered"}, {"do": "say", "text": ["That's the last one!"]}]}]}]}, {"steps": [{"do": "say", "text": ["Nothing catches your eye here."]}]}]}], "prompt": "Offer a blanket"}
 	]
 }

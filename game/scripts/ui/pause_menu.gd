@@ -587,29 +587,30 @@ func _journal() -> void:
 			card.add_child(_label(line, 21 if not line.begins_with("-") else 18))
 
 
-## A summary line, then one page per started side quest: its title, whether it
-## is done, and the first step whose flag is not set yet.
+## A summary line, one page per side quest in progress with its next step,
+## then one page listing the finished quests.
 static func quest_lines(flags: Dictionary) -> Array:
 	GameData.load_all()
 	var pages: Array = []
-	var done := 0
+	var done_titles: Array = []
 	for id in GameData.quests:
 		var q: Dictionary = GameData.quests[id]
-		var finished: bool = flags.get("quest_%s_done" % id, false)
-		if finished:
-			done += 1
-		if not flags.get("quest_%s_started" % id, false) and not finished:
+		if flags.get("quest_%s_done" % id, false):
+			done_titles.append(str(q["title"]))
 			continue
-		var next := "Complete."
-		if not finished:
-			for step in q["steps"]:
-				if not flags.get(step["flag"], false):
-					next = str(step["text"])
-					break
-		pages.append("%s (%s, %s)\n- %s" % [q["title"], q["region"], "Done" if finished else "In progress", next])
-	var summary := "%d of %d done" % [done, GameData.quests.size()]
-	if pages.is_empty():
+		if not flags.get("quest_%s_started" % id, false):
+			continue
+		var next := ""
+		for step in q["steps"]:
+			if not flags.get(step["flag"], false):
+				next = str(step["text"])
+				break
+		pages.append("%s (%s, In progress)\n- %s" % [q["title"], q["region"], next])
+	var summary := "%d of %d done" % [done_titles.size(), GameData.quests.size()]
+	if pages.is_empty() and done_titles.is_empty():
 		summary += ". Talk to people in town to find side quests."
+	if not done_titles.is_empty():
+		pages.append("Done (%d)\n- %s" % [done_titles.size(), ", ".join(done_titles)])
 	return [summary] + pages
 
 

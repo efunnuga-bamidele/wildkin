@@ -304,5 +304,99 @@
 				"text": "Collect Ellis's thanks."
 			}
 		]
+	},
+	"lost_lots": {
+		"title": "Lost Lots",
+		"region": "Voltara",
+		"steps": [
+			{
+				"flag": "lost_lots_found",
+				"text": "Find three missing auction lots: in the auction hall, the square and the freight yard."
+			},
+			{
+				"flag": "quest_lost_lots_done",
+				"text": "Return them to Marisol."
+			}
+		]
+	},
+	"warm_blankets": {
+		"title": "Warm Blankets",
+		"region": "Rimefall",
+		"steps": [
+			{
+				"flag": "blankets_delivered",
+				"text": "Take blankets to the three cold tents in the shelter basin."
+			},
+			{
+				"flag": "quest_warm_blankets_done",
+				"text": "Tell Bryn."
+			}
+		]
+	},
+	"starter_survey": {
+		"title": "Starter Survey",
+		"region": "Fernway",
+		"steps": [
+			{
+				"flag": "starter_survey_complete",
+				"text": "Show Odo an Ember, a Tide and a Grove kin."
+			},
+			{
+				"flag": "quest_starter_survey_done",
+				"text": "Collect Odo's thanks."
+			}
+		]
+	},
+	"courier_rush": {
+		"title": "Courier Rush",
+		"region": "Galewatch",
+		"steps": [
+			{
+				"flag": "parcels_delivered",
+				"text": "Deliver parcels to doorsteps in Mossgate, Saltreach and Cinderpeak."
+			},
+			{
+				"flag": "quest_courier_rush_done",
+				"text": "Report to Finch in Galewatch."
+			}
+		]
+	},
+	"stargazer": {
+		"title": "The Stargazer",
+		"region": "Rimefall",
+		"steps": [
+			{
+				"flag": "stars_charted",
+				"text": "Chart the stars from the high pass, the courier ridge and Cinderpeak."
+			},
+			{
+				"flag": "quest_stargazer_done",
+				"text": "Bring the charts to Vela in Rimefall."
+			}
+		]
+	},
+	"night_watch": {
+		"title": "Night Watch",
+		"region": "Hollowmoor",
+		"steps": [
+			{
+				"flag": "quest_night_watch_done",
+				"text": "Show Nell in Hollowmoor a Shade kin."
+			}
+		]
+	},
+	"rheas_notes": {
+		"title": "Rhea's Lost Notes",
+		"region": "Brookhollow",
+		"steps": [
+			{
+				"flag": "rhea_notes_found",
+				"text": "Find three pages of Rhea's notes near home, by the river and on the Fernway path."
+			},
+			{
+				"flag": "quest_rheas_notes_done",
+				"text": "Give them to Cole."
+			}
+		]
 	}
 }

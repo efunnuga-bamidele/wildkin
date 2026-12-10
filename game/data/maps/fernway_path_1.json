@@ -188,7 +188,8 @@
 				}
 			],
 			"requires": ["starter"]
-		}
+		},
+		{"id": "researcher_odo", "portrait": "", "sprite": "lio_runtime", "pos": [600, 750], "facing": "down", "script": [{"do": "cases", "cases": [{"requires": ["quest_starter_survey_done"], "steps": [{"do": "say", "text": ["Odo: My survey's being printed in the Workroom journal!"]}]}, {"requires": ["quest_starter_survey_started"], "steps": [{"do": "cases", "cases": [{"unless": ["starter_survey_saw_ember"], "steps": [{"do": "party_check", "element": "Ember", "yes": [{"do": "say", "text": ["Odo: An Ember kin! Warm little thing."]}, {"do": "set_flag", "flag": "starter_survey_saw_ember"}], "no": []}]}]}, {"do": "cases", "cases": [{"unless": ["starter_survey_saw_tide"], "steps": [{"do": "party_check", "element": "Tide", "yes": [{"do": "say", "text": ["Odo: A Tide kin! Damp, but lovely."]}, {"do": "set_flag", "flag": "starter_survey_saw_tide"}], "no": []}]}]}, {"do": "cases", "cases": [{"unless": ["starter_survey_saw_grove"], "steps": [{"do": "party_check", "element": "Grove", "yes": [{"do": "say", "text": ["Odo: A Grove kin! Smells like spring."]}, {"do": "set_flag", "flag": "starter_survey_saw_grove"}], "no": []}]}]}, {"do": "cases", "cases": [{"requires": ["starter_survey_saw_ember", "starter_survey_saw_tide", "starter_survey_saw_grove"], "steps": [{"do": "say", "text": ["Odo: All three lines! My survey is complete. Take this, you've earned it."]}, {"do": "give_item", "item": "learning_charm", "amount": 1}, {"do": "give_item", "item": "swift_charm", "amount": 3}, {"do": "set_flag", "flag": "starter_survey_complete"}, {"do": "complete_quest", "quest": "starter_survey"}]}, {"steps": [{"do": "say", "text": ["Odo: I still need to see an Ember, a Tide and a Grove kin."]}]}]}]}, {"steps": [{"do": "say", "text": ["Odo: I'm surveying the three starter kin lines: Ember, Tide and Grove.", "Odo: You only have one, I bet. If you ever have all three kinds with you, come find me!"]}, {"do": "start_quest", "quest": "starter_survey"}]}]}], "requires": ["starter"]}
 	],
 	"triggers": [
 		{
@@ -329,7 +330,8 @@
 			"rect": [90, 440, 160, 80],
 			"text": "Fernway Trading Stall. Back after the harvest!"
 		},
-		{"id": "fernway_rustling_bush", "rect": [515, 455, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["quest_lost_pup_started"], "unless": ["lost_pup_found"], "steps": [{"do": "say", "text": ["The bush rustles... and a small Emberpup tumbles out, tail wagging.", "He sniffs your hand and trots after you."]}, {"do": "set_flag", "flag": "lost_pup_found"}]}, {"steps": [{"do": "say", "text": ["The bushes sway in the breeze."]}]}]}], "prompt": "Search the bush"}
+		{"id": "fernway_rustling_bush", "rect": [515, 455, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["quest_lost_pup_started"], "unless": ["lost_pup_found"], "steps": [{"do": "say", "text": ["The bush rustles... and a small Emberpup tumbles out, tail wagging.", "He sniffs your hand and trots after you."]}, {"do": "set_flag", "flag": "lost_pup_found"}]}, {"steps": [{"do": "say", "text": ["The bushes sway in the breeze."]}]}]}], "prompt": "Search the bush"},
+		{"id": "rhea_note_3", "rect": [669, 681, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["rhea_note_3_found"], "steps": [{"do": "say", "text": ["Nothing else here."]}]}, {"requires": ["quest_rheas_notes_started"], "steps": [{"do": "say", "text": ["A page of Rhea's handwriting, covered in kin sketches. You smooth it flat and keep it."]}, {"do": "set_flag", "flag": "rhea_note_3_found"}, {"do": "cases", "cases": [{"requires": ["rhea_note_1_found", "rhea_note_2_found", "rhea_note_3_found"], "steps": [{"do": "set_flag", "flag": "rhea_notes_found"}, {"do": "say", "text": ["That's the last one!"]}]}]}]}, {"steps": [{"do": "say", "text": ["Nothing catches your eye here."]}]}]}], "prompt": "Pick up the paper"}
 	],
 	"encounters": {
 		"day": [

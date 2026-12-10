@@ -67,7 +67,8 @@
 			{"do": "say", "portrait": "parent", "text": ["Come home safe. I'll keep a light in the window."]}]}
 	],
 	"signs": [
-		{"rect": [400,250, 110,90], "text": "The sink still smells of fresh mint from the garden."}
+		{"rect": [400,250, 110,90], "text": "The sink still smells of fresh mint from the garden."},
+		{"id": "rhea_note_1", "rect": [629, 397, 50, 50], "script": [{"do": "cases", "cases": [{"requires": ["rhea_note_1_found"], "steps": [{"do": "say", "text": ["Nothing else here."]}]}, {"requires": ["quest_rheas_notes_started"], "steps": [{"do": "say", "text": ["A page of Rhea's handwriting, covered in kin sketches. You smooth it flat and keep it."]}, {"do": "set_flag", "flag": "rhea_note_1_found"}, {"do": "cases", "cases": [{"requires": ["rhea_note_1_found", "rhea_note_2_found", "rhea_note_3_found"], "steps": [{"do": "set_flag", "flag": "rhea_notes_found"}, {"do": "say", "text": ["That's the last one!"]}]}]}]}, {"steps": [{"do": "say", "text": ["Nothing catches your eye here."]}]}]}], "prompt": "Pick up the paper"}
 	],
 	"encounters": {}
 }
